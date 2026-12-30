@@ -1,0 +1,8 @@
+﻿// Topomatic.Mockup.Controller.txt (часть 1)
+// Topomatic.Mockup.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Mockup.Controller ===
+
+public sealed class MockupControllerPluginHost : PluginHostInitializator
+    public MockupControllerPluginHost()
+    protected virtual Type[] GetTypes()

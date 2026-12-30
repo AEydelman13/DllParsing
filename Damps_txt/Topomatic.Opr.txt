@@ -1,0 +1,1000 @@
+﻿// Topomatic.Opr.txt (часть 1)
+// Topomatic.Opr, версия 16.0.67.40
+
+=== namespace Topomatic.Opr ===
+
+public class AlignmentOpr : UndoObject
+    public AlignmentOpr(Object owner)
+    public OprCapacityMng CapacityMng { get; set; }
+    public OprAccCntRoadsMng AccCntRoadsMng { get; set; }
+    public OprAccCityRoadsMng AccCityRoadsMng { get; set; }
+    public OprAccCntRoadsII_VMng AccCntRoadsII_VMng { get; set; }
+    public OprAccCntRoadsIMng AccCntRoadsIMng { get; set; }
+    public OprRatedSpeedMng RatedSpeedMng { get; set; }
+    public Object Owner { get; set; }
+    AlignmentOpr Topomatic.Opr.IAlignmentOprContainer.Opr { }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public abstract class BaseOprTable : UpdatableObject
+    protected BaseOprTable()
+    public abstract void FillStations(IList<Double> list)
+    public abstract Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public abstract void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public abstract void SetSummaryKoeff(Object rec, Double koeff)
+    public abstract Boolean IsEmpty()
+
+public interface IAlignmentOprContainer
+    public AlignmentOpr Opr { get; }
+
+public static class OprConsts
+    public const String PluginUID = Opr
+    public const Int32 cOprCapacityB1 = 0
+    public const Int32 cOprCapacityB2 = 1
+    public const Int32 cOprCapacityB3 = 2
+    public const Int32 cOprCapacityB4 = 3
+    public const Int32 cOprCapacityB5 = 4
+    public const Int32 cOprCapacityB6 = 5
+    public const Int32 cOprCapacityB7 = 6
+    public const Int32 cOprCapacityB8 = 7
+    public const Int32 cOprCapacityB9 = 8
+    public const Int32 cOprCapacityB10 = 9
+    public const Int32 cOprCapacityB11 = 10
+    public const Int32 cOprCapacityB12 = 11
+    public const Int32 cOprCapacityB13 = 12
+    public const Int32 cOprCapacityB14 = 13
+    public const Int32 cOprCapacityB15 = 14
+    public const Int32 OPR_CAPACITY_COUNT = 14
+    public static IAlignmentOprContainer GetOprContainer(IOwned item)
+    public static Double CapacityInterpolate(Double x1, Double y1, Double x2, Double y2, Double x)
+    public static Double AccidentInterpolate(Double x1, Double y1, Double x2, Double y2, Double x)
+    public static Double SpeedInterpolate(Double x1, Double y1, Double x2, Double y2, Double x)
+
+public class OprTable<T> : BaseOprTable
+    public OprTable(Object owner)
+    public Guid Id { get; set; }
+    public Object Owner { get; set; }
+    public T Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Alignment Alignment { get; }
+    public virtual Boolean IsEmpty()
+    public void Assign(OprTable<...> source)
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 IndexOf(T item)
+    public void Insert(Int32 index, T item)
+    public void RemoveAt(Int32 index)
+    public void Add(T item)
+    public void Clear()
+    public Boolean Contains(T item)
+    public void CopyTo(T[] array, Int32 arrayIndex)
+    public Boolean Remove(T item)
+    public IEnumerator<T> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct SegmentKoeffStruc
+    public Double m_Sta1
+    public Double m_Sta2
+    public Double m_Value
+    public SegmentKoeffStruc(Double sta1, Double sta2, Double value)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Value { get; set; }
+    public void Assign(SegmentKoeffStruc other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Opr.AccCityRoads ===
+
+public interface ISegBordersByIndexContainer
+    public Int32 Count { get; }
+    public abstract Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public class OprAccCityRoadsK1 : OprTable<OprAccCityRoadsK1Rec>
+    public OprAccCityRoadsK1(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public class OprAccCityRoadsK11 : OprTable<OprAccCityRoadsK11Rec>
+    public OprAccCityRoadsK11(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public enum OprAccCityRoadsK11PositionEnum
+    v_0 = 0
+    v_1 = 1
+
+public sealed class OprAccCityRoadsK11PositionEnumConverter : BaseEnumConverter
+    public OprAccCityRoadsK11PositionEnumConverter()
+
+public class OprAccCityRoadsK11Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] PositionArray
+    public OprAccCityRoadsK11Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCityRoadsK11PositionEnum Position { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK11Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsK12 : OprTable<OprAccCityRoadsK12Rec>
+    public OprAccCityRoadsK12(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public enum OprAccCityRoadsK12PositionEnum
+    v_0 = 0
+    v_1 = 1
+    v_2 = 2
+    v_3 = 3
+
+public sealed class OprAccCityRoadsK12PositionEnumConverter : BaseEnumConverter
+    public OprAccCityRoadsK12PositionEnumConverter()
+
+public class OprAccCityRoadsK12Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] PositionArray
+    public OprAccCityRoadsK12Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCityRoadsK12PositionEnum Position { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK12Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsK13 : OprTable<OprAccCityRoadsK13Rec>
+    public OprAccCityRoadsK13(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public class OprAccCityRoadsK13Rec : UpdatableObject
+    public Object m_Owner
+    public OprAccCityRoadsK13Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double PMan { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK13Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsK14 : OprTable<OprAccCityRoadsK14Rec>
+    public OprAccCityRoadsK14(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public enum OprAccCityRoadsK14FeaturesEnum
+    v_0 = 0
+    v_1 = 1
+
+public sealed class OprAccCityRoadsK14FeaturesEnumConverter : BaseEnumConverter
+    public OprAccCityRoadsK14FeaturesEnumConverter()
+
+public enum OprAccCityRoadsK14PositionEnum
+    v_0 = 0
+    v_1 = 1
+    v_2 = 2
+    v_3 = 3
+
+public sealed class OprAccCityRoadsK14PositionEnumConverter : BaseEnumConverter
+    public OprAccCityRoadsK14PositionEnumConverter()
+
+public class OprAccCityRoadsK14Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] PositionArray
+    public static String[] FeaturesArray
+    public OprAccCityRoadsK14Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCityRoadsK14PositionEnum Position { get; set; }
+    public OprAccCityRoadsK14FeaturesEnum Features { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK14Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsK15 : OprTable<OprAccCityRoadsK15Rec>
+    public OprAccCityRoadsK15(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public class OprAccCityRoadsK15Rec : UpdatableObject
+    public Object m_Owner
+    public OprAccCityRoadsK15Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Grade { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK15Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsK16 : OprTable<OprAccCityRoadsK16Rec>
+    public OprAccCityRoadsK16(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public class OprAccCityRoadsK16Rec : UpdatableObject
+    public Object m_Owner
+    public OprAccCityRoadsK16Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Radius { get; set; }
+    public Double Beta { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK16Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsK17 : OprTable<OprAccCityRoadsK17Rec>
+    public OprAccCityRoadsK17(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public enum OprAccCityRoadsK17PositionEnum
+    v_0 = 0
+    v_1 = 1
+    v_2 = 2
+    v_3 = 3
+
+public sealed class OprAccCityRoadsK17PositionEnumConverter : BaseEnumConverter
+    public OprAccCityRoadsK17PositionEnumConverter()
+
+public class OprAccCityRoadsK17Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] PositionArray
+    public OprAccCityRoadsK17Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCityRoadsK17PositionEnum Position { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK17Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsK18 : OprTable<OprAccCityRoadsK18Rec>
+    public OprAccCityRoadsK18(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public enum OprAccCityRoadsK18FeatureEnum
+    v_0 = 0
+    v_1 = 1
+    v_2 = 2
+    v_3 = 3
+
+public sealed class OprAccCityRoadsK18FeatureEnumConverter : BaseEnumConverter
+    public OprAccCityRoadsK18FeatureEnumConverter()
+
+public class OprAccCityRoadsK18Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] FeatureArray
+    public OprAccCityRoadsK18Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCityRoadsK18FeatureEnum Feature { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK18Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsK1Rec : UpdatableObject
+    public Object m_Owner
+    public OprAccCityRoadsK1Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double P { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK1Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsK2 : OprTable<OprAccCityRoadsK2Rec>
+    public OprAccCityRoadsK2(Object parent)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public class OprAccCityRoadsK2Rec : UpdatableObject
+    public Object m_Owner
+    public OprAccCityRoadsK2Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Quantity { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK2Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsK3 : OprTable<OprAccCityRoadsK3Rec>
+    public OprAccCityRoadsK3(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public class OprAccCityRoadsK3Rec : UpdatableObject
+    public Object m_Owner
+    public OprAccCityRoadsK3Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Width { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK3Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsK4 : OprTable<OprAccCityRoadsK4Rec>
+    public OprAccCityRoadsK4(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public class OprAccCityRoadsK4Rec : UpdatableObject
+    public Object m_Owner
+    public static Double[] SpeedArray
+    public OprAccCityRoadsK4Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCityRoadsK4SpeedEnum Speed { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK4Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprAccCityRoadsK4SpeedEnum
+    v_30 = 0
+    v_40 = 1
+    v_50 = 2
+    v_55 = 3
+    v_60 = 4
+
+public sealed class OprAccCityRoadsK4SpeedEnumConverter : BaseEnumConverter
+    public OprAccCityRoadsK4SpeedEnumConverter()
+
+public class OprAccCityRoadsK5 : OprTable<OprAccCityRoadsK5Rec>
+    public OprAccCityRoadsK5(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public class OprAccCityRoadsK5Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] TrafficArray
+    public OprAccCityRoadsK5Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Int32 Strips { get; set; }
+    public OprAccCityRoadsK5TrafficEnum Traffic { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK5Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprAccCityRoadsK5TrafficEnum
+    v_0 = 0
+    v_1 = 1
+
+public sealed class OprAccCityRoadsK5TrafficEnumConverter : BaseEnumConverter
+    public OprAccCityRoadsK5TrafficEnumConverter()
+
+public class OprAccCityRoadsK6 : OprTable<OprAccCityRoadsK6Rec>
+    public OprAccCityRoadsK6(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public enum OprAccCityRoadsK6LightEnum
+    v_0 = 0
+    v_1 = 1
+    v_2 = 2
+    v_3 = 3
+
+public sealed class OprAccCityRoadsK6LightEnumConverter : BaseEnumConverter
+    public OprAccCityRoadsK6LightEnumConverter()
+
+public class OprAccCityRoadsK6Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] LightArray
+    public OprAccCityRoadsK6Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCityRoadsK6LightEnum Light { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK6Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsK7 : OprTable<OprAccCityRoadsK7Rec>
+    public OprAccCityRoadsK7(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public enum OprAccCityRoadsK7CrossTypeEnum
+    v_0 = 0
+    v_1 = 1
+    v_2 = 2
+    v_3 = 3
+
+public sealed class OprAccCityRoadsK7CrossTypeEnumConverter : BaseEnumConverter
+    public OprAccCityRoadsK7CrossTypeEnumConverter()
+
+public enum OprAccCityRoadsK7EquipmentEnum
+    v_0 = 0
+    v_1 = 1
+
+public sealed class OprAccCityRoadsK7EquipmentEnumConverter : BaseEnumConverter
+    public OprAccCityRoadsK7EquipmentEnumConverter()
+
+public class OprAccCityRoadsK7Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] CrossTypeArray
+    public static String[] EquipmentArray
+    public static Double[] VisibleArray
+    public OprAccCityRoadsK7Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCityRoadsK7CrossTypeEnum CrossType { get; set; }
+    public OprAccCityRoadsK7EquipmentEnum Equipment { get; set; }
+    public Double PAutoSum { get; set; }
+    public Double PMansSum { get; set; }
+    public OprAccCityRoadsK7VisibleEnum Visible { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsK7Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprAccCityRoadsK7VisibleEnum
+    v_20 = 0
+    v_30 = 1
+    v_40 = 2
+    v_50 = 3
+    v_60 = 4
+
+public sealed class OprAccCityRoadsK7VisibleEnumConverter : BaseEnumConverter
+    public OprAccCityRoadsK7VisibleEnumConverter()
+
+public class OprAccCityRoadsKAll : OprTable<OprAccCityRoadsKAllRec>
+    public OprAccCityRoadsKAll(Object owner)
+    public String Name { get; }
+    public Double GetMaxK()
+    public Double GetMinK()
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCityRoadsStaRec rec)
+
+public class OprAccCityRoadsKAllRec : UpdatableObject
+    public Object m_Owner
+    public OprAccCityRoadsKAllRec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double KResult { get; set; }
+    public Double K1 { get; set; }
+    public Double K2 { get; set; }
+    public Double K3 { get; set; }
+    public Double K4 { get; set; }
+    public Double K5 { get; set; }
+    public Double K6 { get; set; }
+    public Double K7 { get; set; }
+    public Double K8 { get; set; }
+    public Double K9 { get; set; }
+    public Double K10 { get; set; }
+    public Double K11 { get; set; }
+    public Double K12 { get; set; }
+    public Double K13 { get; set; }
+    public Double K14 { get; set; }
+    public Double K15 { get; set; }
+    public Double K16 { get; set; }
+    public Double K17 { get; set; }
+    public Double K18 { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsKAllRec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCityRoadsMng : UpdatableObject
+    public OprAccCityRoadsMng(Object owner)
+    public OprAccCityRoadsK1 K1 { get; set; }
+    public OprAccCityRoadsK2 K2 { get; set; }
+    public OprAccCityRoadsK3 K3 { get; set; }
+    public OprAccCityRoadsK4 K4 { get; set; }
+    public OprAccCityRoadsK5 K5 { get; set; }
+    public OprAccCityRoadsK6 K6 { get; set; }
+    public OprAccCityRoadsK7 K7 { get; set; }
+    public OprAccCityRoadsK11 K11 { get; set; }
+    public OprAccCityRoadsK12 K12 { get; set; }
+    public OprAccCityRoadsK13 K13 { get; set; }
+    public OprAccCityRoadsK14 K14 { get; set; }
+    public OprAccCityRoadsK15 K15 { get; set; }
+    public OprAccCityRoadsK16 K16 { get; set; }
+    public OprAccCityRoadsK17 K17 { get; set; }
+    public OprAccCityRoadsK18 K18 { get; set; }
+    public OprAccCityRoadsKAll Result { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCityRoadsMng source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerable<BaseOprTable> GetKoeffsTables()
+    public void MakeSections()
+    public void Calculate(Boolean checkZones)
+
+public struct OprAccCityRoadsStaRec
+    public OprAccCityRoadsStaRec(Double sta1, Double sta2)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public void Assign(OprAccCityRoadsStaRec source)
+
+=== namespace Topomatic.Opr.AccCntRoads ===
+
+public interface ISegBordersByIndexContainer
+    public Int32 Count { get; }
+    public abstract Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public class OprAccCntRoadsK1 : OprTable<OprAccCntRoadsK1Rec>
+    public OprAccCntRoadsK1(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public class OprAccCntRoadsK12 : OprTable<OprAccCntRoadsK12Rec>
+    public OprAccCntRoadsK12(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public class OprAccCntRoadsK12Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] SideCountArray
+    public OprAccCntRoadsK12Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCntRoadsK12SideCountEnum SideCount { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK12Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprAccCntRoadsK12SideCountEnum
+    v_0 = 0
+    v_1 = 1
+    v_2 = 2
+    v_3 = 3
+    v_4 = 4
+
+public sealed class OprAccCntRoadsK12SideCountEnumConverter : BaseEnumConverter
+    public OprAccCntRoadsK12SideCountEnumConverter()
+
+public class OprAccCntRoadsK13 : OprTable<OprAccCntRoadsK13Rec>
+    public OprAccCntRoadsK13(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public enum OprAccCntRoadsK13LHouseEnum
+    v_0 = 0
+    v_1 = 1
+    v_2 = 2
+
+public sealed class OprAccCntRoadsK13LHouseEnumConverter : BaseEnumConverter
+    public OprAccCntRoadsK13LHouseEnumConverter()
+
+public class OprAccCntRoadsK13Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] TypHouseArray
+    public static String[] LHouseArray
+    public OprAccCntRoadsK13Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCntRoadsK13TypHouseEnum TypHouse { get; set; }
+    public OprAccCntRoadsK13LHouseEnum LHouse { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK13Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprAccCntRoadsK13TypHouseEnum
+    v_0 = 0
+    v_1 = 1
+    v_2 = 2
+    v_3 = 3
+    v_4 = 4
+    v_5 = 5
+    v_6 = 6
+    v_7 = 7
+    v_8 = 8
+    v_9 = 9
+
+public sealed class OprAccCntRoadsK13TypHouseEnumConverter : BaseEnumConverter
+    public OprAccCntRoadsK13TypHouseEnumConverter()
+
+public class OprAccCntRoadsK16 : OprTable<OprAccCntRoadsK16Rec>
+    public OprAccCntRoadsK16(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public class OprAccCntRoadsK16Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] RoadBedTypeArray
+    public OprAccCntRoadsK16Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCntRoadsK16RoadBedTypeEnum RoadBedType { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK16Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprAccCntRoadsK16RoadBedTypeEnum
+    v_0 = 0
+    v_1 = 1
+    v_2 = 2
+    v_3 = 3
+    v_4 = 4
+
+public sealed class OprAccCntRoadsK16RoadBedTypeEnumConverter : BaseEnumConverter
+    public OprAccCntRoadsK16RoadBedTypeEnumConverter()
+
+public class OprAccCntRoadsK17 : OprTable<OprAccCntRoadsK17Rec>
+    public OprAccCntRoadsK17(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public class OprAccCntRoadsK17Rec : UpdatableObject
+    public Object m_Owner
+    public OprAccCntRoadsK17Rec(Object parent)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double DivideSize { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK17Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCntRoadsK18 : OprTable<OprAccCntRoadsK18Rec>
+    public OprAccCntRoadsK18(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public enum OprAccCntRoadsK18DeltaEnum
+    v_0_5 = 0
+    v_1_0 = 1
+    v_1_5 = 2
+    v_2_0 = 3
+    v_3_0 = 4
+    v_5_0 = 5
+
+public sealed class OprAccCntRoadsK18DeltaEnumConverter : BaseEnumConverter
+    public OprAccCntRoadsK18DeltaEnumConverter()
+
+public enum OprAccCntRoadsK18OgrEnum
+    v_0 = 0
+    v_1 = 1
+
+public sealed class OprAccCntRoadsK18OgrEnumConverter : BaseEnumConverter
+    public OprAccCntRoadsK18OgrEnumConverter()
+
+public class OprAccCntRoadsK18Rec : UpdatableObject
+    public Object m_Owner
+    public static Double[] DeltaTypeArray
+    public static String[] OgrArray
+    public OprAccCntRoadsK18Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCntRoadsK18DeltaEnum Delta { get; set; }
+    public OprAccCntRoadsK18OgrEnum Ogr { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK18Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCntRoadsK1Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] RoadTypeArray
+    public OprAccCntRoadsK1Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double P { get; set; }
+    public OprAccCntRoadsK1RoadTypeEnum RoadType { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK1Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprAccCntRoadsK1RoadTypeEnum
+    v_0 = 0
+    v_1 = 1
+    v_2 = 2
+    v_3 = 3
+
+public sealed class OprAccCntRoadsK1RoadTypeEnumConverter : BaseEnumConverter
+    public OprAccCntRoadsK1RoadTypeEnumConverter()
+
+public class OprAccCntRoadsK2 : OprTable<OprAccCntRoadsK2Rec>
+    public OprAccCntRoadsK2(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public class OprAccCntRoadsK2Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] SizeTypeArray
+    public OprAccCntRoadsK2Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Width { get; set; }
+    public OprAccCntRoadsK2SizeTypeEnum SizeType { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK2Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprAccCntRoadsK2SizeTypeEnum
+    v_0 = 0
+    v_1 = 1
+
+public sealed class OprAccCntRoadsK2SizeTypeEnumConverter : BaseEnumConverter
+    public OprAccCntRoadsK2SizeTypeEnumConverter()
+
+public class OprAccCntRoadsK3 : OprTable<OprAccCntRoadsK3Rec>
+    public OprAccCntRoadsK3(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public class OprAccCntRoadsK3Rec : UpdatableObject
+    public Object m_Owner
+    public OprAccCntRoadsK3Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Width { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK3Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCntRoadsK4 : OprTable<OprAccCntRoadsK4Rec>
+    public OprAccCntRoadsK4(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public class OprAccCntRoadsK4Rec : UpdatableObject
+    public Object m_Owner
+    public OprAccCntRoadsK4Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Uklon { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK4Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCntRoadsK5 : OprTable<OprAccCntRoadsK5Rec>
+    public OprAccCntRoadsK5(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public class OprAccCntRoadsK5Rec : UpdatableObject
+    public Object m_Owner
+    public OprAccCntRoadsK5Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Radius { get; set; }
+    public Double Beta { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK5Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCntRoadsK6 : OprTable<OprAccCntRoadsK6Rec>
+    public OprAccCntRoadsK6(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public class OprAccCntRoadsK6Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] VisibleTypeArray
+    public OprAccCntRoadsK6Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Visible { get; set; }
+    public OprAccCntRoadsK6VisibleTypeEnum VisibleType { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK6Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprAccCntRoadsK6VisibleTypeEnum
+    v_0 = 0
+    v_1 = 1
+
+public sealed class OprAccCntRoadsK6VisibleTypeEnumConverter : BaseEnumConverter
+    public OprAccCntRoadsK6VisibleTypeEnumConverter()
+
+public class OprAccCntRoadsK7 : OprTable<OprAccCntRoadsK7Rec>
+    public OprAccCntRoadsK7(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public class OprAccCntRoadsK7Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] WidthTypeArray
+    public OprAccCntRoadsK7Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprAccCntRoadsK7WidthTypeEnum WidthType { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK7Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprAccCntRoadsK7WidthTypeEnum
+    v_0 = 0
+    v_1 = 1
+    v_2 = 2
+    v_3 = 3
+    v_4 = 4
+
+public sealed class OprAccCntRoadsK7WidthTypeEnumConverter : BaseEnumConverter
+    public OprAccCntRoadsK7WidthTypeEnumConverter()
+
+public class OprAccCntRoadsK8 : OprTable<OprAccCntRoadsK8Rec>
+    public OprAccCntRoadsK8(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public class OprAccCntRoadsK8Rec : UpdatableObject
+    public Object m_Owner
+    public OprAccCntRoadsK8Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprAccCntRoadsK8Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprAccCntRoadsK9 : OprTable<OprAccCntRoadsK9Rec>
+    public OprAccCntRoadsK9(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void PrepareValues(Double searchSta, Dictionary<String, Object> dic)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprAccCntRoadsStaRec rec)
+
+public enum OprAccCntRoadsK9CrossTypeEnum
+    v_0 = 0

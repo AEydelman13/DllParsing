@@ -1,0 +1,528 @@
+﻿// Topomatic.Alg.Road.Runtime.txt (часть 1)
+// Topomatic.Alg.Road.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Road.Runtime ===
+
+public class AliasTemplateBuilder : RoadTemplateBuilder
+    public AliasTemplateBuilder(RoadAlignment alignment, List<KeyValuePair<String, Object>> aliaces)
+    protected virtual ICrsParams GetParams(Double station, Boolean readOnly)
+
+public enum ApplyTo
+    Fill = 0
+    Cut = 1
+    Ditch = 2
+
+public static class RoadCrsSectionsOldBinarySerializer
+    public const Int32 REC_SIZE = 408
+    public const Int32 OLD_REC_SIZE = 248
+    public static void SaveToStream(Stream stream, Alignment alignment)
+    public static void LoadFromStream(Stream stream, Alignment alignment)
+
+public sealed class RoadOldBinarySerializer : AlgOldBinarySerializer
+    public RoadOldBinarySerializer()
+    public virtual void LoadFromStream(Stream stream, Alignment alg)
+    public virtual void SaveToStream(Stream stream, Alignment alg, AlgOldBinarySerializer.ProgramType type, Int32 version)
+
+public static class RoadProjectProfileOldBinarySerializer
+    public const Int32 OLD_RECORD_SIZE = 24
+    public const Int32 RECORD_SIZE = 36
+    public static void SaveToStream(Stream stream, ProjectProfile profile)
+    public static void SaveToStreamOld(Stream stream, ProjectProfile profile)
+    public static void LoadFromStream(Stream stream, ProjectProfile profile)
+
+public class RoadTemplateBuilder : TemplateBuilder
+    public RoadTemplateBuilder(RoadAlignment alignment)
+    protected virtual void BuildRedLine(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual void BuildExistentGround(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual void BuildGeology(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual void AfterBuildRedLine(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+
+public static class RoadUrbParamsSerializer
+    public const Int32 URB_SIGNATURE = 1431454291
+    public const Int32 URB_VERSION = 1
+    public const Int32 POSARRAY_SIGNATURE = 16
+    public const Int32 URB_MASTER_DATA_WIDTH_MAIN = 88
+    public const Int32 URB_MASTER_DATA_WIDTH_ADD = 44
+    public const Int32 URB_MASTER_DATA_WIDTH_RAZD = 40
+    public const Int32 URB_MASTER_DATA_WIDTH_SIDES = 56
+    public const Int32 URB_MASTER_DATA_UKLON_MAIN = 88
+    public const Int32 URB_MASTER_DATA_UKLON_SIDES = 24
+    public const Int32 URB_MASTER_DATA_UKLON_RAZD = 24
+    public const Int32 URB_MASTER_DATA_CONSTRUCTION = 96
+    public const Int32 URB_MASTER_DATA_TYPES = 208
+    public const Int32 URB_MASTER_DATA_VARIABLES = 20
+    public const Int32 URB_GROUPS = 68
+    public const Int32 VIRAGE_OTGON = 64
+    public static void LoadFromStream(Stream stream, RoadAlignment alignment)
+    public static void SaveToStream(Stream stream, RoadAlignment alignment, List<KeyValuePair<Double, String>> templates)
+
+public class RoadUrbTemplateSerializer
+    public const Int32 TPL = 146
+    public RoadUrbTemplateSerializer()
+    public static void LoadFromStream(Stream stream, RoadAlignment alignment)
+    public static void PrepareDefaultConstructionAliaces(Dictionary<String, String> aliases)
+    public static void SaveToStream(Stream stream, RoadAlignment alignment, List<KeyValuePair<Double, String>> templates)
+
+public enum SlopeType
+    Auto = 0
+    Fill = 1
+    Cut = 2
+    Ditch = 3
+    None = 4
+
+public struct StandardRule
+    public ApplyTo ApplyTo
+    public Double MinValue
+    public Double MaxValue
+    public Int32 StandardId
+    public Boolean Equals(StandardRule other)
+
+public class StandardRulesList : List<StandardRule>
+    public StandardRulesList()
+    public Guid Id { get; }
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Road.Runtime.Design ===
+
+public sealed class RoadCategoryEnumConverter : BaseEnumConverter
+    public RoadCategoryEnumConverter()
+
+public sealed class SlopeTypeEnumConverter : BaseEnumConverter
+    public SlopeTypeEnumConverter()
+
+=== namespace Topomatic.Alg.Road.Runtime.Dialogs ===
+
+public class AddRuleDlg : SimpleDlg
+    public AddRuleDlg()
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(StandardSlopesLibrary library, String name, String description, List<StandardRule> rules)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SelectStandardSlopeDlg : StoredDlg
+    public SelectStandardSlopeDlg()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(StandardSlopesLibrary library, StandardSlope slope)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Alg.Road.Runtime.Settings ===
+
+public enum AutoVirageSettings.AutoTrainLength
+    l11 = 0
+    l13 = 1
+    l15 = 2
+    l18 = 3
+    l20 = 4
+    l23 = 5
+    l25 = 6
+
+public sealed class AutoVirageSettings.AutoVirageClothTable : List<AutoVirageSettings.AutoVirageClothTable.Item>
+    public AutoVirageSettings.AutoVirageClothTable()
+    public Boolean CanCreateInstance { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public String AliasName { get; }
+    public Double CalculateLength(Double raidus)
+    public Object CreateInstance()
+    public void Save(Object obj, StgNode node)
+    public void Load(Object obj, StgNode node)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    nested: Item
+
+public sealed class AutoVirageSettings
+    public const String UID = AutoVirageSettings
+    public AutoVirageSettings()
+    public AutoVirageSettings.AutoVirageUminTable UminTable { get; }
+    public AutoVirageSettings.AutoVirageClothTable ClothTable { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: AutoVirageUminTable
+    nested: AutoVirageClothTable
+    nested: AutoTrainLength
+
+public sealed class AutoVirageSettings.AutoVirageUminTable : List<AutoVirageSettings.AutoVirageUminTable.Item>
+    public AutoVirageSettings.AutoVirageUminTable()
+    public Boolean CanCreateInstance { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public String AliasName { get; }
+    public Double CalculateUmin(AutoVirageSettings.AutoTrainLength length, Double raidus)
+    public Object CreateInstance()
+    public void Save(Object obj, StgNode node)
+    public void Load(Object obj, StgNode node)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    nested: Item
+
+public class AutoVirageSettings.AutoVirageUminTable.Item
+    public AutoVirageSettings.AutoVirageUminTable.Item()
+    public Double Radius { get; set; }
+    public Double L11 { get; set; }
+    public Double L13 { get; set; }
+    public Double L15 { get; set; }
+    public Double L18 { get; set; }
+    public Double L20 { get; set; }
+    public Double L23 { get; set; }
+    public Double L25 { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class AutoVirageSettings.AutoVirageClothTable.Item
+    public AutoVirageSettings.AutoVirageClothTable.Item()
+    public Double Radius { get; set; }
+    public Double Length { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class RulesSettings : List<StandardRulesList>
+    public const String UID = RoadRulesSettings
+    public RulesSettings()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Road.Runtime.Standards ===
+
+public struct StandardBusStop
+    public String Name
+    public Double WaitingAreaWidth
+    public Double WaitingAreaForwardLength
+    public Double WaitingAreaBackwardLength
+    public Double LandingPlaceWidth
+    public Double LandingPlaceForwardLength
+    public Double LandingPlaceBackwardLength
+    public Double PocketWidth
+    public Double PocketForwardLength
+    public Double PocketBackwardLength
+    public Double PspWidth
+    public Double PspForwardLength
+    public Double PspForwardOtgon
+    public Double PspBackwardLength
+    public Double PspBackwardOtgon
+    public Double DividerWidth
+    public Double DividerForwardLength
+    public Double DividerForwardOtgon
+    public Double DividerBackwardLength
+    public Double DividerBackwardOtgon
+    public Double SideWalkForwardLength
+    public Double SideWalkForwardWidth
+    public Double SideForwardWidth
+    public Double GrassForwardWidth
+    public Double SideWalkBackwardLength
+    public Double SideWalkBackwardWidth
+    public Double SideBackwardWidth
+    public Double GrassBackwardWidth
+    public static StandardBusStop LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+
+public class StandardBusStopsLibrary : StandardLibrary<StandardBusStop>
+    public static Guid BusStopsLibraryId
+    public StandardBusStopsLibrary()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public struct StandardReversalArea
+    public String Name
+    public ReversalAreaType ReversalAreaType
+    public Double LeftBeforeRadius
+    public Double LeftCenterRadius
+    public Double LeftAfterRadius
+    public Double RightBeforeRadius
+    public Double RightCenterRadius
+    public Double RightAfterRadius
+    public Double MiddleWidth
+    public Double Radius
+    public Double RadiusWidth
+    public Double PspWidth
+    public Double PspDividerWidth
+    public Double AxisOffset
+    public Double LeftBeforePspLength
+    public Double LeftBeforePspOtgon
+    public Double LeftAfterPspLength
+    public Double LeftAfterPspOtgon
+    public Double RightBeforePspLength
+    public Double RightBeforePspOtgon
+    public Double RightAfterPspLength
+    public Double RightAfterPspOtgon
+    public Double LeftPspDividerLength
+    public Double LeftPspDividerOtgon
+    public Double RightPspDividerLength
+    public Double RightPspDividerOtgon
+    public static StandardReversalArea LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class StandardReversalAreaLibrary : StandardLibrary<StandardReversalArea>
+    public static Guid ReversalAreaLibraryId
+    public StandardReversalAreaLibrary()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public struct StandardSlope
+    public Int32 TypeIndex
+    public StandardSlopeCategory Category
+    public String Description
+    public Double M1
+    public Double M2
+    public Double M3
+    public Double M4
+    public Double N1
+    public Double N2
+    public Double H1
+    public Double H2
+    public Double H3
+    public Double Hk
+    public Double Gk
+    public Double A1
+    public Double A2
+    public Double A3
+    public Double B
+    public Double W
+    public Double Gw
+    public Double Ga
+    public static StandardSlope LoadFromStg(StgNode stgNode)
+    public static StandardSlope LoadFromStg(StgNode stgNode, StandardSlope defaultValue)
+    public static void SaveToStg(StandardSlope slope, StgNode stgNode)
+    public static void SaveToStg(StandardSlope slope, StgNode stgNode, StandardSlope defaultValue)
+    public Boolean Equals(StandardSlope other)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, StandardSlope defaultValue)
+
+public enum StandardSlopeCategory
+    SmallFill = 0
+    BigFill = 1
+    SmallCut = 2
+    BigCut = 3
+    Ditch = 4
+
+public class StandardSlopesLibrary : StandardLibrary<StandardSlope>
+    public static Guid SlopesLibraryId
+    public StandardSlopesLibrary()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Road.Runtime.Tools ===
+
+public class CrsGradeSolver
+    public Int32 cLeftSide
+    public Int32 cRightSide
+    public const Int32 CRS_GRADE_SOLVER_FLAGS_EMPTY = 0
+    public const Int32 CRS_GRADE_SOLVER_FLAGS_HAS_H_EDGE = 1
+    public const Int32 CRS_GRADE_SOLVER_FLAGS_HAS_H_FOOT = 2
+    public const Int32 CRS_GRADE_SOLVER_FLAGS_HAS_H_DITCH = 4
+    public const Int32 CRS_GRADE_SOLVER_FLAGS_HAS_H_M_NLESS = 8
+    public const Int32 CRS_GRADE_SOLVER_FLAGS_HAS_H_M_NGREATER = 10
+    public const Int32 CRS_GRADE_SOLVER_FLAGS_HAS_M = 20
+    public const Int32 CRS_GRADE_SOLVER_FLAGS_HAS_HN = 40
+    public const Int32 CRS_GRADE_SOLVER_FLAGS_HAS_N = 80
+    public const Int32 CRS_GRADE_SOLVER_FLAGS_IS_VERTICAL_WALL = 100
+    public CrsGradeSolver()
+    public RoadAlignment Alignment { get; set; }
+    public Boolean UseReconstruct { get; set; }
+    public Boolean UseKosogornost { get; set; }
+    public Double MaxOffset { get; set; }
+    public Double MaxGrade { get; set; }
+    protected Boolean CheckSide(CrsNode pt, Int32 side)
+    protected Boolean GetEdgePoint(CrsDesignContext dc, Int32 side, CrsNode pt)
+    protected Boolean GetDitchPoint(CrsDesignContext dc, Int32 side, CrsNode pt)
+    protected Boolean GetHmPoint(CrsDesignContext dc, Int32 side, CrsNode pt)
+    protected Boolean GetFootPoint(CrsDesignContext dc, Int32 side, CrsNode pt)
+    protected Boolean GetRecSlopeFootPoint(CrsDesignContext dc, Int32 side, CrsNode pt)
+    protected CrsGradeSolverResultRec CalcSide(CrsDesignContext dc, Double station, Int32 side)
+    public Boolean Execute(CrsDesignContext dc, Double station, CrsGradeSolverResult rslt)
+    public static Boolean CalcCrsGrade(RoadAlignment alignment, Double maxOffset, Double maxGrade, Boolean useReconstruct, Boolean useKosogornost, CrsDesignContext dc, Double station, CrsGradeSolverResult rslt)
+
+public class CrsGradeSolverResult
+    public CrsGradeSolverResult()
+    public CrsGradeSolverResultRec LeftSide { get; set; }
+    public CrsGradeSolverResultRec RightSide { get; set; }
+    public Double Station { get; set; }
+
+public struct CrsGradeSolverResultRec
+    public Double Hbr
+    public Double Xbr
+    public Double Hpod
+    public Double Xpod
+    public Double Hm
+    public Double Xm
+    public Double Hn
+    public Double Hditch
+    public Double Xditch
+    public Double N
+    public Double M
+    public Int32 Flags
+
+public enum RoadLibrary.DescentControlPointSelector
+    Auto = 0
+    AlwaysFirst = 1
+    AlwaysLast = 2
+
+public class DescentMatingAssistant : MatingAssistant
+    public DescentMatingAssistant()
+    public static Boolean Execute(PlanLine descent, CompoundLine mainLine, CompoundLine secondLine, Vector2D crossPosition, Vector2D mainPosition, Vector2D secondPosition, Double radius, Double l1, Double l2, Boolean useTruncatedCloth)
+
+public enum RoadDynamicSurfaceBuilder.DisplayRenewElevation
+    InMetres = 0
+    InCentimetres = 1
+    InTruncatedCentimetres = 2
+
+public class DropShapedIslandMating
+    public DropShapedIslandMating()
+    public static Boolean PrepareCompoundLineAndContolPos(ILinearObject line, Vector2D prefferedPos, CompoundLine compoundLine, Vector2D controlPos)
+    public static CompoundLine PrepareOffset(Alignment alignment, Double offset)
+    public static Boolean ExecuteMinor(Alignment alignment, ILinearObject mainLine, ILinearObject secondLine, Vector2D mainPosition, Vector2D secondPosition, Vector2D islandPosition, Double mainRadius, Double secondRadius, Double width, IslandDirection direction, DropShapedIslandRadiusPosition radiusPosition, Double lineLength, Double station)
+    public static Boolean ExecuteMajor(Alignment alignment, ILinearObject secondLine, Vector2D secondPosition, Vector2D islandPosition, Double radius, Double width, IslandDirection direction, Double station)
+    nested: DropShapedIslandMatingAssistant
+
+public class DropShapedIslandMating.DropShapedIslandMatingAssistant : MatingAssistant
+    public DropShapedIslandMating.DropShapedIslandMatingAssistant()
+    public static Boolean Execute(CompoundLine mainLine, CompoundLine secondLine, Vector2D mainPosition, Vector2D secondPosition, Double radius, Vector2D pos)
+
+public class LightweightCompoundLineMaker
+    public LightweightCompoundLineMaker()
+    public Boolean MakeCompoundLineFromPathItems(IList<IPathItem> pathList, CompoundLine line)
+
+public enum MakeDitchType
+    FromEdge = 0
+    FromSand = 1
+    BottomElevation = 2
+    FromAnchorPoint = 3
+    FromProfile = 4
+
+public abstract class MatingAssistant
+    protected MatingAssistant()
+    public CompoundLine MainLine { get; set; }
+    public CompoundLine SecondLine { get; set; }
+    public Vector2D MainLinePosition { get; set; }
+    public Vector2D SecondLinePosition { get; set; }
+    public Vector2D CrossPosition { get; set; }
+    protected Boolean PreparePathList(List<IPathItem> mainPath, List<IPathItem> secondPath, Double control_main, Double control_second)
+
+public static class MergeSolverTools
+    public static void CopyTemplates(ConstructionTemplates source, ConstructionTemplates destination, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static void CopyUrb(UrbParams source, UrbParams desitnation, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static Boolean EqualsTemplates(ConstructionTemplates source, ConstructionTemplates destination, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static Boolean EqualsUrb(UrbParams source, UrbParams desitnation, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+
+public enum RoadLibrary.RenewProfileMode
+    Min = 0
+    Max = 1
+
+public enum RoadDynamicSurfaceBuilder.RenewSurfaceBuildMode
+    Standard = 0
+    OnlyMarked = 1
+    Dynamic = 2
+
+public class RoadDynamicSurfaceBuilder : DynamicSurfaceBuilder
+    protected virtual void GetCarriagewaySize(Double station, Double lsize, Double rsize)
+    protected virtual void CreateAdditionalStations(List<Double> stations)
+    public static Boolean BuildCrsSurface(RoadAlignment alignment, Surface surface)
+    public static Boolean BuildUrbSurface(RoadAlignment alignment, Surface surface, Boolean dynamic, Double factor)
+    public static Boolean BuildRenewSurface(RoadAlignment alignment, Surface surface, Drawing drawing, RoadDynamicSurfaceBuilder.RenewSurfaceBuildMode mode, Double lstep, Double cstep, Boolean buildByStationing, Boolean useMiddleElevation, RoadDynamicSurfaceBuilder.DisplayRenewElevation elevationInCm, Boolean onlyMarked)
+    nested: DisplayRenewElevation
+    nested: RenewSurfaceBuildMode
+
+public static class RoadLibrary
+    public static Boolean MakeRenewProfile(RoadAlignment alignment, Double startStation, Double endStation, RoadLibrary.RenewProfileMode mode, Double thickForce)
+    public static Boolean BuildFgCrossSurface(RoadAlignment alignment, Surface surface, Int32 code)
+    public static Boolean BuildFgTopSurface(RoadAlignment alignment, Surface surface, Double lineStep, Double curveStep)
+    public static void ApplyRules(RoadAlignment alignment, RoadLibrary.Side side, Double startStation, Double endStation, Boolean reconstruct, Boolean useInterpolateGround, Boolean ditchProfileElevation, List<RoadLibrary.Rule> fillRules, List<RoadLibrary.Rule> cutRules)
+    public static Int32 CalcDescentControlPoints(RoadAlignment generalAlignment, RoadAlignment descentAlignment, Double dividerWidth, RoadLibrary.DescentControlPointSelector selector, Vector3D cl, Vector3D inEdge, Vector3D outEdge)
+    public static void MakeProjectProfileByReferenceGrade(IList<Double> stations, Double startStation, Double endStation, Transition currentTransition, Transition referenceTransition, Alignment currentAlignment, Alignment referenceAlignment, Double startGrade, Double endGrade)
+    public static CompoundLine PrepareCompoundLine(CompoundLine mainLine, List<Vector2D> staOffsList)
+    public static CompoundLine PrepareCompoundLine(RoadAlignment alignment, Int32 category, Double startStation, Double endStation, Double offset)
+    public static Boolean TryGetDitchElevation(CrsDesignContext dc, String slopeName, Int32 endCode, Double offset, Double bottom, Double red, Double eg)
+    public static Boolean TryGetDitchHeight(CrsDesignContext dc, String slopeName, Int32 ditchCode, Double offset, Double height)
+    public static Boolean MakeDitch(Corridor corridor, IParameter<Int32> slope_flags, IParameter<Double> hk, MakeDitchType ditchType, Int32 edgeCode, Int32 catchCode, Int32 sandCode, Int32 ditchStartCode, Int32 index, Double fromEdge, Double fromSand, Double fromAnchor, Double bottomElevation)
+    public static Boolean TrySectCompoundLine(CompoundLine mainLine, CompoundLine sectLine, Vector2D intersectionPosition, Double distance, Vector2D sectPosition)
+    public static Boolean FindSectPostion(RoadAlignment descent, CompoundLine edgeLine, Double station, Vector2D pos)
+    public static Boolean FindSectPostion(CompoundLine edgeLine, Vector2D pos1, Vector2D pos2, Double station, Vector2D pos)
+    public static Boolean PrepareTriangleIslandOffset(RoadAlignment descent, CompoundLine edgeLine, RoadLibrary.Side side, Double station, Boolean use_last, Double island_width)
+    public static RoadLibrary.SlopePrms GetLeftSlope(Alignment alignment, Double station)
+    public static RoadLibrary.SlopePrms GetRightSlope(Alignment alignment, Double station)
+    public static void SetLeftSlope(Alignment alignment, RoadLibrary.SlopePrms prms, Double station)
+    public static void SetRightSlope(Alignment alignment, RoadLibrary.SlopePrms prms, Double station)
+    public static Boolean SegmentInsideLimitedChange(Alignment alignment, Double from, Double to)
+    public static void InterpolateDitchOnDescent(Alignment descent, Alignment majorRoad, Alignment minorRoad, Vector2D cross, Boolean majorFirst)
+    public static void InterpolateSlopesOnDescent(Alignment descent, Alignment majorRoad, Alignment minorRoad, Vector2D cross)
+    public static void InitializeConstructionParameters(AlignmentParameters parameters, IEnumerable<ActConstructionProperty> propertys, Action<ActConstructionProperty, IParameterTable, Int32> fillProperty)
+    nested: Side
+    nested: RenewProfileMode
+    nested: Rule
+    nested: DescentControlPointSelector
+    nested: SlopePrms
+
+public struct RoadLibrary.Rule
+    public Double MinValue
+    public Double MaxValue
+    public StandardSlope StandardSlope
+    public Boolean Ditch
+
+public enum RoadLibrary.Side
+    Empty = 0
+    Left = 1
+    Right = 2
+
+public struct RoadLibrary.SlopePrms
+    public Int32 SlopeNumber
+    public Int32 SlopeType
+    public Int32 IntersectionsCount
+    public Int32 Flags
+    public Double M1
+    public Double M2
+    public Double M3
+    public Double M4
+    public Double N1
+    public Double N2
+    public Double H1
+    public Double H2
+    public Double H3
+    public Double A1
+    public Double A2
+    public Double A3
+    public Double Ga
+    public Double B
+    public Double W
+    public Double Gw
+    public Double Gk
+    public Double Hk
+
+=== namespace Topomatic.Alg.Runtime.GeologyVolume ===
+
+public sealed class GeologyVolumeCell
+    public GeologyVolumeCell()
+    public Nullable<Double> CutArea { get; set; }
+    public Nullable<Double> LeftDitchArea { get; set; }
+    public Nullable<Double> RightDitchArea { get; set; }
+
+public sealed class GeologyVolumeColumns
+    public GeologyVolumeColumns(Int32 colCount)
+    public GeologyVolumeColumns(IEnumerable<GroundReference> grounds)
+    public Ground Item { get; set; }
+    public Int32 Count { get; }
+    public Int32 FindIndex(Ground ground)
+
+public sealed class GeologyVolumeData
+    public GeologyVolumeData()
+    public GeologyVolumeColumns Columns { get; }
+    public GeologyVolumeRow Item { get; }
+    public Int32 Count { get; }
+    public Boolean Generate(Alignment alg)
+    public Boolean Generate(Alignment alg, Double startSta, Double endSta)
+
+public sealed class GeologyVolumeRow
+    public GeologyVolumeRow(Double sta, Int32 colCount, Boolean selected)
+    public Double Station { get; }
+    public Boolean Selected { get; }
+    public GeologyVolumeCell Item { get; set; }
+    public Int32 Count { get; }
+
+=== namespace 
+ ===
+
+public interface 
+.
+
+    public StandardSlopesLibrary Library { get; }

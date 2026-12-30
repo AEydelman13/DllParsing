@@ -1,0 +1,1000 @@
+﻿// Topomatic.Controls.txt (часть 1)
+// Topomatic.Controls, версия 16.0.67.40
+
+=== namespace Topomatic.Controls ===
+
+public sealed class Clipboard
+    public static Clipboard Current
+    public Boolean ContainsText()
+    public String GetText()
+    public Boolean SetText(String value)
+    public Boolean ContainsRtfText()
+    public String GetRtfText()
+    public Boolean SetRtfText(String value)
+    public Boolean ContainsBinary()
+    public Byte[] GetBinary()
+    public Boolean SetBinary(Byte[] data)
+    public Boolean ContainsDocument(String[] alias)
+    public Boolean SetDocument(StgDocument document, String alias)
+    public StgDocument GetDocument(String alias, Boolean headerOnly)
+    public StgDocument GetDocument(String alias)
+
+public class NativeMethods.COMRECT
+    public Int32 left
+    public Int32 top
+    public Int32 right
+    public Int32 bottom
+    public NativeMethods.COMRECT()
+    public NativeMethods.COMRECT(Rectangle r)
+    public NativeMethods.COMRECT(Int32 left, Int32 top, Int32 right, Int32 bottom)
+    public static NativeMethods.COMRECT FromXYWH(Int32 x, Int32 y, Int32 width, Int32 height)
+    public virtual String ToString()
+
+public class CreateMenuEventArgs : EventArgs
+    public CreateMenuEventArgs(MenuAction root)
+    public MenuAction Root { get; }
+
+public delegate CreateMenuEventHandler
+    public virtual void Invoke(Object sender, CreateMenuEventArgs e)
+
+public class GlobalHourGlassCursor
+    public GlobalHourGlassCursor()
+    public Boolean Enabled { get; set; }
+    public void Dispose()
+
+public struct NativeMethods.HD_HITTESTINFO
+    public NativeMethods.POINT pt
+    public UInt32 flags
+    public Int32 iItem
+
+public struct NativeMethods.HD_ITEM
+    public Int32 mask
+    public Int32 cxy
+    public String pszText
+    public IntPtr hbm
+    public Int32 cchTextMax
+    public Int32 fmt
+    public Int32 lParam
+    public Int32 iImage
+    public Int32 iOrder
+    public Int32 type
+    public IntPtr pvFilter
+
+public class HourGlassCursor
+    public HourGlassCursor()
+    public Boolean Enabled { get; set; }
+    public void Dispose()
+
+public interface IMenuCreator
+    public abstract void GenerateMenuActions(Object sender, CreateMenuEventArgs e)
+
+public interface ISupportAutoFill
+    public Boolean CanAutoFill { get; }
+    public abstract Boolean AutoFill()
+
+public static class Keyboard
+    public static Boolean IsKeyDown(Char chr)
+    public static Boolean IsKeyDown(Keys vk)
+    public static Int32 KeyPressed(Int32 min)
+
+public class MenuAction
+    public MenuAction()
+    public String Text { get; set; }
+    public String Hint { get; set; }
+    public Image Image { get; set; }
+    public Keys Shortcut { get; set; }
+    public Boolean ShowShortcut { get; set; }
+    public Object Tag { get; set; }
+    public Boolean Enable { get; set; }
+    public Boolean Checked { get; set; }
+    public Boolean RadioCheck { get; set; }
+    public Boolean DefaultItem { get; set; }
+    public Int32 Count { get; }
+    public MenuAction Item { get; }
+    public event EventHandler<MenuActionEventArgs> Click
+    public MenuAction Add(String text, EventHandler<MenuActionEventArgs> onClick)
+    public MenuAction Add(String text, EventHandler<MenuActionEventArgs> onClick, Object tag)
+    public MenuAction Add(String text, EventHandler<MenuActionEventArgs> onClick, Object tag, Boolean enable, Boolean check)
+    public MenuAction Insert(Int32 index, String text, EventHandler<MenuActionEventArgs> onClick)
+    public void Clear()
+    public Boolean Remove(MenuAction item)
+    public void AddSeparator()
+    public void InsertSeparator(Int32 index)
+    public void PerformClick()
+    public void PerformClick(Object sender)
+    public void PerformClick(Object sender, MenuActionEventArgs e)
+    public MenuAction GetDefaultMenu()
+    public void FillMenu(ToolStripItemCollection menu)
+    public virtual String ToString()
+
+public class MenuActionEventArgs : EventArgs
+    public MenuActionEventArgs(Object tag)
+    public Object Tag { get; }
+
+public class WinConst.MENUITEMINFO
+    public Int32 cbSize
+    public WinConst.MIIMask fMask
+    public WinConst.MFType fType
+    public WinConst.MFState fState
+    public Int32 wID
+    public IntPtr hSubMenu
+    public IntPtr hbmpChecked
+    public IntPtr hbmpUnchecked
+    public UInt32 dwItemData
+    public String dwTypeData
+    public Int32 cch
+    public IntPtr hbmpItem
+    public WinConst.MENUITEMINFO()
+
+public enum WinConst.MFState
+    MFS_GRAYED = 3
+    MFS_DISABLED = 3
+    MFS_CHECKED = 8
+    MFS_HILITE = 128
+    MFS_ENABLED = 0
+    MFS_UNCHECKED = 0
+    MFS_UNHILITE = 0
+    MFS_DEFAULT = 4096
+
+public enum WinConst.MFType
+    MFT_STRING = 0
+    MFT_BITMAP = 4
+    MFT_MENUBARBREAK = 32
+    MFT_MENUBREAK = 64
+    MFT_OWNERDRAW = 256
+    MFT_RADIOCHECK = 512
+    MFT_SEPARATOR = 2048
+    MFT_RIGHTORDER = 8192
+    MFT_RIGHTJUSTIFY = 16384
+
+public enum WinConst.MIIMask
+    MIIM_STATE = 1
+    MIIM_ID = 2
+    MIIM_SUBMENU = 4
+    MIIM_CHECKMARKS = 8
+    MIIM_TYPE = 16
+    MIIM_DATA = 32
+    MIIM_STRING = 64
+    MIIM_BITMAP = 128
+    MIIM_FTYPE = 256
+
+public struct NativeMethods.MONITORINFO
+    public Int32 cbSize
+    public NativeMethods.RECT rcMonitor
+    public NativeMethods.RECT rcWork
+    public Int32 dwFlags
+
+public struct NativeMethods.Msg
+    public IntPtr hwnd
+    public Int32 message
+    public IntPtr wParam
+    public IntPtr lParam
+    public Int32 time
+    public Int32 pt_x
+    public Int32 pt_y
+
+public static class NativeMethods
+    public static Int32 GetSystemMetrics(Int32 nIndex)
+    public static IntPtr SHGetFileInfo(String pszPath, UInt32 dwFileAttributes, NativeMethods.SHFILEINFO psfi, UInt32 cbSizeFileInfo, UInt32 uFlags)
+    public static Int32 ExtractIconEx(String lpszFile, Int32 nIconIndex, IntPtr phiconLarge, IntPtr phiconSmall, Int32 nIcons)
+    public static Int32 DestroyIcon(IntPtr hIcon)
+    public static Int32 SetWindowTheme(IntPtr hWnd, String textSubAppName, String textSubIdList)
+    public static Int32 GetDialogBaseUnits()
+    public static Int32 MulDiv(Int32 nNumber, Int32 nNumerator, Int32 nDenominator)
+    public static Boolean MoveWindow(IntPtr hWnd, Int32 X, Int32 Y, Int32 nWidth, Int32 nHeight, Boolean bRepaint)
+    public static void ProgressMessage()
+    public static Int32 SetParent(IntPtr hWndChild, IntPtr hWndNewParent)
+    public static Int64 SetWindowLong(IntPtr hWnd, Int32 nIndex, Int32 dwNewLong)
+    public static IntPtr GetParent(IntPtr hWnd)
+    public static Boolean DestroyPropertySheetPage(IntPtr psp)
+    public static Boolean SetMenuItemInfo(HandleRef hMenu, Int32 uItem, Boolean fByPosition, WinConst.MENUITEMINFO lpmii)
+    public static Boolean GetMenuItemInfo(HandleRef hMenu, Int32 uItem, Boolean fByPosition, WinConst.MENUITEMINFO lpmii)
+    public static IntPtr SendMessage(IntPtr hWnd, Int32 msg, IntPtr wp, IntPtr lp)
+    public static Int32 GetScrollPos(IntPtr hWnd, Int32 nBar)
+    public static Boolean GetWindowRect(IntPtr hWnd, NativeMethods.RECT lpRect)
+    public static Boolean GetMenuItemRect(IntPtr hWnd, IntPtr hMenu, Int32 uItem, NativeMethods.RECT lprcItem)
+    public static IntPtr MonitorFromPoint(NativeMethods.POINT pt, Int32 dwFlags)
+    public static IntPtr MonitorFromWindow(HandleRef hwnd, Int32 dwFlags)
+    public static IntPtr MonitorFromRect(NativeMethods.RECT lprc, Int32 dwFlags)
+    public static Boolean GetMonitorInfo(IntPtr hMonitor, NativeMethods.MONITORINFO lpmi)
+    public static IntPtr DispatchMessage(NativeMethods.Msg msg)
+    public static IntPtr SendMessage(HandleRef hWnd, Int32 msg, IntPtr wParam, IntPtr lParam)
+    public static IntPtr SendMessage(HandleRef hWnd, Int32 msg, Int32 wParam, Int32[] lParam)
+    public static Int32 SendMessage(IntPtr hWnd, Int32 Msg, IntPtr wParam, NativeMethods.HD_ITEM hdi)
+    public static IntPtr SendMessage(HandleRef hWnd, Int32 msg, IntPtr wParam, NativeMethods.HD_HITTESTINFO lParam)
+    public static IntPtr PostMessage(HandleRef hwnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+    public static Boolean IsWindowUnicode(HandleRef hWnd)
+    public static Boolean GetMessageA(NativeMethods.Msg msg, HandleRef hWnd, Int32 uMsgFilterMin, Int32 uMsgFilterMax)
+    public static Boolean GetMessageW(NativeMethods.Msg msg, HandleRef hWnd, Int32 uMsgFilterMin, Int32 uMsgFilterMax)
+    public static IntPtr DispatchMessageA(NativeMethods.Msg msg)
+    public static IntPtr DispatchMessageW(NativeMethods.Msg msg)
+    public static IntPtr GetAncestor(HandleRef hWnd, Int32 flags)
+    public static Boolean IsDialogMessage(HandleRef hWndDlg, NativeMethods.Msg msg)
+    public static Boolean ScrollWindow(HandleRef hWnd, Int32 nXAmount, Int32 nYAmount, NativeMethods.RECT rectScrollRegion, NativeMethods.RECT rectClip)
+    public static Int32 SetScrollPos(HandleRef hWnd, Int32 nBar, Int32 nPos, Boolean bRedraw)
+    public static Int32 GetDeviceCaps(HandleRef hDC, Int32 nIndex)
+    public static Int32 SetScrollInfo(HandleRef hWnd, Int32 fnBar, NativeMethods.SCROLLINFO si, Boolean redraw)
+    public static Int32 GetScrollInfo(IntPtr hwnd, Int32 fnBar, NativeMethods.SCROLLINFO lpsi)
+    public static Boolean BitBlt(HandleRef hDC, Int32 x, Int32 y, Int32 nWidth, Int32 nHeight, HandleRef hSrcDC, Int32 xSrc, Int32 ySrc, Int32 dwRop)
+    public static IntPtr WindowFromPoint(NativeMethods.WIN32POINT point)
+    public static IntPtr GetWindowDC(IntPtr hwnd)
+    public static IntPtr SetActiveWindow(IntPtr hWnd)
+    public static Boolean SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, Int32 X, Int32 Y, Int32 cx, Int32 cy, UInt32 uFlags)
+    public static Int16 GetAsyncKeyState(Int32 vKey)
+    public static IntPtr SetCapture(IntPtr hwnd)
+    public static IntPtr SetFocus(IntPtr hwnd)
+    public static Boolean ReleaseCapture()
+    public static Int32 GetSysColor(Int32 nIndex)
+    public static Int32 SetROP2(IntPtr hdc, Int32 fnDrawMode)
+    public static IntPtr CreatePen(Int32 fnPenStyle, Int32 nWidth, Int32 crColor)
+    public static IntPtr SelectObject(IntPtr hdc, IntPtr hgdiobj)
+    public static IntPtr GetStockObject(Int32 fnObject)
+    public static Boolean MoveToEx(IntPtr hdc, Int32 X, Int32 Y, NativeMethods.POINT pt)
+    public static Boolean LineTo(IntPtr hdc, Int32 nXEnd, Int32 nYEnd)
+    public static Boolean DeleteObject(IntPtr hObject)
+    public static Int32 GetColorRop(Color color, Int32 darkROP, Int32 lightROP)
+    public static void DrawReversibleLine(Int32 x1, Int32 y1, Int32 x2, Int32 y2, Int32 width, Graphics g, Color BackColor)
+    public static IntPtr BeginPaint(HandleRef hWnd, NativeMethods.PAINTSTRUCT lpPaint)
+    public static Boolean GetTouchInputInfo(IntPtr hTouchInput, UInt32 cInputs, NativeMethods.TOUCHINPUT[] pInputs, Int32 cbSize)
+    public static Boolean CloseTouchInputHandle(IntPtr hTouchInput)
+    public static Boolean RegisterTouchWindow(HandleRef hWnd, UInt64 ulFlags)
+    public static IntPtr SelectPalette(HandleRef hdc, HandleRef hpal, Int32 bForceBackground)
+    public static Int32 RealizePalette(HandleRef hDC)
+    public static Boolean EndPaint(HandleRef hWnd, NativeMethods.PAINTSTRUCT lpPaint)
+    public static IntPtr SetWindowLongPtr32(HandleRef hWnd, Int32 nIndex, HandleRef dwNewLong)
+    public static IntPtr SetWindowLongPtr64(HandleRef hWnd, Int32 nIndex, HandleRef dwNewLong)
+    public static IntPtr SetWindowLong(HandleRef hWnd, Int32 nIndex, HandleRef dwNewLong)
+    public static IntPtr GetWindowLongPtr32(HandleRef hWnd, Int32 nIndex)
+    public static IntPtr GetWindowLongPtr64(HandleRef hWnd, Int32 nIndex)
+    public static IntPtr GetWindowLong(HandleRef hWnd, Int32 nIndex)
+    public static Boolean InvalidateRect(HandleRef hWnd, NativeMethods.COMRECT rect, Boolean erase)
+    public static Boolean RedrawWindow(HandleRef hwnd, NativeMethods.COMRECT rcUpdate, HandleRef hrgnUpdate, Int32 flags)
+    public static Boolean UpdateWindow(HandleRef hWnd)
+    public static Boolean EnumChildWindows(HandleRef hWndParent, IntPtr lpEnumFunc, HandleRef lParam)
+    public static Boolean ShowWindow(HandleRef hWnd, Int32 nCmdShow)
+    public static Boolean WaitMessage()
+    public static Int32 MsgWaitForMultipleObjects(Int32 nCount, IntPtr pHandles, Boolean fWaitAll, Int32 dwMilliseconds, Int32 dwWakeMask)
+    public static Boolean PeekMessage(NativeMethods.Msg msg, HandleRef hwnd, Int32 msgMin, Int32 msgMax, Int32 remove)
+    public static Boolean TranslateMessage(NativeMethods.Msg msg)
+    nested: POINT
+    nested: PAINTSTRUCT
+    nested: WIN32POINT
+    nested: RECT
+    nested: Msg
+    nested: SCROLLINFO
+    nested: COMRECT
+    nested: SHFILEINFO
+    nested: HD_ITEM
+    nested: NMHDR
+    nested: NMHEADER
+    nested: HD_HITTESTINFO
+    nested: MONITORINFO
+    nested: TOUCHINPUT
+
+public struct NativeMethods.NMHDR
+    public IntPtr hwndFrom
+    public IntPtr idFrom
+    public Int32 code
+
+public struct NativeMethods.NMHEADER
+    public NativeMethods.NMHDR hdr
+    public Int32 iItem
+    public Int32 iButton
+    public IntPtr pitem
+
+public struct NativeMethods.PAINTSTRUCT
+    public IntPtr hdc
+    public Boolean fErase
+    public Int32 rcPaint_left
+    public Int32 rcPaint_top
+    public Int32 rcPaint_right
+    public Int32 rcPaint_bottom
+    public Boolean fRestore
+    public Boolean fIncUpdate
+    public Int32 reserved1
+    public Int32 reserved2
+    public Int32 reserved3
+    public Int32 reserved4
+    public Int32 reserved5
+    public Int32 reserved6
+    public Int32 reserved7
+    public Int32 reserved8
+
+public class NativeMethods.POINT
+    public Int32 x
+    public Int32 y
+    public NativeMethods.POINT()
+    public NativeMethods.POINT(Int32 x, Int32 y)
+
+public struct NativeMethods.RECT
+    public Int32 left
+    public Int32 top
+    public Int32 right
+    public Int32 bottom
+    public NativeMethods.RECT(Int32 left, Int32 top, Int32 right, Int32 bottom)
+    public NativeMethods.RECT(Rectangle r)
+    public Size Size { get; }
+    public static NativeMethods.RECT FromXYWH(Int32 x, Int32 y, Int32 width, Int32 height)
+
+public class NativeMethods.SCROLLINFO
+    public Int32 cbSize
+    public Int32 fMask
+    public Int32 nMin
+    public Int32 nMax
+    public Int32 nPage
+    public Int32 nPos
+    public Int32 nTrackPos
+    public NativeMethods.SCROLLINFO()
+    public NativeMethods.SCROLLINFO(Int32 mask, Int32 min, Int32 max, Int32 page, Int32 pos)
+
+public struct NativeMethods.SHFILEINFO
+    public IntPtr hIcon
+    public IntPtr iIcon
+    public UInt32 dwAttributes
+    public String szDisplayName
+    public String szTypeName
+
+public static class TextValidator
+    public static void ShowErrorBalloon(Control sender, String title, String text)
+    public static void ValidateInteger(Object sender, EventArgs e)
+    public static void ValidatePositiveInteger(Object sender, EventArgs e)
+    public static void ValidateIntegerInRange(Object sender, EventArgs e, Int32 min, Int32 max)
+    public static void ValidateDouble(Object sender, EventArgs e)
+    public static void ValidateAngle(Object sender, EventArgs e)
+    public static void ValidatePositiveDouble(Object sender, EventArgs e)
+    public static void ValidateDoubleInRange(Object sender, EventArgs e, Double min, Double max)
+    public static void ValidateFileName(Object sender, EventArgs e)
+
+public struct NativeMethods.TOUCHINPUT
+
+public static class WaitProgress
+    public Boolean CancellationPending { get; }
+    public static void WaitForProgress(MethodInvoker method)
+    public static void WaitForProgress(MethodInvoker method, Boolean canCancel)
+    public static void WaitForProgress(MethodInvoker method, String caption, UInt32 tick)
+    public static void WaitForProgress(MethodInvoker method, String caption, UInt32 tick, Boolean canCancel)
+    public static void WaitForProgressList<...>(Action<T> method, T[] args)
+    public static void WaitForProgressList<...>(Action<T> method, T[] args, String caption, UInt32 tick, Boolean canCancel)
+    public static void WaitForProgressList(IEnumerable<Action> methods)
+    public static void BeginProgress(String caption, MethodInvoker method, Boolean canCancel)
+    public static void BeginProgressSync(String caption, MethodInvoker method, Boolean canCancel)
+    public static void BeginProgressList<...>(String caption, Action<T> method, T[] args, Boolean canCancel)
+    public static void ProgressChange(Single progressPercentage)
+    public static void SetProgressCaption(String value)
+
+public struct NativeMethods.WIN32POINT
+    public Int32 x
+    public Int32 y
+
+public class WinConst
+    public static IntPtr HWND_TOP
+    public static IntPtr HWND_BOTTOM
+    public static IntPtr HWND_TOPMOST
+    public static IntPtr HWND_NOTOPMOST
+    public const Int32 WM_MOUSEACTIVATE = 33
+    public const Int32 WM_NCACTIVATE = 134
+    public const Int32 WM_ACTIVATE = 134
+    public const Int32 WM_SIZE = 5
+    public const Int32 WM_SYNCPAINT = 136
+    public const Int32 WM_MOVE = 3
+    public const Int32 WM_MOUSEWHEEL = 522
+    public const Int32 WM_KEYDOWN = 256
+    public const Int32 WM_LBUTTONDOWN = 513
+    public const Int32 WM_LBUTTONUP = 514
+    public const Int32 WM_LBUTTONDBLCLK = 515
+    public const Int32 WM_MBUTTONDOWN = 519
+    public const Int32 WM_MBUTTONUP = 520
+    public const Int32 WM_MOUSEMOVE = 512
+    public const Int32 WM_PAINT = 15
+    public const Int32 WM_ERASEBKGND = 20
+    public const Int32 WM_GETTEXT = 13
+    public const Int32 WM_NCCREATE = 129
+    public const Int32 WM_NCLBUTTONDOWN = 161
+    public const Int32 WM_NCLBUTTONUP = 162
+    public const Int32 WM_NCMOUSEMOVE = 160
+    public const Int32 WM_NCPAINT = 133
+    public const Int32 WM_NCHITTEST = 132
+    public const Int32 WM_NCLBUTTONDBLCLK = 163
+    public const Int32 WM_WINDOWPOSCHANGING = 70
+    public const Int32 WM_TOUCH = 576
+    public const Int32 WM_NOTIFY = 78
+    public const Int32 WM_USER = 1024
+    public const Int32 OCM__BASE = 8192
+    public const Int32 OCM_NOTIFY = 8270
+    public const UInt32 MA_ACTIVATE = 1
+    public const UInt32 MA_ACTIVATEANDEAT = 2
+    public const UInt32 MA_NOACTIVATE = 3
+    public const UInt32 MA_NOACTIVATEANDEAT = 4
+    public const UInt32 SWP_ASYNCWINDOWPOS = 16384
+    public const UInt32 SWP_DEFERERASE = 8192
+    public const UInt32 SWP_DRAWFRAME = 32
+    public const UInt32 SWP_FRAMECHANGED = 32
+    public const UInt32 SWP_HIDEWINDOW = 128
+    public const UInt32 SWP_NOACTIVATE = 16
+    public const UInt32 SWP_NOCOPYBITS = 256
+    public const UInt32 SWP_NOMOVE = 2
+    public const UInt32 SWP_NOOWNERZORDER = 512
+    public const UInt32 SWP_NOREDRAW = 8
+    public const UInt32 SWP_NOREPOSITION = 512
+    public const UInt32 SWP_NOSENDCHANGING = 1024
+    public const UInt32 SWP_NOSIZE = 1
+    public const UInt32 SWP_NOZORDER = 4
+    public const UInt32 SWP_SHOWWINDOW = 64
+    public const Int32 WM_SETFONT = 48
+    public const Int32 WM_SETCURSOR = 32
+    public const Int32 PM_REMOVE = 1
+    public const Int32 VK_LBUTTON = 1
+    public const Int32 SM_CXSIZE = 30
+    public const Int32 SM_CYSIZE = 31
+    public const UInt32 SHGFI_ICON = 256
+    public const UInt32 SHGFI_LARGEICON = 0
+    public const UInt32 SHGFI_SMALLICON = 1
+    public const UInt32 SHGFI_TYPENAME = 1024
+    public const UInt32 SHGFI_DISPLAYNAME = 512
+    public const Int32 TVS_EX_MULTISELECT = 2
+    public const Int32 TVS_EX_DOUBLEBUFFER = 4
+    public const Int32 TVS_EX_NOINDENTSTATE = 8
+    public const Int32 TVS_EX_RICHTOOLTIP = 16
+    public const Int32 TVS_EX_AUTOHSCROLL = 32
+    public const Int32 TVS_EX_FADEINOUTEXPANDOS = 64
+    public const Int32 TVS_EX_PARTIALCHECKBOXES = 128
+    public const Int32 TVS_EX_EXCLUSIONCHECKBOXES = 256
+    public const Int32 TVS_EX_DIMMEDCHECKBOXES = 512
+    public const Int32 TVS_EX_DRAWIMAGEASYNC = 1024
+    public const Int32 EM_SETCUEBANNER = 5377
+    public const Int32 CB_SETCUEBANNER = 5891
+    public const Int32 SB_HORZ = 0
+    public const Int32 SB_VERT = 1
+    public const Int32 HDF_LEFT = 0
+    public const Int32 HDF_RIGHT = 1
+    public const Int32 HDF_CENTER = 2
+    public const Int32 HDF_JUSTIFYMASK = 3
+    public const Int32 HDF_RTLREADING = 4
+    public const Int32 HDF_OWNERDRAW = 32768
+    public const Int32 HDF_STRING = 16384
+    public const Int32 HDF_BITMAP = 8192
+    public const Int32 HDF_BITMAP_ON_RIGHT = 4096
+    public const Int32 HDF_IMAGE = 2048
+    public const Int32 HDF_SORTUP = 1024
+    public const Int32 HDF_SORTDOWN = 512
+    public const Int32 WS_CHILD = 1073741824
+    public const Int32 WS_VISIBLE = 268435456
+    public const Int32 HDS_HORZ = 0
+    public const Int32 HDS_BUTTONS = 2
+    public const Int32 HDS_HOTTRACK = 4
+    public const Int32 HDS_HIDDEN = 8
+    public const Int32 HDS_DRAGDROP = 64
+    public const Int32 HDS_FULLDRAG = 128
+    public const Int32 HDS_FILTERBAR = 256
+    public const Int32 HDS_FLAT = 512
+    public const Int32 GWL_WNDPROC = -4
+    public const Int32 GWL_HINSTANCE = -6
+    public const Int32 GWL_HWNDPARENT = -8
+    public const Int32 GWL_STYLE = -16
+    public const Int32 GWL_EXSTYLE = -20
+    public const Int32 GWL_USERDATA = -21
+    public const Int32 GWL_ID = -12
+    public const Int32 HDN_FIRST = -300
+    public const Int32 HDN_ITEMCHANGING = -320
+    public const Int32 HDN_ITEMCHANGED = -321
+    public const Int32 HDN_ITEMCLICK = -322
+    public const Int32 HDN_ITEMDBLCLICK = -323
+    public const Int32 HDN_DIVIDERDBLCLICK = -325
+    public const Int32 HDN_BEGINTRACK = -326
+    public const Int32 HDN_ENDTRACK = -327
+    public const Int32 HDN_TRACK = -328
+    public const Int32 HDN_GETDISPINFO = -329
+    public const Int32 HDN_BEGINDRAG = -310
+    public const Int32 HDN_ENDDRAG = -311
+    public const Int32 HDN_FILTERCHANGE = -312
+    public const Int32 HDN_FILTERBTNCLICK = -313
+    public const Int32 HDM_FIRST = 4608
+    public const Int32 HDM_INSERTITEM = 4618
+    public const Int32 HDM_GETITEMCOUNT = 4608
+    public const Int32 HDM_DELETEITEM = 4610
+    public const Int32 HDM_SETITEM = 4620
+    public const Int32 HDM_GETITEM = 4619
+    public const Int32 HDM_HITTEST = 4614
+    public const Int32 HHT_NOWHERE = 1
+    public const Int32 HHT_ONHEADER = 2
+    public const Int32 HHT_ONDIVIDER = 4
+    public const Int32 HHT_ONDIVOPEN = 8
+    public const Int32 HHT_ABOVE = 256
+    public const Int32 HHT_BELOW = 512
+    public const Int32 HHT_TORIGHT = 1024
+    public const Int32 HHT_TOLEFT = 2048
+    public const Int32 HDI_WIDTH = 1
+    public const Int32 HDI_HEIGHT = 1
+    public const Int32 HDI_TEXT = 2
+    public const Int32 HDI_FORMAT = 4
+    public const Int32 HDI_LPARAM = 8
+    public const Int32 HDI_BITMAP = 16
+    public const Int32 HDI_IMAGE = 32
+    public const Int32 HDI_DI_SETITEM = 64
+    public const Int32 HDI_ORDER = 128
+    public const Int32 HDI_FILTER = 256
+    public const Int32 MONITOR_DEFAULTTONULL = 0
+    public const Int32 MONITOR_DEFAULTTOPRIMARY = 1
+    public const Int32 MONITOR_DEFAULTTONEAREST = 2
+    public WinConst()
+    nested: MENUITEMINFO
+    nested: MIIMask
+    nested: MFType
+    nested: MFState
+
+public class WindowsMessageEventArgs
+    public WindowsMessageEventArgs(Message msg)
+    public Message Message { get; set; }
+    public Boolean Handled { get; set; }
+
+public delegate WindowsMessageEventHandler
+    public virtual void Invoke(Object sender, WindowsMessageEventArgs e)
+
+=== namespace Topomatic.Controls.Common ===
+
+public sealed class CanChangeSelectedEventArgs : CancelEventArgs
+    public CanChangeSelectedEventArgs(Int32 index)
+    public Int32 Index { get; }
+
+public class ContextMenuEx : ContextMenuStrip
+    public ContextMenuEx()
+    public ContextMenuEx(MenuItemEx[] menuItems)
+
+public enum DividerLine.DividerDirection
+    Vertical = 0
+    Horizontal = 1
+
+public class DividerLine : Control
+    public DividerLine()
+    public String Text { get; set; }
+    public Boolean TabStop { get; set; }
+    public Font Font { get; set; }
+    public Color BackColor { get; set; }
+    public Color ForeColor { get; set; }
+    public Image BackgroundImage { get; set; }
+    public ImageLayout BackgroundImageLayout { get; set; }
+    public DividerLine.DividerDirection Direction { get; set; }
+    protected virtual void OnClientSizeChanged(EventArgs e)
+    protected virtual void OnPaint(PaintEventArgs pe)
+    protected virtual void Dispose(Boolean disposing)
+    nested: DividerDirection
+
+public enum DockDirection
+    Left = 1
+    Right = 2
+    Top = 4
+    Bottom = 8
+    Vertical = 12
+    Horizontal = 3
+    All = 15
+
+public sealed class DockPanel
+    public Control UserControl { get; }
+    public Object Tag { get; set; }
+    public String Text { get; set; }
+    public Image Image { get; set; }
+    public MultiDock Owner { get; set; }
+    public DockState DockState { get; set; }
+    public Rectangle FloatingRect { get; set; }
+    public DockDirection DockDirection { get; set; }
+    public Boolean Visible { get; set; }
+    public Boolean CanClose { get; set; }
+    public event EventHandler VisibleCoreChanged
+
+public enum DockState
+    Floating = 0
+    Dockable = 1
+
+public class DoubleBufferedListViewEx : ListViewEx
+    public DoubleBufferedListViewEx()
+
+public class FilterableCheckedListBox : UserControl
+    public FilterableCheckedListBox()
+    public event EventHandler<FilterableCheckedListBoxCheckedChangeEventArgs> CheckedChanged
+    public event EventHandler<FilterableCheckedListBoxCheckedChangeEventArgs> SelectedChanged
+    protected virtual void OnLoad(EventArgs e)
+    public void Filter(String pattern)
+    public void Init<...>(IEnumerable<KeyValuePair<T, Boolean>> items)
+    public void Init<...>(IEnumerable<KeyValuePair<T, Boolean>> items, String pattern, Int32 selectIndex)
+    public void Init<...>(IEnumerable<KeyValuePair<T, Boolean>> items, IEnumerable<Int32> locked, String lockedMsg, String pattern, Int32 selectIndex)
+    public IEnumerable<T> Commit<...>()
+    public Int32[] GetFilteredIndexes(Int32[] selectedIndex)
+    protected virtual void Dispose(Boolean disposing)
+
+public class FilterableCheckedListBoxCheckedChangeEventArgs : EventArgs
+    public FilterableCheckedListBoxCheckedChangeEventArgs(Object item, Int32 index, Boolean isChecked)
+    public Object Item { get; }
+    public Int32 Index { get; }
+    public Boolean Checked { get; }
+
+public class FormHeaderControl : NativeWindow
+    public FormHeaderControl(Form parent)
+    public Boolean Pressed { get; }
+    public Boolean Capture { get; }
+    public Form Parent { get; }
+    public Point Location { get; set; }
+    public Int32 Left { get; set; }
+    public Int32 Top { get; set; }
+    public Int32 Width { get; set; }
+    public Int32 Height { get; set; }
+    public Size ClientSize { get; set; }
+    public Rectangle ClientRectangle { get; }
+    public Color BackColor { get; set; }
+    public Int32 BorderSize { get; }
+    public Int32 HeaderSize { get; }
+    public event EventHandler Click
+    public event PaintEventHandler Paint
+    public event PaintEventHandler PaintBackground
+    protected virtual void WndProc(Message m)
+    public void Refresh()
+    protected virtual void OnPaintBackground(PaintEventArgs e)
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void OnClick(EventArgs e)
+
+public static class GdiHelp
+    public static SizeF GetCurrentDpi(Control control)
+    public static SizeF GetScaleFactor(Control control)
+    public static void DrawBody(Graphics g, Rectangle rect, Image image)
+    public static Size MeasureText(String text, Font font)
+    public static Size MeasureText(String text, Font font, Boolean fit)
+    public static SizeF MeasureTextF(String text, Font font, Boolean fit)
+    public static String MeasureCaption(String s, Font font, Int32 width)
+    public static String MeasurePath(String s, Font font, Int32 width, Char delimer)
+    public static void RenderSmall3DBorderInternal(Graphics g, Rectangle bounds, ToolBarState state, Boolean rightToLeft)
+    public static void DrawSeparator(Graphics g, Boolean vertical, Rectangle rect, Pen lightPen, Pen darkPen, Int32 horizontalInsetLeft, Int32 horizontalInsetRight, Boolean rtl)
+    public static void FillBackground(Graphics g, Rectangle bounds, Color backColor)
+    public static String GetSingleLineString(String s)
+    public static void DrawGridFitText(Graphics g, String text, Font font, Single x, Single y, Color color)
+    public static void DrawButtonBody(Graphics g, Rectangle rect, PushButtonState state)
+    public static void DrawButtonBody(Graphics g, Rectangle rect, PushButtonState state, Single cut)
+    public static void DrawButtonBody(Graphics g, Rectangle rect, PushButtonState state, Single cut, Boolean horizontal)
+    public static void DrawButtonImage(Graphics g, Rectangle buttonRect, Image image, Boolean enabled)
+    public static void DrawDropDownButton(Graphics g, Rectangle rect, PushButtonState state)
+    public static void DrawModalButton(Graphics g, Rectangle rect, PushButtonState state)
+    public static void DrawGradientItem(Graphics g, Rectangle backRect, GradientItemColors colors, Single cut, Single offset)
+    public static void DrawGradientItem(Graphics g, Rectangle backRect, GradientItemColors colors, Single cut, Single offset, Boolean horizontal)
+    public static void DrawGradientItem(Graphics g, GraphicsPath path, GradientItemColors colors, Single offset)
+    public static void DrawGradientBorderHorizontal(Graphics g, Rectangle bounds, GradientItemColors colors, Single cut)
+    public static void DrawAeroHilighted(Graphics g, Rectangle bounds, Int32 alpha)
+    public static void DrawArrowLeft(Graphics g, Color color, Int32 x, Int32 y)
+    public static void DrawArrowRight(Graphics g, Color color, Int32 x, Int32 y)
+    public static void DrawArrowUp(Graphics g, Color color, Int32 x, Int32 y)
+    public static void DrawArrowDown(Graphics g, Color color, Int32 x, Int32 y)
+    public static GraphicsPath CreateBorderPath(Rectangle rect, Single cut)
+    public static GraphicsPath CreateInsideBorderPath(Rectangle rect, Single cut)
+    public static GraphicsPath CreateClipBorderPath(Rectangle rect, Single cut)
+    public static void DrawShadow(Graphics g, Rectangle rect, Int32 size)
+    public static GraphicsPath CreateRoundRectangle(Rectangle rectangle, Int32 radius)
+    public static GraphicsPath CreateTopRoundRectangle(Rectangle rectangle, Int32 radius)
+    public static GraphicsPath CreateBottomRoundRectangle(Rectangle rectangle, Int32 radius)
+    public static Single GetGuiScaling()
+    public static Size CreateScaledSize(Int32 width, Int32 height)
+    public static Rectangle ToRectangle(RectangleF self)
+    public static void DrawImageScaled(Graphics self, Image image, Single x, Single y, Single w, Single h)
+
+public class GradientItemColors
+    public Color InsideTop1
+    public Color InsideTop2
+    public Color InsideBottom1
+    public Color InsideBottom2
+    public Color FillTop1
+    public Color FillTop2
+    public Color FillBottom1
+    public Color FillBottom2
+    public Color Border1
+    public Color Border2
+    public GradientItemColors(Color insideTop1, Color insideTop2, Color insideBottom1, Color insideBottom2, Color fillTop1, Color fillTop2, Color fillBottom1, Color fillBottom2, Color border1, Color border2)
+    public GradientItemColors ItemSilverHot { get; }
+    public GradientItemColors ItemSilverDisabled { get; }
+    public GradientItemColors ItemSilverPressed { get; }
+    public GradientItemColors ItemSilverNormal { get; }
+    public GradientItemColors ItemOrangeHot { get; }
+    public GradientItemColors ItemGrayColors { get; }
+    public GradientItemColors ItemBlueMenuHot { get; }
+    public GradientItemColors ItemBlueMenuPressed { get; }
+    public GradientItemColors ItemAeroMenuPressed { get; }
+
+public class GroupPanel : Panel
+    public GroupPanel()
+    public String Text { get; set; }
+    public Color BackColor { get; set; }
+    public Color StartForeColor { get; set; }
+    public Color EndForeColor { get; set; }
+    protected virtual void OnPaint(PaintEventArgs e)
+
+public class HeaderButton : Control
+    public HeaderButton()
+    public Image Image { get; set; }
+    protected virtual void OnMouseEnter(EventArgs e)
+    protected virtual void OnMouseLeave(EventArgs e)
+    protected virtual void OnPaint(PaintEventArgs e)
+
+public class HeaderControl : Control
+    public HeaderControl()
+    public Boolean Clickable { get; set; }
+    public Boolean FullDrag { get; set; }
+    public Boolean HotTrack { get; set; }
+    public Boolean DragReorder { get; set; }
+    public Boolean Filterbar { get; set; }
+    public Boolean Flat { get; set; }
+    public Boolean Hidden { get; set; }
+    protected Size DefaultSize { get; }
+    protected CreateParams CreateParams { get; }
+    public event HeaderControlEventHandler HeaderClick
+    public event HeaderControlEventHandler HeaderDoubleClick
+    public event HeaderControlCancelEventHandler HeaderBeforeTrack
+    public event HeaderControlEventHandler HeaderAfterTrack
+    public event HeaderControlEventHandler HeaderTracking
+    public event HeaderControlCancelEventHandler ItemChanging
+    public event HeaderControlEventHandler ItemChanged
+    protected virtual void OnHeaderClick(HeaderControlEventArgs e)
+    protected virtual void OnHeaderDoubleClick(HeaderControlEventArgs e)
+    protected virtual void OnHeaderBeforeTrack(HeaderControlCancelEventArgs e)
+    protected virtual void OnHeaderTracking(HeaderControlEventArgs e)
+    protected virtual void OnHeaderAfterTrack(HeaderControlEventArgs e)
+    protected virtual void OnItemChanging(HeaderControlCancelEventArgs e)
+    protected virtual void OnItemChanged(HeaderControlEventArgs e)
+    protected virtual void OnFontChanged(EventArgs e)
+    protected virtual void WndProc(Message m)
+    public Int32 Insert(Int32 index, String text, HorizontalAlignment align, Int32 width, HeaderSortMarker sortMarker)
+    public Int32 Add(String text, HorizontalAlignment align, Int32 width, HeaderSortMarker sortMarker)
+    public void Delete(Int32 index)
+    public Int32 GetCount()
+    public void SetState(Int32 index, String text, HorizontalAlignment align, Int32 width, HeaderSortMarker sortMarker)
+    public void GetState(Int32 index, String text, HorizontalAlignment align, Int32 width, HeaderSortMarker sortMarker)
+    public Int32 GetWidth(Int32 index)
+    public void SetWidth(Int32 index, Int32 width)
+    public HeaderSortMarker GetSortMarker(Int32 index)
+    public void SetSortMarker(Int32 index, HeaderSortMarker sortMarker)
+
+public class HeaderControlCancelEventArgs : HeaderControlEventArgs
+    public HeaderControlCancelEventArgs(Int32 index, MouseButtons button, Boolean cancel)
+    public Boolean Cancel { get; set; }
+
+public delegate HeaderControlCancelEventHandler
+    public virtual void Invoke(Object sender, HeaderControlCancelEventArgs e)
+
+public class HeaderControlEventArgs : EventArgs
+    public HeaderControlEventArgs(Int32 index, MouseButtons button)
+    public Int32 Index { get; }
+    public MouseButtons Button { get; }
+
+public delegate HeaderControlEventHandler
+    public virtual void Invoke(Object sender, HeaderControlEventArgs e)
+
+public enum HeaderSortMarker
+    None = 0
+    Up = 1024
+    Down = 512
+
+public class TreeViewEx.HiddenCheckBoxNode : TreeNode
+    public TreeViewEx.HiddenCheckBoxNode()
+    public TreeViewEx.HiddenCheckBoxNode(String text)
+    public TreeViewEx.HiddenCheckBoxNode(String text, TreeNode[] children)
+    public TreeViewEx.HiddenCheckBoxNode(String text, Int32 imageIndex, Int32 selectedImageIndex)
+    public TreeViewEx.HiddenCheckBoxNode(String text, Int32 imageIndex, Int32 selectedImageIndex, TreeNode[] children)
+    protected TreeViewEx.HiddenCheckBoxNode(SerializationInfo serializationInfo, StreamingContext context)
+
+public class HighSpeedAntiAlias
+    public HighSpeedAntiAlias(Graphics g)
+    public void Dispose()
+
+public interface TreeViewIndex.IAppend<T>
+    public abstract TreeViewIndex.IAppend<...> Append(String caption, T value)
+
+public static class IconExtensions
+    public static String ExtractAssociatedTypeName(String path)
+    public static String ExtractAssociatedDisplayName(String path)
+    public static Icon ExtractAssociatedIcon(String path, Boolean small)
+    public static Icon ExtractSmallIcon(String file)
+    public static Icon ExtractSmallIcon(Icon icon)
+    public static Icon ExtractLargeIcon(Icon icon)
+
+public class InitializeFloatFormEventArgs : EventArgs
+    public InitializeFloatFormEventArgs(Form floatForm)
+    public Form FloatForm { get; }
+
+public delegate InitializeFloatFormEventHandler
+    public virtual void Invoke(Object sender, InitializeFloatFormEventArgs e)
+
+public class ListViewEx : ListView
+    public ListViewEx()
+    public Boolean Focused { get; }
+    protected virtual void WndProc(Message m)
+    protected virtual void OnGotFocus(EventArgs e)
+    public void UpdateTheme()
+
+public sealed class MenuItemEx : ToolStripMenuItem
+    public MenuItemEx()
+    public Boolean DefaultItem { get; set; }
+    public Boolean RadioCheck { get; set; }
+
+public class MenuStripEx : MenuStrip
+    public MenuStripEx()
+    protected virtual void WndProc(Message m)
+
+public class MultiDock : Control
+    public MultiDock()
+    public DockStyle Dock { get; set; }
+    public Boolean AutoHide { get; set; }
+    public Boolean Focused { get; }
+    public DockPanel ActivePanel { get; set; }
+    protected virtual void CreateHandle()
+    protected virtual void OnPaint(PaintEventArgs pe)
+    protected virtual Control.ControlCollection CreateControlsInstance()
+    protected virtual void OnVisibleChanged(EventArgs e)
+    public Int32 IndexOf(DockPanel panel)
+    public DockPanel Add(String text, Image image, Control userControl)
+    protected virtual void Dispose(Boolean disposing)
+
+public class MultiDockHeader : Control
+    public MultiDockHeader()
+    public HeaderButton CloseButton { get; }
+    public HeaderButton DockButton { get; }
+    public HeaderButton MenuButton { get; }
+    public Boolean DrawBorder { get; set; }
+    public Boolean Collapsed { get; set; }
+    public Boolean CloseButtonVisible { get; set; }
+    public Boolean DockButtonVisible { get; set; }
+    public Boolean MenuButtonVisible { get; set; }
+    public String Text { get; set; }
+    protected virtual void OnResize(EventArgs e)
+    protected virtual void OnPaint(PaintEventArgs pe)
+    protected virtual Control.ControlCollection CreateControlsInstance()
+    protected virtual void Dispose(Boolean disposing)
+
+public sealed class MultiDockTab
+    public String Text { get; set; }
+    public Image Image { get; set; }
+    public Boolean Visible { get; set; }
+    public Object Tag { get; set; }
+
+public sealed class MultiDockTabCollection
+    public MultiDockTab Item { get; }
+    public Int32 Count { get; }
+    public Int32 IndexOf(MultiDockTab item)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public Boolean Contains(MultiDockTab item)
+    public void CopyTo(MultiDockTab[] array, Int32 arrayIndex)
+    public Boolean Remove(MultiDockTab item)
+    public MultiDockTab Add(String text)
+    public MultiDockTab Add(String text, Image image)
+
+public class MultiDockTabs : Control
+    public MultiDockTabs()
+    public MultiDockTabsDirection Direction { get; set; }
+    public MultiDockTabCollection Items { get; }
+    public MultiDockTab Item { get; }
+    public MultiDockTab SelectedTab { get; set; }
+    public Int32 SelectedIndex { get; set; }
+    public MultiDockTab HighlitedTab { get; set; }
+    public Boolean CanSelectTab { get; set; }
+    public event EventHandler AddTab
+    public event EventHandler RemoveTab
+    public event EventHandler SelectedChange
+    public event EventHandler HighlinedTabChange
+    protected virtual void CreateHandle()
+    protected virtual void OnResize(EventArgs e)
+    protected virtual void OnClientSizeChanged(EventArgs e)
+    protected virtual void OnPaint(PaintEventArgs pe)
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected virtual void OnMouseDown(MouseEventArgs e)
+    protected virtual void OnMouseLeave(EventArgs e)
+    protected virtual void OnAddTab(EventArgs e)
+    protected virtual void OnRemoveTab(EventArgs e)
+    protected virtual void OnSelectedChange(EventArgs e)
+    protected virtual void OnHighlitedChange(EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public enum MultiDockTabsDirection
+    Top = 0
+    Bottom = 1
+    Left = 2
+    Right = 3
+
+public sealed class PageItem
+    public PageItem(String caption)
+    public String Caption { get; set; }
+    public Object Tag { get; set; }
+    public Object Key { get; set; }
+
+public class Pages : Control
+    public Pages()
+    public Size MinimumSize { get; set; }
+    public Size MaximumSize { get; set; }
+    public Int32 PreferedHeight { get; }
+    public Int32 SelectedPageIndex { get; set; }
+    public Int32 HilightedPageIndex { get; }
+    public PageItem SelectedItem { get; }
+    public Int32 Count { get; }
+    public PageItem Item { get; }
+    public Boolean SupportRename { get; set; }
+    public Boolean SupportAdd { get; set; }
+    public Boolean SupportReorder { get; set; }
+    public event EventHandler SelectedPageChange
+    public event EventHandler<CanChangeSelectedEventArgs> CanChangeSelected
+    public event EventHandler HilightedPageChanged
+    public event CancelEventHandler BeforeRename
+    public event EventHandler AfterRename
+    public event EventHandler ButtonAddClicked
+    public event EventHandler ButtonReorderClicked
+    public void Add(PageItem item)
+    public PageItem Add(String caption)
+    public void SetIndex(PageItem pageItem, Int32 index)
+    public void Clear()
+    public void Remove(PageItem item)
+    public void RemoveAt(Int32 index)
+    public Int32 IndexOf(PageItem item)
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected virtual void OnMouseLeave(EventArgs e)
+    protected virtual void OnMouseDown(MouseEventArgs e)
+    protected virtual void OnMouseUp(MouseEventArgs e)
+    protected virtual void OnMouseDoubleClick(MouseEventArgs e)
+    protected virtual void OnSelectedPageChange(EventArgs e)
+    protected virtual void OnCanCancelSelected(CanChangeSelectedEventArgs e)
+    protected virtual void OnHilightedPageChanged(EventArgs e)
+    protected virtual void OnBeforeRename(CancelEventArgs e)
+    protected virtual void OnAfterRename(EventArgs e)
+    public void Rename()
+    public Int32 GetButtonIndex(Point location)
+    public Int32 GetPageIndex(Point location)
+    protected virtual void Dispose(Boolean disposing)
+
+public class PageScroll : Control
+    public PageScroll()
+    public Pages Pages { get; }
+    public ScrollBar ScrollBar { get; }
+    public Int32 RightOffset { get; set; }
+    public Single Separator { get; set; }
+    protected virtual void OnLayout(LayoutEventArgs levent)
+    protected virtual void SetBoundsCore(Int32 x, Int32 y, Int32 width, Int32 height, BoundsSpecified specified)
+    protected virtual void Dispose(Boolean disposing)
+
+public class PlaceHolderTextBox : TextBox
+    public PlaceHolderTextBox()
+    public String Placeholder { get; set; }
+    protected virtual void WndProc(Message m)
+
+public class ResizeSplitter : Control
+    public ResizeSplitter()
+    protected virtual void OnMouseDown(MouseEventArgs e)
+    protected virtual void OnMouseUp(MouseEventArgs e)
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class ScrollBar : Control
+    public ScrollBar()
+    public Int32 Maximum { get; set; }
+    public Int32 Value { get; set; }
+    public Single ScrollButtonScale { get; set; }
+    public Int32 SmallStep { get; set; }
+    public ScrollBar.ScrollDirrection Dirrection { get; set; }
+    public event EventHandler ValueChanged
+    public event EventHandler UserValueChanged
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected virtual void OnMouseLeave(EventArgs e)
+    protected virtual void OnMouseUp(MouseEventArgs e)
+    protected virtual void OnMouseDown(MouseEventArgs e)
+    protected virtual void OnValueChanged(EventArgs e)
+    protected virtual void OnUserValueChanged(EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+    nested: ScrollDirrection
+
+public enum ScrollBar.ScrollDirrection
+    Horizontal = 0
+    Vertical = 1
+
+public class SearchTextBox : TextBox
+    public SearchTextBox()
+    public event EventHandler SearchImageMouseClick
+    protected virtual void Dispose(Boolean disposing)
+
+public class Separator : Control
+    public Separator()
+    public Boolean Horizontal { get; set; }
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void Dispose(Boolean disposing)

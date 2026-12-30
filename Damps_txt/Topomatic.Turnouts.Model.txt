@@ -1,0 +1,15 @@
+﻿// Topomatic.Turnouts.Model.txt (часть 1)
+// Topomatic.Turnouts.Model, версия 16.0.67.40
+
+=== namespace Topomatic.Turnouts.Model ===
+
+public class RailwaysModel : StateControllerObject
+    public RailwaysModel()
+    public RailWays RailWays { get; }
+    public RailWayMasterLayers MasterLayers { get; }
+    public Guid Id { get; set; }
+    public Drawing Drawing { get; }
+    public LayerLinks LayerLinks { get; }
+    public virtual void Dispose()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)

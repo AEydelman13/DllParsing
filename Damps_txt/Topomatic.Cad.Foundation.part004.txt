@@ -1,0 +1,1137 @@
+﻿// Topomatic.Cad.Foundation.part004.txt (часть 4)
+public class BackgoundColorAttribute : Attribute
+    public BackgoundColorAttribute()
+    public BackgoundColorAttribute(Boolean supportBackgoundColorValue)
+    public Boolean SupportBackgoundColorValue { get; }
+
+public class ByBlockAttribute : Attribute
+    public ByBlockAttribute(Boolean byBlockValue)
+    public Boolean ByBlockValue { get; }
+
+public class ByLayerAttribute : Attribute
+    public ByLayerAttribute(Boolean byLayerValue)
+    public Boolean ByLayerValue { get; }
+
+public sealed class DefaultDoubleAttribute : PropertyTypeConverterAttribute
+    public DefaultDoubleAttribute()
+
+public sealed class DeltaVectorAttribute : PropertyProviderAttribute
+    public DeltaVectorAttribute()
+
+public sealed class ElevationAttribute : PropertyProviderAttribute
+    public ElevationAttribute()
+
+public sealed class GlobalVectorAttribute : PropertyProviderAttribute
+    public GlobalVectorAttribute()
+
+public sealed class GradeAttribute : PropertyTypeConverterAttribute
+    public GradeAttribute()
+
+public sealed class LengthAttribute : PropertyProviderAttribute
+    public LengthAttribute()
+
+public sealed class NoneColorAttribute : Attribute
+    public NoneColorAttribute()
+    public NoneColorAttribute(Boolean supportNoneColorValue)
+    public Boolean SupportNoneColorValue { get; }
+
+public sealed class RadiusAttribute : PropertyProviderAttribute
+    public RadiusAttribute()
+
+public class Vector2DCodeConverter : TypeConverter
+    public Vector2DCodeConverter()
+    public virtual Boolean CanConvertFrom(ITypeDescriptorContext context, Type sourceType)
+    public virtual Boolean CanConvertTo(ITypeDescriptorContext context, Type destinationType)
+    public virtual Object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, Object value)
+    public virtual Object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, Object value, Type destinationType)
+    public virtual Object CreateInstance(ITypeDescriptorContext context, IDictionary propertyValues)
+    public virtual Boolean GetCreateInstanceSupported(ITypeDescriptorContext context)
+    public virtual PropertyDescriptorCollection GetProperties(ITypeDescriptorContext context, Object value, Attribute[] attributes)
+    public virtual Boolean GetPropertiesSupported(ITypeDescriptorContext context)
+
+public class Vector3DCodeConverter : TypeConverter
+    public Vector3DCodeConverter()
+    public virtual Boolean CanConvertFrom(ITypeDescriptorContext context, Type sourceType)
+    public virtual Boolean CanConvertTo(ITypeDescriptorContext context, Type destinationType)
+    public virtual Object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, Object value)
+    public virtual Object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, Object value, Type destinationType)
+    public virtual Object CreateInstance(ITypeDescriptorContext context, IDictionary propertyValues)
+    public virtual Boolean GetCreateInstanceSupported(ITypeDescriptorContext context)
+    public virtual PropertyDescriptorCollection GetProperties(ITypeDescriptorContext context, Object value, Attribute[] attributes)
+    public virtual Boolean GetPropertiesSupported(ITypeDescriptorContext context)
+
+public sealed class VectorAttribute : PropertyProviderAttribute
+    public VectorAttribute()
+
+=== namespace Topomatic.Cad.Foundation.Freetype ===
+
+public struct FreeTypeNative.
+
+    public IntPtr 
+
+    public IntPtr 
+
+
+public struct FreeTypeNative.
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+
+public enum FreeTypeNative.
+
+
+public enum FreeTypeNative.
+
+
+public enum FreeTypeNative.
+
+
+public struct FreeTypeNative.
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public Int32 
+
+    public IntPtr 
+
+    public Int32 
+
+    public IntPtr 
+
+    public FreeTypeNative.
+ 
+
+    public FreeTypeNative.
+ 
+
+    public UInt16 
+
+    public Int16 
+
+    public Int16 
+
+    public Int16 
+
+    public Int16 
+
+    public Int16 
+
+    public Int16 
+
+    public Int16 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public FreeTypeNative.
+ 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public static Int32 
+()
+
+public struct FreeTypeNative.
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public Int32 
+
+    public IntPtr 
+
+
+public struct FreeTypeNative.
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+
+public struct FreeTypeNative.
+
+    public IntPtr 
+
+    public IntPtr 
+
+
+public enum FreeTypeNative.
+
+
+public struct FreeTypeNative.
+
+    public Int16 
+
+    public Int16 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public FreeTypeNative.
+ 
+
+
+public enum FreeTypeNative.
+
+
+public enum FreeTypeNative.
+
+
+public struct FreeTypeNative.
+
+    public Int32 
+
+    public Int32 
+
+    public Int32 
+
+    public IntPtr 
+
+    public Int16 
+
+    public FreeTypeNative.
+ 
+
+    public Byte 
+
+    public IntPtr 
+
+
+public struct FreeTypeNative.
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public UInt32 
+
+    public FreeTypeNative.
+ 
+
+    public FreeTypeNative.
+ 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public FreeTypeNative.
+ 
+
+    public FreeTypeNative.
+ 
+
+    public FreeTypeNative.
+ 
+
+    public Int32 
+
+    public Int32 
+
+    public FreeTypeNative.
+ 
+
+    public UInt32 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public IntPtr 
+
+
+public enum FreeTypeNative.
+
+
+public struct FreeTypeNative.
+
+    public FreeTypeNative.
+ 
+
+    public IntPtr 
+
+    public IntPtr 
+
+    public UInt32 
+
+    public UInt32 
+
+
+public struct FreeTypeNative.
+
+
+public struct FreeTypeNative.
+
+
+public delegate FreeTypeNative.
+
+    public virtual Int32 Invoke(FreeTypeNative.
+ , IntPtr )
+
+public delegate FreeTypeNative.
+
+    public virtual Int32 Invoke(FreeTypeNative.
+ , IntPtr )
+
+public delegate FreeTypeNative.
+
+    public virtual Int32 Invoke(FreeTypeNative.
+ , FreeTypeNative.
+ , IntPtr )
+
+public delegate FreeTypeNative.
+
+    public virtual Int32 Invoke(FreeTypeNative.
+ , FreeTypeNative.
+ , FreeTypeNative.
+ , IntPtr )
+
+=== namespace Topomatic.Cad.Foundation.NativeImages ===
+
+public enum NativeImageFile.NativeFormat
+    bpp1 = 0
+    bpp24 = 1
+    bpp32 = 2
+    bpp8 = 3
+
+public class NativeImageFile
+    protected IntPtr m_IntPtr
+    public NativeImageFile(String path)
+    public NativeImageFile.NativeFormat Format { get; }
+    public NativeImageFile.NativeSampleFormat SampleFormat { get; }
+    public UInt32 Width { get; }
+    public UInt32 Height { get; }
+    public Single DpiX { get; }
+    public Single DpiY { get; }
+    public Boolean GetTile(UInt32 x, UInt32 y, UInt32 size, Byte[] array)
+    public void Dispose()
+    nested: NativeFormat
+    nested: NativeSampleFormat
+
+public enum NativeImageFile.NativeSampleFormat
+    Uint = 1
+    Int = 2
+    Float = 3
+    Void = 4
+    ComplexInt = 5
+    ComplexFloat = 6
+
+=== namespace Topomatic.Cad.Foundation.Rasters ===
+
+public struct Hash
+    public UInt16 a
+    public UInt16 b
+    public UInt32 c
+    public UInt32 d
+    public UInt32 e
+    public UInt32 f
+    public Hash(Byte[] buffer)
+    public static Boolean op_Equality(Hash a, Hash b)
+    public static Boolean op_Inequality(Hash a, Hash b)
+    public Byte[] ToBuffer()
+    public void ToBuffer(Byte[] buffer)
+
+=== namespace Topomatic.Cad.Foundation.Stationing ===
+
+public interface IBasisCurveContainer
+    public IStationingCurve BasisCurve { get; }
+
+public interface IKilometers
+    public abstract Boolean ToKm(Double u, Int32 kilometre, Double plus, Boolean forward)
+    public abstract Boolean FromKm(Int32 number, Double plus, Double u)
+    public abstract Boolean FromString(String value, Double u)
+    public abstract Boolean IsWhole(Double u)
+    public abstract Boolean IsChop(Double u)
+
+public interface IKilometersRepository
+    public IKilometers Kilometers { get; }
+
+public interface IStationing
+    public Double WholeLength { get; }
+    public abstract Boolean ToPk(Double u, Int32 number, Nullable<Char> index, Double plus, Boolean forward)
+    public abstract Boolean ToPkDecimal(Double u, Int32 number, Nullable<Char> index, Double plus, Boolean forward)
+    public abstract Boolean FromPk(Int32 number, Nullable<Char> index, Double plus, Double u)
+    public abstract Boolean FromString(String value, Double u)
+    public abstract Boolean FillWholes(IList<Double> values)
+    public abstract Boolean IsWhole(Double u)
+    public abstract Boolean IsChop(Double u)
+
+public interface IStationingRepository
+    public IStationing Stationing { get; }
+
+public abstract class Kilometers : LinkedKilometers
+    public const Double KILOMETRE_LENGTH = 1000
+    public Kilometers(Object owner)
+    public Kilometers(Object owner, Kilometers kilometers)
+    public Boolean SimpleKilometres { get; set; }
+    public Double StartStation { get; set; }
+    public KilometersSector Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    protected virtual void OnRefresh()
+    public virtual Boolean ToKm(Double u, Int32 number, Double plus, Boolean forward)
+    public virtual Boolean FromKm(Int32 number, Double plus, Double u)
+    public virtual Boolean FromString(String value, Double u)
+    public IEnumerable<Double> FillWholes(Double start, Double end)
+    public virtual Boolean IsWhole(Double u)
+    public virtual Boolean IsChop(Double u)
+    public Boolean Equals(Kilometers other)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public Int32 IndexOf(KilometersSector item)
+    public void Insert(Int32 index, KilometersSector item)
+    public void RemoveAt(Int32 index)
+    public void Add(KilometersSector item)
+    public void Clear()
+    public Boolean Contains(KilometersSector item)
+    public void CopyTo(KilometersSector[] array, Int32 arrayIndex)
+    public Boolean Remove(KilometersSector item)
+    public IEnumerator<KilometersSector> GetEnumerator()
+
+public static class KilometersExtentions
+    public const String sWrong = ??
+    public static void ToString(IKilometers kilometers, Double u, String pk, String plus)
+    public static void ToString(IKilometers kilometers, Double u, Int32 digits, Boolean showZeroFeet, String pk, String plus)
+    public static String ToString(IKilometers kilometers, Double u)
+    public static String ToString(IKilometers kilometers, Double u, Int32 digits, Boolean showZeroFeet)
+    public static String ToString(IKilometers kilometers, Double u1, Double u2)
+    public static String ToString(IKilometers kilometers, Double u1, Double u2, Int32 digits, Boolean showZeroFeet)
+    public static Boolean ToKm(IKilometers kilometers, Double u, Int32 number, Double plus)
+    public static Boolean FromString(IKilometers kilometers, String pk, String plus, Double u)
+    public static Boolean FromString(IKilometers kilometers, String value, Double u1, Double u2)
+    public static Double FromString(IKilometers kilometers, String value)
+
+public struct KilometersSector
+    public Int32 StartKm
+    public Double StartPlus
+    public Int32 EndKm
+    public Double EndPlus
+    public KilometersSector(KilometersSector sector)
+    public static KilometersSector LoadFromStg(StgNode stgNode)
+    public static KilometersSector LoadFromStg(StgNode stgNode, KilometersSector defaultValue)
+    public static void SaveToStg(KilometersSector sector, StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+    public Boolean Equals(KilometersSector other)
+
+public abstract class LinkedKilometers : UpdatableObject
+    public LinkedKilometers(Object owner)
+    public Object Owner { get; set; }
+    protected virtual IStationingCurve FindLinkedCurve()
+    protected virtual ICurve FindOwnerCurve()
+    protected abstract Boolean SectLinked(Vector3D pt, Vector3D tg, Double u)
+    protected Boolean HasLinkedCurve()
+    public virtual Boolean FromKm(Int32 number, Double plus, Double u)
+    public virtual Boolean FromString(String value, Double u)
+    public virtual Boolean ToKm(Double u, Int32 number, Double plus, Boolean forward)
+    public virtual Boolean IsWhole(Double u)
+    public virtual Boolean IsChop(Double u)
+
+public abstract class LinkedStationing : UpdatableObject
+    public LinkedStationing(Object owner)
+    public Double WholeLength { get; }
+    public Object Owner { get; set; }
+    protected virtual IStationingCurve FindLinkedCurve()
+    protected virtual ICurve FindOwnerCurve()
+    protected abstract Boolean SectLinked(Vector3D pt, Vector3D tg, Double u)
+    protected Boolean HasLinkedCurve()
+    public virtual Boolean FromPk(Int32 number, Nullable<Char> index, Double plus, Double u)
+    public virtual Boolean FromString(String value, Double u)
+    public virtual Boolean ToPk(Double u, Int32 number, Nullable<Char> index, Double plus, Boolean forward)
+    public virtual Boolean ToPkDecimal(Double u, Int32 number, Nullable<Char> index, Double plus, Boolean forward)
+    public virtual Boolean FillWholes(IList<Double> values)
+    public virtual Boolean IsWhole(Double u)
+    public virtual Boolean IsChop(Double u)
+
+public abstract class Stationing : LinkedStationing
+    public static String[] INDEXES
+    public Stationing(Object owner)
+    public Stationing(Object owner, Stationing stationing)
+    protected Double StartTrace { get; }
+    protected Double EndTrace { get; }
+    public Double WholeLength { get; }
+    public StationingSector Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    protected virtual void OnRefresh()
+    public virtual Boolean ToPk(Double u, Int32 number, Nullable<Char> index, Double plus, Boolean forward)
+    public virtual Boolean ToPkDecimal(Double u, Int32 number, Nullable<Char> index, Double plus, Boolean forward)
+    public virtual Boolean FromPk(Int32 number, Nullable<Char> index, Double plus, Double u)
+    public virtual Boolean FromString(String value, Double u)
+    public void SetWholeLength(Double value)
+    public virtual Boolean FillWholes(IList<Double> values)
+    public virtual Boolean IsWhole(Double u)
+    public virtual Boolean IsChop(Double u)
+    public Boolean Equals(Stationing other)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public Int32 IndexOf(StationingSector item)
+    public void Insert(Int32 index, StationingSector item)
+    public void RemoveAt(Int32 index)
+    public void Add(StationingSector item)
+    public void Clear()
+    public Boolean Contains(StationingSector item)
+    public void CopyTo(StationingSector[] array, Int32 arrayIndex)
+    public Boolean Remove(StationingSector item)
+    public IEnumerator<StationingSector> GetEnumerator()
+
+public static class StationingExtentions
+    public const String sWrong = ??
+    public const String StartTraceString = НТ
+    public const String EndTraceString = КТ
+    public static void ToString(IStationing stationing, Double u, String pk, String plus)
+    public static void ToString(IStationing stationing, Double u, Int32 digits, Boolean showZeroFeet, String pk, String plus)
+    public static String ToString(IStationing stationing, Double u)
+    public static String ToString(IStationing stationing, Double u, Int32 digits, Boolean showZeroFeet)
+    public static String ToString(IStationing stationing, Double u1, Double u2)
+    public static String ToString(IStationing stationing, Double u1, Double u2, Int32 digits, Boolean showZeroFeet)
+    public static Boolean ToPk(IStationing stationing, Double u, Int32 number, Nullable<Char> index, Double plus)
+    public static Boolean ToPkDecimal(IStationing stationing, Double u, Int32 number, Nullable<Char> index, Double plus)
+    public static Boolean FromString(IStationing stationing, String pk, String plus, Double u)
+    public static Boolean FromString(IStationing stationing, String value, Double u1, Double u2)
+    public static Double FromString(IStationing stationing, String value)
+
+public struct StationingSector
+    public Int32 StartPk
+    public Double StartPlus
+    public Int32 EndPk
+    public Double EndPlus
+    public Nullable<Char> Index
+    public const String sEmptyIndex = None
+    public StationingSector(StationingSector sector)
+    public static StationingSector LoadFromStg(StgNode stgNode)
+    public static StationingSector LoadFromStg(StgNode stgNode, StationingSector defaultValue)
+    public static void SaveToStg(StationingSector sector, StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+    public Boolean Equals(StationingSector other)
+
+=== namespace Topomatic.Cad.Foundation.Triangulation ===
+
+public sealed class ActiveRibsBuilder : SurfaceBuilder
+    public ActiveRibsBuilder()
+    public void Build(IList<Node> nodes, IList<Edge> limitation, IList<Triangle> triangles)
+
+public class BrepDelauney
+    public BrepDelauney()
+    protected static Boolean PosInTriangle(Vector2D a, Vector2D b, Vector2D c, Vector2D pos)
+    protected static Boolean DistanceFromEdge(Vector2D a, Vector2D b, Vector2D pos, Double distance)
+    protected Boolean IsMissed(Int32 node)
+    protected void Progress(List<Vector2D> nodes, List<Triangle> triangles, Double scalex, Double scaley)
+    protected void AddEdge(Int32 a, Int32 b, Boolean mark)
+    protected virtual void AddNode(Int32 index, Int32 a, Int32 b)
+    protected void Fill(List<IList<Int32>> makred)
+    protected void Fill(List<IList<Int32>> makred, Func<Int32, Int32, Boolean> proceed)
+    protected Boolean ForceFill(Predicate<Int32> insideMatch, BitArray inside)
+
+public class BrepPolygonFiller : BrepDelauney
+    public BrepPolygonFiller()
+    public void Build(List<Vector2D> contour, List<Triangle> triangles)
+
+public class DynamicCachedBuilder : SurfaceBuilder
+    protected Dictionary<Int32, Int32> m_ReplacedPoints
+    public DynamicCachedBuilder()
+    public void Build(IList<Node> nodes, IList<Triangle> triangles)
+    protected Int32 FindTriangle(Node vertex, IList<Node> nodes, IList<Triangle> triangles, Int32 index)
+    public Int32 FindTriangle(Node vertex, IList<Node> nodes, IList<Triangle> triangles)
+    protected void Flip(Int32 index1, Int32 index2, IList<Node> nodes, IList<Triangle> triangles, Boolean checkDelone)
+
+public class DynamicCachedLimitationBuilder : DynamicCachedBuilder
+    public DynamicCachedLimitationBuilder()
+    public void Build(IList<Node> nodes, IList<Edge> limitation, IList<Triangle> triangles)
+
+public struct Edge
+    public Int32 A
+    public Int32 B
+    public Int32 Tag
+    public Edge(Int32 a, Int32 b)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+
+public struct Node
+    public Single X
+    public Single Y
+    public Boolean Invalid
+    public Node(Double x, Double y)
+    public virtual String ToString()
+    public Vector2D ToVector()
+
+public abstract class SurfaceBuilder
+    protected SurfaceBuilder()
+    public event ProgressChangedEventHandler Progress
+    protected void OnProgress(Int32 progressPercentage)
+    protected void OnProgress(ProgressChangedEventArgs e)
+
+public struct Triangle
+    public Int32 Vertex1
+    public Int32 Vertex2
+    public Int32 Vertex3
+    public Int32 Triangle1
+    public Int32 Triangle2
+    public Int32 Triangle3
+    public void SetTriangle(Int32 index, Int32 value)
+    public Int32 GetTriangle(Int32 index)
+
+=== namespace Topomatic.Cad.Foundation.Visualization ===
+
+public class ImPropertyFilters.CustomPropertyFilters : ImPropertyFilters
+    public ImPropertyFilters.CustomPropertyFilters()
+    public void Change(String path, String filter)
+    public void Remove(String path)
+
+public class ImPropertyFilterComputeException : Exception
+    public ImPropertyFilterComputeException(String message)
+
+public class ImPropertyFilters
+    public ImPropertyFilters()
+    public ImPropertyFilters System { get; }
+    public ImPropertyFilters Custom { get; }
+    public String Item { get; }
+    public static void Reload()
+    public Boolean Contains(String path)
+    public IEnumerator<KeyValuePair<String, String>> GetEnumerator()
+    nested: CustomPropertyFilters
+
+public class ImPropertyFilterSyntaxException : Exception
+    public ImPropertyFilterSyntaxException(String message, Int32 position)
+    public Int32 Position { get; }
+
+=== namespace Topomatic.Cad.View ===
+
+public struct TrueTypeCadFont.GlyphInsertion
+    public Single X
+    public Single Y
+    public Char Symbol
+    public TrueTypeCadFont.GlyphMetric Metric
+
+public struct TrueTypeCadFont.GlyphMetric
+    public Single Advance
+    public Single Bearing
+
+public enum TrueTypeCadFont.GlyphQuality
+    Minimal = 0
+    Medium = 1
+    High = 2
+
+public class TrueTypeCadFont : CadFont
+    public TrueTypeCadFont(String filename, Int32 faceIndex)
+    public String FileName { get; }
+    public String FilePath { get; }
+    public String Name { get; }
+    public Vector2F[][] GlyphOutline(TrueTypeCadFont.GlyphQuality quality, Char ch)
+    public Vector2F[] GlyphTriangulation(TrueTypeCadFont.GlyphQuality quality, Char ch)
+    public SizeF GlyphMeasure(String value)
+    public Single GlyphScale(Single height)
+    public TrueTypeCadFont.GlyphInsertion[] GlyphInsertions(String value)
+    public Boolean GlyphMetrics(Char ch, TrueTypeCadFont.GlyphMetric metric)
+    public virtual void Dispose()
+    protected virtual void DoDrawString(String s, CadPen pen, Vector3D point, Double sinA, Double cosA, Double height, Double ratio, Double oblique, Double pressure, TextJustify justify)
+    protected virtual SizeF GetTextSize(String s, Double height, Double ratio, Double pressure, Boolean trimLastSpace)
+    nested: GlyphQuality
+    nested: GlyphMetric
+    nested: GlyphInsertion
+
+=== namespace Topomatic.Visualization ===
+
+public enum ImPropertyFilter.AstContent
+    Value = 0
+    Less = 1
+    LessOrEqual = 2
+    More = 3
+    MoreOrEqual = 4
+    Equal = 5
+    NotEqual = 6
+    And = 7
+    Or = 8
+    Like = 9
+    NotLike = 10
+    Exist = 11
+    NotExist = 12
+    All = 13
+    Any = 14
+
+public class ImPropertyFilter.AstNode
+    public ImPropertyFilter.AstContent Operation { get; }
+    public String Value { get; }
+    public ImPropertyFilter.AstNode Left { get; }
+    public ImPropertyFilter.AstNode Right { get; }
+    public virtual String ToString()
+
+public class BinaryStorage
+    public static BinaryStorage Default
+    public BinaryStorage(String filename)
+    protected virtual void Finalize()
+    public void Dispose()
+    public void BeginUpdate()
+    public void EndUpdate()
+    public String Append(Byte[] data)
+    public String Append(Stream stream)
+    public Byte[] Find(String id)
+
+public class BooleanPropertyInfo : ImPropertyInfo
+    public static BooleanPropertyInfo DefaultSingle
+    public static BooleanPropertyInfo DefaultList
+    public static BooleanPropertyInfo DefaultTable
+    public BooleanPropertyInfo()
+    public virtual ImPropertyInfo Clone()
+
+public class ImTypeDescriptors.CustomDescriptorProperties
+    public ImTypeDescriptors.CustomDescriptorProperties()
+    public void AppendPropertys(ImTypeDescriptor value, IEnumerable<ImProperty> propertys)
+    public ImTypeDescriptors.CustomDescriptorProperties.ResetState GetResetState(ImTypeDescriptor value, ImProperty property)
+    public Boolean ResetProperty(ImTypeDescriptor value, ImProperty property)
+    public Boolean ResetPropertys(ImTypeDescriptor value)
+    public IEnumerator<KeyValuePair<String, ImProperties>> GetEnumerator()
+    nested: ResetState
+
+public class ImTypeDescriptors.CustomDescriptors : ImTypeDescriptors
+    public ImTypeDescriptors.CustomDescriptors()
+    public ImTypeDescriptors.CustomDescriptorProperties CustomProperties { get; }
+    public void RemoveAt(Int32 index)
+    public void AppendDescriptor(ImTypeDescriptor value)
+    public ImTypeDescriptor AppendDescriptor(ImTypeDescriptor parent, String title)
+
+public class EnumerationPropertyInfo : ImPropertyInfo
+    public EnumerationPropertyInfo()
+    public Dictionary<String, String> Values { get; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual ImPropertyInfo Clone()
+
+public class FloatPropertyInfo : ImPropertyInfo
+    public FloatPropertyInfo()
+    public Nullable<Double> Low { get; set; }
+    public Nullable<Double> High { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual ImPropertyInfo Clone()
+
+public interface IImElementReference
+    public String Name { get; }
+    public ImElement Element { get; }
+    public Vector3D Position { get; }
+    public Vector3D Ox { get; }
+    public Vector3D Oy { get; }
+    public Vector3D Scale { get; }
+    public ImProperties Properties { get; }
+    public ImDocuments Documents { get; }
+
+public interface IImPropertyFilter
+    public abstract Boolean TryGetProperty(String tag, ImProperty value)
+    public abstract HashSet<String> FillTags()
+
+public interface IImPropertyFilterContainer
+    public IImPropertyFilter FilterValue { get; }
+
+public class ImAggregates : TypedObject
+    public ImTypeDescriptor Type { get; set; }
+    public ImProperties Properties { get; }
+    public static ImAggregates Create(String parentId)
+    public static ImAggregates Create(ImTypeDescriptor type)
+    public static ImAggregates Create(String parentId, ImProperties properties)
+    public static ImAggregates Create(ImTypeDescriptor type, ImProperties properties)
+    public static ImAggregates Create(String parentId, ImProperties properties, ImDocuments documents)
+    public static ImAggregates Create(ImTypeDescriptor type, ImProperties properties, ImDocuments documents)
+    public void FillProperties()
+    public void ResetProperties()
+    public virtual ImTypeDescriptor GetObjectType()
+    public virtual void SetObjectType(ImTypeDescriptor type)
+    public virtual ImProperties GetProperties()
+    public ImAggregates Clone()
+    public virtual Boolean Equals(Object obj)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    public virtual ImDocument GetDocument(String name)
+    public virtual IEnumerable<String> GetDocuments()
+
+public abstract class ImDocument
+    protected ImDocument()
+    public String Id { get; }
+    public String Name { get; }
+    public abstract Byte[] GetData()
+
+public class ImDocumentFile : ImDocument
+    public ImDocumentFile(String name, String path)
+    public String Id { get; }
+    public String Name { get; }
+    public virtual Byte[] GetData()
+
+public class ImDocumentGenerated : ImDocument
+    public ImDocumentGenerated(String name, Byte[] data)
+    public String Id { get; }
+    public String Name { get; }
+    public virtual Byte[] GetData()
+
+public class ImDocuments : List<ImDocument>
+    public ImDocuments()
+    public ImDocuments(TypedObject tobj)
+    public void LoadFromStg(IStgArray array, ISerializationContext context)
+    public void SaveToStg(IStgArray array, ISerializationContext context)
+    public ImDocument GetDocument(String name)
+    public IEnumerable<String> GetDocuments()
+    public ImDocuments Clone()
+
+public abstract class ImElement : TypedObject
+    public const String FamilyTag = Family
+    public const String CategoryTag = Category
+    public const String IdentifierTag = Identifier
+    protected ImElement()
+    public String Name { get; }
+    public Model3DElementFlags Flags { get; }
+    public Boolean IsAssembly { get; }
+    public Boolean IsMergeGroups { get; }
+    public abstract GeometryModel3D GetModel()
+    public virtual Shell GetBrep()
+    public GeometryModel3D GetCompleteModel()
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public virtual IEnumerable<IImElementReference> GetReferences()
+    public virtual String ToString()
+    public virtual ImElement Clone()
+
+public interface ImElementCollection
+    public ImElement Item { get; set; }
+    public abstract void Synchronize(Guid id)
+
+public interface ImElementCollectionContainer
+    public ImElementCollection ImCollection { get; }
+
+public static class ImElementExtentions
+    public static Matrix GetMatrix(Vector3D position, Vector3D scale, Vector3D ox, Vector3D oy)
+    public static void GetPlacement(Matrix matrix, ImElementPlacement placement)
+    public static Matrix GetMatrix(IImElementReference item)
+    public static void LoadResources(ImElement element, IncludeHandler handler)
+    public static void CheckView(Model3DView view)
+    public static Model3DView GetElementView(Matrix matrix, Vector3D position, Vector3D scale, Double angle)
+
+public struct ImElementPlacement
+    public Vector3D Position
+    public Vector3D Scale
+    public Vector3D Ox
+    public Vector3D Oy
+    public static ImElementPlacement Default
+
+public class ImElementReference
+    public ImElementReference(String name, ImElement element, Vector3D position, Vector3D ox, Vector3D oy, Vector3D scale, ImProperties properties, ImDocuments documents)
+    public ImElement Element { get; }
+    public Vector3D Ox { get; }
+    public Vector3D Oy { get; }
+    public Vector3D Position { get; }
+    public Vector3D Scale { get; }
+    public ImProperties Properties { get; }
+    public ImDocuments Documents { get; }
+    public String Name { get; }
+
+public interface ImGuidElement
+    public Guid Guid { get; }
+
+public class ImProperties : List<ImProperty>
+    public ImProperties()
+    public ImProperty FindEquality(ImProperty p)
+    public ImProperty FindEquality(String tag, String name)
+    public Boolean RemoveEquality(String tag, String name)
+    public Boolean RemoveEquality(ImProperty p)
+    public Boolean Equality(ImProperties other)
+    public void ReadPropertiesJson(JsonReader json)
+    public void LoadDefaultSystemPropertyTypes()
+    public void LoadPropertyTypes(Func<ImTypeDescriptor, ImTypeDescriptor> func)
+    public void LoadFromStgArray(IStgArray array, ISerializationContext context)
+    public void SaveToStgArray(IStgArray array, ISerializationContext context)
+    public ImProperties Clone()
+
+public class ImProperty
+    public ImProperty(String tag, String name, Object value, ImPropertyInfo info)
+    public ImProperty(String tag, String name, Object value, MeasureUnit units)
+    public ImProperty(String tag, String name, Object value)
+    public String Tag { get; set; }
+    public String Name { get; set; }
+    public Object Value { get; set; }
+    public Boolean Fixed { get; set; }
+    public ImPropertyInfo Info { get; set; }
+    public String StringValue { get; }
+    public String StringTag { get; }
+    public ImProperty Clone()
+    public virtual String ToString()
+    public static Boolean Equality(ImProperty a, ImProperty b)
+
+public class ImPropertyFilter
+    public const String AND = AND
+    public const String OR = OR
+    public const String ALL = ALL
+    public const String ANY = ANY
+    public const String LIKE = LIKE
+    public const String NOT_LIKE = NOT LIKE
+    public const String NOT_EQUAL = !=
+    public const String NOT_EXIST = !*
+    public const String MORE_OR_EQUAL = >=
+    public const String LESS_OR_EQUAL = <=
+    public const String TYPE_PROPERTY = $type_
+    public const String NAME_PROPERTY = $name
+    public const String PATH_PROPERTY = $path
+    public const String HANDLE_PROPERTY = $handle
+    public const String NONETYPE_PROPERTY = $type_0
+    public const Char EQUAL = =
+    public const Char NOT = !
+    public const Char LESS = <
+    public const Char MORE = >
+    public const Char EXIST = *
+    public ImPropertyFilter(String value)
+    public ImPropertyFilter(String filter, String[] values)
+    public ImPropertyFilter.AstNode Ast { get; }
+    public Boolean IsAllowed(IImPropertyFilter container)
+    public static Boolean IsAllowed(IImPropertyFilter container, String filter)
+    public static Boolean IsAllowed(IImPropertyFilter container, String filter, String[] values)
+    public static ImProperty TypeDescriptorToProperty(ImTypeDescriptor descriptor, String tag)
+    public static ImProperty[] TypeDescriptorToProperty(ImTypeDescriptor descriptor)
+    public static ImPropertyKey[] ParseTag(String tag)
+    public static HashSet<String> ParseProps(ImProperties properties)
+    public static String PrepareSearchFilter(TypedObject obj)
+    nested: AstContent
+    nested: AstNode
+
+public abstract class ImPropertyInfo
+    protected ImPropertyInfo()
+    public MeasureUnit Units { get; set; }
+    public ImPropertyLayout Layout { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public static Boolean Equality(ImPropertyInfo a, ImPropertyInfo b)
+    public abstract ImPropertyInfo Clone()
+
+public struct ImPropertyKey
+    public String Tag
+    public Int32 Row
+    public Int32 Column
+    public virtual String ToString()
+
+public enum ImPropertyLayout
+    Single = 0
+    List = 1
+    Table = 2
+
+public class ImTypeDescriptor : ImAggregates
+    public ImTypeDescriptor(String id, String title, ImTypeDescriptor parent)
+    public ImTypeDescriptor(String id, String title, ImTypeDescriptor parent, ImProperties properties, ImDocuments documents)
+    public String Id { get; }
+    public String Title { get; }
+    public virtual String ToString()
+    public Boolean IsAssignableTo(String id)
+    public virtual Boolean Equals(Object obj)
+
+public class ImTypeDescriptors
+    public ImTypeDescriptors()
+    public ImTypeDescriptors(IEnumerable<ImTypeDescriptors> merged)
+    public ImTypeDescriptors System { get; }
+    public ImTypeDescriptors Custom { get; }
+    public Int32 Count { get; }
+    public ImTypeDescriptor Item { get; }
+    public void Merge(ImTypeDescriptors other)
+    public Boolean Contains(String id)
+    public static ImTypeDescriptor FindDescriptor(String id)
+    public IEnumerator<ImTypeDescriptor> GetEnumerator()
+    public void LoadJson(IEnumerable<String> files)
+    public IEnumerable<ImTypeDescriptor> Filter(Predicate<ImTypeDescriptor> match)
+    public IEnumerable<ImTypeDescriptor> Filter(String parent)
+    public static IEnumerable<ImTypeDescriptor> FilterImDescriptors(Predicate<ImTypeDescriptor> match)
+    public static IEnumerable<ImTypeDescriptor> FilterImDescriptors(String parent)
+    nested: CustomDescriptorProperties
+    nested: CustomDescriptors
+
+public class IntegerPropertyInfo : ImPropertyInfo
+    public IntegerPropertyInfo()
+    public Nullable<Int32> Low { get; set; }
+    public Nullable<Int32> High { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual ImPropertyInfo Clone()
+
+public interface ISerializationContext
+    public Object Owner { get; }
+    public abstract Int32 AddClass(String cls)
+    public abstract String GetClass(Int32 id)
+    public abstract Int32 AddType(ImTypeDescriptor descriptor)
+    public abstract ImTypeDescriptor GetType(Int32 id)
+    public abstract Int32 AddGeometryModel3D(GeometryModel3D model)
+    public abstract GeometryModel3D GetGeometryModel3D(Int32 id)
+    public abstract Int32 AddBlob(Byte[] data)
+    public abstract Byte[] GetBlob(Int32 id)
+    public abstract Int32 AddSerializable(IStgSerializable obj)
+    public abstract T GetSerializable<...>(Int32 id)
+
+public interface IStgContextSerializable
+    public abstract void LoadFromStg(StgNode node, ISerializationContext context)
+    public abstract void SaveToStg(StgNode node, ISerializationContext context)
+
+public interface ITypedObjectCollection
+    public String LibraryUid { get; }
+    public abstract IEnumerable<String> FindUids(String parentType, ImPropertyFilter filter)
+    public abstract TypedObject FindObject(String uid)
+    public abstract String FindPath(String uid)
+
+public class MeasureUnit
+    public MeasureUnit(String id, String title)
+    public String Id { get; }
+    public String Title { get; }
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class Model3DCutting
+    public static Model3DCutting Front
+    public static Model3DCutting Back
+    public static Model3DCutting Left
+    public static Model3DCutting Right
+    public static Model3DCutting Top
+    public static Model3DCutting Bottom
+    public Model3DCutting(IEnumerable<Vector2D> section, Vector3D normal)
+    public IEnumerable<Vector2D> Section { get; }
+    public Vector3D Normal { get; }
+    public IEnumerable<Vector3D> Global { get; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+
+public enum Model3DElementFlags
+    kNone = 0
+    kAssembly = 1
+    kMergeGroups = 2
+
+public class Model3DView
+    public static Model3DView Top
+    public static Model3DView Bottom
+    public static Model3DView Right
+    public static Model3DView Left
+    public static Model3DView Front
+    public static Model3DView Back
+    public Model3DView(Vector3D direction, Vector3D head)
+    public Vector3D Direction { get; }
+    public Vector3D Head { get; }
+    public Matrix Matrix { get; }
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public virtual String ToString()
+
+public enum Model3DViewOptions
+    None = 0
+    AnalizeHidden = 1
+    HideHidden = 2
+    Optimize = 4
+    Merge = 8
+    BestQuality = 13
+    BestSpeed = 0
+    Good = 12
+
+public class ReferencePropertyInfo : ImPropertyInfo
+    public static ReferencePropertyInfo DefaultPointsignSingle
+    public static ReferencePropertyInfo DefaultPointsignList
+    public static ReferencePropertyInfo DefaultPointsignTable
+    public ReferencePropertyInfo()
+    public String Target { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual ImPropertyInfo Clone()
+
+public enum ImTypeDescriptors.CustomDescriptorProperties.ResetState
+    None = 0
+    Remove = 1
+    Reload = 2
+
+public class SerializationContext
+    public SerializationContext(Object owner)
+    public Object Owner { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 AddClass(String cls)
+    public String GetClass(Int32 id)
+    public Int32 AddType(ImTypeDescriptor descriptor)
+    public ImTypeDescriptor GetType(Int32 id)
+    public Int32 AddGeometryModel3D(GeometryModel3D model)
+    public GeometryModel3D GetGeometryModel3D(Int32 id)
+    public Int32 AddBlob(Byte[] data)
+    public Byte[] GetBlob(Int32 id)
+    public Int32 AddSerializable(IStgSerializable obj)
+    public T GetSerializable<...>(Int32 id)
+
+public class StringPropertyInfo : ImPropertyInfo
+    public static StringPropertyInfo DefaultSingle
+    public static StringPropertyInfo DefaultList
+    public static StringPropertyInfo DefaultTable
+    public StringPropertyInfo()
+    public virtual ImPropertyInfo Clone()
+
+public abstract class TypedObject
+    protected TypedObject()
+    public abstract ImTypeDescriptor GetObjectType()
+    public abstract ImProperties GetProperties()
+    public abstract void SetObjectType(ImTypeDescriptor type)
+    public abstract ImDocument GetDocument(String name)
+    public abstract IEnumerable<String> GetDocuments()
+    public virtual ImProperties GetAllProperties()
+    public void ApplayOverridedProperties(IEnumerable<ImProperty> properties)
+    public Boolean TryGetProperty(ImProperty s, ImProperty value)
+    public Boolean GetIndexedValue(ImProperty property, Int32 row, Int32 column, Object value)
+    public Boolean SetIndexedValue(ImProperty property, Int32 row, Int32 column, Object value)
+    public TypedObject[] GetPropertyObjects(ImPropertyKey[] keys)
+    public Boolean TryGetProperty(ImPropertyKey[] keys, ImProperty value)
+    public Boolean TryGetProperty(String stringTag, String name, ImProperty value)
+    public Boolean TryGetValue(String tag, Object value)

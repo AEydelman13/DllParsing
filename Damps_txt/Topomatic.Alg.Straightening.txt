@@ -1,0 +1,152 @@
+﻿// Topomatic.Alg.Straightening.txt (часть 1)
+// Topomatic.Alg.Straightening, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Straightening ===
+
+public interface IStraighteningContainer
+    public Straightening Straightening { get; }
+
+public struct OffsetValue
+    public Double Station
+    public Double Offset
+    public static OffsetValue LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OffsetValues : UpdatableObject
+    public OffsetValues(Object owner)
+    public Int32 Count { get; }
+    public OffsetValue Item { get; }
+    public Boolean MakeRectifiableAlignment { get; set; }
+    public Boolean Side { get; set; }
+    public Boolean ClearPlan { get; set; }
+    public String MatchedAlignmentRelativePath { get; set; }
+    public Object Owner { get; set; }
+    public Int32 Add(OffsetValue value)
+    public void AddInterval(Double sta1, Double sta2, Double value)
+    public Boolean TryGetValue(Double station, Double offset)
+    public void Clear()
+    public void RemoveAt(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class RectifiableAlignment : UndoObject
+    public RectifiableAlignment(Object owner)
+    public Object Owner { get; set; }
+    public Vector2D Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Double GetAbsCurvature(Int32 index)
+    public Double GetRadius(Int32 index)
+    public Int32 IndexOf(Vector2D item)
+    public void Insert(Int32 index, Vector2D item)
+    public void RemoveAt(Int32 index)
+    public void Add(Vector2D item)
+    public void Clear()
+    public Boolean Contains(Vector2D item)
+    public void CopyTo(Vector2D[] array, Int32 arrayIndex)
+    public Boolean Remove(Vector2D item)
+    public IEnumerator<Vector2D> GetEnumerator()
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class Straightening : UndoObject
+    public Straightening(Object owner)
+    public RectifiableAlignment RectifiableAlignment { get; }
+    public OffsetValues OffsetValues { get; }
+    public String ControlAlignmentRelativePath { get; set; }
+    public Boolean HasControlAlignment { get; set; }
+    public StraighteningStyle Style { get; }
+    public Double GabaritesDistance { get; set; }
+    public Boolean ShowGabarites { get; set; }
+    public Boolean ShowPlanGabarites { get; set; }
+    public Object Owner { get; set; }
+    public Boolean CheckCurveLength { get; set; }
+    public Double MinimalCurveLength { get; set; }
+    public Boolean CheckLineAngle { get; set; }
+    public Double MaximumLineAngle { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class StraighteningConsts
+    public const Int32 CURVE_SCALE = 100000
+    public const Double MINIMAL_RADIUS = 200
+    public const Double MINIMAL_CURVATURE = 500
+    public const String StraighteningWindow = id_straightening
+    public const String PluginID = Straightening
+    public static Double GetCurvatureFromThreePoints(Vector2D pos1, Vector2D pos2, Vector2D pos3)
+    public static Double GetCurvatureFromRadius(Double radius)
+    public static Double GetRadiusFromCurvature(Double curvature)
+
+=== namespace Topomatic.Alg.Straightening.Style ===
+
+public class CurvatureGraphStyle : AlignmentStyleItem
+    public CurvatureGraphStyle(StraighteningStyle owner)
+    public Single ParametersTextSize { get; set; }
+    public Boolean ParametersShowText { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class RectifiableAlignmentPlanStyle : AlignmentLayerStyleItem
+    public RectifiableAlignmentPlanStyle(StraighteningStyle owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public Single BorderHeight { get; set; }
+    public Single PointsSize { get; set; }
+    public Single PointsTextSize { get; set; }
+    public Boolean ShowPointsDirectionPrefix { get; set; }
+    public Boolean EnableRectifiableAlignmentEdit { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class StraighteningStyle
+    public StraighteningStyle(Straightening owner)
+    public IEnumerable<AlignmentLayerStyleItem> LayerStyles { get; }
+    public RectifiableAlignmentPlanStyle PlanStyle { get; }
+    public CurvatureGraphStyle CurvatureGraphStyle { get; }
+    public Straightening Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual IEnumerable<AlignmentStyleItem> GetStyles()
+    public IEnumerator<AlignmentStyleItem> GetEnumerator()
+
+=== namespace Topomatic.Alg.Straightening.Tools ===
+
+public struct PrfTools.Point
+    public Double Station
+    public PrfTools.PointStatus Status
+    public Vector2D Position
+    public Vector2D OffsetPosition
+    public Double Offset
+    public Boolean IsInterpolated
+
+public enum PrfTools.PointStatus
+    StationPoint = 1
+    ExistingPoint = 2
+    BeginCurve = 4
+    EndCurve = 8
+    Vertex = 16
+
+public static class PrfTools
+    public const Int32 FLAG_STEP = 1
+    public const Int32 FLAG_RECTIFIABLE = 2
+    public const Int32 FLAG_WHOLE = 4
+    public const Int32 FLAG_INTERPOLATE = 8
+    public static Boolean PrepareSegments(Alignment alignment, Double startStation, Double endStation, List<PrfTools.Segment> segments, Func<Boolean> cancel)
+    public static Boolean PreparePoints(Alignment alignment, RectifiableAlignment rectifiableAlignment, Boolean rectifiableAlignmentPoints, Boolean interpolate, Boolean stepStations, Boolean wholeStations, Double startStation, Double endStation, Double lineStep, Double curveStep, List<PrfTools.Segment> segments, List<PrfTools.Point> points, Func<Boolean> cancel, Double min, Double max)
+    nested: PointStatus
+    nested: Point
+    nested: Segment
+
+public struct PrfTools.Segment
+    public Double StartStation
+    public Double EndStation
+    public Boolean IsLine
+    public Int32 VertexIndex

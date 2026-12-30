@@ -1,0 +1,88 @@
+﻿// Topomatic.Alg.CogoController.txt (часть 1)
+// Topomatic.Alg.CogoController, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.CogoController ===
+
+public sealed class CogoControllerPluginHost : PluginHostInitializator
+    public CogoControllerPluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public enum GripPurpose
+    Variator = 0
+    Selector = 1
+
+=== namespace Topomatic.Alg.CogoController.Design ===
+
+public class ArcInputStruc
+    public PathItemType elemTo
+    public Boolean JoinPosHaveFiniteRadius
+    public Double JoinPosRadius
+    public Boolean Invert
+    public Boolean FixedRadius
+    public Boolean FixedLength
+    public Boolean DenySetRadius
+    public Boolean DenySetLength
+    public Double InputRadius
+    public Double InputLength
+    public ArcInputStruc(PathItemType elem_To)
+
+public class ClothoidInputStruc
+    public PathItemType elemTo
+    public Boolean JoinPosHaveFiniteRadius
+    public Double JoinPosRadius
+    public Vector2D JoinPosCenter
+    public InputElemType InputClothoidType
+    public Boolean FixedRadius
+    public Boolean FixedLength
+    public Boolean DenySetRadius
+    public Boolean DenySetLength
+    public Double InputRadius
+    public Double InputLength
+    public ClothoidInputStruc(PathItemType elem_To)
+
+public enum InputElemType
+    Segment = 0
+    Arc = 1
+    ClothoidForward = 2
+    ClothoidBackward = 3
+    ClothoidTruncatedForward = 4
+    ClothoidTruncatedBackward = 5
+
+public class SegmentInputStruc
+    public PathItemType elemTo
+    public Boolean JoinPosHaveFiniteRadius
+    public Boolean FixedLength
+    public Boolean DenySetLength
+    public Double InputLength
+    public Boolean DirectInput
+    public Vector2D FromPos
+    public Vector2D DirectEndPos
+    public Boolean cmdCoords
+    public Boolean cmdCoordsDiff
+    public Boolean cmdAngleOXLen
+    public Boolean cmdAngleDirLen
+    public Boolean cmdAngleTurnLen
+    public Double InputAngle
+    public SegmentInputStruc(PathItemType elem_To, Double inputAngle)
+    public void ClearAllCmds()
+
+=== namespace Topomatic.Alg.CogoController.Dialogs.Input ===
+
+public class GetFixValueDlg : StoredDlg
+    public GetFixValueDlg()
+    public void GetData(Double value, Boolean fix)
+    public void SetData(Double value, Boolean fix)
+    public void SetCaption(String capt)
+    public void SetInvitation(String txt)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static Boolean ExecGetFixValueDlg(String capt, String txt, Double value, Boolean fix, Double minValue, Double maxValue)
+    protected virtual void Dispose(Boolean disposing)
+
+public class GetValuesDlg : StoredDlg
+    public GetValuesDlg()
+    public static Boolean ExecGetValuesDlg(String dlgCaption, String[] capts, Double[] values, Vector2D[] MinMaxValues)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)

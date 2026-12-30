@@ -1,0 +1,182 @@
+﻿// Topomatic.Proj.Runtime.txt (часть 1)
+// Topomatic.Proj.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.Proj.Runtime ===
+
+public class AffineParamsCalcDlg : SimpleDlg
+    public static void Execute(DerivedCRSEditor derivedCRSEditor)
+    protected virtual void Dispose(Boolean disposing)
+
+public class CRSBrowser : SimpleDlg
+    public CRSBrowser()
+    public ConversedCoordinateSystem SelectedCRS { get; }
+    public Folder SelectedFolder { get; }
+    public NamedInfo SelectedNamedInfo { get; }
+    public static ConversedCoordinateSystem ExecuteSelector(Boolean projected, Boolean derived)
+    public static void ExecuteEditor()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void DoRollback()
+    protected virtual void Dispose(Boolean disposing)
+
+public class CRSFilter : UserControl
+    public CRSFilter()
+    public event EventHandler Changed
+    public void SetSelectedDatumGroup(DatumGroup group)
+    public HorizontalCoordinateSystem[] Filter(HorizontalCoordinateSystem[] source)
+    protected virtual void Dispose(Boolean disposing)
+
+public class CRSFilteredSelector : UserControl
+    public CRSFilteredSelector()
+    public HorizontalCoordinateSystem SelectedCRS { get; set; }
+    public HorizontalCoordinateSystem[] Items { get; }
+    public event EventHandler SelectedCRSChanged
+    public void SetSelectedDatumGroup(DatumGroup group)
+    public void AddCRS(HorizontalCoordinateSystem horizontalCRS)
+    public void RemoveCRS(HorizontalCoordinateSystem horizontalCRS)
+    public void RefreshComboBox(HorizontalCoordinateSystem[] horizontalCoordinateSystems, Boolean saveSelected)
+    protected virtual void Dispose(Boolean disposing)
+
+public class CRSSelector : ComboBox
+    public CRSSelector()
+    public HorizontalCoordinateSystem SelectedCRS { get; set; }
+    public void Fill(HorizontalCoordinateSystem[] horizontalCoordinateSystems)
+    protected virtual void Dispose(Boolean disposing)
+
+public class CRSSelectorButton : UserControl
+    public CRSSelectorButton()
+    public ConversedCoordinateSystem CRS { get; set; }
+    public event EventHandler SelectedCRSChanged
+    protected virtual void Dispose(Boolean disposing)
+
+public class CRSTransformationControl : UserControl
+    public CRSTransformationControl()
+    public HorizontalCoordinateSystem SourceCRS { get; set; }
+    public HorizontalCoordinateSystem TargetCRS { get; set; }
+    public event EventHandler SelectedCRSChanged
+    public void RefreshData()
+    protected virtual void Dispose(Boolean disposing)
+
+public class CRSTransformationDlg : SimpleDlg
+    public CRSTransformationDlg()
+    public static CoordinateTransformation Execute()
+    protected virtual void Dispose(Boolean disposing)
+
+public class DatumBrowser : SimpleDlg
+    public DatumBrowser()
+    public HorizontalDatum SelectedDatum { get; }
+    public Folder SelectedFolder { get; }
+    public NamedInfo SelectedNamedInfo { get; }
+    public static HorizontalDatum ExecuteSelector()
+    public static void ExecuteEditor()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void DoRollback()
+    protected virtual void Dispose(Boolean disposing)
+
+public class DatumEditor : NamedInfoEditor
+    public DatumEditor()
+    public HorizontalDatum Datum { get; }
+    protected virtual void Fill()
+    public virtual void Commit()
+    protected virtual void Dispose(Boolean disposing)
+
+public enum DatumGroup
+    Base = 0
+    RF = 1
+    WGS84 = 2
+    Other = 3
+
+public class DerivedCRSEditor : NamedInfoEditor
+    public DerivedCRSEditor()
+    public DerivedCoordinateSystem CRS { get; }
+    public Double A0 { get; set; }
+    public Double A1 { get; set; }
+    public Double A2 { get; set; }
+    public Double B0 { get; set; }
+    public Double B1 { get; set; }
+    public Double B2 { get; set; }
+    protected virtual void Fill()
+    public virtual void Commit()
+    public void RefreshControls()
+    protected virtual void Dispose(Boolean disposing)
+
+public class EllipsoidBrowser : SimpleDlg
+    public EllipsoidBrowser()
+    public Ellipsoid SelectedEllipsoid { get; }
+    public Folder SelectedFolder { get; }
+    public NamedInfo SelectedNamedInfo { get; }
+    public static Ellipsoid ExecuteSelector()
+    public static void ExecuteEditor()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void DoRollback()
+    protected virtual void Dispose(Boolean disposing)
+
+public class EllipsoidEditor : NamedInfoEditor
+    public EllipsoidEditor()
+    public Ellipsoid Ellipsoid { get; }
+    protected virtual void Fill()
+    public virtual void Commit()
+    protected virtual void Dispose(Boolean disposing)
+
+public static class ExtensionMethods
+    public static DatumGroup Group(HorizontalDatum horizontalDatum)
+
+public class HelmertTransformationBrowser : SimpleDlg
+    public static void Execute()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public void RefreshControls()
+    protected virtual void Dispose(Boolean disposing)
+
+public class HelmertTransformationSelector : SimpleDlg
+    public static HelmertTransformation Execute(HelmertTransformation helmertTransformation, HorizontalDatum lastDatum)
+    protected virtual void DoInit()
+    protected virtual void Dispose(Boolean disposing)
+
+public interface ICRSSettings
+    public ConversedCoordinateSystem CRS { get; }
+
+public class NamedInfoEditor : UserControl
+    public NamedInfoEditor()
+    public TreeNode Node { get; set; }
+    public NamedInfo Object { get; }
+    public Boolean ReadOnly { get; set; }
+    public void SetName(String name)
+    protected virtual void Fill()
+    public virtual void Commit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class ProjectedCRSEditor : NamedInfoEditor
+    public ProjectedCRSEditor()
+    public ProjectedCoordinateSystem CRS { get; }
+    protected virtual void Fill()
+    public virtual void Commit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class ProjectedCRSEditor.
+.
+
+    public ProjectedCRSEditor.
+.
+(ConversionParameter )
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public Double 
+ { get; set; }
+    public String 
+()
+    public String 
+()
+    public Double 
+()
+    public void 
+(Double )
+
+=== namespace Topomatic.Proj.Runtime.Import ===
+
+public static class MapInfo
+    public static HorizontalCoordinateSystem ReadCoordinateSystem(IEnumerable<String> prms)

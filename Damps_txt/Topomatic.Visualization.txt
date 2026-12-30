@@ -1,0 +1,1000 @@
+﻿// Topomatic.Visualization.txt (часть 1)
+// Topomatic.Visualization, версия 16.0.67.40
+
+=== namespace Topomatic.Robur.UserSettings ===
+
+public sealed class SmdxCustomSettings
+    public SmdxCustomSettings()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+=== namespace Topomatic.Visualization ===
+
+public class GeometryInsertionAnimation.Animation
+    public GeometryInsertionAnimation.Animation()
+    public GeometryInsertionAnimation.VectorTrack<GeometryInsertionAnimation.PositionInterpolatedValue> Position { get; }
+    public GeometryInsertionAnimation.VectorTrack<GeometryInsertionAnimation.DirectionInterpolatedValue> Normal { get; }
+    public GeometryInsertionAnimation.VectorTrack<GeometryInsertionAnimation.PositionInterpolatedValue> Scale { get; }
+    public GeometryInsertionAnimation.VectorTrack<GeometryInsertionAnimation.DirectionInterpolatedValue> Direction { get; }
+
+public class Assembly3d
+    public Assembly3d(ImTypeDescriptor type)
+    public Assembly3d(String fullpath)
+    public Assembly3d(Stream stream)
+    public Assembly3d(ImTypeDescriptor type, Matrix transform)
+    public ImTypeDescriptor Type { get; }
+    public Assembly3d.AssemblyPosition Position { get; set; }
+    public Nullable<Vector3D> Ox { get; set; }
+    public Nullable<Vector3D> Oy { get; set; }
+    public Matrix Matrix { get; }
+    public String Description { get; set; }
+    public IList<Assembly3d.ConstructionReference> Items { get; }
+    public ImProperties Properties { get; }
+    public ImDocuments Documents { get; }
+    public IDictionary<String, Assembly3d.IConstructionModel> Models { get; }
+    public ImElement CreateElement()
+    public static Matrix CreateMatrix(Vector3D position, Vector3D ox, Vector3D oy)
+    public String GenerateName(String name)
+    nested: AssemblyPosition
+    nested: ConstructionReference
+    nested: IConstructionModel
+    nested: LibraryConstructionModel
+    nested: GeneratedConstructionModel
+
+public struct Assembly3d.AssemblyPosition
+    public Nullable<Double> X
+    public Nullable<Double> Y
+    public Nullable<Double> Z
+    public Vector3D Vector { get; }
+    public virtual String ToString()
+
+public class BlobGeometryModelsCache : GeometryModelsCache
+    public BlobGeometryModelsCache(GeometryModel3D model, Matrix matrix, Vector3D pivot)
+    public BlobGeometryModelsCache(GeometryModel3D[] models, Matrix[] matrices, Vector3D pivot)
+    public BoundingBox3D Bounds { get; }
+    public Boolean HasTransparency { get; }
+    public void EnsureTree()
+    public virtual Nullable<Vector3D> CastRay(Ray3D ray, Triangle3D triangle)
+    public virtual void IntersectEdges(Plane plane, Action<Vector3D, Vector3D> callback)
+    public virtual void IntersectTrianglesPlane(Plane plane, Action<Vector3D, Vector3D, Vector3D, PhongMaterial> callback)
+    public virtual void Dispose()
+    public void ConvertToModel(GeometryModel3D model)
+    public IEnumerable<Vector3F> GetPositions(Predicate<Vector3F> match)
+
+public enum Geometry3dCache.CacheType
+    Wire = 0
+    Fill = 1
+
+public class Clip3DElement : ImViewElement
+    public Clip3DElement(Clip clip)
+    public String Name { get; }
+    public virtual IEnumerable<IImElementReference> GetReferences()
+    public virtual ImDocument GetDocument(String name)
+    public virtual IEnumerable<String> GetDocuments()
+    public virtual GeometryModel3D GetModel()
+    public virtual ImTypeDescriptor GetObjectType()
+    public virtual ImProperties GetProperties()
+    public virtual void SetObjectType(ImTypeDescriptor type)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public enum ComponentCountType
+    ExactPsc = 0
+    ExactPscPerMeter = 1
+    WeightKg = 2
+    ExactKit = 3
+    VolumeM3 = 4
+    VolumeLiter = 5
+    WeightTon = 6
+    SqareM2 = 7
+    LengthM = 8
+
+public sealed class ComponentCountTypeEnumConverter : BaseEnumConverter
+    public ComponentCountTypeEnumConverter()
+
+public class Compound3DElement : ImViewElement
+    protected Compound3DElement()
+    public Compound3DElement(String name, String typeId, ImProperties properties, ImDocuments documents)
+    public Compound3DElement(String name, ImTypeDescriptor type, ImProperties properties, ImDocuments documents)
+    public String Name { get; }
+    public Model3DElementFlags Flags { get; }
+    public Boolean MergeGroups { get; set; }
+    public Int32 Count { get; }
+    public virtual ImDocument GetDocument(String name)
+    public virtual IEnumerable<String> GetDocuments()
+    public virtual ImTypeDescriptor GetObjectType()
+    public virtual void SetObjectType(ImTypeDescriptor type)
+    public virtual ImProperties GetProperties()
+    public void Add(String name, ImElement element, Vector3D position, Vector3D ox, Vector3D oy, Vector3D scale, ImProperties properties, ImDocuments documents)
+    public void Add(String name, ImElement element, Vector3D position, Vector3D ox, Vector3D oy)
+    public void Add(String name, ImElement element, Vector3D position)
+    public virtual IEnumerable<IImElementReference> GetReferences()
+    public virtual GeometryModel3D GetModel()
+    public void SetModel(GeometryModel3D model)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+
+public class CompoundModelsCache : GeometryModelsCache
+    public CompoundModelsCache(GeometryModelsCache[] caches)
+    public GeometryModelsCache[] Caches { get; }
+    public BoundingBox3D Bounds { get; }
+    public Boolean HasTransparency { get; }
+    public virtual Nullable<Vector3D> CastRay(Ray3D ray, Triangle3D triangle)
+    public virtual void IntersectEdges(Plane plane, Action<Vector3D, Vector3D> callback)
+    public virtual void IntersectTrianglesPlane(Plane plane, Action<Vector3D, Vector3D, Vector3D, PhongMaterial> callback)
+    public virtual void Paint(DeviceContext dc)
+    public virtual void Dispose()
+
+public class Assembly3d.ConstructionReference
+    public Assembly3d.ConstructionReference()
+    public Assembly3d.ConstructionReference(Matrix transform)
+    public Vector3D Position { get; set; }
+    public Vector3D Ox { get; set; }
+    public Vector3D Oy { get; set; }
+    public String Description { get; set; }
+    public String Model { get; set; }
+    public Matrix Matrix { get; }
+    public IList<Assembly3d.ConstructionReference> Items { get; }
+    public ImProperties Properties { get; }
+    public ImDocuments Documents { get; }
+    public virtual String ToString()
+
+public class DefaultTransactableTypedObjectWrapper<T> : TransactableTypedObjectWrapper
+    public DefaultTransactableTypedObjectWrapper(T owner, Func<T, TypedObject> getObject)
+    protected virtual TypedObject GetTypedObject()
+
+public class GeometryInsertionAnimation.DirectionInterpolatedValue : GeometryInsertionAnimation.InterpolatedValue
+    public Vector3F value
+    public GeometryInsertionAnimation.DirectionInterpolatedValue()
+    public GeometryInsertionAnimation.DirectionInterpolatedValue(Vector3F p)
+    public virtual GeometryInsertionAnimation.InterpolatedValue Interpolate(GeometryInsertionAnimation.InterpolatedValue other, Single amount)
+    public virtual Boolean Equals(GeometryInsertionAnimation.InterpolatedValue other, GeometryInsertionAnimation.InterpolatedValue eps)
+    public virtual String ToString()
+
+public class GeometryCamera.Frame
+    public Int32 Time
+    public Double Value
+    public GeometryCamera.Frame()
+    public GeometryCamera.Frame(Int32 time, Double value)
+
+public class Assembly3d.GeneratedConstructionModel
+    public Assembly3d.GeneratedConstructionModel(GeometryModel3D model, ImTypeDescriptor type, ImProperties properties, IEnumerable<ImDocument> documents)
+    public Assembly3d.GeneratedConstructionModel(GeometryModel3D model, String typeId, ImProperties properties, IEnumerable<ImDocument> documents)
+    public GeometryModel3D Model { get; }
+    public ImTypeDescriptor Type { get; }
+    public ImProperties Properties { get; }
+    public ImDocuments Documents { get; }
+
+public class Geometry3dCache
+    public Geometry3dCache(GeometryModel3D model, Matrix matrix, Geometry3dCache.CacheType cacheType)
+    public Geometry3dCache(GeometryModel3D model, Matrix matrix, Geometry3dCache.CacheType cacheType, Vector3F look)
+    public void Paint(DeviceContext dc)
+    nested: CacheType
+
+public class GeometryCamera
+    public GeometryCamera()
+    public List<GeometryCamera.RelativePosition> Positions { get; }
+    public List<GeometryCamera.TrackInformation> Informations { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: RelativePosition
+    nested: TrackInformation
+    nested: InterpolationType
+    nested: Track
+    nested: Frame
+
+public sealed class GeometryInsertion
+    public UInt32 Handle { get; }
+    public String Mesh { get; set; }
+    public VisualizationGroup Group { get; set; }
+    public Vector3D Position { get; set; }
+    public Vector3F Scale { get; set; }
+    public Vector3F Rotation { get; }
+    public Vector3F Ox { get; }
+    public Vector3F Oy { get; }
+    public void Rotate(Matrix matrix)
+    public void Rotate(Vector3D ox, Vector3D oy)
+    public Matrix GetRotationMatrix()
+    public Matrix GetWorldMatrix()
+    public void SaveRotation(StgNode node)
+    public void LoadRotation(StgNode node)
+
+public class GeometryInsertionAnimation : List<GeometryInsertionAnimation.Animation>
+    public GeometryInsertionAnimation()
+    public void LoadFromStg(StgNode stgnode)
+    public void SaveToStg(StgNode stgnode)
+    public void SaveToStg(StgNode stgnode, Vector3F insOx, Vector3F insOy)
+    nested: InterpolatedValue
+    nested: PositionInterpolatedValue
+    nested: DirectionInterpolatedValue
+    nested: SingleInterpolatedValue
+    nested: VectorFrame`1
+    nested: VectorTrack`1
+    nested: SplineBoundaryCondition
+    nested: Interpolation
+    nested: Animation
+
+public abstract class GeometryModel3DFormatProvider
+    protected GeometryModel3DFormatProvider()
+    public Boolean CanSave { get; }
+    public abstract ImElement LoadFromStream(Stream stream, Vector3D origin)
+    public virtual void SaveToStream(ImElement model, Stream stream)
+
+public static class GeometryModel3DUtils
+    public static void CreateModel3DView(DwgBlock block, GeometryModel3D model, Model3DView view, Model3DCutting cutting, Model3DViewOptions options)
+    public static void CreateModel3DViewMaterial(DwgBlock block, GeometryModel3D model, Model3DView view, Model3DCutting cutting, Model3DViewOptions options, String material)
+
+public abstract class GeometryModelsCache
+    protected static Vector3D LIGHT_DIRECTION
+    protected GeometryModelsCache()
+    public BoundingBox3D Bounds { get; }
+    public Boolean HasTransparency { get; }
+    public Nullable<Double> Fire(Ray3D ray)
+    public abstract void IntersectEdges(Plane plane, Action<Vector3D, Vector3D> callback)
+    public abstract void IntersectTrianglesPlane(Plane plane, Action<Vector3D, Vector3D, Vector3D, PhongMaterial> callback)
+    public void IntersectTriangles(Plane plane, Action<Vector3D, Vector3D, Vector3D> callback)
+    public abstract Nullable<Vector3D> CastRay(Ray3D ray, Triangle3D triangle)
+    public virtual void Paint(DeviceContext dc)
+    public abstract void Dispose()
+    public static void Paint(DeviceContext dc, IEnumerable<GeometryModelsCache> caches)
+    public IEnumerator<KeyValuePair<BlobGeometryModelsCache, Matrix>> GetEnumerator()
+
+public class GeometryModelsCacheBuilder
+    public GeometryModelsCacheBuilder(Vector3D pivot)
+    public Vector3D Pivot { get; }
+    public GeometryModelsCache Create(ImElement[] elements, Matrix[] matrices)
+    public GeometryModelsCache Create(ImElement element, Matrix matrix)
+
+public abstract class Guid3DElement : ImViewElement
+    protected Guid3DElement()
+    public Guid Guid { get; set; }
+    protected virtual String GetTypeAlias()
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public interface Assembly3d.IConstructionModel
+    public GeometryModel3D Model { get; }
+    public ImTypeDescriptor Type { get; }
+    public ImProperties Properties { get; }
+    public ImDocuments Documents { get; }
+
+public interface ImElementHolder
+    public ImElement Element { get; }
+    public GeometryModelsCache Cache { get; }
+
+public abstract class ImElementWrapper : ImViewElement
+    public ImElementWrapper()
+    public ImElement Element { get; }
+    public Model3DElementFlags Flags { get; }
+    public String Name { get; }
+    public virtual ImDocument GetDocument(String name)
+    public virtual IEnumerable<String> GetDocuments()
+    public virtual GeometryModel3D GetModel()
+    public virtual ImTypeDescriptor GetObjectType()
+    public virtual ImProperties GetProperties()
+    public virtual IEnumerable<IImElementReference> GetReferences()
+    public virtual Boolean GetView(Model3DView view, DwgBlock block, Matrix transform, Double mapscale)
+    public virtual void SetObjectType(ImTypeDescriptor type)
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+
+public class ImObjectPropertyProvider : PropertyProvider
+    public ImObjectPropertyProvider()
+    public String SmdxType { get; set; }
+    public Boolean DisplayProperties { get; set; }
+    public Boolean AllowEmpty { get; set; }
+    public String Filter { get; set; }
+    public String[] FilterValues { get; set; }
+    public Boolean InstanceDependence { get; }
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+    public static TypedObject SelectObject(String parentType)
+    public static TypedObject SelectObject(String parentType, TypedObject selected)
+    public static TypedObject SelectObject(String parentType, TypedObject selected, ImPropertyFilter filter)
+    public static TypedObject SelectObject(String parentType, TypedObject selected, ImPropertyFilter filter, Boolean expand, String uid)
+
+public class ImObjectPropertyProviderAttribute : PropertyProviderAttribute
+    public ImObjectPropertyProviderAttribute(String smdxcls, Boolean displayProperties, Boolean allowEmpty)
+    public ImObjectPropertyProviderAttribute(String smdxcls, Boolean displayProperties)
+    public ImObjectPropertyProviderAttribute(String smdxcls)
+    public ImObjectPropertyProviderAttribute()
+    public ImObjectPropertyProviderAttribute(String smdxcls, String filter)
+    public ImObjectPropertyProviderAttribute(String smdxcls, String filter, Boolean allowEmpty)
+    public ImObjectPropertyProviderAttribute(String smdxcls, String filter, String[] values)
+    public ImObjectPropertyProviderAttribute(String smdxcls, Boolean allowEmpty, String filter, String[] values)
+    public virtual PropertyProvider CreateProvider()
+
+public abstract class ImViewElement : ImElement
+    protected ImViewElement()
+    protected virtual Boolean GetStaticView(Model3DView view, Model3DCutting cutting, DwgBlock block, Matrix transform)
+    public String GetStaticViewDocumentName(Model3DView view, Model3DCutting cutting)
+    protected Boolean GetReferencesView(Model3DView view, DwgBlock block, Matrix transform, Double mapscale)
+    public virtual Boolean GetView(Model3DView view, DwgBlock block, Matrix transform, Double mapscale)
+    public virtual Boolean GetLimits(Model3DView view, Matrix transform, BoundingBox2D limits, Double mapscale)
+
+public static class ImViewElementExtentions
+    public static T GetCachedValue<...>(ImDocument doc, Func<Byte[], T> load)
+    public static Drawing GetDrawing(ImDocument doc)
+    public static Drawing GetDrawing(ImDocument doc, Boolean grayscale)
+    public static ImElementCollection FindCollection(Object obj)
+    public static void CopyModel3D(Object source, Object dest, Guid id)
+    public static void Synchronize(Object obj, Guid id)
+    public static ImElement Find3DModel(Object obj, Guid id)
+
+public class InstancingModelsCache : GeometryModelsCache
+    public InstancingModelsCache(GeometryModel3D model, Matrix[] matrices, Vector3D pivot)
+    public InstancingModelsCache(BlobGeometryModelsCache blob, Matrix[] matrices, Vector3D pivot)
+    public BoundingBox3D Bounds { get; }
+    public Boolean HasTransparency { get; }
+    public virtual Nullable<Vector3D> CastRay(Ray3D ray, Triangle3D triangle)
+    public virtual void IntersectEdges(Plane plane, Action<Vector3D, Vector3D> callback)
+    public virtual void IntersectTrianglesPlane(Plane plane, Action<Vector3D, Vector3D, Vector3D, PhongMaterial> callback)
+    public virtual void Dispose()
+
+public abstract class GeometryInsertionAnimation.InterpolatedValue
+    public GeometryInsertionAnimation.InterpolatedValue()
+    public abstract GeometryInsertionAnimation.InterpolatedValue Interpolate(GeometryInsertionAnimation.InterpolatedValue other, Single amount)
+    public abstract Boolean Equals(GeometryInsertionAnimation.InterpolatedValue other, GeometryInsertionAnimation.InterpolatedValue eps)
+
+public enum GeometryInsertionAnimation.Interpolation
+    Spline = 0
+    Linear = 1
+    Discret = 2
+
+public enum GeometryCamera.InterpolationType
+    Linear = 0
+    Discret = 1
+
+public class Assembly3d.LibraryConstructionModel
+    public Assembly3d.LibraryConstructionModel(ImElement element)
+    public ImElement Element { get; }
+    public GeometryModel3D Model { get; }
+    public ImTypeDescriptor Type { get; }
+    public ImProperties Properties { get; }
+    public ImDocuments Documents { get; }
+
+public abstract class LinearSolidBuilder
+    public const String FRONT_SIDE = fside
+    public const String BACK_SIDE = bside
+    public LinearSolidBuilder()
+    protected Vector3F Color { get; set; }
+    protected Single Transparency { get; set; }
+    protected abstract Double GetElevation(Double station)
+    protected abstract Boolean StaOffsetToPosInfinite(Double station, Double offset, Vector2D pos)
+    protected abstract List<LinearSolidBuilder.VectorsList> FilterSolid(Double station, LinearSolidBuilder.SectionSide side, ImProperties properties)
+    protected abstract void SplitSolid(List<LinearSolidBuilder.VectorsList> list, Double station, LinearSolidBuilder.SectionSide side)
+    protected virtual Boolean IncludeUnconnectedToSideMesh()
+    public virtual GeometryModel3D CreateSolid(Double from, Double to, Vector3D pivot, Vector3D ox, ImProperties properties)
+    protected virtual void FillEdges(LinearSolidBuilder.VectorsList from, LinearSolidBuilder.VectorsList to, IList<LinearSolidBuilder.SectionEdge> edges)
+    protected virtual Int32 NeighbourContour(LinearSolidBuilder.VectorsList contour, List<LinearSolidBuilder.VectorsList> neighbours, LinearSolidBuilder.SectionSide side, Double from, Double to, Int32 exclude)
+    nested: VectorsList
+
+public class VisualizationMap.MapxIncludeHandler : IncludeHandler
+    public VisualizationMap.MapxIncludeHandler(VisualizationMap map)
+    public virtual Stream Open(IncludeHandlerType includeType, String filename)
+
+public class Model3DElementCollection : UpdatableObject
+    public Model3DElementCollection(Object owner)
+    public ImElement Item { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Synchronize(Guid id)
+
+public class Model3DElementNameValidator
+    public Model3DElementNameValidator()
+    public Model3DElementNameValidator(String formatStr)
+    protected String FormatStr { get; }
+    protected virtual String PrepareName(String name, Int32 count)
+    public String GenerateValidName(String name)
+
+public class Model3DElementPropertyProviderAttibute : ImObjectPropertyProviderAttribute
+    public Model3DElementPropertyProviderAttibute()
+    public Model3DElementPropertyProviderAttibute(String smdxcls)
+    public Model3DElementPropertyProviderAttibute(String smdxcls, String identifier)
+    public Model3DElementPropertyProviderAttibute(String smdxcls, Boolean displayProperties)
+    public Model3DElementPropertyProviderAttibute(String smdxcls, String identifier, Boolean allowEmpty)
+    public Model3DElementPropertyProviderAttibute(String smdxcls, Boolean displayProperties, Boolean allowEmpty)
+    public Model3DElementPropertyProviderAttibute(String smdxcls, String category, String identifier, Boolean allowEmpty)
+
+public class Model3DLibraryItemGuidAttribute : PropertyProviderAttribute
+    public Model3DLibraryItemGuidAttribute(String tag, String value, Boolean displayProperties, Boolean allowEmpty)
+    public Model3DLibraryItemGuidAttribute(String value, Boolean displayProperties, Boolean allowEmpty)
+    public Model3DLibraryItemGuidAttribute(String value, Boolean displayProperties)
+    public Model3DLibraryItemGuidAttribute(String value)
+    public virtual PropertyProvider CreateProvider()
+
+public class Model3DLibraryItemGuidPropertyProvider : PropertyProvider
+    public Model3DLibraryItemGuidPropertyProvider()
+    public String Tag { get; set; }
+    public String Value { get; set; }
+    public Boolean DisplayProperties { get; set; }
+    public Boolean AllowEmpty { get; set; }
+    public Boolean InstanceDependence { get; }
+    protected virtual Boolean Filter(ImElement item)
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+    public static ImElement Select3DModel(Guid guid, Func<ImElement, Boolean> filter)
+    public static ImElement Find3DModel(Guid guid)
+
+public struct ModelPropertyItem
+    public String Name
+    public String Value
+    public String Tag
+    public const String VALUES_TAG_TYPE = combo
+    public const String LIBRARY_TAG_TYPE = library
+    public const String COMPONENTS_TAG_TYPE = components
+    public const String INFO_TAG_TYPE = info
+    public ModelPropertyItem(ModelPropertyItem item)
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public virtual String ToString()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public static List<String> ParseTag(String tag)
+    public static ModelPropertyItem Convert(ImProperty property)
+    public static ImProperty Convert(ModelPropertyItem item)
+    public static ImProperties Convert(IEnumerable<ModelPropertyItem> properties)
+
+public static class PlaneExtentions
+    public static Boolean TrySectSegment(Plane plane, Vector3D a, Vector3D b, Vector3D sect)
+    public static GeometryModel3D Clip(IEnumerable<Plane> planes, GeometryModel3D source)
+
+public class GeometryInsertionAnimation.PositionInterpolatedValue : GeometryInsertionAnimation.InterpolatedValue
+    public Vector3F value
+    public GeometryInsertionAnimation.PositionInterpolatedValue()
+    public GeometryInsertionAnimation.PositionInterpolatedValue(Vector3F p)
+    public virtual GeometryInsertionAnimation.InterpolatedValue Interpolate(GeometryInsertionAnimation.InterpolatedValue other, Single amount)
+    public virtual Boolean Equals(GeometryInsertionAnimation.InterpolatedValue other, GeometryInsertionAnimation.InterpolatedValue eps)
+    public virtual String ToString()
+
+public class GeometryCamera.RelativePosition
+    public UInt32 Insertion
+    public Vector3F Position
+    public GeometryCamera.RelativePosition(UInt32 insertion, Vector3F position)
+
+public class GeometryInsertionAnimation.SingleInterpolatedValue : GeometryInsertionAnimation.InterpolatedValue
+    public Single value
+    public GeometryInsertionAnimation.SingleInterpolatedValue()
+    public GeometryInsertionAnimation.SingleInterpolatedValue(Single s)
+    public virtual GeometryInsertionAnimation.InterpolatedValue Interpolate(GeometryInsertionAnimation.InterpolatedValue other, Single amount)
+    public virtual Boolean Equals(GeometryInsertionAnimation.InterpolatedValue other, GeometryInsertionAnimation.InterpolatedValue eps)
+    public virtual String ToString()
+
+public enum GeometryInsertionAnimation.SplineBoundaryCondition
+    Natural = 0
+    ParabolicallyTerminated = 1
+    FirstDerivative = 2
+    SecondDerivative = 3
+
+public class Static3DElement : ImViewElement
+    protected Static3DElement()
+    public Static3DElement(String name, String typeId, ImProperties properties, GeometryModel3D model, ImDocuments documents)
+    public Static3DElement(String name, ImTypeDescriptor type, ImProperties properties, GeometryModel3D model, ImDocuments documents)
+    public Static3DElement(GeometryModel3D model)
+    public Static3DElement(ImElement element)
+    public String Name { get; }
+    public virtual ImTypeDescriptor GetObjectType()
+    public virtual void SetObjectType(ImTypeDescriptor type)
+    public virtual ImProperties GetProperties()
+    public virtual GeometryModel3D GetModel()
+    public void SetMode(GeometryModel3D model)
+    public virtual ImDocument GetDocument(String name)
+    public virtual IEnumerable<String> GetDocuments()
+    protected virtual Boolean GetStaticView(Model3DView view, Model3DCutting cutting, DwgBlock block, Matrix transform)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class StaticSolidElement : ImViewElement
+    protected StaticSolidElement()
+    public StaticSolidElement(String name, String typeId, ImProperties properties, Shell shell, ImDocuments documents)
+    public StaticSolidElement(String name, ImTypeDescriptor type, ImProperties properties, Shell shell, ImDocuments documents)
+    public String Name { get; }
+    public Vector3D Origin { get; set; }
+    public Color Color { get; set; }
+    public virtual ImTypeDescriptor GetObjectType()
+    public virtual void SetObjectType(ImTypeDescriptor type)
+    public virtual ImProperties GetProperties()
+    public virtual IEnumerable<String> GetDocuments()
+    public virtual ImDocument GetDocument(String name)
+    public virtual Shell GetBrep()
+    public void SetBrep(Shell shell)
+    public virtual GeometryModel3D GetModel()
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+
+public sealed class StubTypedObjectWrapper : UpdatableTypedObjectWrapper
+    public StubTypedObjectWrapper(TypedObject tobj)
+    protected virtual TypedObject GetTypedObject()
+    protected virtual void OnBeginUpdate()
+    protected virtual void OnEndUpdate()
+
+public class GeometryCamera.Track : List<GeometryCamera.Frame>
+    public GeometryCamera.Track()
+    public GeometryCamera.InterpolationType Interpolation { get; set; }
+    public Int32 Digits { get; set; }
+    public Double RoundDistance { get; set; }
+    public Boolean ShowEndZeroFeet { get; set; }
+    public void Optimize(Int32 index, Double eps)
+    public Int32 IndexOfClosestPointLeftOf(Int32 t)
+    public Int32 IndexOfClosestPointLeftOf(Double t)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class GeometryCamera.TrackInformation
+    public GeometryCamera.TrackInformation()
+    public String Message { get; set; }
+    public Int32 Length { get; set; }
+    public List<GeometryCamera.Track> Tracks { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public abstract class TransactableTypedObjectWrapper : UpdatableTypedObjectWrapper
+    public TransactableTypedObjectWrapper(ITransactable owner)
+    public ITransactionManager TransactionManager { get; }
+    public Object Owner { get; set; }
+    public event EventHandler<TypedObjectWrapperPropertyChangedEventArgs> Changed
+    public event EventHandler<TypedObjectWrapperPropertyEventArgs> Added
+    public event EventHandler<TypedObjectWrapperPropertyEventArgs> Removed
+    protected virtual void BeforeChanged(UpdatableTypedObjectWrapper.State state, ImPropertyKey[] keys, ImProperty value)
+    protected virtual void BeforeChanged(ImTypeDescriptor value)
+    protected virtual void OnModifiedProperty(TypedObject[] tobj, ImProperty p, Object value)
+    protected virtual void OnAddProperty(TypedObject[] tobj, ImProperty p)
+    protected virtual void OnRemoveProperty(TypedObject[] tobj, ImProperty property)
+    protected virtual void OnBeginUpdate()
+    protected virtual void OnEndUpdate()
+
+public sealed class TypedObjectCollections
+    public const String REGISTER_COLLECTION_BROADCAST = register_tobject_collection
+    public TypedObjectCollections()
+    public TypedObjectCollections Current { get; }
+    public String LibraryUid { get; }
+    public IEnumerable<String> FindUids(String parentType, ImPropertyFilter filter)
+    public IEnumerable<String> FindUids(ITypedObjectCollection collection, String parentType, ImPropertyFilter filter)
+    public TypedObject FindObject(String uid)
+    public String FindPath(String uid)
+    public ITypedObjectCollection FindCollection(String uid, String localUid)
+    public IEnumerator<ITypedObjectCollection> GetEnumerator()
+
+public static class TypedObjectExtentions
+    public static ImDocument GetAllDocument(TypedObject tobj, String name)
+    public static IEnumerable<String> GetAllDocuments(TypedObject tobj)
+    public static IEnumerable<TypedObject> Filter(ITypedObjectCollection collection, String parentId, ImPropertyFilter filter)
+    public static IEnumerable<TypedObject> Filter(String parentId, ImPropertyFilter filter)
+    public static Double FromLinearSI(TypedObject obj, String tag)
+    public static Double FromLinearSI(TypedObject obj, String tag, Double defaultValue)
+    public static void ChangeValue(UpdatableTypedObjectWrapper obj, String tag, Object value)
+    public static Double FromAngularSI(TypedObject obj, String tag)
+    public static Double FromAngularSI(TypedObject obj, String tag, Double defaultValue)
+    public static Double FromAngularSI(UpdatableTypedObjectWrapper obj, String tag)
+    public static Double FromAngularSI(UpdatableTypedObjectWrapper obj, String tag, Double defaultValue)
+    public static Double FromLinearSI(UpdatableTypedObjectWrapper obj, String tag)
+    public static Double FromLinearSI(UpdatableTypedObjectWrapper obj, String tag, Double defaultValue)
+    public static void ToLinearSI(UpdatableTypedObjectWrapper obj, String tag, Double value)
+    public static void ToAngularSI(UpdatableTypedObjectWrapper obj, String tag, Double value)
+    public static ImProperties GetAllProperties(UpdatableTypedObjectWrapper obj)
+    public static Boolean GetBoolean(UpdatableTypedObjectWrapper obj, String tag)
+    public static Boolean GetBoolean(UpdatableTypedObjectWrapper obj, String tag, Boolean def)
+    public static ImDocument GetDocument(UpdatableTypedObjectWrapper obj, String name)
+    public static IEnumerable<String> GetDocuments(UpdatableTypedObjectWrapper obj)
+    public static Double GetDouble(UpdatableTypedObjectWrapper obj, String tag)
+    public static Double GetDouble(UpdatableTypedObjectWrapper obj, String tag, Double def)
+    public static Int32 GetInt(UpdatableTypedObjectWrapper obj, String tag)
+    public static Int32 GetInt(UpdatableTypedObjectWrapper obj, String tag, Int32 def)
+    public static String GetString(UpdatableTypedObjectWrapper obj, String tag)
+    public static String GetString(UpdatableTypedObjectWrapper obj, String tag, String def)
+    public static Object GetValue(UpdatableTypedObjectWrapper obj, String tag)
+    public static Boolean TryGetBoolean(UpdatableTypedObjectWrapper obj, String tag, Boolean value)
+    public static Boolean TryGetDouble(UpdatableTypedObjectWrapper obj, String tag, Double value)
+    public static Boolean TryGetInt(UpdatableTypedObjectWrapper obj, String tag, Int32 value)
+    public static Boolean TryGetString(UpdatableTypedObjectWrapper obj, String tag, String value)
+    public static Boolean TryGetValue(UpdatableTypedObjectWrapper obj, String tag, Object value)
+    public static ImProperties GetAttribsProps(TypedObject obj, DwgBlock block)
+    public static String GetStationStr(TypedObject obj, String tag)
+    public static void FillElevation(IEnumerable<DwgEntity> entitys, IList<StateElevationValue> values, Vector2D p)
+    public static void FillElevation(IElevationProvider provider, Boolean designed, IList<StateElevationValue> values, Vector2D p)
+    public static Boolean IsGray(TypedObject obj)
+    public static IImPropertyFilter FindImPropertyFilterValue(Object obj)
+    public static Boolean EqualsObjects(TypedObject a, TypedObject b)
+
+public class TypedObjectField : TransactableTypedObjectWrapper
+    public TypedObjectField(ITransactable owner, TypedObject value)
+    public TypedObjectField(ITransactable owner, TypedObjectField field)
+    public TypedObject Value { get; set; }
+    public TypedObject InnerValue { get; set; }
+    protected virtual TypedObject GetTypedObject()
+
+public class TypedObjectWrapperPropertyChangedEventArgs : TypedObjectWrapperPropertyEventArgs
+    public TypedObjectWrapperPropertyChangedEventArgs(TypedObject[] tobjs, ImProperty property, Object value)
+    public Object Value { get; }
+
+public class TypedObjectWrapperPropertyEventArgs : EventArgs
+    public TypedObjectWrapperPropertyEventArgs(TypedObject[] tobjs, ImProperty property)
+    public TypedObject[] TypedObjects { get; }
+    public ImProperty Property { get; }
+
+public abstract class UpdatableTypedObjectWrapper
+    public UpdatableTypedObjectWrapper()
+    public Boolean IsUpdating { get; }
+    public TypedObject WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public static TypedObject Clone(TypedObject value)
+    protected IDisposable BeginUpdateLoop(TypedObject[] objs)
+    protected static void ModifyOrRemoveProperty(TypedObject tobj, ImProperty oldProperty, Object value)
+    protected virtual void OnTypeChanged(ImTypeDescriptor dsc)
+    protected abstract TypedObject GetTypedObject()
+    protected virtual void OnAddProperty(TypedObject[] tobj, ImProperty p)
+    protected virtual void OnModifiedProperty(TypedObject[] tobj, ImProperty p, Object value)
+    protected virtual void OnRemoveProperty(TypedObject[] tobj, ImProperty property)
+    protected abstract void OnBeginUpdate()
+    protected abstract void OnEndUpdate()
+    protected virtual void BeforeChanged(UpdatableTypedObjectWrapper.State state, ImPropertyKey[] keys, ImProperty value)
+    protected virtual void BeforeChanged(ImTypeDescriptor value)
+    public void ChangeValue(ImPropertyKey[] keys, Object value)
+    public Boolean RemoveProperty(ImPropertyKey[] keys)
+    public Boolean Equals(UpdatableTypedObjectWrapper other)
+    public void ChangeType(ImTypeDescriptor dsc)
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public struct GeometryInsertionAnimation.VectorFrame<InterpolatedValue>
+    public Int32 Time
+    public InterpolatedValue Value
+    public GeometryInsertionAnimation.VectorFrame(Int32 time, InterpolatedValue value)
+    public virtual String ToString()
+
+public class LinearSolidBuilder.VectorsList : List<Vector2D>
+    public LinearSolidBuilder.VectorsList(String uid)
+    public LinearSolidBuilder.VectorsList(Int32 capacity, String uid)
+    public LinearSolidBuilder.VectorsList(IEnumerable<Vector2D> collection, String uid)
+    public String Uid { get; }
+    public static void CorrectValues(LinearSolidBuilder.VectorsList list1, LinearSolidBuilder.VectorsList list2, List<Vector2D> out1, List<Vector2D> out2)
+
+public class GeometryInsertionAnimation.VectorTrack<T> : List<GeometryInsertionAnimation.VectorFrame<T>>
+    public GeometryInsertionAnimation.VectorTrack()
+    public GeometryInsertionAnimation.Interpolation Interpolation { get; set; }
+    public GeometryInsertionAnimation.SplineBoundaryCondition LeftBoundary { get; set; }
+    public GeometryInsertionAnimation.SplineBoundaryCondition RightBoundary { get; set; }
+    public void Optimize(Int32 index, T eps)
+    public T Add(Int32 time)
+    public T Inerpolate(Int32 time)
+
+public class VisualizationGroup : TypedObject
+    public VisualizationGroup(VisualizationGroup parent, String name)
+    public String Name { get; set; }
+    public VisualizationGroup Parent { get; }
+    public IList<VisualizationGroup> Childs { get; }
+    public String FullPath { get; }
+    public ImTypeDescriptor Type { get; set; }
+    public ImProperties Properties { get; }
+    public ImDocuments Documents { get; }
+    public virtual ImProperties GetAllProperties()
+    public void FillProperties()
+    public void ResetProperties()
+    public virtual ImTypeDescriptor GetObjectType()
+    public virtual void SetObjectType(ImTypeDescriptor type)
+    public virtual ImProperties GetProperties()
+    public virtual ImDocument GetDocument(String name)
+    public virtual IEnumerable<String> GetDocuments()
+    protected virtual void OnImPropertyFilterFillTags(HashSet<String> values)
+    protected virtual Boolean OnImPropertyTryGetProperty(String tag, ImProperty value)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public sealed class VisualizationMap
+    public VisualizationMap(String source, String content, Predicate<GeometryInsertion> match, IEnumerable<String> rootPath)
+    public VisualizationMap(String content)
+    public Vector3D WorldPivot { get; set; }
+    public Dictionary<String, LodCollection> Leveling { get; }
+    public Dictionary<String, AutoGeneratedTexture> AutoGeneratedTextures { get; }
+    public Dictionary<UInt32, GeometryInsertionAnimation> Animation { get; }
+    public List<GeometryCamera> Cameras { get; }
+    public IEnumerable<VisualizationGroup> RootGroups { get; }
+    public IEnumerable<ImTypeDescriptor> RootTypes { get; }
+    public VisualizationGroup Group { get; }
+    public Boolean Compress { get; set; }
+    public UInt32 HandleSeed { get; }
+    public void BeginUpdate()
+    public void CommitUpdate()
+    public IEnumerable<VisualizationGroup> Groups()
+    public IEnumerable<ImTypeDescriptor> Types()
+    public VisualizationGroup FindGroup(String name)
+    public String GenGroupName(String name)
+    public void BeginGroup(String name, Boolean merge)
+    public void EndGroup()
+    public void EndGroup(Boolean removeEmpty)
+    public ImTypeDescriptor CreateType(ImTypeDescriptor descriptor)
+    public ImTypeDescriptor CreateType(String id)
+    public ImTypeDescriptor FindType(String id)
+    public void AddAssembly(Assembly3d assembly)
+    public void AddModel3DElement(ImElement element, String name, Vector3D position, Vector3D scale, Vector3D ox, Vector3D oy)
+    public void AddModel3DElement(ImElement element, String name, Matrix matrix)
+    public void AddModel3DElement(ImElement element, String name, Matrix matrix, Dictionary<ImElement, String> map, Boolean merge, ImProperties properties, ImDocuments documents)
+    public void AddMesh(String name, GeometryModel3D cmesh)
+    public GeometryModel3D GetMesh(String name)
+    public Boolean RemoveMesh(String name)
+    public IEnumerable<String> GetMeshes()
+    public Boolean ContainsMesh(String name)
+    public String GenMeshName(String prefix)
+    public BoundingBox3D GetMeshBounds(String name)
+    public Int32 GetMeshesCount()
+    public UInt32 AddSurface(GeometryModel3D surface, Vector3D insertion)
+    public IEnumerable<UInt32> GetSurfaces()
+    public Boolean IsSurface(String mesh)
+    public void AddTexture(String name, Stream stream)
+    public void AddTexture(String name, Byte[] buffer)
+    public MemoryStream GetTexture(String name)
+    public Boolean RemoveTexture(String name)
+    public IEnumerable<String> GetTextures()
+    public Boolean ContainsTexture(String name)
+    public String GenTextureName(String prefix, String suffix)
+    public void AddEffect(String name, Stream stream)
+    public void AddEffect(String name, Byte[] buffer)
+    public MemoryStream GetEffect(String name)
+    public Boolean RemoveEffect(String name)
+    public IEnumerable<String> GetEffects()
+    public Boolean ContainsEffect(String name)
+    public void AddContent(String content, String name, Stream stream, Boolean compress)
+    public void AddContent(String content, String name, Byte[] buffer, Boolean compress)
+    public MemoryStream GetContent(String content, String name)
+    public Boolean RemoveContent(String content, String name)
+    public IEnumerable<String> GetContents(String content)
+    public String GenContentName(String directory, String prefix, String suffix)
+    public GeometryInsertion AddInsertion(String mesh, Vector3D insertion)
+    public GeometryInsertion GetInsertion(UInt32 handle)
+    public Boolean RemoveInsertion(UInt32 handle)
+    public IEnumerable<GeometryInsertion> GetInsertions()
+    public Int32 GetInsertionsCount()
+    public void Dispose(Boolean save)
+    public void Dispose()
+    nested: MapxIncludeHandler
+
+public sealed class VisualizationPropertiesProvider : PropertyProvider
+    public VisualizationPropertiesProvider()
+    public Boolean InstanceDependence { get; }
+    public Boolean Expand { get; set; }
+    public static String GetStringValue(ImProperty p)
+    public static void GetProperties(String category, Boolean isreadonly, List<CustomProperty> list, ImProperties properties, Boolean expand, Func<ImPropertyKey[], Object> getter, Action<ImPropertyKey[], Object> setter)
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public sealed class VisualizationPropertiesProviderAttribute : PropertyProviderAttribute
+    public VisualizationPropertiesProviderAttribute(Boolean expand)
+    public virtual PropertyProvider CreateProvider()
+
+public class VisualizationTypeObjectTypeConverter : PropertyTypeConverter
+    public VisualizationTypeObjectTypeConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+=== namespace Topomatic.Visualization.Components ===
+
+public interface IComponentContainer
+    public IEnumerable<ModelComponent> FixedComponents { get; }
+    public String UserComponents { get; set; }
+    public Object LibraryOwner { get; }
+    public Double Length { get; }
+
+public class ModelComponent
+    public Double Count
+    public ComponentCountType CountMeasure
+    public String Description
+    public String FilterPropertyTag
+    public String FilterPropertyValue
+    public ModelComponent(Object owner, ImElement element)
+    public String Name { get; }
+    public ImElement Element { get; set; }
+    public Object Owner { get; set; }
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public static List<ModelComponent> GetComponentsFromString(Object owner, String s)
+    public static String SetComponentsToString(Object owner, List<ModelComponent> components)
+    public ModelComponent CreateCopy(Object owner)
+
+public sealed class ModelComponentEditableWrapper
+    public ModelComponentEditableWrapper(IList list)
+    public Boolean IsReadOnly { get; }
+    public Boolean IsFixedSize { get; }
+    public Int32 Count { get; }
+    public Object SyncRoot { get; }
+    public Boolean IsSynchronized { get; }
+    public Object Item { get; set; }
+    public Boolean CanCreateInstance { get; }
+    public Boolean IsChanged { get; }
+    public Int32 Add(Object value)
+    public Boolean Contains(Object value)
+    public void Clear()
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+    public Object CreateInstance()
+    public void AcceptChanges()
+
+public sealed class ModelComponentFixedWrapper
+    public ModelComponentFixedWrapper(IList list)
+    public IEnumerator GetEnumerator()
+
+public sealed class ModelComponentSummaryWrapper
+    public ModelComponentSummaryWrapper(IList list)
+    public IEnumerator GetEnumerator()
+
+=== namespace Topomatic.Visualization.Constructions ===
+
+public class ConstructedModel3dElement : ImElementWrapper
+    public ConstructedModel3dElement()
+    public ConstructedModel3dElement(ConstructionDocument doc, ImProperties properties)
+    public ImElement Element { get; }
+    public ConstructionDocument Document { get; set; }
+    public Boolean IsUpdating { get; }
+    public static ImProperty TypedListValueProperty(ImAggregates aggregate)
+    public virtual ImProperties GetProperties()
+    public virtual Boolean GetView(Model3DView view, DwgBlock block, Matrix transform, Double mapscale)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public virtual ImElement Clone()
+    public void BeginUpdate()
+    public void EndUpdate()
+    public void NeedInitializeProperty(String tag)
+    public Boolean IsInitializedProperty(String tag)
+
+public class ConstructedModelStorage
+    public ConstructedModelStorage System { get; }
+    public ConstructedModelStorage.CustomConstructedModelStorage Custom { get; }
+    public String Prefix { get; }
+    public String LibraryUid { get; }
+    public TypedObject FindObject(String uid)
+    public String FindPath(String uid)
+    public IEnumerable<String> FindUids(String parentType, ImPropertyFilter filter)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: CustomConstructedModelStorage
+
+public class ConstructionDocument
+    public ConstructionDocument()
+    public String Script { get; set; }
+    public String Name { get; set; }
+    public IDictionary<String, String> Modules { get; }
+    public void LoadFromStream(Stream stream, String filename)
+    public void LoadFromFile(String filename)
+    public void LoadFromString(String s, String filename)
+    public ImElement CreateModel()
+    public ConstructionDocument Clone()
+
+public class ConstructedModelStorage.CustomConstructedModelStorage : ConstructedModelStorage
+    public Boolean IsUpdating { get; }
+    public String LibraryUid { get; }
+    public String Add(ConstructedModel3dElement obj, String path)
+    public void Add(ConstructedModel3dElement obj, String path, String uid)
+    public void Remove(String uid)
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public abstract class GeometryObject3D
+    protected GeometryObject3D()
+    public abstract GeometryModel3D GetMesh(Style style, Double tolerance)
+    public abstract CompoundShell GetShell(Style style, Double tolerance)
+    public abstract IImElementReference[] GetComponents(Style style, Double tolerance)
+    public abstract Boolean GetView(Model3DView view, DwgBlock block, Matrix matrix, Double mapscale)
+
+public class NestedConstructedElement : ImElementWrapper
+    public NestedConstructedElement()
+    public NestedConstructedElement(ImElement element)
+    public ImElement Element { get; }
+    public virtual ImProperties GetProperties()
+    public virtual Boolean GetView(Model3DView view, DwgBlock block, Matrix transform, Double mapscale)
+    public void SetElement(ImElement element)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+
+=== namespace Topomatic.Visualization.Constructions.Geometry ===
+
+public class Clip : GeometryObject3D
+    public Clip(GeometryObject3D[] args, Plane plane)
+    public virtual IImElementReference[] GetComponents(Style style, Double tolerance)
+    public virtual GeometryModel3D GetMesh(Style style, Double tolerance)
+    public virtual CompoundShell GetShell(Style style, Double tolerance)
+    public virtual Boolean GetView(Model3DView view, DwgBlock block, Matrix matrix, Double mapscale)
+
+public class Style
+    public static String kType
+    public static String kPhong
+    public static String kName
+    public static String kDiffuse
+    public static String kAmbient
+    public static String kSpecular
+    public static String kTransparency
+    public static String kSpecularLevel
+    public static String kShininess
+    public Style(Style owner)
+    public String Type { get; }
+    public String Name { get; }
+    public Vector3D Diffuse { get; }
+    public Vector3D Ambient { get; }
+    public Vector3D Specular { get; }
+    public Double SpecularLevel { get; }
+    public Double Shininess { get; }
+    public Double Transparency { get; }
+    public Style Clone(Style owner)
+    public static Style GetPhong(Cell cell)
+    public static Style GetColored(Color color, Style owner)
+    public IPhongMaterial CreateMaterial()
+    public String CreateMaterial(GeometryModel3D model)
+    public T GetValue<...>(String key, T def)
+
+=== namespace Topomatic.Visualization.Design ===
+
+public interface IConstructionModelHolder
+    public abstract void BeginChange()
+    public abstract void EndChange()
+
+public sealed class ImTypeDescriptorProvider : PropertyProvider
+    public ImTypeDescriptorProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class ImTypeDescriptorProviderAttribute : PropertyProviderAttribute
+    public ImTypeDescriptorProviderAttribute(String parentId)
+    public virtual PropertyProvider CreateProvider()
+
+public class TypedObjectPropertiesExcludeAttribute : Attribute
+    public TypedObjectPropertiesExcludeAttribute()
+    public TypedObjectPropertiesExcludeAttribute(String[] exclude)
+    public virtual Boolean ExcludePropety(Object wrapper, ImProperty property)
+
+public sealed class WrappedTypedObjectProvider : PropertyProvider
+    public WrappedTypedObjectProvider()
+    public Boolean InstanceDependence { get; }
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class WrappedTypedObjectProviderAttribute : PropertyProviderAttribute
+    public WrappedTypedObjectProviderAttribute()
+    public WrappedTypedObjectProviderAttribute(String parentId)
+    public virtual PropertyProvider CreateProvider()
+
+=== namespace Topomatic.Visualization.Dialogs ===
+
+public class CreateImPropertyFilterDlg : SimpleDlg
+    public CreateImPropertyFilterDlg()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static String Execute(HashSet<String> union, IImPropertyFilter element)
+    protected virtual void Dispose(Boolean disposing)
+
+public class EditImPropertyFilterDlg : SimpleDlg
+    public EditImPropertyFilterDlg()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(Predicate<String> nameExist, String name, String filter)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Visualization.Geometry ===
+
+public class Drawing3DGenerator
+    public Drawing3DGenerator()
+    public Drawing GenerateDrawing(Drawing source, Matrix transform, TypedObject obj)
+    public IEnumerable<DwgSolid> GenerateTextSolid(Drawing sourceDrawing, IEnumerable<DwgEntity> sourceEntitys, Matrix transform, TypedObject obj)
+    public GeometryModel3D GenerateModel(Drawing source, Matrix transform, TypedObject obj)
+
+public class GeometricDeviceContext : DeviceContext
+    public GeometricDeviceContext(Matrix transform)
+    public GeometricDeviceContext(CadFont font, Matrix transform)
+    public virtual void AddPolygonClip(Vector2F[] pline, Int32 count)
+    public virtual void BeginClip()
+    public virtual void EndClip()
+    public virtual void gString(Font font, String text)
+    protected virtual RasterBlock CreateRasterBlock(Int32 size, String fullpath, PixelFormat format)

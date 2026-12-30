@@ -1,0 +1,1000 @@
+﻿// Topomatic.ApplicationPlatform.txt (часть 1)
+// Topomatic.ApplicationPlatform, версия 16.0.67.40
+
+=== namespace  ===
+
+public class MethodProtectionAttributes : Attribute
+    public MethodProtectionAttributes()
+    public Int32 FeatureId { get; set; }
+    public Boolean Protect { get; set; }
+
+=== namespace Topomatic.ApplicationPlatform ===
+
+public static class ApplicationHost
+    public IApplicationHost Current { get; set; }
+    public RegistryKey UserAppDataRegistryWithoutVersion { get; }
+    public RegistryKey CommonAppDataRegistryWithoutVersion32 { get; }
+    public RegistryKey CommonAppDataRegistryReadOnlyMode { get; }
+
+public class ComboItemDrawEventArgs : DrawItemEventArgs
+    public ComboItemDrawEventArgs(Graphics graphics, Font font, Rectangle rect, DrawItemState state, Color foreColor, Color backColor)
+    public void DrawDefault(Object item)
+
+public class ComboItemMouseEventArgs : MouseEventArgs
+    public ComboItemMouseEventArgs(MouseButtons button, Int32 clicks, Int32 x, Int32 y, Int32 delta, Object obj, Size size)
+    public Boolean CloseDropDown { get; set; }
+    public Boolean UpdateItems { get; set; }
+    public Object Object { get; }
+    public Size Size { get; }
+    public Nullable<Rectangle> InvalidateRect { get; set; }
+
+public static class Consts
+    public static String PlanWindow
+    public static String ProfileWindow
+    public static String CrossWindow
+    public static String VolumeWindow
+    public static String MainForm
+    public static String ModelFrame
+    public static String CommonPropertyInspectorWindow
+    public static String CommonPropertyGridWindow
+    public static String CommonCommandWindow
+    public static String HistoryWindow
+    public static String ErrorsList
+    public static String ProjectExplorerWindow
+    public static String RelatedDocumentsWindow
+    public static String CommonComponentInspectorWindow
+    public static String CommonComponentListWindow
+    public static String BroadcastProjectCreated
+    public static String BroadcastProjectOpened
+    public static String BroadcastProjectSaved
+    public static String BroadcastProjectClose
+    public static String BroadcastEnvironmentChanged
+    public static String BroadcastAddWindow
+    public static String BroadcastAddFrame
+    public static String BroadcastRemoveWindow
+    public static String BroadcastRemoveFrame
+    public static String BroadcastAddLayer
+    public static String BroadcastRemoveLayer
+    public static String TaskUpdateDwl
+    public static String TaskUpdateModel
+    public static String ModelTypeFolder
+    public static String FunctionMakeItem
+    public static String FunctionAddItem
+    public static String FunctionOpen
+    public static String FunctionGetName
+    public static Guid ModelsLayer
+    public static String ShortcutToString(Keys s)
+    public static String ModelGuidToId(String id)
+
+public class EnvironmentList
+    public EnvironmentList(Project project)
+    public ICollection<String> Keys { get; }
+    public ICollection<Object> Values { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Add(String key, Object value)
+    public Boolean ContainsKey(String key)
+    public Boolean Remove(String key)
+    public Boolean TryGetValue(String key, Object value)
+    public Boolean TryGetValue<...>(String key, T value)
+    public void Add(KeyValuePair<String, Object> item)
+    public void Clear()
+    public Boolean Contains(KeyValuePair<String, Object> item)
+    public void CopyTo(KeyValuePair<String, Object>[] array, Int32 arrayIndex)
+    public Boolean Remove(KeyValuePair<String, Object> item)
+    public IEnumerator<KeyValuePair<String, Object>> GetEnumerator()
+
+public class FrameEventArgs : EventArgs
+    public FrameEventArgs(String uid)
+    public String UID { get; }
+
+public interface IApplicationHost
+    public IDocumentWindow ActiveDocument { get; }
+    public Project ActiveProject { get; }
+    public Object ActiveWindow { get; }
+    public PluginManager Plugins { get; }
+    public String AssemblyTitle { get; }
+    public String DefaultProjectDirectory { get; }
+    public String UserDocumentsDirectory { get; }
+    public String MyExportedTemplatesPath { get; }
+    public String UserTemplatesPath { get; }
+    public String InstalledTemplatePath { get; }
+    public String DefaultSettingsPath { get; }
+    public String UserId { get; }
+    public IApplicationLog Log { get; }
+    public IMainForm MainForm { get; }
+    public IProjectList ProjectList { get; }
+    public Boolean ReadyForAsyncWork { get; }
+    public Settings Settings { get; }
+    public abstract Boolean CloseAllProjects()
+    public abstract Project CreateProject(String templatePath, String name, String location, String alias, Boolean readOnly)
+    public abstract Project CreateProject(String alias)
+    public abstract IProjectImp CreateProjectImp(Project project)
+    public abstract Guid[] GetConfiguredFeatures()
+    public abstract void RefreshGui()
+    public abstract void RegisterRemoteService(MarshalByRefObject service)
+    public abstract Boolean TryGetRemoteServices(Type key, MarshalByRefObject service)
+    public abstract ProjectTypeInfo GetProjectInfo(String alias)
+    public abstract Boolean ShowSettings(IEnumerable settings, String caption, Boolean expand)
+    public abstract Boolean ShowSettings(IEnumerable settings, String caption, Boolean expand, String root, String[] hidden)
+    public abstract Boolean ShowSettings(IEnumerable settings, String caption, Boolean expand, String root, String active, String[] hidden)
+    public abstract Template GetTemplateInfo(String path)
+    public abstract Image LoadIcon(String name, Int32 sizedp)
+    public abstract Image LoadIcon(String name, String plugin, Int32 sizedp)
+    public abstract IEnumerable<String> GetAvailableModelTypes()
+    public abstract Int64 InvokeDelayed(Int32 milliseconds, Action callback, Boolean regular, Boolean ui)
+    public abstract Boolean RevokeDelayed(Int64 id)
+
+public interface IApplicationLog
+    public abstract void BeginWrite()
+    public abstract void EndWrite()
+    public abstract void WriteLine(String s)
+
+public interface ICommonWindow
+    public Control UserControl { get; }
+
+public interface ICommonWindows
+    public Int32 Count { get; }
+    public ICollection<String> Keys { get; }
+    public ICommonWindow Item { get; }
+    public ICollection<ICommonWindow> Values { get; }
+    public abstract Boolean ContainsKey(String key)
+    public abstract IEnumerator<KeyValuePair<String, ICommonWindow>> GetEnumerator()
+    public abstract Boolean TryGetValue(String key, ICommonWindow value)
+
+public interface ICompoundComboItem
+    public abstract void DrawItem(ComboItemDrawEventArgs e)
+    public abstract void MouseDown(ComboItemMouseEventArgs e)
+
+public interface IDocumentWindow
+    public Project Project { get; }
+    public String UID { get; }
+    public String ClassUID { get; }
+    public String Text { get; set; }
+    public Icon Icon { get; set; }
+    public Boolean CloseButton { get; set; }
+    public ITransactionManager TransactionManager { get; }
+    public event EventHandler Load
+    public event FormClosingEventHandler FormClosing
+    public abstract void Activate()
+    public abstract void Maximize()
+    public abstract Boolean Close()
+    public abstract void Close(FormClosingEventArgs e)
+
+public interface IDocumentWindowFrame
+    public String Caption { get; set; }
+    public IFramableDocumentWindow Document { get; }
+    public Boolean SupportClose { get; set; }
+    public Boolean SupportRemove { get; set; }
+    public Boolean SupportRename { get; set; }
+    public Boolean SupportEdit { get; set; }
+    public String UID { get; }
+    public Control Control { get; }
+    public Object Tag { get; set; }
+    public ILayoutStorage LayoutStorage { get; set; }
+    public event EventHandler AfterRename
+    public event EventHandler Editing
+    public event CancelEventHandler Closing
+    public event CancelEventHandler Removing
+    public event CreateMenuEventHandler CreateMenu
+    public abstract Boolean Close()
+    public abstract void DoCreateMenu(CreateMenuEventArgs e)
+    public abstract void Rename()
+
+public interface IFramableDocumentWindow
+    public IDocumentWindowFrame Item { get; }
+    public Int32 Count { get; }
+    public IDocumentWindowFrame ActiveFrame { get; set; }
+    public Boolean DisplayTabs { get; set; }
+    public Boolean SupportAddFrame { get; set; }
+    public Boolean SupportReplaceFrame { get; set; }
+    public event EventHandler ActiveFrameChanged
+    public event CreateMenuEventHandler CreateMenu
+    public event EventHandler<FrameEventArgs> AfterAddFrame
+    public event EventHandler<FrameEventArgs> BeforeRemoveFrame
+    public event EventHandler<EventArgs> ButtonAddClicked
+    public event EventHandler<FrameEventArgs> ButtonReplaceClicked
+    public abstract IDocumentWindowFrame AddFrame(String uid, String caption)
+    public abstract IDocumentWindowFrame AddFrame(String uid, String caption, ILayoutStorage layout)
+    public abstract IDocumentWindowFrame AddCadViewFrame(String uid, String caption)
+    public abstract IDocumentWindowFrame AddCadViewFrame(String uid, String caption, IFrameInitializer initializer)
+    public abstract IDocumentWindowFrame AddPanel3dFrame(String uid, String caption, Panel3d panel)
+    public abstract IDocumentWindowFrame AddPanel3dFrame(String uid, String caption, Panel3d panel, ILayoutStorage layout)
+    public abstract IEnumerable<IDocumentWindowFrame> GetFrames()
+    public abstract void ClearFrames()
+    public abstract void Remove(IDocumentWindowFrame frame)
+    public abstract Boolean Contains(String uid)
+    public abstract Boolean Contains(IDocumentWindowFrame frame)
+    public abstract void SetIndex(IDocumentWindowFrame frame, Int32 index)
+
+public interface IFrameInitializer
+    public abstract void Initialize(IDocumentWindowFrame frame, Boolean existent)
+
+public interface ILayoutStorage
+    public abstract Boolean Applay(StgNode node, IDocumentWindowFrame frame)
+    public abstract Boolean Scrape(StgNode node, StgNode old, IDocumentWindowFrame frame)
+
+public interface IMainForm
+    public ICommonWindows CommonWindows { get; }
+    public Boolean IsHandleCreated { get; }
+    public abstract void SelectObjects(IEnumerable collection, Boolean display, SelectMode mode)
+    public abstract IAsyncResult BeginInvoke(Delegate method)
+    public abstract Object Invoke(Delegate method)
+    public abstract void Activate()
+    public abstract void OrganizeWindows(KeyValuePair<String, RectangleF>[] windows)
+    public abstract void ShowNotifyMessage(String title, String message, Int32 timeout)
+
+public interface IProjectImp
+    public IDocumentWindow ActiveDocument { get; }
+    public EnvironmentList EnvironmentList { get; }
+    public IDocumentWindow Item { get; }
+    public TransactionManager TransactionManager { get; }
+    public Int32 WindowsCount { get; }
+    public abstract IFramableDocumentWindow AddDocumentWindow(String uid, String classUid, Boolean ownerTransactionManager)
+    public abstract Boolean Close()
+    public abstract Boolean ContainsWindow(String uid)
+    public abstract IEnumerable<IDocumentWindow> GetWindows()
+    public abstract void RemoveWindow(IDocumentWindow window)
+    public abstract Boolean TryGetWindow(String uid, IDocumentWindow window)
+
+public interface IProjectList
+    public Int32 Count { get; }
+    public Project Item { get; }
+    public abstract IEnumerator<Project> GetEnumerator()
+    public abstract Int32 IndexOf(Project item)
+
+public class MessageException : Exception
+    public MessageException(String message)
+    public MessageException(String message, Exception innerException)
+    protected MessageException(SerializationInfo info, StreamingContext context)
+
+public abstract class Project : MarshalByRefObject
+    public Project(String alias)
+    public IProjectImp Imp { get; }
+    public String Alias { get; }
+    public Settings Settings { get; }
+    public TransactionManager TransactionManager { get; }
+    public EnvironmentList EnvironmentList { get; }
+    public IDocumentWindow Item { get; }
+    public Int32 WindowsCount { get; }
+    public IDocumentWindow ActiveDocument { get; }
+    public URI TargetProjectUri { get; set; }
+    public Boolean Active { get; }
+    public Boolean IsUpdating { get; }
+    ITransactionManager Topomatic.FoundationClasses.Undo.ITransactable.TransactionManager { }
+    protected internal virtual Boolean CanClose()
+    public virtual Boolean Close()
+    protected internal virtual void Finalization()
+    public IEnumerable<IDocumentWindow> GetWindows()
+    public Boolean TryGetWindow(String uid, IDocumentWindow window)
+    public Boolean ContainsWindow(String uid)
+    public IFramableDocumentWindow AddDocumentWindow(String uid)
+    public IFramableDocumentWindow AddDocumentWindow(String uid, String classUid, Boolean ownerTransactionManager)
+    public void RemoveWindow(IDocumentWindow window)
+    public abstract IEnumerable<FileEntry> GetLinkedFiles()
+    public abstract DialogResult SaveRequest()
+    protected internal abstract void OnInitializeOpen(URI targetUri, Boolean temporary, Boolean readOnly)
+    protected internal abstract void OnInitializeEmpty(URI targetUri, Boolean temporary, Boolean readOnly)
+    public void Activate()
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public abstract class ProjectTypeInfo
+    protected ProjectTypeInfo()
+    public String ProjectFilter { get; }
+    public String DefaultExtention { get; }
+    public String Title { get; }
+    public String Description { get; }
+    public String RootProjectGroup { get; }
+    public Int32 RootProjectGroupSortOrder { get; }
+    public Boolean SupportTemporary { get; }
+    public Boolean SupportMultiProject { get; }
+    public KeyValuePair<String, String[]>[] JuxtaposedExtensions { get; }
+    public Boolean ProvideDefaultTemplate { get; }
+    public abstract Project CreateInstance()
+    public virtual void InitializeDefaultTemplate(Template template)
+    public Boolean IsMatchExtension(String extension)
+    public virtual void ReplaceParameters(String location, String name, IDictionary<String, String> parameters)
+
+public sealed class RemoteApplicationHost : MarshalByRefObject
+    public RemoteApplicationHost()
+    public IApplicationHost CurrentHost { get; }
+    public Boolean IsReady { get; }
+    public Object GetService(Type serviceType)
+
+public class SelectedChangedEventArgs : EventArgs
+    public SelectedChangedEventArgs(Object selected)
+    public Object Selected { get; }
+
+=== namespace Topomatic.ApplicationPlatform.Core ===
+
+public class FileManager.AccessIntent
+    public FileManager.SynchronizationException Error
+    public String Fullpath
+    public FileManager.Metadata Metadata
+    public FileManager.IHashCalculator Hasher
+    public FileManager.AccessIntent(FileManager.Metadata metadata, FileManager.IHashCalculator hasher)
+
+public class Attributes
+    public Attributes()
+    public Object Item { get; }
+    public Boolean IsEmpty { get; }
+    public static Attributes Create(IDictionary<String, String> values)
+    public static Attributes Create(IDictionary<String, Object> values)
+    public static Attributes Create(Object[] args)
+    public static Attributes Create(JsonReader json)
+    public void Save(JsonWriter json)
+    public String AsString(String key, String def)
+    public Int32 AsInt(String key, Int32 def)
+    public Double AsDouble(String key, Double def)
+    public Boolean AsBool(String key, Boolean def)
+    public Boolean ContainsKey(String key)
+    public static String MakeValidKey(String input)
+    public IEnumerator<KeyValuePair<String, Object>> GetEnumerator()
+    public Object Clone()
+    public Dictionary<String, Object> Edit()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public abstract class DocumentModelEditor : ModelEditor
+    protected DocumentModelEditor()
+    protected String WindowClassUid { get; }
+    protected Boolean Editor { get; }
+    protected abstract void Reload(IProjectModel model, DocumentModelEditor.EditorResult editorResult)
+    protected abstract void OpenWindow(IFramableDocumentWindow window, IProjectModel model, Boolean readOnly)
+    protected abstract void CloseWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual String GetWindowUid(IProjectModel model)
+    public virtual IEditorResult Open(IProjectModel model)
+    public static IProjectModel FindActiveModel()
+    nested: EditorResult
+
+public class FileManager.DriveReference
+    public FileManager.DriveReference()
+    public URI Directory { get; set; }
+    public URI URI { get; set; }
+    public String Name { get; set; }
+    public FileManager.IResource Root { get; set; }
+    public virtual String ToString()
+
+public class DocumentModelEditor.EditorResult
+    public DocumentModelEditor.EditorResult(IFramableDocumentWindow window, DocumentModelEditor editor, IProjectModel model, Boolean locked)
+    public Boolean Opened { get; }
+    public IFramableDocumentWindow Window { get; }
+    public Boolean Readonly { get; }
+    public void Close()
+    public void Reload()
+
+public class FileManager.ETagHashCalculator
+    public static FileManager.ETagHashCalculator Default
+    public FileManager.ETagHashCalculator()
+    public String FileHash(String lpath)
+
+public static class FileManager
+    public Boolean DisableOffline { get; set; }
+    public static void Initialize()
+    public static void Finallize()
+    public static IEnumerable<FileManager.DriveReference> GetDriveReferences()
+    public static IEnumerable<FileManager.IScheme> GetSchemes()
+    public static void SynchronizeAllDrives(Boolean download)
+    public static void AddDrive(URI uri, String path, String name)
+    public static FileManager.IScheme FindSchemeProvider(String scheme)
+    public static Boolean HasDrive(URI uri)
+    public static FileManager.DriveReference FindDrive(URI uri)
+    public static String Combine(String baseUri, String child)
+    public static FileManager.IResource Open(String uri)
+    public static Boolean Accessable(String uri)
+    public static Boolean Accessable(String uri, Boolean folder)
+    public static Nullable<DateTime> Modifed(String uri)
+    public static IAsyncResult Read(String uri, Action<FileManager.AccessIntent> callback)
+    public static String SyncRead(String uri, FileManager.Metadata metadata)
+    public static IAsyncResult Write(String uri, Action<FileManager.AccessIntent> callback)
+    public static IAsyncResult RemoveTransactable(String uri, ICommand cmd)
+    public static IAsyncResult Remove(String uri)
+    public static void CreateFolder(String uri)
+    public static String LocalDatabasePath(String uri)
+    public static FileManager.Metadata LockWrite(String uri)
+    public static FileManager.Metadata LockWrite(String uri, Int32 timeout)
+    public static void UnlockWrite(String uri)
+    public static Boolean HasUnresolvedConflicts(String uri)
+    public static void RefreshFolder(URI uri, Boolean progress)
+    public static void RefreshFolder(URI uri, Boolean progress, Nullable<Int32> depth, Predicate<FileManager.IResource> filter)
+    public static URI[] ListFolder(URI uri)
+    public static URI[] ListFolder(URI uri, Boolean recursive)
+    public static void AddListener(FileManager.IFileManagerListener listener)
+    public static Boolean RemoveListener(FileManager.IFileManagerListener listener)
+    nested: IResourceObserver
+    nested: IFileManagerListener
+    nested: IHashCalculator
+    nested: Sha1HashCalculator
+    nested: Md5HashCalculator
+    nested: ETagHashCalculator
+    nested: IScheme
+    nested: IResource
+    nested: IResource2
+    nested: IResource3
+    nested: DriveReference
+    nested: Metadata
+    nested: SynchronizationException
+    nested: FileNotFoundSynchronizationException
+    nested: ResourceLockerSynchronizationException
+    nested: AccessIntent
+
+public class FileManager.FileNotFoundSynchronizationException : FileManager.SynchronizationException
+    public FileManager.FileNotFoundSynchronizationException(String uri)
+    public virtual void Resolve()
+
+public interface IEditorResult
+    public Boolean Opened { get; }
+    public abstract void Close()
+    public abstract void Reload()
+
+public interface FileManager.IFileManagerListener
+    public abstract void BeforeWriteLocalChanges(URI uri, String lpath)
+    public abstract void AfterWriteLocalChanges(URI uri, String lpath)
+    public abstract void AfterSynchronizeChanges(URI uri, String lpath)
+    public abstract Boolean ResolveConflict(FileManager.IResource remote, String local, String origin)
+    public abstract void HandleError(FileManager.IResource res)
+    public abstract void HandleSuccess(FileManager.IResource res)
+
+public interface FileManager.IHashCalculator
+    public abstract String FileHash(String lpath)
+
+public interface IProjectModel
+    public ModelProject Project { get; }
+    public URI Uri { get; }
+    public String Hash { get; }
+    public Object Model { get; }
+    public String ModelType { get; }
+    public Boolean Modified { get; set; }
+    public Boolean ReferencesModified { get; set; }
+    public Int32 Status { get; }
+    public ResourceLockedException LockedException { get; }
+    public Boolean IsLockedWrite { get; }
+    public abstract void LockWrite()
+    public abstract void UnlockWrite()
+    public abstract Object LockRead()
+    public abstract void LockReadAsync(Action<Object, Exception> callback)
+    public abstract void Reload()
+    public abstract void TrimAccess()
+    public abstract IProjectModel[] GetChilds()
+    public abstract IProjectModel Add(URI uri, String modelType)
+    public abstract IProjectModel Add(URI uri)
+    public abstract void Move(URI uri, Int32 index)
+    public abstract void Remove(IProjectModel model, Boolean removeFile)
+    public abstract IAsyncResult Save(Boolean forced)
+
+public interface FileManager.IResource
+    public URI Url { get; }
+    public Boolean Folder { get; }
+    public Boolean Exists { get; }
+    public String Hash { get; }
+    public Int64 Size { get; }
+    public DateTime Modifed { get; }
+    public FileManager.IHashCalculator Hasher { get; }
+    public abstract IEnumerable<FileManager.IResource> List()
+    public abstract void Download(String origin, String fullpath)
+    public abstract void Upload(String fullpath)
+    public abstract void Delete()
+    public abstract FileManager.IResource Open(String uri)
+    public abstract void LockWrite()
+    public abstract void UnlockWrite()
+
+public interface FileManager.IResource2
+    public abstract FileManager.IResource CreateFolder(String name)
+    public abstract Boolean CheckOnline()
+    public abstract void ClearCache()
+
+public interface FileManager.IResource3
+    public String Title { get; }
+    public abstract void Explore()
+
+public interface FileManager.IResourceObserver
+    public abstract void Modifed(String uri)
+    public abstract void Created(String uri)
+    public abstract void Removed(String uri)
+
+public interface FileManager.IScheme
+    public String Title { get; }
+    public FileManager.IHashCalculator Hasher { get; }
+    public abstract FileManager.IResource Open(String uri, FileManager.IResourceObserver observer)
+    public abstract String Connect()
+
+public class ProjectStateConfiguration.LayerState
+    public ProjectStateConfiguration.LayerState()
+    public String Name { get; set; }
+    public Boolean Visible { get; set; }
+    public IList<ProjectStateConfiguration.LayerState> Layers { get; }
+
+public class LocalFileScheme.LocalFileResource
+    public LocalFileScheme.LocalFileResource(FileSystemInfo info)
+    public Boolean Folder { get; }
+    public Boolean Exists { get; }
+    public DateTime Modifed { get; }
+    public String Hash { get; }
+    public Int64 Size { get; }
+    public String Title { get; }
+    public FileManager.IHashCalculator Hasher { get; }
+    public URI Url { get; }
+    public void Download(String origin, String fullpath)
+    public void Upload(String fullpath)
+    public IEnumerable<FileManager.IResource> List()
+    public void Delete()
+    public FileManager.IResource Open(String uri)
+    public void LockWrite()
+    public void UnlockWrite()
+
+public sealed class MasterSignatures
+    public MasterSignatures()
+    public Boolean IsMasterProject { get; set; }
+    public Boolean IsDemoProject { get; set; }
+    public URI Uri { get; set; }
+    public Dictionary<String, String> Signatures { get; }
+    public Dictionary<String, Boolean> Ignores { get; }
+    public Boolean Ignored(IProjectModel model)
+    public Boolean Ignored(String rel)
+    public void UpdateIgnored(IProjectModel model, Boolean value)
+    public void UpdateIgnored(String rel, Boolean value)
+    public Boolean Controlled(IProjectModel model)
+    public void SaveToFile(String filename)
+    public Boolean LoadFromFile(String filename)
+
+public class FileManager.Md5HashCalculator
+    public static FileManager.Md5HashCalculator Default
+    public FileManager.Md5HashCalculator()
+    public String FileHash(String lpath)
+
+public class FileManager.Metadata
+    public String Modifed { get; set; }
+    public String Local { get; set; }
+    public String Remote { get; set; }
+    public String Base { get; set; }
+    public String ETag { get; set; }
+    public String Item { get; set; }
+    public IEnumerator<KeyValuePair<String, String>> GetEnumerator()
+
+public class ModelAttributes.ModelAttribute
+    public String Key
+    public String Value
+    public String Title
+    public ModelAttributes.ModelAttributeFlags Flags
+    public ModelAttributes.ModelAttribute(String key, String value, String title, ModelAttributes.ModelAttributeFlags flags)
+
+public enum ModelAttributes.ModelAttributeFlags
+    None = 0
+    Overrided = 1
+    Defined = 2
+    Renamed = 4
+
+public static class ModelAttributes
+    public static IDictionary<String, ModelAttributes.ModelAttribute> GetModelAttributes(IProjectModel model)
+    nested: ModelAttributeFlags
+    nested: ModelAttribute
+
+public abstract class ModelEditor
+    protected ModelEditor()
+    public virtual ModelSoftReference[] GetSoftReferences(Object model)
+    public virtual ModelHardReference[] GetHardReferences(IProjectModel model)
+    public abstract Object LoadFromFile(String fullpath)
+    public abstract void SaveToFile(Object model, String fullpath)
+    public abstract IEditorResult Open(IProjectModel model)
+    public virtual void AddSoftReference(IProjectModel model, URI uri, String modelType)
+    public virtual void RemoveSoftReference(IProjectModel root, IProjectModel model)
+    public virtual void MoveSoftReference(IProjectModel root, URI uri, Int32 index)
+    public void ReplaceModelHardReference(IProjectModel model, URI oldValue, URI newValue)
+    public virtual void ReplaceObjectHardReference(Object model, URI oldValue, URI newValue)
+    public virtual void ClearLayoutSettings(Project project, URI uri)
+
+public sealed class ModelEditorInfo
+    public ModelEditorInfo(String filter, String extension, String title, String description, String activator)
+    public String Filter { get; }
+    public String Extension { get; }
+    public String Title { get; }
+    public String Description { get; }
+    public String Activator { get; }
+    public Boolean IsReplateParameters { get; set; }
+    public KeyValuePair<String, String[]>[] JuxtaposedExtensions { get; }
+    public Boolean IsMatchExtension(String extension)
+
+public class ModelHardReference
+    public ModelHardReference(URI uri)
+    public URI Uri { get; set; }
+
+public enum ModelMasterStatus
+    Undefined = 0
+    Error = 1
+    Equality = 2
+    ModifedLocal = 3
+    ModifedRemote = 4
+    ModifedConflict = 5
+    AddedLocal = 6
+    AddedRemote = 7
+    RemovedLocal = 8
+    RemovedRemote = 9
+    MasterOnly = 10
+
+public abstract class ModelProject : Project
+    public ModelProject(String alias)
+    public URI TargetProjectUri { get; set; }
+    protected Boolean ReadOnly { get; }
+    public Settings CommonSettings { get; }
+    protected Boolean Temporary { get; set; }
+    public Boolean Modified { get; set; }
+    public IProjectModel Model { get; }
+    public virtual IEnumerable<FileEntry> GetLinkedFiles()
+    public virtual DialogResult SaveRequest()
+    protected internal virtual void OnInitializeEmpty(URI targetUri, Boolean temporary, Boolean readOnly)
+    protected internal virtual void OnInitializeOpen(URI targetUri, Boolean temporary, Boolean readOnly)
+    protected virtual void LoadDefaults(URI uri)
+    protected internal virtual void Finalization()
+    protected virtual void LoadSettingsFiles(URI uri)
+    protected virtual void SaveCommonSettingsFiles()
+    protected virtual void SaveUserSettingsFiles()
+    public void BeginCommonSettingsChanges()
+    public void EndCommonSettingsChanges()
+    public Attributes GetCommonModelAttributes(URI uri, String task)
+    public void SetCommonModelAttributes(URI uri, String task, Attributes attrs)
+    public Attributes GetUserModelAttributes(URI uri, String task)
+    public void SetUserModelAttributes(URI uri, String task, Attributes attrs)
+    public String GetModelId(URI uri)
+    public String GetModelId(URI uri, Boolean create)
+    public IEnumerable<KeyValuePair<String, IProjectModel>> GetModelIds()
+    public abstract ModelEditor CreateEditor(String modelType)
+    public Object LoadModelFromFile(IProjectModel model, ModelEditor editor, String fullpath, Boolean readOnly)
+    protected abstract Object IntLoadModelFromFile(IProjectModel model, ModelEditor editor, String fullpath, Boolean readOnly)
+    public abstract String FindModelType(URI uri)
+    public virtual IEditorResult OpenModel(IProjectModel model)
+    public virtual Boolean CloseModel(IProjectModel model)
+    public Object GetModelTemplate(String modelType)
+    public Boolean IsModelOpened(IProjectModel model)
+    public IEnumerable<KeyValuePair<IProjectModel, IEditorResult>> GetOpenedModels()
+    public IEditorResult FindOpenedModel(IProjectModel model)
+    protected internal virtual Boolean CanClose()
+    public virtual Boolean Save()
+    public void SaveCommonModelTemplate(String modelType, Object template)
+    public abstract ModelMasterStatus GetModelStatus(IProjectModel model)
+    public abstract void UpdateModelsMasterStatus(Action callback)
+
+public class ModelSoftReference
+    public ModelSoftReference(URI uri)
+    public ModelSoftReference(URI uri, String modelType)
+    public URI Uri { get; set; }
+    public String ModelType { get; set; }
+    public virtual String ToString()
+
+public class ModelSoftScopedReference : ModelSoftReference
+    public ModelSoftScopedReference(URI uri, String modelType, String scope)
+    public String Scope { get; set; }
+
+public class ProjectStateConfiguration.ModelState
+    public ProjectStateConfiguration.ModelState()
+    public String Id { get; set; }
+    public Boolean Visible { get; set; }
+    public IList<ProjectStateConfiguration.LayerState> Layers { get; }
+
+public abstract class PlanModelEditor : ModelEditor
+    protected PlanModelEditor()
+    protected virtual PlanModelEditor.EditorResult CreateResult(IProjectModel model, CadViewLayer planLayer)
+    public virtual IEditorResult Open(IProjectModel model)
+    protected virtual void ActiveModelChanged(CadViewLayer activePlanLayer, PlanModelEditor.EditorResult result)
+    public virtual Boolean Activate(IProjectModel model)
+    public virtual void Zoom(IProjectModel model, Boolean animate)
+    protected virtual void SaveSettings(IProjectModel model, String id)
+    protected void CreateCadView3d(Project project)
+    protected void RemoveCadView3d(Project project)
+    public static void SortLayers(ModelProject project)
+    public static IProjectModel FindActiveModel(Boolean readOnly)
+    public static IProjectModel FindActiveModel(ModelProject project, Boolean readOnly)
+    public static CadViewLayer FindActiveLayer(Boolean useReadOnly)
+    public static CadViewLayer FindPlanLayer(Predicate<CadViewLayer> layerComparer)
+    public static IProjectModel IsRootPlanLayer(CadViewLayer layer)
+    public static Boolean IsModelsLayer(CadViewLayer layer)
+    public static IEnumerable<CadViewLayer> FindPlanLayers()
+    public static IEnumerable<KeyValuePair<CadViewLayer, IProjectModel>> FindOpenedPlanLayers()
+    public static IEnumerable<KeyValuePair<CadViewLayer, IProjectModel>> FindOpenedPlanLayers(ModelProject project)
+    protected abstract CadViewLayer CreatePlanLayer(IProjectModel model)
+    protected abstract void RemovePlanLayer(IProjectModel model, CadViewLayer layer)
+    protected abstract void ReloadModel(IProjectModel model, PlanModelEditor.EditorResult editorResult)
+
+public class ProjectStateConfiguration
+    public ProjectStateConfiguration()
+    public IList<ProjectStateConfiguration.ModelState> Models { get; }
+    public void LoadFromStg(StgNode node)
+    public void LoadFromStg(IStgArray marray, IDictionary<Int32, String> names)
+    public void SaveToStg(StgNode node)
+    public void SaveToStg(IStgArray marray, IDictionary<String, Int32> names)
+    public void Applay(ModelProject project)
+    public static ProjectStateConfiguration Create(ModelProject project)
+    public static IDisposable Push(ModelProject project)
+    public static IDisposable Push()
+    nested: LayerState
+    nested: ModelState
+
+public class ResourceLockedException : Exception
+    public ResourceLockedException(String message)
+    public ResourceLockedException(String user, String computer)
+    public ResourceLockedException(String user, String computer, String ip)
+    public String User { get; }
+    public String Computer { get; }
+    public String Address { get; }
+
+public class FileManager.ResourceLockerSynchronizationException : FileManager.SynchronizationException
+    public FileManager.ResourceLockerSynchronizationException(String uri)
+    public virtual void Resolve()
+
+public class CollectiveResourceLocker.ResourcesUser
+    public CollectiveResourceLocker.ResourcesUser()
+    public String User { get; set; }
+    public String Computer { get; set; }
+    public String Address { get; set; }
+
+public sealed class RoburProjectModel : StateControllerObject
+    public String Description
+    public String Name
+    public TransactableList<ModelSoftScopedReference> References
+    public RoburProjectModel()
+    public static URI GetConfigFolder(URI rbprojx)
+    public static URI GetMasterFolder(URI rbprojx)
+    public static URI GetMasterSignatures(URI rbprojx)
+    public static URI GetSemantic(URI rbprojx)
+    public static URI GetCommonSettings(URI rbprojx)
+    public static URI GetUserSettings(URI rbprojx)
+    public static URI GetUserPrivateSettings(URI rbprojx)
+    public static URI GetNotes(URI rbprojx)
+    public void LoadFromFile(String fullpath)
+    public void SaveToFile(String fullpath)
+
+public class FileManager.Sha1HashCalculator
+    public static FileManager.Sha1HashCalculator Default
+    public FileManager.Sha1HashCalculator()
+    public String FileHash(String lpath)
+
+public class FileManager.SynchronizationException : Exception
+    public FileManager.SynchronizationException(String lpath, FileManager.IResource resource)
+    public virtual void Resolve()
+
+=== namespace Topomatic.ApplicationPlatform.Plugins ===
+
+public class cmdAttribute : Attribute
+    public cmdAttribute(String cmd)
+    public String Cmd { get; }
+
+public interface IPluginInitializator
+    public abstract void Initialize(PluginFactory factory)
+
+public sealed class PluginCoreOps.ModelMatch
+    public PluginCoreOps.ModelMatch(IProjectModel model)
+    public String ModelType { get; }
+    public Object Model { get; }
+
+public static class PluginCoreOps
+    public const String EDITOR_PERMISSION = editor
+    public static IProjectModel FindModel(String pathid)
+    public static String FindModelPathId(IProjectModel model)
+    public static IProjectModel FindModel(ModelProject project, String pathid)
+    public static IProjectModel FindModelFromFullPath(URI uri)
+    public static IProjectModel FindModel(IProjectModel baseModel, String relativePath)
+    public static IProjectModel FindModel(URI folderUri, String relativePath)
+    public static IProjectModel FindModelFromFullPath(ModelProject project, URI uri)
+    public static String FindModelRelativePath(IProjectModel baseModel, IProjectModel model)
+    public static String FindModelProjectRelativePath(IProjectModel model)
+    public static String[] FindModelRelativePath(IProjectModel baseModel, IProjectModel[] models)
+    public static Boolean HasPermission(IProjectModel model, String permission)
+    public static void AddPermission(IProjectModel model, String permission)
+    public static void AddPermission(IProjectModel model, String permission, Boolean reload)
+    public static void RemovePermission(IProjectModel model, String permission)
+    public static void RemovePermission(IProjectModel model, String permission, Boolean reload)
+    public static void AddRelatedDocument(IProjectModel model, String doc)
+    public static void RemoveRelatedDocument(IProjectModel model, String doc)
+    public static String GetRelatedDocuments(IProjectModel model)
+    public static void SetRelatedDocuments(IProjectModel model, String value)
+    public static void FilterOpenedModels(Predicate<IProjectModel> filter)
+    public static void FilterModels(Predicate<IProjectModel> filter)
+    public static IProjectModel FindModel(Object model)
+    public static IProjectModel[] FindModels(IProjectModel baseModel, String[] relativePaths)
+    public static IProjectModel[] FindModels(URI folderUri, String[] relativePaths)
+    public static IProjectModel[] FindOpenedModels(String modelType)
+    public static IProjectModel[] FindModels(String modelType)
+    public static IProjectModel[] FindOpenedModels(String[] modelType)
+    public static IProjectModel[] FindModels(String[] modelType)
+    public static String GetFileName(IProjectModel model)
+    public static IProjectModel CreateFolder(String[] subFolders)
+    public static IProjectModel CreateFolder(IProjectModel folderModel, String folderName)
+    public static IProjectModel CreateModel(IProjectModel folderModel, String modelType, String prefferedName)
+    public static IProjectModel CreateModel(IProjectModel folderModel, String modelType)
+    public static IProjectModel FindFolderModel(IProjectModel model)
+    public static IProjectModel FindAuxiliaryModel(Predicate<PluginCoreOps.ModelMatch> match)
+    public static Boolean IsProjectPath(URI baseFolderPath, URI path, String relativePath)
+    public static String PathToMoniker(IProjectModel model, String relativePath, Boolean addGuid)
+    public static String[] ParseFolderTemplate(IProjectModel model, String template)
+    public static T LockReadContainer<...>(IProjectModel model)
+    nested: ModelMatch
+
+public abstract class PluginFactory
+    protected PluginFactory()
+    public abstract void RegisterFunction(String name, PluginFunction function)
+    public abstract void RegisterType(String id, Type type)
+    public abstract void RegisterLoader(String extension, String func)
+    public abstract void RegisterModelEditor(String modelType, ModelEditorInfo info)
+    public abstract void RegisterProjectSettings(String id, String func)
+    public abstract void RegisterTask(String id, String value)
+
+public class PluginFactoryWrapper : PluginFactory
+    public PluginFactoryWrapper(PluginFactory factory)
+    protected PluginFactory Factory { get; }
+    public virtual void RegisterFunction(String name, PluginFunction function)
+    public virtual void RegisterLoader(String extension, String func)
+    public virtual void RegisterModelEditor(String modelType, ModelEditorInfo info)
+    public virtual void RegisterProjectSettings(String id, String func)
+    public virtual void RegisterTask(String id, String value)
+    public virtual void RegisterType(String id, Type type)
+
+public abstract class PluginFunction
+    protected PluginFunction()
+    public abstract Object Execute(Object[] args)
+
+public abstract class PluginHostInitializator
+    protected PluginHostInitializator()
+    protected abstract Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public class PluginInitializator
+    public PluginInitializator()
+    public String SerializationKey { get; }
+    public CadView CadView { get; }
+    public void ActivateWindow(Func<IDocumentWindow, Boolean> filter)
+    protected virtual Boolean ValidateWindow(String cmd, IDocumentWindow window)
+    protected virtual Boolean BeforeExecute(String cmd, Object[] args)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void Initialize(PluginFactory factory)
+
+public abstract class PluginManager
+    protected PluginManager()
+    public abstract Object Execute(String uid, Object[] args)
+    public Object Execute(String uid)
+    public abstract void Broadcast(String uid, String[] registers, Object[] args)
+    public void GenerateMenu(String uid, String[] registers, MenuAction root)
+    public abstract void GenerateMenu(String uid, String[] registers, String[] ctx, MenuAction root)
+    public abstract KeyValuePair<String, String>[] GetTasks(String uid)
+    public abstract void InvokeAction(String uid, String plugin)
+
+=== namespace Topomatic.ApplicationPlatform.Remote ===
+
+public interface IRemoteDrive
+    public abstract String[] GetFiles()
+    public abstract String[] GetDirectories()
+    public abstract IRemoteDrive Open(String path)
+    public abstract void ReadFromRemote(String name, String fullpath)
+    public abstract void WriteToRemote(String name, String fullpath)
+    public abstract void CreateFolder(String name)
+    public abstract Guid Hashsum(String name)
+    public abstract void Lock(String name)
+    public abstract void Unlock(String name)
+
+public sealed class UrlInfo
+    public UrlInfo(IProjectModel model)
+    public UrlInfo(String url)
+    public UrlInfo(UrlInfo root, String name)
+    public Boolean IsFolder { get; }
+    public Boolean IsExists { get; }
+    public String BeginWrite()
+    public void EndWrite(String filename)
+
+=== namespace Topomatic.ApplicationPlatform.ServiceClasses ===
+
+public class ActiveModelReceiver : ModelReceiver
+    public ActiveModelReceiver(Predicate<PluginCoreOps.ModelMatch> match, Boolean readOnly)
+    public ActiveModelReceiver(Predicate<PluginCoreOps.ModelMatch> match, Boolean readOnly, Boolean mustExists)
+    protected virtual IProjectModel FindModel(Predicate<PluginCoreOps.ModelMatch> match, Boolean readOnly)
+
+public sealed class ModelFinder
+    public ModelFinder(Object owner)
+    public Object Owner { get; set; }
+    public String FindModelType(Object model)
+    public String FindRelativePath(Object model)
+    public Object FindModelFromPath(String relativePath)
+    public Object FindModelFromUid(String modelUid)
+    public T ReadModelFromPath<...>(String relativePath)
+    public T ReadModelFromUid<...>(String modelUid)
+    public String FindModelUid(Object model)
+    public IEnumerable<Object> FindHardReferences(Object model)
+
+public abstract class ModelReceiver
+    protected ModelReceiver(Boolean locked)
+    protected Boolean Locked { get; }
+    public IProjectModel ProjectModel { get; set; }
+    public String Name { get; }
+    public IProjectModel GetFolderModel()
+    public virtual void Dispose()
+
+public class MultiplyModelsWorker
+    public MultiplyModelsWorker(Object modelOwner, String[] relativePaths)
+    public MultiplyModelsWorker(Object modelOwner, Predicate<IProjectModel> match, String[] relativePaths)
+    public MultiplyModelsWorker(IProjectModel[] lockedModels)
+    public Object Item { get; }
+    public Int32 Count { get; }
+    public String GetName(Int32 index)
+    public virtual void Dispose()
+
+public abstract class SingletonModelReceiver : ModelReceiver
+    public SingletonModelReceiver(Boolean readOnly)
+    protected String ModelType { get; }
+    protected String DefaultFileName { get; }
+    public Boolean CommitAlways { get; set; }
+    public virtual void Dispose()
+
+=== namespace Topomatic.ApplicationPlatform.Templates ===
+
+public sealed class FileEntry
+    public FileEntry(String fullName, Boolean replaceParameters)
+    public String FullName { get; set; }
+    public Boolean ReplaceParameters { get; set; }
+
+public sealed class Template
+    public Template()
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public String ProjectType { get; set; }
+    public Int32 SortOrder { get; set; }
+    public Boolean CreateNewFolder { get; set; }
+    public String DefaultName { get; set; }
+    public Boolean ProvideDefaultName { get; set; }
+    public Boolean LocationField { get; set; }
+    public Boolean EnableLocationBrowseButton { get; set; }
+    public String IconName { get; set; }
+    public Boolean Hiden { get; set; }
+    public String SubtypeCategory { get; set; }
+    public Icon Icon { get; set; }
+    public TemplateType Type { get; set; }
+    public String ProjectFile { get; set; }
+    public List<TemplateItem> ProjectItems { get; }
+    public Int32 NumberOfParentCategoriesToRollUp { get; set; }
+    public Nullable<Guid> Configuration { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class TemplateItem
+    public TemplateItem()
+    public String SubType { get; set; }
+    public String SourceFileName { get; set; }
+    public Boolean ReplaceParameters { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum TemplateType
+    Project = 0
+    Item = 1
+
+=== namespace Topomatic.ApplicationPlatform.UserSettings ===
+
+public sealed class AutoCreateValueAttribute : Attribute
+    public AutoCreateValueAttribute()
+
+public class BooleanSettings
+    public BooleanSettings()
+    public Boolean Value { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class CommitEventArgs : EventArgs
+    public CommitEventArgs()
+    public Boolean ShouldRestart { get; }
+    public void SetShouldRestart()
+
+public interface IFramesLayoutSettings
+    public abstract void RemoveLayoutInformation(String classId)
+
+public interface IUpdatableSettings
+    public abstract void Update()
+
+public interface IUserSettingsProvider
+    public abstract IEnumerable GetMonikers()
+    public abstract String GetPath(Object moniker)
+    public abstract Int32 GetSortOrder(Object moniker)
+    public abstract UserSettingsPanel CreatePanel(Object moniker)
+
+public class ProjectConfigurationSettings.ProjectConfigurationInfo.LayerStates.LayerState
+    public ProjectConfigurationSettings.ProjectConfigurationInfo.LayerStates.LayerState(ProjectConfigurationSettings.ProjectConfigurationInfo.LayerStates owner)
+    public String Name { get; }
+    public String Description { get; }

@@ -1,0 +1,54 @@
+﻿// Topomatic.Alg.Road.PlanVisibility.Layers.txt (часть 1)
+// Topomatic.Alg.Road.PlanVisibility.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Road.PlanVisibility.Layers ===
+
+public static class AlignmentPlanVisibilityExtension
+    public static AlignmentPlanVisibility GetPlanVisibility(Alignment alignment)
+
+=== namespace Topomatic.Alg.Road.PlanVisibility.Layers.Layers ===
+
+public class ArrowsVisibilityPlanLayer : PlanVisibilityPlanLayer
+    public static Guid Guid
+    public ArrowsVisibilityPlanLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public virtual PlanVisibilityPlanStyle GetPlanStyle()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+public class LinesVisibilityPlanLayer : PlanVisibilityPlanLayer
+    public static Guid Guid
+    public LinesVisibilityPlanLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public virtual PlanVisibilityPlanStyle GetPlanStyle()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+public abstract class PlanVisibilityPlanLayer : AlgLayer
+    public PlanVisibilityPlanLayer()
+    public PlanVisibilityCommonPlanStyle CommonPlanStyle { get; }
+    public AlignmentPlanVisibility PlanVisibility { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    public abstract PlanVisibilityPlanStyle GetPlanStyle()
+    public void InvalidateDrawCache()
+
+public class PointsVisibilityPlanLayer : PlanVisibilityPlanLayer
+    public static Guid Guid
+    public PointsVisibilityPlanLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public virtual PlanVisibilityPlanStyle GetPlanStyle()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+=== namespace Topomatic.Alg.Road.PlanVisibility.Layers.Utils ===
+
+public static class PlanVisibilityLayerUtils
+    public static IEnumerable<PlanVisibilityPlanLayer> GetPlanVisibilityPlanLayers()

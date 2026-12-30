@@ -1,0 +1,220 @@
+﻿// Topomatic.Alg.Rail.Core.txt (часть 1)
+// Topomatic.Alg.Rail.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Rail.Core ===
+
+public sealed class RailCorePluginHost : PluginHostInitializator
+    public RailCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public sealed class RailModel : AlignmentModel
+    public RailModel()
+    protected virtual Alignment CreateAlignment()
+    public virtual void BuildSurface(Surface surface, Boolean forced)
+    public virtual void RefreshRelativePaths(URI folderUri)
+
+=== namespace Topomatic.Alg.Rail.Core.GridPanel ===
+
+public sealed class RailProjectProfileGridGradeLayer : SimpleGridPanelLayer
+    public RailProjectProfileGridGradeLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnMouseDown(GridPanelMouseEventArgs e)
+    public virtual void OnMouseMove(GridPanelMouseEventArgs e)
+    public virtual void OnMouseUp(GridPanelMouseEventArgs e)
+    public virtual void OnPopupMenu(GridPanelPopupMenuEventArgs e)
+    public virtual void OnGetSnap(GridPanelSnapEventArgs e, IList<Double> list)
+
+=== namespace Topomatic.Alg.Rail.Core.Plt ===
+
+public class StampData
+    public String LogoPath
+    public Dictionary<String, String> Attributes
+    public StampData()
+    public WorkItem[] Workers { get; set; }
+    public String ProjectCipher { get; set; }
+    public String ProjectDescription { get; set; }
+    public String ProjectWorkDescription { get; set; }
+    public String SheetDescription { get; set; }
+    public String Stage { get; set; }
+    public Int32 SheetNum { get; set; }
+    public Int32 SheetCount { get; set; }
+    public String Item { get; set; }
+    public void Applay(DwgTemplateSheet sheet)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct WorkItem
+    public String Name
+    public String Person
+    public String Date
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Rail.Core.Plt.Fields.Prf ===
+
+public enum Side
+    Left = 0
+    Right = 1
+
+public class SideConverter : BaseEnumConverter
+    public SideConverter()
+
+public enum RailPlan.
+.
+
+
+public abstract class RailPlan.
+.
+
+    public RailPlan.
+.
+(Double , Double )
+    public RailPlan.
+.
+ Type { get; }
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+
+public class RailPlan.
+.
+ : RailPlan.
+.
+
+    public RailPlan.
+.
+(Double , Double )
+    public RailPlan.
+.
+ Type { get; }
+
+public class RailPlan.
+.
+ : RailPlan.
+.
+
+    public RailPlan.
+.
+(Double , Double )
+    public RailPlan.
+.
+ Type { get; }
+    public RailPlan.
+.
+.
+ 
+()
+    public void 
+(RailPlan.
+.
+.
+ )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    nested: 
+
+
+public enum RailPlan.
+.
+.
+
+
+=== namespace Topomatic.Alg.Rail.Core.VerticalLayout ===
+
+public class RailVLayEditableItem : EditableItem
+    public RailVLayEditableItem(Object parent)
+    public Boolean FlipSign { get; set; }
+    public Vector2D StandOffset { get; set; }
+    public Vector2D PoleTextOffset { get; set; }
+    public Vector2D BckGradeTextOffset { get; set; }
+    public Vector2D BckDistTextOffset { get; set; }
+    public Vector2D FwdGradeTextOffset { get; set; }
+    public Vector2D FwdDistTextOffset { get; set; }
+    public Vector2D TopTextOffset { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class RailVLayEiDrawer : EditableItemsDrawer
+    public const Double c_SignPositionThresholdX = 0.2
+    public const Double c_SignPositionThresholdY = 0.5
+    public RailVLayEiDrawer(Alignment alignment, RailVLayEiStyle style, CadView cadView)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public void DrawItem(CadPen pen, RailVLayGradeSign sign, RailVLayEditableItem item)
+    public void DrawItem(CadPen pen, RailVLayGradeSign sign, Boolean flipSign, Vector2D standOffset, Vector2D poleTextOffset, Vector2D bckGradeTextOffset, Vector2D bckDistTextOffset, Vector2D fwdGradeTextOffset, Vector2D fwdDistTextOffset, Vector2D topTextOffset)
+    public static DwgBlock GenerateGradeSignBlock(Drawing drawing, RailVLayEiStyle style, String path, Double scale, RailVLayGradeSign sign, Boolean flipSign, Vector2D standOffset, Vector2D poleTextOffset, Vector2D bckGradeTextOffset, Vector2D bckDistTextOffset, Vector2D fwdGradeTextOffset, Vector2D fwdDistTextOffset, Vector2D topTextOffset)
+
+public class RailVLayEiStyle : AlignmentLayerStyleItem
+    public RailVLayEiStyle(Object parent)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public Boolean ShowRadius { get; set; }
+    public Boolean FixSignHeight { get; set; }
+    public Double SignMinHeight { get; set; }
+    public Boolean ShowElevByCurve { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class RailVLayGradeSign
+    public RailVLayGradeSign(Alignment alignment, Int32 nodeIndex)
+    public RailVLayGradeSign(Alignment alignment, Nullable<ProjectNode> nodeBck, ProjectNode nodeThis, Nullable<ProjectNode> nodeFwd)
+    public Vector2D PoleTextPosition { get; set; }
+    public Vector2D TopTextPosition { get; set; }
+    public Double FwdHandAngle { get; set; }
+    public Vector2D FwdGradeTextPosition { get; set; }
+    public Vector2D FwdDistTextPosition { get; set; }
+    public Double BckHandAngle { get; set; }
+    public Vector2D BckGradeTextPosition { get; set; }
+    public Vector2D BckDistTextPosition { get; set; }
+    public Double Station { get; set; }
+    public Double Elevation { get; set; }
+    public Double ElevationWOCurve { get; }
+    public Boolean HasCurve { get; }
+    public Double Radius { get; }
+    public Vector2D Position { get; }
+    public Double UpDirectionAngle { get; }
+    public Double DistBck { get; }
+    public Double DistFwd { get; }
+    public Double GradeBck { get; }
+    public Double GradeFwd { get; }
+    public Int32 NodeIndex { get; }
+    public Boolean Valid { get; }
+    public Nullable<ProjectNode> PrevNode { get; }
+    public Nullable<ProjectNode> NextNode { get; }
+    public Alignment Alignment { get; }
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+()
+    public void LoadFromStg(StgNode )
+    public void SaveToStg(StgNode )
+
+=== namespace 
+ ===
+
+public enum 
+.
+

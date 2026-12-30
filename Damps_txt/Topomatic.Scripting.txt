@@ -1,0 +1,12 @@
+﻿// Topomatic.Scripting.txt (часть 1)
+// Topomatic.Scripting, версия 16.0.67.40
+
+=== namespace Topomatic.Scripting ===
+
+public class ScriptingHost : PluginHostInitializator
+    public ScriptingHost()
+    protected virtual Type[] GetTypes()
+
+public class ScriptingModule : PluginInitializator
+    public ScriptingModule()
+    public virtual void Initialize(PluginFactory factory)

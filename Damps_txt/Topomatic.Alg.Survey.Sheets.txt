@@ -1,0 +1,8 @@
+﻿// Topomatic.Alg.Survey.Sheets.txt (часть 1)
+// Topomatic.Alg.Survey.Sheets, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Survey.Sheets ===
+
+public sealed class SurveySheetsPluginHost : PluginHostInitializator
+    public SurveySheetsPluginHost()
+    protected virtual Type[] GetTypes()

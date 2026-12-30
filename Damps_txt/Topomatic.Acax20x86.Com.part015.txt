@@ -1,0 +1,1000 @@
+﻿// Topomatic.Acax20x86.Com.part015.txt (часть 15)
+
+public interface IAcadSweptSurface
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public String SurfaceType { get; }
+    public Int32 UIsolineDensity { get; set; }
+    public Int32 VIsolineDensity { get; set; }
+    public AcWireframeType WireframeType { get; set; }
+    public Int32 MaintainAssociativity { get; set; }
+    public Boolean ShowAssociativity { get; set; }
+    public Object EdgeExtensionDistances { get; set; }
+    public Object SurfTrimAssociativity { get; set; }
+    public Double ProfileRotation { get; set; }
+    public Boolean Bank { get; set; }
+    public Double Twist { get; set; }
+    public Double scale { get; set; }
+    public Double Length { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface IAcadTable
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public String StyleName { get; set; }
+    public Int32 Rows { get; set; }
+    public Int32 Columns { get; set; }
+    public AcTableDirection FlowDirection { get; set; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public Double VertCellMargin { get; set; }
+    public Double HorzCellMargin { get; set; }
+    public Object InsertionPoint { get; set; }
+    public Double ColumnWidth { set; }
+    public Double RowHeight { set; }
+    public Double MinimumTableWidth { get; }
+    public Double MinimumTableHeight { get; }
+    public Object Direction { get; set; }
+    public Boolean TitleSuppressed { get; set; }
+    public Boolean HeaderSuppressed { get; set; }
+    public Object TableStyleOverrides { get; }
+    public Boolean HasSubSelection { get; }
+    public Boolean RegenerateTableSuppressed { get; set; }
+    public Boolean EnableBreak { set; }
+    public Boolean BreaksEnabled { get; set; }
+    public Boolean RepeatTopLabels { get; set; }
+    public Boolean RepeatBottomLabels { get; set; }
+    public AcTableFlowDirection TableBreakFlowDirection { get; set; }
+    public Boolean AllowManualPositions { get; set; }
+    public Boolean AllowManualHeights { get; set; }
+    public Double TableBreakHeight { get; set; }
+    public Double BreakSpacing { get; set; }
+    public abstract String GetColumnName(Int32 nIndex)
+    public abstract void SetColumnName(Int32 nIndex, String Name)
+    public abstract void SetToolTip(Int32 nRow, Int32 nCol, String tip)
+    public abstract void SetAutoScale(Int32 row, Int32 col, Boolean bValue)
+    public abstract Int32 GetBlockTableRecordId(Int32 row, Int32 col)
+    public abstract void SetBlockTableRecordId(Int32 row, Int32 col, Int32 blkId, Boolean bAutoFit)
+    public abstract Double GetBlockScale(Int32 row, Int32 col)
+    public abstract void SetBlockScale(Int32 row, Int32 col, Double blkScale)
+    public abstract Double GetBlockRotation(Int32 row, Int32 col)
+    public abstract void SetBlockRotation(Int32 row, Int32 col, Double blkRotation)
+    public abstract String GetBlockAttributeValue(Int32 row, Int32 col, Int32 attdefId)
+    public abstract void SetBlockAttributeValue(Int32 row, Int32 col, Int32 attdefId, String bstrValue)
+    public abstract ACAD_LWEIGHT GetCellGridLineWeight(Int32 row, Int32 col, AcCellEdgeMask edge)
+    public abstract void SetCellGridLineWeight(Int32 row, Int32 col, Int32 edges, ACAD_LWEIGHT Lineweight)
+    public abstract AcadAcCmColor GetCellGridColor(Int32 row, Int32 col, AcCellEdgeMask edge)
+    public abstract void SetCellGridColor(Int32 row, Int32 col, Int32 edges, AcadAcCmColor pColor)
+    public abstract Boolean GetCellGridVisibility(Int32 row, Int32 col, AcCellEdgeMask edge)
+    public abstract void SetCellGridVisibility(Int32 row, Int32 col, Int32 edges, Boolean bValue)
+    public abstract void InsertColumns(Int32 col, Double Width, Int32 cols)
+    public abstract void DeleteColumns(Int32 col, Int32 cols)
+    public abstract void InsertRows(Int32 row, Double Height, Int32 Rows)
+    public abstract void DeleteRows(Int32 row, Int32 Rows)
+    public abstract void MergeCells(Int32 minRow, Int32 maxRow, Int32 minCol, Int32 maxCol)
+    public abstract void UnmergeCells(Int32 minRow, Int32 maxRow, Int32 minCol, Int32 maxCol)
+    public abstract Boolean IsMergedCell(Int32 row, Int32 col, Int32 minRow, Int32 maxRow, Int32 minCol, Int32 maxCol)
+    public abstract Int32 GetFieldId(Int32 row, Int32 col)
+    public abstract void SetFieldId(Int32 row, Int32 col, Int32 fieldId)
+    public abstract void GenerateLayout()
+    public abstract void RecomputeTableBlock(Boolean bForceUpdate)
+    public abstract Boolean HitTest(Object wpt, Object wviewVec, Int32 resultRowIndex, Int32 resultColumnIndex)
+    public abstract void Select(Object wpt, Object wvwVec, Object wvwxVec, Double wxaper, Double wyaper, Boolean allowOutside, Int32 resultRowIndex, Int32 resultColumnIndex)
+    public abstract void SelectSubRegion(Object wpt1, Object wpt2, Object wvwVec, Object wvwxVec, AcSelectType seltype, Boolean bIncludeCurrentSelection, Int32 rowMin, Int32 rowMax, Int32 colMin, Int32 colMax)
+    public abstract void ReselectSubRegion()
+    public abstract void GetSubSelection(Int32 rowMin, Int32 rowMax, Int32 colMin, Int32 colMax)
+    public abstract void SetSubSelection(Int32 rowMin, Int32 rowMax, Int32 colMin, Int32 colMax)
+    public abstract void ClearSubSelection()
+    public abstract void GetDataType(AcRowType rowType, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public abstract void SetDataType(Int32 rowTypes, AcValueDataType dataType, AcValueUnitType unitType)
+    public abstract String GetFormat(AcRowType rowType)
+    public abstract void SetFormat(Int32 rowTypes, String pFormat)
+    public abstract void FormatValue(Int32 row, Int32 col, AcFormatOption nOption, String pVal)
+    public abstract void GetCellDataType(Int32 row, Int32 col, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public abstract void SetCellDataType(Int32 row, Int32 col, AcValueDataType dataType, AcValueUnitType unitType)
+    public abstract String GetCellFormat(Int32 row, Int32 col)
+    public abstract void SetCellFormat(Int32 row, Int32 col, String pFormat)
+    public abstract Object GetCellValue(Int32 row, Int32 col)
+    public abstract void SetCellValue(Int32 row, Int32 col, Object val)
+    public abstract void SetCellValueFromText(Int32 row, Int32 col, String val, AcParseOption nOption)
+    public abstract void ResetCellValue(Int32 row, Int32 col)
+    public abstract Boolean IsEmpty(Int32 nRow, Int32 nCol)
+    public abstract Int32 CreateContent(Int32 nRow, Int32 nCol, Int32 nIndex)
+    public abstract void MoveContent(Int32 nRow, Int32 nCol, Int32 nFromIndex, Int32 nToIndex)
+    public abstract void DeleteContent(Int32 nRow, Int32 nCol)
+    public abstract Object GetValue(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetValue(Int32 nRow, Int32 nCol, Int32 nContent, Object acValue)
+    public abstract void SetValueFromText(Int32 nRow, Int32 nCol, Int32 nContent, String szText, AcParseOption nOption)
+    public abstract String GetDataFormat(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetDataFormat(Int32 nRow, Int32 nCol, Int32 nContent, String szFormat)
+    public abstract String GetTextString(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetTextString(Int32 nRow, Int32 nCol, Int32 nContent, String Text)
+    public abstract Int32 GetFieldId2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetFieldId2(Int32 nRow, Int32 nCol, Int32 nContent, Int32 acDbObjectId, AcCellOption nflag)
+    public abstract Int32 GetBlockTableRecordId2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetBlockTableRecordId2(Int32 nRow, Int32 nCol, Int32 nContent, Int32 blkId, Boolean autoFit)
+    public abstract String GetBlockAttributeValue2(Int32 nRow, Int32 nCol, Int32 nContent, Int32 blkId)
+    public abstract void SetBlockAttributeValue2(Int32 nRow, Int32 nCol, Int32 nContent, Int32 blkId, String Value)
+    public abstract void GetCustomData(Int32 nRow, Int32 nCol, String szKey, Object pData)
+    public abstract void SetCustomData(Int32 nRow, Int32 nCol, String szKey, Object data)
+    public abstract String GetCellStyle(Int32 nRow, Int32 nCol)
+    public abstract void SetCellStyle(Int32 nRow, Int32 nCol, String szCellStyle)
+    public abstract AcadAcCmColor GetContentColor2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetContentColor2(Int32 nRow, Int32 nCol, Int32 nContent, AcadAcCmColor pColor)
+    public abstract void GetDataType2(Int32 nRow, Int32 nCol, Int32 nContent, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public abstract void SetDataType2(Int32 nRow, Int32 nCol, Int32 nContent, AcValueDataType dataType, AcValueUnitType unitType)
+    public abstract String GetTextStyle2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetTextStyle2(Int32 nRow, Int32 nCol, Int32 nContent, String bstrStyleName)
+    public abstract Double GetTextHeight2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetTextHeight2(Int32 nRow, Int32 nCol, Int32 nContent, Double Height)
+    public abstract Double GetRotation(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetRotation(Int32 nRow, Int32 nCol, Int32 nContent, Double Value)
+    public abstract Boolean GetAutoScale2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetAutoScale2(Int32 nRow, Int32 nCol, Int32 nContent, Boolean bAutoFit)
+    public abstract Double GetScale(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetScale(Int32 nRow, Int32 nCol, Int32 nContent, Double scale)
+    public abstract void RemoveAllOverrides(Int32 nRow, Int32 nCol)
+    public abstract ACAD_LWEIGHT GetGridLineWeight2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public abstract void SetGridLineWeight2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, ACAD_LWEIGHT Lineweight)
+    public abstract Int32 GetGridLinetype(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public abstract void SetGridLinetype(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, Int32 idLinetype)
+    public abstract AcadAcCmColor GetGridColor2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public abstract void SetGridColor2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, AcadAcCmColor pColor)
+    public abstract Boolean GetGridVisibility2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public abstract void SetGridVisibility2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, Boolean bVisible)
+    public abstract Double GetGridDoubleLineSpacing(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public abstract void SetGridDoubleLineSpacing(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, Double fSpacing)
+    public abstract Double GetBreakHeight(Int32 nIndex)
+    public abstract void SetBreakHeight(Int32 nIndex, Double Height)
+    public abstract AcCellContentType GetContentType(Int32 nRow, Int32 nCol)
+    public abstract Double GetMargin(Int32 nRow, Int32 nCol, AcCellMargin nMargin)
+    public abstract void SetMargin(Int32 nRow, Int32 nCol, AcCellMargin nMargins, Double fMargin)
+    public abstract AcCellContentLayout GetContentLayout(Int32 row, Int32 col)
+    public abstract void SetContentLayout(Int32 row, Int32 col, AcCellContentLayout nLayout)
+    public abstract AcCellProperty GetOverride(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetOverride(Int32 nRow, Int32 nCol, Int32 nContent, AcCellProperty nProp)
+    public abstract AcGridLineStyle GetGridLineStyle(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public abstract void SetGridLineStyle(Int32 nRow, Int32 nCol, AcGridLineType nGridLineTypes, AcGridLineStyle nLineStyle)
+    public abstract void InsertRowsAndInherit(Int32 nIndex, Int32 nInheritFrom, Int32 nNumRows)
+    public abstract void InsertColumnsAndInherit(Int32 col, Int32 nInheritFrom, Int32 nNumCols)
+    public abstract Boolean GetHasFormula(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract String GetFormula(Int32 nRow, Int32 nCol, Int32 nContent)
+    public abstract void SetFormula(Int32 nRow, Int32 nCol, Int32 nContent, String pszFormula)
+    public abstract Boolean IsContentEditable(Int32 nRow, Int32 nCol)
+    public abstract Boolean IsFormatEditable(Int32 nRow, Int32 nCol)
+    public abstract AcCellState GetCellState(Int32 nRow, Int32 nCol)
+    public abstract void SetCellState(Int32 nRow, Int32 nCol, AcCellState nLock)
+    public abstract void EnableMergeAll(Int32 nRow, Int32 nCol, Boolean bEnable)
+    public abstract Boolean IsMergeAllEnabled(Int32 nRow, Int32 nCol)
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public abstract Double GetColumnWidth(Int32 col)
+    public abstract void SetColumnWidth(Int32 col, Double Width)
+    public abstract Double GetRowHeight(Int32 row)
+    public abstract void SetRowHeight(Int32 row, Double Height)
+    public abstract Double GetMinimumColumnWidth(Int32 col)
+    public abstract Double GetMinimumRowHeight(Int32 row)
+    public abstract AcCellAlignment GetAlignment(AcRowType rowType)
+    public abstract void SetAlignment(Int32 rowTypes, AcCellAlignment cellAlignment)
+    public abstract Boolean GetBackgroundColorNone(AcRowType rowType)
+    public abstract void SetBackgroundColorNone(Int32 rowTypes, Boolean bValue)
+    public abstract AcadAcCmColor GetBackgroundColor(AcRowType rowType)
+    public abstract void SetBackgroundColor(Int32 rowTypes, AcadAcCmColor pColor)
+    public abstract AcadAcCmColor GetContentColor(AcRowType rowType)
+    public abstract void SetContentColor(Int32 rowTypes, AcadAcCmColor pColor)
+    public abstract String GetTextStyle(AcRowType rowType)
+    public abstract void SetTextStyle(Int32 rowTypes, String bstrName)
+    public abstract Double GetTextHeight(AcRowType rowType)
+    public abstract void SetTextHeight(Int32 rowTypes, Double TextHeight)
+    public abstract ACAD_LWEIGHT GetGridLineWeight(AcGridLineType gridLineType, AcRowType rowType)
+    public abstract void SetGridLineWeight(Int32 gridLineTypes, Int32 rowTypes, ACAD_LWEIGHT Lineweight)
+    public abstract AcadAcCmColor GetGridColor(AcGridLineType gridLineType, AcRowType rowType)
+    public abstract void SetGridColor(Int32 gridLineTypes, Int32 rowTypes, AcadAcCmColor pColor)
+    public abstract Boolean GetGridVisibility(AcGridLineType gridLineType, AcRowType rowType)
+    public abstract void SetGridVisibility(Int32 gridLineTypes, Int32 rowTypes, Boolean bValue)
+    public abstract void ClearTableStyleOverrides(Int32 flag)
+    public abstract AcCellType GetCellType(Int32 row, Int32 col)
+    public abstract void SetCellType(Int32 row, Int32 col, AcCellType CellType)
+    public abstract Object GetCellExtents(Int32 row, Int32 col, Boolean bOuterCell)
+    public abstract Object GetAttachmentPoint(Int32 row, Int32 col)
+    public abstract AcCellAlignment GetCellAlignment(Int32 row, Int32 col)
+    public abstract void SetCellAlignment(Int32 row, Int32 col, AcCellAlignment cellAlignment)
+    public abstract Boolean GetCellBackgroundColorNone(Int32 row, Int32 col)
+    public abstract void SetCellBackgroundColorNone(Int32 row, Int32 col, Boolean bValue)
+    public abstract AcadAcCmColor GetCellBackgroundColor(Int32 row, Int32 col)
+    public abstract void SetCellBackgroundColor(Int32 row, Int32 col, AcadAcCmColor pColor)
+    public abstract AcadAcCmColor GetCellContentColor(Int32 row, Int32 col)
+    public abstract void SetCellContentColor(Int32 row, Int32 col, AcadAcCmColor pColor)
+    public abstract Object GetCellStyleOverrides(Int32 row, Int32 col)
+    public abstract void DeleteCellContent(Int32 row, Int32 col)
+    public abstract AcRowType GetRowType(Int32 row)
+    public abstract String GetText(Int32 row, Int32 col)
+    public abstract void SetText(Int32 row, Int32 col, String pStr)
+    public abstract String GetCellTextStyle(Int32 row, Int32 col)
+    public abstract void SetCellTextStyle(Int32 row, Int32 col, String bstrName)
+    public abstract Double GetCellTextHeight(Int32 row, Int32 col)
+    public abstract void SetCellTextHeight(Int32 row, Int32 col, Double TextHeight)
+    public abstract AcRotationAngle GetTextRotation(Int32 row, Int32 col)
+    public abstract void SetTextRotation(Int32 row, Int32 col, AcRotationAngle TextRotation)
+    public abstract Boolean GetAutoScale(Int32 row, Int32 col)
+
+public interface IAcadTableStyle
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public Int32 BitFlags { get; set; }
+    public AcTableDirection FlowDirection { get; set; }
+    public Double HorzCellMargin { get; set; }
+    public Double VertCellMargin { get; set; }
+    public Boolean TitleSuppressed { get; set; }
+    public Boolean HeaderSuppressed { get; set; }
+    public Int32 NumCellStyles { get; }
+    public Int32 TemplateId { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract String GetTextStyle(AcRowType rowType)
+    public abstract void SetTextStyle(Int32 rowTypes, String bstrName)
+    public abstract Double GetTextHeight(AcRowType rowType)
+    public abstract void SetTextHeight(Int32 rowTypes, Double TextHeight)
+    public abstract AcCellAlignment GetAlignment(AcRowType rowType)
+    public abstract void SetAlignment(Int32 rowTypes, AcCellAlignment cellAlignment)
+    public abstract AcadAcCmColor GetColor(AcRowType rowType)
+    public abstract void SetColor(Int32 rowTypes, AcadAcCmColor pColor)
+    public abstract AcadAcCmColor GetBackgroundColor(AcRowType rowType)
+    public abstract void SetBackgroundColor(Int32 rowTypes, AcadAcCmColor pColor)
+    public abstract Boolean GetBackgroundColorNone(AcRowType rowType)
+    public abstract void SetBackgroundColorNone(Int32 rowTypes, Boolean bValue)
+    public abstract ACAD_LWEIGHT GetGridLineWeight(AcGridLineType gridLineType, AcRowType rowType)
+    public abstract void SetGridLineWeight(Int32 gridLineTypes, Int32 rowTypes, ACAD_LWEIGHT Lineweight)
+    public abstract AcadAcCmColor GetGridColor(AcGridLineType gridLineType, AcRowType rowType)
+    public abstract void SetGridColor(Int32 gridLineTypes, Int32 rowTypes, AcadAcCmColor pColor)
+    public abstract Boolean GetGridVisibility(AcGridLineType gridLineType, AcRowType rowType)
+    public abstract void SetGridVisibility(Int32 gridLineTypes, Int32 rowTypes, Boolean bValue)
+    public abstract void GetDataType(AcRowType rowType, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public abstract void SetDataType(Int32 rowTypes, AcValueDataType nDataType, AcValueUnitType nUnitType)
+    public abstract String GetFormat(AcRowType rowType)
+    public abstract void SetFormat(Int32 rowTypes, String val)
+    public abstract void CreateCellStyle(String bstrCellStyle)
+    public abstract void CreateCellStyleFromStyle(String bstrCellStyle, String bstrSourceCellStyle)
+    public abstract void RenameCellStyle(String bstrOldName, String bstrNewName)
+    public abstract void DeleteCellStyle(String bstrCellStyle)
+    public abstract String GetUniqueCellStyleName(String pszBaseName)
+    public abstract Boolean GetIsCellStyleInUse(String pszCellStyle)
+    public abstract void GetCellStyles(Object cellStylesArray)
+    public abstract Int32 GetTextStyleId(String bstrCellStyle)
+    public abstract void SetTextStyleId(String bstrCellStyle, Int32 val)
+    public abstract Double GetTextHeight2(String bstrCellStyle)
+    public abstract void SetTextHeight2(String bstrCellStyle, Double Height)
+    public abstract AcCellAlignment GetAlignment2(String bstrCellStyle)
+    public abstract void SetAlignment2(String bstrCellStyle, AcCellAlignment cellAlignment)
+    public abstract AcadAcCmColor GetColor2(String bstrCellStyle)
+    public abstract void SetColor2(String bstrCellStyle, AcadAcCmColor color)
+    public abstract AcadAcCmColor GetBackgroundColor2(String bstrCellStyle)
+    public abstract void SetBackgroundColor2(String bstrCellStyle, AcadAcCmColor color)
+    public abstract void GetDataType2(String bstrCellStyle, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public abstract void SetDataType2(String bstrCellStyle, AcValueDataType nDataType, AcValueUnitType nUnitType)
+    public abstract void GetFormat2(String bstrCellStyle, String pbstrFormat)
+    public abstract void SetFormat2(String bstrCellStyle, String bstrFormat)
+    public abstract Int32 GetCellClass(String bstrCellStyle)
+    public abstract void SetCellClass(String bstrCellStyle, Int32 cellClass)
+    public abstract Double GetRotation(String bstrCellStyle)
+    public abstract void SetRotation(String bstrCellStyle, Double Rotation)
+    public abstract Boolean GetIsMergeAllEnabled(String bstrCellStyle)
+    public abstract void EnableMergeAll(String bstrCellStyle, Boolean bEnable)
+    public abstract ACAD_LWEIGHT GetGridLineWeight2(String bstrCellStyle, AcGridLineType gridLineType)
+    public abstract void SetGridLineWeight2(String bstrCellStyle, AcGridLineType gridLineTypes, ACAD_LWEIGHT Lineweight)
+    public abstract AcadAcCmColor GetGridColor2(String bstrCellStyle, AcGridLineType gridLineType)
+    public abstract void SetGridColor2(String bstrCellStyle, AcGridLineType gridLineTypes, AcadAcCmColor pColor)
+    public abstract Boolean GetGridVisibility2(String bstrCellStyle, AcGridLineType gridLineType)
+    public abstract void SetGridVisibility2(String bstrCellStyle, AcGridLineType gridLineTypes, Boolean bValue)
+    public abstract void SetTemplateId(Int32 val, AcMergeCellStyleOption option)
+
+public interface IAcadText
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public String TextString { get; set; }
+    public String StyleName { get; set; }
+    public AcAlignment Alignment { get; set; }
+    public AcHorizontalAlignment HorizontalAlignment { get; set; }
+    public AcVerticalAlignment VerticalAlignment { get; set; }
+    public Double Height { get; set; }
+    public Double Rotation { get; set; }
+    public Double ScaleFactor { get; set; }
+    public Double ObliqueAngle { get; set; }
+    public Object TextAlignmentPoint { get; set; }
+    public Object InsertionPoint { get; set; }
+    public Object Normal { get; set; }
+    public Int32 TextGenerationFlag { get; set; }
+    public Double Thickness { get; set; }
+    public Boolean UpsideDown { get; set; }
+    public Boolean Backward { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public abstract String FieldCode()
+
+public interface IAcadTextStyle
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public String BigFontFile { get; set; }
+    public String fontFile { get; set; }
+    public Double Height { get; set; }
+    public Double LastHeight { get; set; }
+    public String Name { get; }
+    public Double ObliqueAngle { get; set; }
+    public Int32 TextGenerationFlag { get; set; }
+    public Double Width { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract void GetFont(String TypeFace, Boolean Bold, Boolean Italic, Int32 Charset, Int32 PitchAndFamily)
+    public abstract void SetFont(String TypeFace, Boolean Bold, Boolean Italic, Int32 Charset, Int32 PitchAndFamily)
+
+public interface IAcadTextStyles
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract AcadTextStyle Item(Object Index)
+    public abstract IEnumerator GetEnumerator()
+    public abstract AcadTextStyle Add(String Name)
+
+public interface IAcadTolerance
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object DirectionVector { get; set; }
+    public Object InsertionPoint { get; set; }
+    public Object Normal { get; set; }
+    public String StyleName { get; set; }
+    public ACAD_COLOR TextColor { get; set; }
+    public String TextString { get; set; }
+    public String TextStyle { get; set; }
+    public Double TextHeight { get; set; }
+    public Double ScaleFactor { get; set; }
+    public ACAD_COLOR DimensionLineColor { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface IAcadToolbar
+    public Int32 Count { get; }
+    public AcadApplication Application { get; }
+    public Object Parent { get; }
+    public String Name { get; set; }
+    public Boolean Visible { get; set; }
+    public AcToolbarDockStatus DockStatus { get; }
+    public Boolean LargeButtons { get; }
+    public Int32 left { get; set; }
+    public Int32 top { get; set; }
+    public Int32 Width { get; }
+    public Int32 Height { get; }
+    public Int32 FloatingRows { get; set; }
+    public String HelpString { get; set; }
+    public String TagString { get; }
+    public abstract AcadToolbarItem Item(Object Index)
+    public abstract IEnumerator GetEnumerator()
+    public abstract AcadToolbarItem AddToolbarButton(Object Index, String Name, String HelpString, String Macro, Object FlyoutButton = ...)
+    public abstract AcadToolbarItem AddSeparator(Object Index)
+    public abstract void Dock(AcToolbarDockStatus Side)
+    public abstract void Float(Int32 top, Int32 left, Int32 NumberFloatRows)
+    public abstract void Delete()
+
+public interface IAcadToolbarItem
+    public AcadApplication Application { get; }
+    public AcadToolbar Parent { get; }
+    public String Name { get; set; }
+    public String TagString { get; set; }
+    public AcToolbarItemType Type { get; }
+    public AcadToolbar Flyout { get; }
+    public String Macro { get; set; }
+    public Int32 Index { get; }
+    public String HelpString { get; set; }
+    public String CommandDisplayName { get; set; }
+    public abstract void GetBitmaps(String SmallIconName, String LargeIconName)
+    public abstract void SetBitmaps(String SmallIconName, String LargeIconName)
+    public abstract void AttachToolbarToFlyout(String MenuGroupName, String ToolbarName)
+    public abstract void Delete()
+
+public interface IAcadToolbars
+    public Int32 Count { get; }
+    public AcadApplication Application { get; }
+    public AcadMenuGroup Parent { get; }
+    public Boolean LargeButtons { get; set; }
+    public abstract AcadToolbar Item(Object Index)
+    public abstract IEnumerator GetEnumerator()
+    public abstract AcadToolbar Add(String ToolbarName)
+
+public interface IAcadTrace
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object Coordinates { get; set; }
+    public Object Normal { get; set; }
+    public Double Thickness { get; set; }
+    public Object Coordinate { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface IAcadUCS
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public String Name { get; set; }
+    public Object Origin { get; set; }
+    public Object XVector { get; set; }
+    public Object YVector { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object GetUCSMatrix()
+
+public interface IAcadUCSs
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract AcadUCS Item(Object Index)
+    public abstract IEnumerator GetEnumerator()
+    public abstract AcadUCS Add(Object Origin, Object XAxisPoint, Object YAxisPoint, String Name)
+
+public interface IAcadUnderlay
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Int32 Contrast { get; set; }
+    public Int32 Fade { get; set; }
+    public Object Position { get; set; }
+    public Double Rotation { get; set; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public String UnderlayName { get; set; }
+    public String ItemName { get; set; }
+    public Boolean Monochrome { get; set; }
+    public Boolean AdjustForBackground { get; set; }
+    public Double ScaleFactor { get; set; }
+    public String File { get; set; }
+    public Boolean UnderlayVisibility { get; set; }
+    public Boolean ClippingEnabled { get; set; }
+    public AcUnderlayLayerOverrideType UnderlayLayerOverrideApplied { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public abstract void ClipBoundary(Object boundry)
+
+public interface IAcadUtility
+    public abstract Double AngleToReal(String Angle, AcAngleUnits Unit)
+    public abstract String AngleToString(Double Angle, AcAngleUnits Unit, Int32 precision)
+    public abstract Double DistanceToReal(String Distance, AcUnits Unit)
+    public abstract String RealToString(Double Value, AcUnits Unit, Int32 precision)
+    public abstract Object TranslateCoordinates(Object Point, AcCoordinateSystem FromCoordSystem, AcCoordinateSystem ToCoordSystem, Int32 Displacement, Object OCSNormal = ...)
+    public abstract void InitializeUserInput(Int32 Bits, Object KeyWordList = ...)
+    public abstract Int32 GetInteger(Object Prompt = ...)
+    public abstract Double GetReal(Object Prompt = ...)
+    public abstract String GetInput()
+    public abstract String GetKeyword(Object Prompt = ...)
+    public abstract String GetString(Int32 HasSpaces, Object Prompt = ...)
+    public abstract Double GetAngle(Object Point = ..., Object Prompt = ...)
+    public abstract Double AngleFromXAxis(Object StartPoint, Object EndPoint)
+    public abstract Object GetCorner(Object Point, Object Prompt = ...)
+    public abstract Double GetDistance(Object Point = ..., Object Prompt = ...)
+    public abstract Double GetOrientation(Object Point = ..., Object Prompt = ...)
+    public abstract Object GetPoint(Object Point = ..., Object Prompt = ...)
+    public abstract Object PolarPoint(Object Point, Double Angle, Double Distance)
+    public abstract void CreateTypedArray(Object varArr, Int32 Type, Object[] inArgs)
+    public abstract void GetEntity(Object Object, Object PickedPoint, Object Prompt = ...)
+    public abstract void Prompt(String Message)
+    public abstract void GetSubEntity(Object Object, Object PickedPoint, Object transMatrix, Object ContextData, Object Prompt = ...)
+    public abstract Boolean IsURL(String URL)
+    public abstract void GetRemoteFile(String URL, String LocalFile, Boolean IgnoreCache)
+    public abstract void PutRemoteFile(String URL, String LocalFile)
+    public abstract Boolean IsRemoteFile(String LocalFile, String URL)
+    public abstract Boolean LaunchBrowserDialog(String SelectedURL, String DialogTitle, String OpenButtonCaption, String StartPageURL, String RegistryRootKey, Boolean OpenButtonAlwaysEnabled)
+    public abstract void SendModelessOperationStart(String Context)
+    public abstract void SendModelessOperationEnded(String Context)
+    public abstract String GetObjectIdString(Object Object, Boolean bHex)
+
+public interface IAcadView
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public Object Center { get; set; }
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public Object Target { get; set; }
+    public Object Direction { get; set; }
+    public String Name { get; set; }
+    public String CategoryName { get; set; }
+    public Int32 LayoutId { get; set; }
+    public String LayerState { get; set; }
+    public Boolean HasVpAssociation { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+
+public interface IAcadViewport
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public Object Center { get; set; }
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public Object Target { get; set; }
+    public Object Direction { get; set; }
+    public String Name { get; set; }
+    public Boolean GridOn { get; set; }
+    public Boolean OrthoOn { get; set; }
+    public Object SnapBasePoint { get; set; }
+    public Boolean SnapOn { get; set; }
+    public Double SnapRotationAngle { get; set; }
+    public Boolean UCSIconOn { get; set; }
+    public Boolean UCSIconAtOrigin { get; set; }
+    public Object LowerLeftCorner { get; }
+    public Object UpperRightCorner { get; }
+    public Int32 ArcSmoothness { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract void Split(AcViewportSplitType NumWins)
+    public abstract void GetGridSpacing(Double XSpacing, Double YSpacing)
+    public abstract void SetGridSpacing(Double XSpacing, Double YSpacing)
+    public abstract void GetSnapSpacing(Double XSpacing, Double YSpacing)
+    public abstract void SetSnapSpacing(Double XSpacing, Double YSpacing)
+    public abstract void SetView(AcadView View)
+
+public interface IAcadViewports
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract AcadViewport Item(Object Index)
+    public abstract IEnumerator GetEnumerator()
+    public abstract AcadViewport Add(String Name)
+    public abstract void DeleteConfiguration(String Name)
+
+public interface IAcadViews
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract AcadView Item(Object Index)
+    public abstract IEnumerator GetEnumerator()
+    public abstract AcadView Add(String Name)
+
+public interface IAcadWipeout
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Int32 Brightness { get; set; }
+    public Int32 Contrast { get; set; }
+    public Int32 Fade { get; set; }
+    public Object Origin { get; set; }
+    public Double Rotation { get; set; }
+    public Double ImageWidth { get; set; }
+    public Double ImageHeight { get; set; }
+    public String Name { get; set; }
+    public String ImageFile { get; set; }
+    public Boolean ImageVisibility { get; set; }
+    public Boolean ClippingEnabled { get; set; }
+    public Boolean transparency { get; set; }
+    public Double Height { get; }
+    public Double Width { get; }
+    public Boolean ShowRotation { get; set; }
+    public Double ScaleFactor { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public abstract void ClipBoundary(Object boundry)
+
+public interface IAcadXline
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object BasePoint { get; set; }
+    public Object SecondPoint { get; set; }
+    public Object DirectionVector { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public abstract Object Offset(Double Distance)
+
+public interface IAcadXRecord
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public String Name { get; set; }
+    public Boolean TranslateIDs { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract void GetXRecordData(Object XRecordDataType, Object XRecordDataValue)
+    public abstract void SetXRecordData(Object XRecordDataType, Object XRecordDataValue)
+
+public interface _DAcadApplicationEvents
+    public abstract void SysVarChanged(String SysvarName, Object newVal)
+    public abstract void NewDrawing()
+    public abstract void AppActivate()
+    public abstract void AppDeactivate()
+    public abstract void WindowMovedOrResized(Int32 HWNDFrame, Boolean bMoved)
+    public abstract void BeginModal()
+    public abstract void EndModal()
+    public abstract void BeginQuit(Boolean Cancel)
+    public abstract void BeginFileDrop(String FileName, Boolean Cancel)
+    public abstract void ARXLoaded(String AppName)
+    public abstract void ARXUnloaded(String AppName)
+    public abstract void BeginPlot(String DrawingName)
+    public abstract void EndPlot(String DrawingName)
+    public abstract void BeginSave(String FileName)
+    public abstract void EndSave(String FileName)
+    public abstract void BeginOpen(String FileName)
+    public abstract void EndOpen(String FileName)
+    public abstract void BeginCommand(String CommandName)
+    public abstract void EndCommand(String CommandName)
+    public abstract void BeginLisp(String FirstLine)
+    public abstract void EndLisp()
+    public abstract void LispCancelled()

@@ -1,0 +1,706 @@
+﻿// Topomatic.RoadMarking.txt (часть 1)
+// Topomatic.RoadMarking, версия 16.0.67.40
+
+=== namespace Topomatic.RoadMarking ===
+
+public static class AlignmentTools
+    public static Polyline3D MakePolyByLocation(RoadAlignment alg, Double sta1, Double sta2, MarkingPosition location, Double offs)
+    public static Boolean CaclculatePositionAndRotation(RoadAlignment alg, Double station, Double length, MarkingPosition location, Boolean forward, Vector2D position, Double rotation)
+
+public enum AltBackground
+    Type1 = 0
+    Type2 = 1
+    Type3 = 2
+
+public sealed class AltBackgroundEnumConverter : BaseEnumConverter
+    public AltBackgroundEnumConverter()
+
+public class CurvedParkingLayout
+    public CurvedParkingLayout()
+    public DwgParkingSmdxMarking Model { get; set; }
+    public Double FaceWidth { get; set; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public Double Angle { get; set; }
+    public Boolean StraightEdges { get; set; }
+    public Boolean DoubleSide { get; set; }
+    public Boolean Edge { get; set; }
+    public Boolean Faces { get; set; }
+    public Boolean Reverse { get; set; }
+    public Double MinOffset { get; set; }
+    public Int32 Count { get; }
+    public List<KeyValuePair<Double, List<Vector2D>>> Offsets { get; }
+    public Double CurrentWidth { get; set; }
+    public Double CurrentHeight { get; set; }
+    public Placement CurrentPlacement { get; set; }
+    public ParkingSide Side { get; set; }
+    public List<List<Vector2D>> Lines { get; }
+    public List<SpotCache> ParkingSpots { get; }
+    public void Refresh(Polyline3D polyline)
+    public static Boolean GetRadiusInfo(BugleVector2D a, BugleVector2D b, Vector2D center, Double radius, Double startAngle, Double endAngle, Boolean reversed)
+    nested: PathSegment
+
+public static class MarkingConsts
+    public static String RoadMarkingLayerName
+    public const String PluginUID = RoadMarking
+    public static Int32 MarkingPositionToCategory(MarkingPosition position)
+    public static Int32 MarkingPositionToOppositeCategory(MarkingPosition position)
+    public static RoadAlignment FindAlignment(IOwned obj)
+
+public enum MarkingPosition
+    Manual = 0
+    LeftCenter = 1
+    LeftDivider = 2
+    LeftDividerBorder = 3
+    Left1 = 4
+    Left2 = 5
+    Left3 = 6
+    Left4 = 7
+    Left5 = 8
+    LeftPsp = 9
+    SideLeft1 = 10
+    SideLeft2 = 11
+    SideLeft3 = 12
+    RightCenter = 13
+    RightDivider = 14
+    RightDividerBorder = 15
+    Right1 = 16
+    Right2 = 17
+    Right3 = 18
+    Right4 = 19
+    Right5 = 20
+    RightPsp = 21
+    SideRight1 = 22
+    SideRight2 = 23
+    SideRight3 = 24
+
+public sealed class MarkingPositionEnumConverter : BaseEnumConverter
+    public MarkingPositionEnumConverter()
+
+public enum ParkingSide
+    Right = -1
+    Left = 1
+    DoubleSide = 0
+
+public class ParkingSideConverter : BaseEnumConverter
+    public ParkingSideConverter()
+
+public class CurvedParkingLayout.PathSegment
+    public Boolean IsArc
+    public Vector2D StartPos
+    public Vector2D EndPos
+    public Vector2D Center
+    public Double Radius
+    public Double StartAngle
+    public Double EndAngle
+    public Boolean Reversed
+    public Double Length
+    public Double AccumulatedDistance
+    public CurvedParkingLayout.PathSegment()
+
+public class Placement
+    protected const Double ELEVATION_OFFSET = 0.02
+    public Placement(DwgParkingSmdxMarking owner, String name, String blockSuffix)
+    public String Name { get; }
+    public String BlockId { get; }
+    protected DwgBlock Block { get; }
+    protected IEnumerable<DwgSolid> Solids { get; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public String NumberStr { get; set; }
+    public Int32 Count { get; }
+    public Double Area { get; }
+    public IList<Vector3D> Positions { get; }
+    public Int32[] Indexes { get; }
+    public KeyValuePair<CadColor, Double>[] Areas { get; }
+    public event EventHandler Changed
+    protected void OnChanged()
+    public Boolean IsPlacementPos(Int32 index)
+    public void DrawBlock(String blockName)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void Assign(Placement placement)
+    public static IEnumerable<DwgEntity> GetReplacedEntitys(Placement e)
+    public void Regen()
+    public BoundingBox2D GetBounds()
+    public void Break(IList<DwgEntity> list)
+    public IEnumerable<KeyValuePair<GeometryModel3D, Matrix>> CreateModels(IElevationProvider provider)
+
+=== namespace Topomatic.RoadMarking.Entities ===
+
+public struct DwgSmdxRoadMarkingBuilder.AreaPattern
+    public Double Length
+    public Double HorizontalDashLength
+    public Double VerticalDashLength
+    public Double LeftAngle
+    public Double RightAngle
+    public Boolean Borders
+
+public enum CrossingType
+    PedestrianCrossing = 0
+    BicycleCrossing = 1
+
+public sealed class CrossingTypeConverter : BaseEnumConverter
+    public CrossingTypeConverter()
+
+public class DwgAreaSmdxRoadMarking : DwgSmdxRoadMarking
+    public const String PARENT_SMDX = SmdxAreaRoadMarking
+    public DwgAreaSmdxRoadMarking()
+    public String EntityName { get; }
+    public ImElement Element { get; set; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public IPolyline3D Polyline { get; }
+    public IPolyline3D Border { get; }
+    public Vector2F[] Buffer { get; }
+    public CadColor BufferColor { get; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public KeyValuePair<CadColor, Double>[] Areas { get; }
+    public Vector2D Pivot { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public Boolean GrayScale { get; }
+    protected virtual void UpdateImProperties(TypedObject value)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnModify(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnRotate(Vector2D basePoint, Double rotationAngle)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual String ToString()
+    public virtual void Refresh()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual GeometryModel3D CreateModel(Matrix matrix)
+
+public sealed class DwgLinearRoadMarking : DwgRoadMarking
+    public DwgLinearRoadMarking()
+    protected ImTypeDescriptor SmdxType { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public DwgLinearRoadMarking Self { get; set; }
+    public LinearMarkingType MarkingType { get; set; }
+    public Double PolyLength { get; }
+    public Double Width { get; set; }
+    public Double Speed { get; set; }
+    public Boolean AltVariant { get; set; }
+    public MarkingPosition MarkingLocation { get; set; }
+    public Double MarkingOffset { get; set; }
+    public Double PkS { get; }
+    public Double PkE { get; }
+    public MarkingPosition MLocation { get; }
+    public Double MOffset { get; }
+    public Double Scale { get; set; }
+    public String EntityName { get; }
+    public Int32 Count { get; }
+    public Boolean Closed { get; set; }
+    public BugleVector3D Item { get; set; }
+    public Boolean IsReadOnly { get; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void SaveTo(StgNode node)
+    public void LoadFrom(StgNode node)
+    public void AssignPolyline(IPolyline3D polyline)
+    protected virtual void OnRegen(EventArgs e)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnRotate(Vector2D basePoint, Double rotationAngle)
+    public BoundingBox2D SegmentBound(Int32 index)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public Polyline3D GetPolyLeft()
+    public Polyline3D GetPolyRight()
+    public Vector2F[] GetTriangleBuff()
+    public Boolean TryGetPkStartByFirstPolyPoint(IStationingCurve curve, Double pkS)
+    public Boolean TryGetPkEndByLastPolyPoint(IStationingCurve curve, Double pkE)
+    public virtual String ToString()
+    public void Clear()
+    public virtual Boolean IntersectWith(BoundingBox2D box, Double scale)
+    public IEnumerator<BugleVector3D> GetEnumerator()
+    public void GetPathList(IList<IPathItem> pathList)
+    public void GetPolyline(IPolyline3D polyline)
+    public Int32 IndexOf(BugleVector3D item)
+    public void Insert(Int32 index, BugleVector3D item)
+    public void RemoveAt(Int32 index)
+    public void Add(BugleVector3D item)
+    public Boolean Contains(BugleVector3D item)
+    public void CopyTo(BugleVector3D[] array, Int32 arrayIndex)
+    public Boolean Remove(BugleVector3D item)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public List<DwgEntity> BreakEntity(Vector3D a, Vector3D b)
+
+public class DwgLinearSmdxRoadMarking : DwgSmdxRoadMarking
+    public const String PARENT_SMDX = SmdxLineRoadMarking
+    public DwgLinearSmdxRoadMarking()
+    public String EntityName { get; }
+    public IPolyline3D Polyline { get; }
+    public ImElement Element { get; set; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Vector2F[][] Buffer { get; }
+    public CadColor[] BufferColors { get; }
+    public KeyValuePair<CadColor, Double>[] Areas { get; }
+    Boolean AlignmentNotExists { }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public MarkingPosition PrefferedLocation { get; set; }
+    public Double PrefferedOffset { get; set; }
+    public Vector2D Pivot { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public Boolean GrayScale { get; }
+    protected virtual void UpdateImProperties(TypedObject value)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnModify(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnRotate(Vector2D basePoint, Double rotationAngle)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual String ToString()
+    public List<DwgEntity> BreakEntity(Vector3D a, Vector3D b)
+    public void AssignPolyline(IPolyline3D polyline)
+    public void GetPolyline(IPolyline3D polyline)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public DwgPolyline ToPolyline()
+    public virtual void Refresh()
+    public virtual GeometryModel3D CreateModel(Matrix matrix)
+
+public class DwgParkingSmdxMarking : DwgSmdxRoadMarking
+    public const String PARENT_SMDX = SmdxParkingMarking
+    public DwgParkingSmdxMarking()
+    public KeyValuePair<CadColor, Double>[] Areas { get; }
+    public Vector2F[][] Buffer { get; }
+    public Vector2D[][] Offsets { get; }
+    public SpotCache[] ParkingSpots { get; }
+    public Vector2D[] Pivots { get; }
+    public Double Angle { get; }
+    public IPolyline3D Polyline { get; }
+    public ImElement Element { get; set; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Placement ElectricPlacement { get; }
+    public Placement DisabledPlacement1 { get; }
+    public Placement DisabledPlacement2 { get; }
+    Boolean AlignmentNotExists { }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public MarkingPosition PrefferedLocation { get; set; }
+    public Double PrefferedOffset { get; set; }
+    public Boolean IsMinOffset { get; set; }
+    public Double MinOffset { get; set; }
+    public Vector2D Pivot { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public String EntityName { get; }
+    public virtual String ToString()
+    public virtual GeometryModel3D CreateModel(Matrix m)
+    public virtual void Refresh()
+    protected virtual void UpdateImProperties(TypedObject value)
+    public List<DwgEntity> BreakEntity(Vector3D a, Vector3D b)
+    public void AssignPolyline(IPolyline3D polyline)
+    public void GetPolyline(IPolyline3D polyline)
+    public DwgPolyline ToPolyline()
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnModify(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected DwgBlock GetBlock(String blockId)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+
+public sealed class DwgPedestrianCrossingMarking : DwgRoadMarking
+    public DwgPedestrianCrossingMarking()
+    protected ImTypeDescriptor SmdxType { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Drawing ArrowDrawing { get; }
+    public List<DwgEntity> Cache { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsOffsetable { get; }
+    public Boolean IsBreakable { get; }
+    public CadColor Color { get; set; }
+    public Vector2D StartPos { get; set; }
+    public Vector2D EndPos { get; set; }
+    public Vector2D Delta { get; }
+    public Double Length { get; }
+    public Double Rotation { get; }
+    public CrossingType CrossingType { get; set; }
+    public Double Width { get; set; }
+    Boolean IsNotBicycleCrossing { }
+    public Boolean IsAdjustable { get; set; }
+    public Boolean IsColorBackground { get; set; }
+    Boolean ColorIsNotBackground { }
+    public AltBackground BackgroundType { get; set; }
+    public CadColor BackgroundColor { get; set; }
+    public String EntityName { get; }
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual Boolean OnGetOffsetLenght(Vector2D point, Double offset)
+    protected virtual void OnOffset(IList<DwgEntity> list, Double offset)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    public virtual String ToString()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public DwgPolyline ToPolyline()
+    public void GetPolyline(IPolyline3D polyline)
+    public void GetPathList(IList<IPathItem> pathList)
+
+public sealed class DwgPointSignInsRoadMarking : DwgRoadMarking
+    public DwgPointSignInsRoadMarking()
+    protected ImTypeDescriptor SmdxType { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Boolean IsBreakable { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBackgroud { get; }
+    public Vector3D Position { get; set; }
+    public Vector3D Scale { get; set; }
+    public Double XScaleFactor { get; set; }
+    public Double YScaleFactor { get; set; }
+    public Double ZScaleFactor { get; set; }
+    public Double Rotation { get; set; }
+    Boolean IsNonReservedSign { }
+    public DwgBlock Block { get; set; }
+    public Double Speed { get; set; }
+    public Boolean Annotative { get; set; }
+    public String Description { get; }
+    public Matrix Matrix { get; }
+    public Matrix InvertMatrix { get; }
+    public String EntityName { get; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    public Boolean HasAttribs { get; }
+    public IEnumerable<IAttrib> Attribs { get; }
+    Boolean HasSquare { }
+    public Double Square { get; set; }
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    public virtual Boolean UseReference(DwgObject obj)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    protected virtual void OnPrepare(Drawing drawing)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node)
+    public virtual Boolean IntersectWith(BoundingBox2D box, Double scale)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    public virtual BoundingBox2D GetAnnotativeBounds(Double scale)
+    public virtual String ToString()
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public IAttrib AddAttrib(String tag, Boolean muliString)
+    public void ClearAttribs()
+    public void RemoveAttribAt(Int32 index)
+    public void RemoveAttrib(IAttrib attrib)
+
+public class DwgPointSignSmdxRoadMarking : DwgSmdxRoadMarking
+    public const String PARENT_SMDX = SmdxPointRoadMarking
+    public DwgPointSignSmdxRoadMarking()
+    public String EntityName { get; }
+    public ImElement Element { get; set; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    Boolean AlignmentNotExists { }
+    public Double Station { get; set; }
+    public MarkingPosition PrefferedLocation { get; set; }
+    public Boolean PrefferedDirectionForward { get; set; }
+    public KeyValuePair<CadColor, Double>[] Areas { get; }
+    protected IEnumerable<DwgSolid> Solids { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public Vector3D Position { get; set; }
+    public Double Rotation { get; set; }
+    public Vector3D Scale { get; }
+    protected DwgBlock Block { get; }
+    public CadColor BlockColor { get; }
+    public Boolean GrayScale { get; }
+    protected Matrix InvertMatrix { get; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    protected virtual void UpdateImProperties(TypedObject value)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnModify(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual String ToString()
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public static IEnumerable<DwgEntity> GetReplacedEntitys(DwgPointSignSmdxRoadMarking e)
+    public virtual void Refresh()
+    public virtual GeometryModel3D CreateModel(Matrix matrix)
+
+public abstract class DwgRoadMarking : DwgEntity
+    public DwgRoadMarking()
+    protected ImTypeDescriptor SmdxType { get; }
+    public BlobGeometryModelsCache Cache3d { get; set; }
+    public IStationing Stationing { get; }
+    public IKilometers Kilometers { get; }
+    public ImAggregates GetTypedObject()
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnRegen(EventArgs e)
+    public virtual void Dispose()
+    protected IStationingCurve FindCurve()
+    protected Boolean PosToSta(Vector3D pos, Double station)
+
+public abstract class DwgSmdxRoadMarking : DwgEntity
+    public GeometryModel3D m_Model3d
+    protected const Double ELEVATION_OFFSET = 0.02
+    public DwgSmdxRoadMarking()
+    public GeometryModelsCache Cache { get; }
+    public Boolean HasCache3d { get; }
+    public ImElement Element { get; set; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public KeyValuePair<CadColor, Double>[] Areas { get; }
+    public IStationing Stationing { get; }
+    public IKilometers Kilometers { get; }
+    public Vector3D Pivot3d { get; }
+    protected static CadColor GrayScaleColor(DwgEntity entity, CadColor color)
+    protected static Boolean IsGray(TypedObject obj)
+    protected abstract void UpdateImProperties(TypedObject value)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnRegen(EventArgs e)
+    protected static CadColor ParseColor(String str, CadColor defValue)
+    protected static void TransformPolyline(IPolyline3D polyline, Matrix matrix)
+    public abstract GeometryModel3D CreateModel(Matrix m)
+    public virtual void Dispose()
+    public virtual Boolean IsAdditionalColor(CadColor color)
+    public abstract void Refresh()
+    protected IStationingCurve FindCurve()
+    protected Boolean PosToSta(Vector3D pos, Double station)
+    protected Boolean StaOffsToPos(Double station, Double offest, Vector2D pos)
+    protected static void GetEndPoint(DwgSmdxRoadMarking.EventPolyline3D polyline, ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected static void GetMiddlePoint(DwgSmdxRoadMarking.EventPolyline3D polyline, ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected static void GetCenterPoint(DwgSmdxRoadMarking.EventPolyline3D polyline, ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected static void GetSegments(DwgSmdxRoadMarking.EventPolyline3D polyline, ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    protected static void GenerateMesh(GeometryModel3D model, IElevationProvider surface, Vector2F[] triangles, CadColor color, Vector3D translation)
+    protected IElevationProvider GetProvider()
+
+public static class DwgSmdxRoadMarkingBuilder
+    public static Vector2F[][] BuildLinear(DwgSmdxRoadMarkingBuilder.LinearPattern[] patterns, IList<Vector2D> vectors, Double frotation, Boolean cutting, Boolean vinvert, Double length, Vector2D pivot)
+    public static Vector2F[] BuildLine(DwgSmdxRoadMarkingBuilder.LinearPattern pattern, IList<Vector2D> vectors, Double frotation, Boolean vinvert, Double length, Vector2D pivot)
+    public static Vector2F[] BuildArea(DwgSmdxRoadMarkingBuilder.AreaPattern pattern, IList<Vector2D> vectors, IList<Vector2D> bounds, Vector2D pivot)
+    nested: LinearPatternStyle
+    nested: LinearPattern
+    nested: AreaPattern
+
+public sealed class DwgStoppingPlaceMarking : DwgRoadMarking
+    public static Single Width
+    public static Single Size
+    public DwgStoppingPlaceMarking()
+    protected ImTypeDescriptor SmdxType { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public DwgPolyline CachePoly { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsOffsetable { get; }
+    public Boolean IsBreakable { get; }
+    public CadColor Color { get; set; }
+    public Vector2D StartPos { get; set; }
+    public Vector2D EndPos { get; set; }
+    public Vector2D Delta { get; }
+    public Double Rotation { get; }
+    public PlaceSide Side { get; set; }
+    public Double Length { get; }
+    public Double LineLength { get; }
+    public String EntityName { get; }
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual Boolean OnGetOffsetLenght(Vector2D point, Double offset)
+    protected virtual void OnOffset(IList<DwgEntity> list, Double offset)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    public virtual String ToString()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public DwgPolyline ToPolyline()
+    public void GetPolyline(IPolyline3D polyline)
+    public void GetPathList(IList<IPathItem> pathList)
+
+public sealed class DwgTrafficIslandMarking : DwgRoadMarking
+    public DwgTrafficIslandMarking()
+    protected ImTypeDescriptor SmdxType { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public List<DwgEntity> Cache { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public TrafficIslandType IslandType { get; set; }
+    public Vector2D StartDestPos { get; set; }
+    public Vector2D EndDestPos { get; set; }
+    public Int32 StrokeCount { get; set; }
+    public Boolean LeftStroke { get; set; }
+    public Boolean RightStroke { get; set; }
+    public Double Scale { get; set; }
+    public Double Width { get; }
+    public String EntityName { get; }
+    public Int32 Count { get; }
+    public Boolean Closed { get; set; }
+    public BugleVector3D Item { get; set; }
+    public Boolean IsReadOnly { get; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void AssignPolyline(IPolyline3D polyline)
+    protected virtual void OnRegen(EventArgs e)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnRotate(Vector2D basePoint, Double rotationAngle)
+    public BoundingBox2D SegmentBound(Int32 index)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual String ToString()
+    public void Clear()
+    public Double GetSolidArea()
+    public IEnumerator<BugleVector3D> GetEnumerator()
+    public void GetPathList(IList<IPathItem> pathList)
+    public void GetPolyline(IPolyline3D polyline)
+    public Int32 IndexOf(BugleVector3D item)
+    public void Insert(Int32 index, BugleVector3D item)
+    public void RemoveAt(Int32 index)
+    public void Add(BugleVector3D item)
+    public Boolean Contains(BugleVector3D item)
+    public void CopyTo(BugleVector3D[] array, Int32 arrayIndex)
+    public Boolean Remove(BugleVector3D item)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public enum LinearMarkingType
+    LINEAR_ROAD_MARKING_1_1 = 0
+    LINEAR_ROAD_MARKING_1_2 = 1
+    LINEAR_ROAD_MARKING_1_3 = 3
+    LINEAR_ROAD_MARKING_1_4 = 4
+    LINEAR_ROAD_MARKING_1_5 = 5
+    LINEAR_ROAD_MARKING_1_6 = 6
+    LINEAR_ROAD_MARKING_1_7 = 7
+    LINEAR_ROAD_MARKING_1_8 = 8
+    LINEAR_ROAD_MARKING_1_9 = 9
+    LINEAR_ROAD_MARKING_1_10 = 10
+    LINEAR_ROAD_MARKING_1_11 = 11
+    LINEAR_ROAD_MARKING_1_12 = 12
+    LINEAR_ROAD_MARKING_1_13 = 13
+    LINEAR_ROAD_MARKING_1_17 = 14
+    LINEAR_ROAD_MARKING_1_25 = 15
+
+public sealed class LinearMarkingTypeConverter : BaseEnumConverter
+    public LinearMarkingTypeConverter()
+
+public struct DwgSmdxRoadMarkingBuilder.LinearPattern
+    public Single Width
+    public Single Length
+    public Single DashLength
+    public Single SpaceBetween
+    public DwgSmdxRoadMarkingBuilder.LinearPatternStyle Style
+    public Double Offset
+    public Boolean Invert
+
+public enum DwgSmdxRoadMarkingBuilder.LinearPatternStyle
+    Empty = 0
+    Line = 1
+    Dash = 2
+    Rectangle = 3
+    Triangle = 4
+    Arrows = 5
+    ZigZag = 6
+
+public enum PlaceSide
+    Left = -1
+    Right = 1
+
+public sealed class PlaceSideConverter : BaseEnumConverter
+    public PlaceSideConverter()
+
+public enum TrafficIslandType
+    DividerOpposite = 0
+    DividerCodirectional = 1
+    MergeFlow = 2
+
+public sealed class TrafficIslandTypeConverter : BaseEnumConverter
+    public TrafficIslandTypeConverter()
+
+=== namespace Topomatic.RoadMarking.ParkingFolder ===
+
+public enum ParkingType
+    Standart = 0
+    Electrical = 1
+    Disabled1 = 2
+    Disabled2 = 3
+
+public class ParkingTypeConverter : BaseEnumConverter
+    public ParkingTypeConverter()
+
+public class SpotCache
+    public SpotCache()
+    public Int32 Count { get; }
+    public IList<Vector2D> Left { get; }
+    public IList<Vector2D> Right { get; }
+    public void Add(Vector2D v, Int32 side)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void Sort()
+    public static void SortClockwise(List<Vector2D> vectors)

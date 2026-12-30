@@ -1,0 +1,436 @@
+﻿// Topomatic.Landscaping.txt (часть 1)
+// Topomatic.Landscaping, версия 16.0.67.40
+
+=== namespace Topomatic.Landscaping ===
+
+public class DwgSmdxGroupLandscaping : DwgSmdxLandscaping
+    public DwgSmdxGroupLandscaping()
+    protected String LandscapePlanting { get; }
+    public String EntityName { get; }
+    public IEnumerable<Vector2D> PlantsPosition { get; }
+    public IList<Vector2D> Positions { get; }
+    public Int32 Count { get; }
+    public Int32 LeaderIndex { get; set; }
+    public Vector2D LeaderStart { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public Matrix Matrix { get; }
+    public Vector3D Pivot3d { get; }
+    public void SortByXY()
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnRotate(Vector2D basePoint, Double rotationAngle)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual String ToString()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public Polyline2DCurve GetPolyline()
+
+public class DwgSmdxHedgerowLandscaping : DwgSmdxLandscaping
+    public const Single RADIUS = 0.5
+    public DwgSmdxHedgerowLandscaping()
+    protected String LandscapePlanting { get; }
+    public IEnumerable<Polyline2DCurve> DitchLines { get; }
+    public IEnumerable<Vector2D> PlantsPosition { get; }
+    public Polyline2DCurve Polyline { get; }
+    public Int32 LeaderIndex { get; set; }
+    public Boolean Closed { get; set; }
+    public HedgrowType RowType { get; set; }
+    public Int32 BranchCount { get; set; }
+    public Int32 Count { get; }
+    public String EntityName { get; }
+    public Matrix Matrix { get; }
+    public Vector3D Pivot3d { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public IEnumerable<Polyline2DCurve> GetAnnotativeDitchLines(Double scale)
+    public void AssignPolyline(Polyline2DCurve polyline)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnRotate(Vector2D basePoint, Double rotationAngle)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual void DrawBlockPit(DwgBlock block)
+    protected virtual void DrawTextBlock(DwgBlock block)
+    public virtual String ToString()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public DwgPolyline ToPolyline()
+    public Polyline2DCurve GetPolyline()
+
+public abstract class DwgSmdxLandscaping : DwgEntity
+    protected UndergroundParams m_PitObject
+    protected Vector3D m_Scale3D
+    protected CadColor m_BlockColorPit
+    public const String PARENT_SMDX = SmdxLandscapePlanting
+    public const String PLANT_SMDX = SmdxLandscapePlant
+    public const String PIT_SMDX = SmdxLandscapeUnderground
+    protected const String LEAD_BLK_PREFIX = LEADER
+    protected const String LEAD_BLK = LEAD
+    protected const String TEXT_BLK = TEXT
+    public DwgSmdxLandscaping()
+    public Boolean HasLandscapeElements { get; }
+    protected String LandscapePlanting { get; }
+    public TreeType PlantType { get; set; }
+    public IEnumerable<Vector2D> PlantsPosition { get; }
+    public UndergroundParams PitObject { get; set; }
+    public String Gost { get; set; }
+    public String PlantGroup { get; set; }
+    public String SubGroup { get; set; }
+    protected Boolean ContainsSubgroup { get; }
+    public String Sort { get; set; }
+    public ImElement Element { get; }
+    public ImElement PlantElement { get; set; }
+    public UpdatableTypedObjectWrapper PlantElementProperties { get; }
+    public Single Scale { get; }
+    public DwgBlock LeadBlock { get; }
+    public DwgBlock Block { get; }
+    public DwgBlock BlockPit { get; }
+    protected BoundingBox2D BlockBounds { get; }
+    public DwgBlock TextBlock { get; }
+    public Double RelativeRotation { get; }
+    public LandscapeStyle EntityStyle { get; set; }
+    public Int32 Number { get; set; }
+    public Vector3D LeaderOffset { get; set; }
+    public Boolean ShowLeader { get; set; }
+    public Int32 Count { get; }
+    public Vector3D Scale3D { get; set; }
+    public GeometryModelsCache Cache { get; }
+    public Boolean HasCache3d { get; }
+    public Matrix Matrix { get; }
+    public Vector3D Pivot3d { get; }
+    public void Reset()
+    public Boolean EqualsLandscapeElements(DwgSmdxLandscaping entity)
+    public static IEnumerable<DwgEntity> GetEntitys(DwgBlock block, Dictionary<String, String> attribs, TypedObject tobj, DwgStyle style)
+    protected String ParseProps()
+    protected String ParsePitProps()
+    protected virtual void DrawBlockPit(DwgBlock block)
+    protected virtual void DrawTextBlock(DwgBlock block)
+    protected virtual void OnModify(EventArgs e)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected virtual Boolean OnIsUseReference(Object item)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public virtual void Dispose()
+    protected IElevationProvider GetProvider()
+    public virtual DwgEntityLeaderArrowInfo Create(Vector2D offset)
+
+public class DwgSmdxLinearLandscaping : DwgSmdxLandscaping
+    public DwgSmdxLinearLandscaping()
+    protected String LandscapePlanting { get; }
+    public Boolean Closed { get; set; }
+    public Boolean OnVertexOnly { get; set; }
+    public LinearPlanting Method { get; set; }
+    protected Boolean MethodEnabled { get; }
+    protected Boolean IsOptional { get; }
+    public Boolean LeftRow { get; set; }
+    public Boolean RightRow { get; set; }
+    public Double Padding { get; set; }
+    public Int32 LeaderIndex { get; set; }
+    public Vector2D LeaderStart { get; }
+    public IEnumerable<Vector2D> PlantsPosition { get; }
+    public Int32 Count { get; }
+    protected Boolean ShowStep { get; }
+    public Double Step { get; set; }
+    public Polyline2DCurve Polyline { get; }
+    public IList<Polyline2DCurve> OptionalLines { get; }
+    public String EntityName { get; }
+    public Vector3D Pivot3d { get; }
+    public Matrix Matrix { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public Hidden Hiddens { get; }
+    public void AssignPolyline(Polyline2DCurve polyline)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnRotate(Vector2D basePoint, Double rotationAngle)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual String ToString()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public Vector2D GetLastElementPosOnLine()
+    public DwgPolyline ToPolyline()
+    public DwgPolyline ToPolyline(Polyline2DCurve polyline2d)
+    public Polyline2DCurve GetPolyline()
+
+public class DwgSmdxPointLandscaping : DwgSmdxLandscaping
+    public DwgSmdxPointLandscaping()
+    protected String LandscapePlanting { get; }
+    public Vector3D Position { get; set; }
+    public Double Rotation { get; set; }
+    public Int32 Count { get; }
+    public IEnumerable<Vector2D> PlantsPosition { get; }
+    public String EntityName { get; }
+    public Vector3D Pivot3d { get; }
+    public Matrix Matrix { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    protected Matrix InvertMatrix { get; }
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual String ToString()
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public class Hidden
+    public Hidden(Polyline2DCurve line)
+    public HiddenArea Item { get; set; }
+    public Int32 Count { get; }
+    public void Clear()
+    public void Add(HiddenArea area)
+    public Boolean AddByStation(Double start, Double end)
+    public Boolean AddByPoints(Vector2D startPoint, Vector2D endPoint)
+    public Boolean AddOnVertex(Int32 startIdx, Int32 endIdx)
+    public Boolean Remove(HiddenArea area)
+    public void RemoveAt(Int32 index)
+    public Boolean GetAreaAt(Int32 index, HiddenArea area)
+    public Int32 IndexOf(HiddenArea area)
+    public void Check()
+    public Boolean Check(Int32 idx)
+    public Boolean BetweenHiddenArea(Double station)
+    public Hidden GetHiddenWithPadding(Polyline2DCurve polyline, Double offset)
+    public IEnumerator GetEnumerator()
+
+public struct HiddenArea
+    public Double Start
+    public Double End
+    public HiddenArea(Double start, Double end)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public static class LandscapeSettings
+    public String Region { get; set; }
+
+public static class LandscapingTools
+    public static Vector3D TextOffset(DwgSmdxLandscaping entity)
+    public static Vector3D TextOffset(DwgSmdxLandscaping entity, Double annotationScale)
+    public static Polyline2DCurve ToPolyline2DCurve(IPolyline3D polyline)
+    public static Boolean GetNearestPos(IEnumerable<Vector2D> positions, Vector2D vertex, Int32 idx)
+    public static Polyline2DCurve GetPolyWithPadding(Polyline2DCurve polyline, Double padding)
+    public static void CutPolylineToPos(Vector2D lastElement, Polyline2DCurve polyline)
+    public static Boolean IsPointOnLine(BugleVector2D a, BugleVector2D b, Vector2D point)
+    public static Boolean AddToGroup(DwgSmdxGroupLandscaping group, DwgSmdxLandscaping item)
+    public static DwgSmdxPointLandscaping GroupElementAt(Int32 idx, DwgSmdxGroupLandscaping group)
+    public static List<DwgSmdxPointLandscaping> BreakGroup(DwgSmdxGroupLandscaping group)
+    public static IEnumerable<Vector2D> GetVertexes(Polyline2DCurve polyline)
+    public static IEnumerable<Vector3D> PosForStructLine(Polyline2DCurve polyline, Double scale)
+    public static void Autonum(DwgEntities entities)
+    public static List<List<DwgSmdxLandscaping>> GroupByLandscapeElements(IEnumerable<DwgEntity> entities, Action<List<DwgSmdxLandscaping>, DwgSmdxLandscaping> add)
+    public static List<DwgSmdxLandscaping> AutonumByPosition(DwgEntities entities)
+    public static List<List<DwgSmdxLandscaping>> SortEntitiesByPosAndType(DwgEntities entities, TreeType treeType)
+    public static List<List<DwgSmdxLandscaping>> SortEntitiesByPos(DwgEntities entities)
+    public static List<List<DwgSmdxLandscaping>> SortByName(DwgEntities entities)
+    public static List<DwgSmdxLandscaping> AutonumByPosAndType(DwgEntities entities, TreeType treeType)
+    public static Int32 SortByPos(Vector2D vertex1, Vector2D vertex2)
+    public static List<DwgSmdxLandscaping> AutonumByName(DwgEntities entities)
+    public static Int32 SortByName(ImElement element1, ImElement element2)
+    public static List<DwgSmdxLandscaping> AutonumByNameAndType(DwgEntities entities, TreeType treeType)
+    public static List<List<DwgSmdxLandscaping>> SortEntitiesByNameAndType(DwgEntities entities, TreeType treeType)
+
+public struct UndergroundParams
+    public UndergroundParams(String name)
+    public UndergroundParams(String placeName, TreeType plantType, RootSystem rootType, RootForm form)
+    public UndergroundParams(String placeName, TreeType plantType, RootSystem rootType, RootForm form, Double clodSize, Double clodHeight)
+    public String Name { get; set; }
+    public TreeType PlantType { get; set; }
+    public RootSystem RootType { get; set; }
+    public RootForm Form { get; set; }
+    public Double ClodSize { get; set; }
+    public Double ClodHeight { get; set; }
+    public Double ClodVolume { get; set; }
+    public Double PitSize { get; set; }
+    public Double PitDepth { get; set; }
+    public Double PitVolume { get; set; }
+    public Double GroundVolume50 { get; set; }
+    public Double GroundVolume100 { get; set; }
+    public Double RootDiameter { get; set; }
+    public Double RootLength { get; set; }
+    public Int32 DitchType { get; set; }
+    public Boolean IsEmpty { get; }
+    public void CalculateVolumes()
+    public Boolean EqualsObj(UndergroundParams under)
+    public ImProperties ConvertToProps()
+    public ImProperties ConvertToPlantProps()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Object Clone()
+
+=== namespace Topomatic.Landscaping.LandscapeLibrary ===
+
+public enum BackgroundType
+    None = 0
+    Wipeout = 1
+    ByColor = 2
+
+public class BackgroundTypeConverter : BaseEnumConverter
+    public BackgroundTypeConverter()
+
+public enum HedgrowType
+    SINGLE = 0
+    DOUBLE = 1
+
+public class HedgrowTypeConverter : BaseEnumConverter
+    public HedgrowTypeConverter()
+
+public static class LandscapeParser
+    public static String[] GetBlocks(String type)
+    public static String GetBlockName(String name, String type)
+
+public enum LinearPlanting
+    Parallel = 0
+    Chess = 1
+
+public class LinearPlantingConverter : BaseEnumConverter
+    public LinearPlantingConverter()
+
+public enum PlantingEnum
+    Point = 0
+    Linear = 1
+    Hedgerow = 2
+
+public class PlantingEnumConverter : BaseEnumConverter
+    public PlantingEnumConverter()
+
+public enum RootForm
+    ROUND = 0
+    SQUARE = 1
+
+public class RootFormConverter : BaseEnumConverter
+    public RootFormConverter()
+
+public enum RootSystem
+    OPEN = 0
+    CLOSED = 1
+
+public class RootSystemConverter : BaseEnumConverter
+    public RootSystemConverter()
+
+public enum TreeType
+    DECIDUOUS_TREE = 0
+    CONIFER_TREE = 1
+    DECIDUOUS_SHRUBS = 2
+    CONIFEROUS_SHRUBS = 3
+
+public class TreeTypeConverter : BaseEnumConverter
+    public TreeTypeConverter()
+
+=== namespace Topomatic.Landscaping.Sheets ===
+
+public class LandscapeSheet : TemplateSheet
+    public LandscapeSheet(String name, Drawing drawing, LandscapeSortType sortType)
+    protected virtual IDictionary<String, TemplateSheetSymbols> GetSheetSymbols()
+    public virtual IEnumerable<Object> GetMonikers()
+    public virtual UserSheetWizardFrame GetFrame(Object moniker)
+
+public enum LandscapeSortType
+    SortByPosAndDeciduousType = 0
+    SortByPosAndConiferType = 1
+    SortByPos = 2
+    SortByNameAndDeciduousType = 3
+    SortByNameAndConiferType = 4
+    SortByName = 5
+
+public class LandscapeSortTypeConverter : BaseEnumConverter
+    public LandscapeSortTypeConverter()
+
+=== namespace Topomatic.Landscaping.Styles ===
+
+public sealed class LandscapeStyle : DwgNamedObject
+    public LandscapeStyle(IDwgNamedCollection owner, String name)
+    public Double BlockScale { get; set; }
+    public Boolean CrownEnabled { get; set; }
+    public Boolean CrownDiameterEnabled { get; set; }
+    public Boolean PitEnabled { get; set; }
+    public Boolean TextVisible { get; set; }
+    public Boolean LineVisible { get; set; }
+    public Boolean AutoRotate { get; set; }
+    public Double Height { get; set; }
+    public CadColor PitColor { get; set; }
+    public Boolean SizeEnabled { get; set; }
+    public Double LeafySize { get; set; }
+    public Double LeafyPit { get; set; }
+    public Double LeafyClod { get; set; }
+    public Double ConiferSize { get; set; }
+    public Double ConiferPit { get; set; }
+    public Double ConiferClod { get; set; }
+    public Double BushSize { get; set; }
+    public Double BushClod { get; set; }
+    public Double BushPit { get; set; }
+    public Double DitchWidth { get; set; }
+    public Double HedgeLineScale { get; set; }
+    public CadColor StructColor { get; set; }
+    public CadColor LeadColor { get; set; }
+    public Double LeaderHeight { get; set; }
+    public BackgroundType LeaderBackground { get; set; }
+    public CadColor HatchColor { get; set; }
+    public DwgStyle LeaderStyle { get; set; }
+    public DwgStyle Style { get; set; }
+    public CadFont Font { get; }
+    public CadFont LeaderFont { get; }
+    public Boolean IsReadCrown { get; }
+    public Boolean IsReadPit { get; }
+    public Boolean IsReadText { get; }
+    public Boolean IsCrownDiameterEnabled { get; }
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public sealed class LandscapeStyles : DwgNamedCollection<LandscapeStyle>
+    public const String ENTITY_NAME = LANDSCAPESTYLES
+    public LandscapeStyles(IDwgDatabase owner)
+    public String ObjectName { get; }
+    public LandscapeStyle Point { get; }
+    public LandscapeStyle Group { get; }
+    public LandscapeStyle Linear { get; }
+    public LandscapeStyle Hedgerow { get; }
+    public LandscapeStyle Default { get; set; }
+    protected virtual LandscapeStyle CreateInstance(String name)
+    protected virtual void CreateRequired(Predicate<String> match)
+    public virtual String ToString()
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)

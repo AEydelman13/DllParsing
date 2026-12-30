@@ -1,0 +1,1004 @@
+﻿// Topomatic.Pipes.Layers.part002.txt (часть 2)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    protected void RefreshCache()
+    public void InvalidateCadView()
+
+public sealed class SheetGroupedItemExtendWrapper : PipeNetworkExtendWrapper
+    public SheetGroupedItemExtendWrapper(CadView cadView, ISheetGroupedItem item, Boolean readOnly)
+    public String GroupName { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public class SmdxTypeExtendedWrapper : PipeNetworkExtendWrapper
+    public SmdxTypeExtendedWrapper(CadView cadView, ISmdxTypeContainer container, Boolean readOnly)
+    public String LineSmdxType { get; set; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    protected Boolean IsReadOnly { get; }
+
+public struct CommonDrawer.TextParams
+    public String Text
+    public Vector2D Position
+    public Double Rotation
+    public TextJustify TextJustify
+    public Boolean Mask
+
+public class TLCElementExcludeAttribute : TypedObjectPropertiesExcludeAttribute
+    public TLCElementExcludeAttribute()
+
+public class UserCrsEntitiesProfileParams
+    public readonly PnCrsMainSection Section
+    public readonly UserEntity UserProfileEntity
+    public UserCrsEntitiesProfileParams(PnCrsMainSection section, UserEntity entity)
+
+public class UserEntitiesProfileParams
+    public readonly PnLine Line
+    public readonly UserEntity UserProfileEntity
+    public UserEntitiesProfileParams(PnLine line, UserEntity entity)
+
+public static class WrCats
+    public const String LayerCategory = cLayer
+    public const String GeneralCategory = cGeneral
+    public const String Params = cParameters
+    public const String Grades = cGrades
+    public const String CatalogueParametersCategory = cParametersByCatalogue
+    public const String Label = cLabel
+    public const String DisplaySettings = cDisplaySettings
+    public const String Additional = cAdditionalParams
+    public const String NodeElevations = cNodeElevations
+    public const String RotationAngles = cRotationAngles
+    public const String NodeSectionsCategory = cSections
+    public const String Geometry = cGeometry
+    public const String SegmentStart = cSegmentStart
+    public const String SegmentEnd = cSegmentEnd
+    public const String StartStation = cStartStation
+    public const String EndStation = cEndStation
+    public const String SegmentConstruction = cSegmentConstruction
+    public const String Vertices = cVertices
+    public const String ReserveAndRounding = cReserveAndRounding
+    public const String PointChunkRotation = cPointChunkRotation
+    public const String CrossDrawingCategory = cCrossDrawing
+    public const String DitchCategory = cDitch
+    public const String DitchVolumes = cDitchVolumes
+    public const String LinksCategory = cLinks
+    public const String Elements = cElements
+    public const String InformationModel = cInformationModel
+    public const String TLCParamsCategory = cTLCParams
+    public const String HydraulicCalculationCategory = cHydraulicCalculationCategory
+
+=== namespace Topomatic.Pipes.Layers.Common.DitchFolder ===
+
+public interface IDitchTemplateWrapper
+    public abstract void ApplyTemplate(DitchTemplate template)
+
+=== namespace Topomatic.Pipes.Layers.Common.LayerProps ===
+
+public class PenStateHolder
+    public readonly CadPen Pen
+    public PenStateHolder(CadPen pen)
+    public void PushPenState(Object item, DwgLayer layer, Boolean enabled)
+    public void PushPenState(PlanWrapper wrapper, DwgLayer layer)
+    public void PopPenState()
+    public void StoreDcParams()
+    public void SetDсParams(PlanWrapper wrapper, DwgLayer layer)
+    public void ResetDcParams()
+
+=== namespace Topomatic.Pipes.Layers.Common.Nodes ===
+
+public class AlignmentCrossExtendWrapper : PipeNetworkExtendWrapper
+    public AlignmentCrossExtendWrapper(CadView cadView, PnNode node, Boolean readOnly, AlignmentCrossNodeData data)
+    public String CrossId { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public struct DwgMockupInfo
+    public readonly Vector2D Offset
+    public readonly Boolean Hidden
+    public readonly Boolean Flipped
+    public DwgMockupInfo(Vector2D offset, Boolean hidden, Boolean flipped)
+
+public class MassiveConnectionExtendWrapper : PipeNetworkExtendWrapper
+    protected String m_ConnectionName
+    public MassiveConnectionExtendWrapper(CadView cadView, PnNode node, Boolean readOnly, MassiveConnectionData data)
+    public String ConnectionName { get; set; }
+    public Boolean LinkElevation { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public class NodeAdditionalExtendWrapper : PipeNetworkExtendWrapper
+    public NodeAdditionalExtendWrapper(CadView cadView, PnNode node, Boolean readOnly)
+    public NodePlanThroughTypeEnum PlanThroughNode { get; set; }
+    public NodeProfileThroughTypeEnum ProfileThroughNode { get; set; }
+    public NodeParamsThroughTypeEnum ParamsThroughNode { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public class NodeConstructionProfileWrapperParams
+    public readonly PnLine Line
+    public readonly Int32 Index
+    public readonly NodeConstructionChunk ConstructionElement
+    public NodeConstructionProfileWrapperParams(PnLine line, Int32 index, NodeConstructionChunk chunk)
+    public NodeConstructionProfileWrapperParams(NodeProfileWrapperParams nodeParams, NodeConstructionChunk chunk)
+
+public class NodeDataIncutExtendWrapper : PipeNetworkExtendWrapper
+    public NodeDataIncutExtendWrapper(CadView cadView, PnNode node, Boolean readOnly, IncutNodeData data)
+    public String Diameter { get; set; }
+    public String TopElevation { get; set; }
+    public String MidElevation { get; set; }
+    public String BotElevation { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public sealed class NodeElevationExtendWrapper : PipeNetworkExtendWrapper
+    public NodeElevationExtendWrapper(CadView cadView, PnNode node, Boolean readOnly, NodeElevationsCache elevationsCache)
+    public SimpleBaseElevationType FixType { get; set; }
+    public String SurfaceSurplus { get; set; }
+    public NodeBySegmentSelector NodeBySegmentSelector { get; set; }
+    public PipeCharacterPoint BySegmentCharacterPoint { get; set; }
+    public String SurfaceDepth { get; set; }
+    public String BottomElevation { get; set; }
+    public String BasisVerticalOffset { get; set; }
+    protected Boolean IsReadOnly { get; }
+    protected Boolean NonDynamicFixedType { get; }
+    protected Boolean ElevationFixedType { get; }
+    protected Boolean SurplusDepthBasisFixedType { get; }
+    protected Boolean ByBasisFixedType { get; }
+    protected Boolean ShowSurplus { get; }
+    protected Boolean ShowBySegment { get; }
+    protected Boolean ShowDepth { get; }
+    protected Boolean ShowBasisVerticalOffset { get; }
+
+public class NodeExtendWrapper : PipeNetworkExtendWrapper
+    public NodeExtendWrapper(CadView cadView, PnNode node, Boolean readOnly, NodeElevationsCache elevationsCache)
+    public String ConnectedLines { get; }
+    public String LineStations { get; }
+    public String BasisStation { get; }
+    public Vector2D CurrentVertex { get; set; }
+    public NodeTypeExtendWrapper NodeTypeExtendWrapper { get; }
+    public ImElement NodeTypeName { get; set; }
+    public SmdxTypeExtendedWrapper SmdxTypeExtendedWrapper { get; }
+    protected Boolean IsReadOnly { get; }
+    public void CopyProperties(StgNode data)
+    public void PasteProperties(StgNode data)
+
+public class NodeGeneralExtendWrapper : PipeNetworkExtendWrapper
+    public NodeGeneralExtendWrapper(CadView cadView, PnNode node, Boolean readOnly, NodeElevationsCache elevationsCache)
+    public String Name { get; set; }
+    public String TemplateMark { get; set; }
+    public String Identifier { get; set; }
+    public DeterminationType DeterminationType { get; set; }
+    public String Description { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public sealed class NodeHydraulicCalculationsExtendWrapper : PipeNetworkExtendWrapper
+    public const String IsNonPressureName = IsNonPressure
+    public const String IsPressureName = IsPressure
+    public NodeHydraulicCalculationsExtendWrapper(CadView cadView, PnNode node, Boolean readOnly)
+    protected Boolean IsReadOnly { get; }
+    public Double Q_NonPressure { get; set; }
+    public Double Q_Sum_NonPressure { get; set; }
+    public Double Q_Pressure { get; set; }
+    public Double Q_Sum_Pressure { get; set; }
+    Boolean IsNonPressure { }
+    Boolean IsPressure { }
+
+public class NodeLabelExtendWrapper : PipeNetworkExtendWrapper
+    public NodeLabelExtendWrapper(CadView cadView, PnNode node, Boolean readOnly, NodeElevationsCache elevationsCache)
+    public String NodePlanSign { get; set; }
+    public String NodePlanSignLabel { get; set; }
+    public NodeProfileSignType ProfileSignType { get; set; }
+    public String NodeProfileSign { get; set; }
+    public String NodeProfileBotSign { get; set; }
+    public String NodeSimplifiedPlanSign { get; set; }
+    protected Boolean IsReadOnly { get; }
+    protected Boolean ShowProfileReferenceSign { get; }
+
+public class NodeProfileWrapperParams
+    public readonly PnNode Node
+    public readonly PnLine Line
+    public readonly Int32 Index
+    public readonly NodeElevationsCache ElevationCache
+    public NodeProfileWrapperParams(PnNode node, PnLine line, Int32 index, NodeElevationsCache cache)
+
+public class NodeSectionsExtendWrapper : PipeNetworkExtendWrapper
+    public NodeSectionsExtendWrapper(NodeTypeExtendWrapper typeExtendWrapper, CadView cadView, PnNode node, Boolean readOnly)
+    public Int32 Count { get; }
+    public Int32 CurrentSectionIndex { get; set; }
+    public String CurrentSectionName { get; }
+    public String LineSmdxType { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Vector2D CurrentSectionPosition { get; set; }
+    public Double CurrentSectionRotation { get; set; }
+    public SheetGroupedItemExtendWrapper SheetGroupedItemExtendWrapper { get; }
+    protected Boolean IsReadOnly { get; }
+    Boolean ShowSheetGroupedItemExtendWrapper { }
+
+public class NodeTypeExtendWrapper : PipeNetworkExtendWrapper
+    public const String ShowReferenceDataName = ShowReferenceData
+    public const String ShowAlignmentCrossDataName = ShowAlignmentCrossData
+    public NodeTypeExtendWrapper(CadView cadView, PnNode node, Boolean readOnly, NodeElevationsCache elevationsCache)
+    Int32 
+ { }
+    public ShaftExtendWrapper ShaftExtendWrapper { get; }
+    public ReferenceExtendWrapper ReferenceExtendWrapper { get; }
+    public AlignmentCrossExtendWrapper AlignmentCrossExtendWrapper { get; }
+    public MassiveConnectionExtendWrapper MassiveConnectionExtendWrapper { get; }
+    public NodeDataIncutExtendWrapper IncutExtendWrapper { get; }
+    public RailContactWireSupportExtendWrapper RcwSupportExtendWrapper { get; }
+    public NodeElevationExtendWrapper NodeElevationExtendWrapper { get; }
+    public NodeSectionsExtendWrapper NodeSectionsExtendWrapper { get; }
+    protected Boolean IsReadOnly { get; }
+    Boolean ShowShaftData { }
+    Boolean ShowReferenceData { }
+    Boolean ShowAlignmentCrossData { }
+    Boolean ShowMassiveConnectionData { }
+    Boolean ShowIncutData { }
+    Boolean ShowRcwSupportData { }
+    Boolean ShowBaseElevationParams { }
+
+public class RailContactWireSupportExtendWrapper : PipeNetworkExtendWrapper
+    public RailContactWireSupportExtendWrapper(CadView cadView, Boolean readOnly, RailContactWireSupportNodeData data, NodeElevationsCache elevationsCache)
+    public String FoundationSize { get; }
+    public String Material { get; }
+    public String SupportType { get; }
+    public Boolean IsFixed { get; set; }
+    public String BasisRelativeElevation { get; set; }
+    public String Offset { get; set; }
+    public RailContactWireSupportZigzagType Zigzag { get; set; }
+    public String ZigzagOffset { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public class ReferenceExtendWrapper : PipeNetworkExtendWrapper
+    public ReferenceExtendWrapper(CadView cadView, PnNode node, Boolean readOnly, ReferenceNodeData data)
+    public String Reference { get; set; }
+    public Boolean UseReferenceElevation { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public sealed class ShaftExtendWrapper : PipeNetworkExtendWrapper
+    public ShaftExtendWrapper(CadView cadView, PnNode node, Boolean readOnly, NodeElevationsCache elevationsCache)
+    public ShaftTopElevationType ShaftKeepSurfaceSurplus { get; set; }
+    public String ShaftTopElevation { get; set; }
+    public String ShaftSurfaceSurplus { get; set; }
+    public ShaftBotElevationType ShaftBottomElevationFixType { get; set; }
+    public String ShaftBottomElevation { get; set; }
+    public String ShaftPipeSurplus { get; set; }
+    public String ShaftDepth { get; set; }
+    public Double ShaftSectionsEps { get; }
+    public SectionProfileType Profile { get; }
+    Boolean CircleProfile { }
+    Boolean RectangularProfile { }
+    Boolean ShaftBottomElevationReadOnly { }
+    Boolean ShaftPipeSurplusReadOnly { }
+    Boolean ShaftDepthReadOnly { }
+    Boolean SurfaceSurplusReadonly { }
+    Boolean TopElevationReadonly { }
+    protected Boolean IsReadOnly { get; }
+
+=== namespace Topomatic.Pipes.Layers.Common.Segments ===
+
+public class AxisProfileWrapperParams
+    public readonly PnSegment Segment
+    public readonly Int32 Index
+    public readonly SegmentExtendWrapper.SegmentCaches Caches
+    public AxisProfileWrapperParams(PnSegment segment, Int32 index, SegmentExtendWrapper.SegmentCaches caches)
+
+public abstract class DataSegmentExtendWrapper : PipeNetworkExtendWrapper
+    public DataSegmentExtendWrapper(CadView cadView, Object wrappedObject, Boolean readOnly)
+    public virtual void CopyProperties(StgNode data)
+    public virtual void PasteProperties(StgNode data)
+
+public class PipeSegmentExtendWrapper : DataSegmentExtendWrapper
+    public PipeSegmentExtendWrapper(PipeSegmentData pipe, CadView cadView, Boolean readOnly)
+    public GnbPipeDirection GnbPipeDirection { get; set; }
+    public String Foundation { get; set; }
+    public String FoundationDepth { get; set; }
+    public String Isolation { get; set; }
+    public String EarthWorkType { get; set; }
+    public Boolean OutputToGNBPlt { get; set; }
+    public PipeCharacterPoint SelectedPipeCharacterPoint { get; set; }
+    protected Boolean IsReadOnly { get; }
+    Boolean GnbBentProfile { }
+    public virtual void CopyProperties(StgNode data)
+    public virtual void PasteProperties(StgNode data)
+
+public class RailCnExtendWrapper : DataSegmentExtendWrapper
+    public RailCnExtendWrapper(Alignment basisAlg, PnSegment segment, CadView cadView, Boolean readOnly)
+    public String RcnLength { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public struct SegmentExtendWrapper.SegmentCaches
+    public LineSurfacesCache SurfacesCache
+    public NodeElevationsCache StartNodeCache
+    public NodeElevationsCache EndNodeCache
+
+public class SegmentCatalogueParametersExtendWrapper : PipeNetworkExtendWrapper
+    public SegmentCatalogueParametersExtendWrapper(CadView cadView, PnSegment segment, Boolean readOnly)
+    public ImElement PipeDataElement { get; set; }
+    public ImElement WireDataElement { get; set; }
+    public ImElement TechDuctDataElement { get; set; }
+    public String SteelMark { get; set; }
+    public SegmentLayoutType SegmentLayout { get; set; }
+    protected Boolean IsReadOnly { get; }
+    Boolean ActivePipeFilter { }
+    Boolean ActiveWireFilter { }
+    Boolean ActiveTechDuctFilter { }
+    Boolean IsFromSteel { }
+
+public sealed class SegmentExtendWrapper : PipeNetworkExtendWrapper
+    public SegmentExtendWrapper(CadView cadView, SegmentExtendWrapper.SegmentCaches caches, PnSegment segment, Boolean readOnly)
+    public PnSegment Segment { get; }
+    public SegmentGeneralExtendWrapper SegmentGeneralExtendWrapper { get; }
+    public SegmentParametersExtendWrapper SegmentParametersExtendWrapper { get; }
+    public SegmentGeometryExtendWrapper SegmentGeometryExtendWrapper { get; }
+    public DataSegmentExtendWrapper DataSegmentExtendWrapper { get; }
+    public SegmentCatalogueParametersExtendWrapper SegmentCatalogueParametersExtendWrapper { get; }
+    public RailCnExtendWrapper RailCnExtendWrapper { get; }
+    public SmdxTypeExtendedWrapper SmdxTypeExtendedWrapper { get; }
+    protected Boolean IsReadOnly { get; }
+    Boolean ShowRcnlData { }
+    Boolean NotUserDefinedPipe { }
+    Boolean UserDefinedTechDuct { }
+    Boolean DefinedCirclePipe { }
+    Boolean DefinedRectanglePipe { }
+    public void CopyProperties(StgNode data)
+    public void PasteProperties(StgNode data)
+    nested: SegmentCaches
+
+public class SegmentGeneralExtendWrapper : PipeNetworkExtendWrapper
+    public SegmentGeneralExtendWrapper(CadView cadView, PnSegment segment, Boolean readOnly)
+    public String PlanName { get; set; }
+    public String LineName { get; }
+    public String SegmentName { get; }
+    public DeterminationType DeterminationType { get; set; }
+    public String ConstructionTypeFilter { get; set; }
+    public String TemplateMark { get; set; }
+    public String TemplateName { get; set; }
+    public String TemplateDescription { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public class SegmentGeometryExtendWrapper : PipeNetworkExtendWrapper
+    public SegmentGeometryExtendWrapper(CadView cadView, PnSegment segment, Boolean readOnly, SegmentExtendWrapper.SegmentCaches caches)
+    public String Grade { get; set; }
+    public String BackwardGrade { get; set; }
+    public String GradeThousands { get; set; }
+    public String BackwardGradeThousands { get; set; }
+    public String PipeStartNodeName { get; }
+    public String StartElevation { get; set; }
+    public String StartEgDepth { get; set; }
+    public String StartPgDepth { get; set; }
+    public String StartNodeConnection { get; set; }
+    public String PipeEndNodeName { get; }
+    public String EndElevation { get; set; }
+    public String EndEgDepth { get; set; }
+    public String EndPgDepth { get; set; }
+    public String EndNodeConnection { get; set; }
+    Boolean PipeHasStraightProfile { }
+    Boolean HasUnregularProfile { }
+    protected Boolean IsReadOnly { get; }
+    Boolean HasComplexProfile { }
+
+public class SegmentParametersExtendWrapper : PipeNetworkExtendWrapper
+    public SegmentParametersExtendWrapper(CadView cadView, PnSegment segment, Boolean readOnly)
+    public String TypePipeBent { get; }
+    public Int32 PlanBentCount { get; }
+    public Int32 ProfileBentCount { get; }
+    protected Boolean IsReadOnly { get; }
+    Boolean PipeHasBentPlan { }
+    Boolean PipeHasBentProfile { }
+
+public class TechDuctSegmentExtendWrapper : DataSegmentExtendWrapper
+    public TechDuctSegmentExtendWrapper(TechDuctSegmentData techDuct, CadView cadView, Boolean readOnly)
+    public String StartCrossSectionName { get; set; }
+    public String EndCrossSectionName { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public class WireSegmentExtendWrapper : DataSegmentExtendWrapper
+    public WireSegmentExtendWrapper(WireSegmentData wire, CadView cadView, Boolean readOnly)
+    public String Foundation { get; set; }
+    public String FoundationDepth { get; set; }
+    public String Isolation { get; set; }
+    public String EarthWorkType { get; set; }
+    public Boolean OutputToGNBPlt { get; set; }
+    public WireSagType WireSagType { get; set; }
+    public String WireSagValue { get; set; }
+    public PipeCharacterPoint SelectedPipeCharacterPoint { get; set; }
+    protected Boolean IsReadOnly { get; }
+    Boolean ShowSagValue { }
+
+=== namespace Topomatic.Pipes.Layers.Common.Segments.SegmentConstruction ===
+
+public class ChunkProfileParams
+    public readonly SegmentConstructionChunk Chunk
+    public readonly DrawingDataParams DrawingDataParams
+    public ChunkProfileParams(SegmentConstructionChunk chunk, DrawingDataParams drawingDataParams)
+
+public class ConstructionChunkExtendWrapper : PipeNetworkExtendWrapper
+    public ConstructionChunkExtendWrapper(SegmentConstructionChunk chunk, CadView cadView, Boolean readOnly)
+    public PnLine Line { get; }
+    public PnSegment Segment { get; }
+    public ConstructionAxis Axis { get; }
+    public String PlanName { get; set; }
+    public DeterminationType DeterminationType { get; set; }
+    public String ConstructionTypeFilter { get; set; }
+    public String TemplateMark { get; set; }
+    public String ConstructionChunkName { get; set; }
+    public String ConstructionChunkDescription { get; set; }
+    public String ChunkLineObjIdentifier { get; set; }
+    public SheetGroupedItemExtendWrapper SheetGroupedItemExtendWrapper { get; }
+    public String LineName { get; }
+    public String SegmentName { get; }
+    protected Boolean IsReadOnly { get; }
+    Boolean ShowSheetGroupedItemExtendWrapper { }
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public Boolean EqualsChunk(SegmentConstructionChunk other)
+
+public class LongChunkProfileParams : ChunkProfileParams
+    public readonly ConstructionChunkLong LongChunk
+    public LongChunkProfileParams(ConstructionChunkLong chunk, DrawingDataParams drawingDataParams)
+
+public class ParametersByCatalogueWrapper : PipeNetworkExtendWrapper
+    public ParametersByCatalogueWrapper(SegmentConstructionChunk chunk, CadView cadView, Boolean readOnly, Boolean pipeOnly)
+    public ImElement PipeElement { get; set; }
+    public ImElement WireElement { get; set; }
+    public ImElement TechDuctElement { get; set; }
+    public SmdxTypeExtendedWrapper SmdxTypeExtendedWrapper { get; }
+    public ImElement Element { get; set; }
+    protected Boolean IsReadOnly { get; }
+    Boolean ActivePipeFilter { }
+    Boolean ActiveWireFilter { }
+    Boolean ActiveTechDuctFilter { }
+    Boolean SmdxTypeShow { }
+
+public class ProfileUserValuesExtendWrapper : PipeNetworkExtendWrapper
+    public ProfileUserValuesExtendWrapper(ProfileUserDefinedValuesContainer profileValues, CadView cadView, Boolean readOnly)
+    public Double UserInnerDiameter { get; set; }
+    public Double UserOuterDiameter { get; set; }
+    public Double UserWireDiameter { get; set; }
+    public Double UserHeight { get; set; }
+    public Double UserWidth { get; set; }
+    public Double UserThickness { get; set; }
+    protected Boolean IsReadOnly { get; }
+    Boolean UserDefinedCirclePipe { }
+    Boolean UserDefinedWirePipe { }
+    Boolean UserDefinedRectanglePipe { }
+
+public class ReserveParamsExtendWrapper : PipeNetworkExtendWrapper
+    public ReserveParamsExtendWrapper(ConstructionChunkLong chunk, CadView cadView, Boolean readOnly)
+    public String ReserveLength { get; }
+    public Double Reserve { get; set; }
+    public SegmentReserveType ReserveType { get; set; }
+    public Double ReserveAtStart { get; set; }
+    public Double ReserveAtEnd { get; set; }
+    public SegmentReserveRoundingType ReserveRoundingType { get; set; }
+    public Double ReserveRounding { get; set; }
+    protected Boolean IsReadOnly { get; }
+    Boolean ActiveReserveRounding { }
+
+public class ShellChunkProfileParams : ChunkProfileParams
+    public readonly ConstructionChunkShell ShellChunk
+    public ShellChunkProfileParams(ConstructionChunkShell chunk, DrawingDataParams drawingDataParams)
+
+public class StationsExtendWrapper : PipeNetworkExtendWrapper
+    public StationsExtendWrapper(SegmentConstructionChunk chunk, CadView cadView, Boolean readOnly)
+    public Boolean DistanceBy3d { get; set; }
+    public String StartChunk { get; set; }
+    public SegmentStationType StartStationType { get; set; }
+    public String StartStation { get; set; }
+    public String EndChunk { get; set; }
+    public SegmentStationType EndStationType { get; set; }
+    public String EndStation { get; set; }
+    protected Boolean IsReadOnly { get; }
+    public static Boolean CheckCircleLink(PnSegment segment, SegmentConstructionStationChunkReference originRef, SegmentConstructionStationChunkReference reference, Boolean atStart)
+
+=== namespace Topomatic.Pipes.Layers.Common.Segments.SegmentConstruction.ShellChunk ===
+
+public class ControlPipesSignsWrapper : PipeNetworkExtendWrapper
+    public ControlPipesSignsWrapper(SegmentConstructionChunk chunk, CadView cadView, Boolean readOnly)
+    public String ControlPipePlanSignName { get; set; }
+    public String ControlPipeSimplifiedPlanSignName { get; set; }
+    public String ControlPipeProfileBotSignName { get; set; }
+    Boolean AnyControlPipeExist { }
+    protected Boolean IsReadOnly { get; }
+
+public class ControlPipesWrapper : PipeNetworkExtendWrapper
+    public ControlPipesWrapper(SegmentConstructionChunk chunk, CadView cadView, Boolean readOnly)
+    public ShellControlPipeCount ControlPipeCount { get; set; }
+    public String StartControlPipeOffset { get; set; }
+    public String EndControlPipeOffset { get; set; }
+    public String TopControlPipeOffset { get; set; }
+    protected Boolean IsReadOnly { get; }
+    protected Boolean StartControlPipeExist { get; }
+    protected Boolean EndControlPipeExist { get; }
+    protected Boolean TopControlPipeExist { get; }
+
+public class ShellChunkParameterByCatalogueWrapper : PipeNetworkExtendWrapper
+    public ShellChunkParameterByCatalogueWrapper(SegmentConstructionChunk chunk, CadView cadView, Boolean readOnly)
+    public Double InnerDiameter { get; }
+    public Double OuterDiameter { get; }
+    public Double Height { get; }
+    public Double Width { get; }
+    public Double Thickness { get; }
+    public String MaterialName { get; }
+    public Double NominalDiameter { get; }
+    public String Document { get; }
+    public String FullName { get; }
+    public Double LengthWithBell { get; }
+    public Double LengthWithoutBell { get; }
+    public Double SDR { get; }
+    public Double SN { get; }
+    public Double NS { get; }
+    public Double PN { get; }
+    public Double Weight { get; }
+    protected Boolean IsReadOnly { get; }
+    protected Boolean IsFromSteel { get; }
+    protected Boolean NotUserDefinedPipe { get; }
+    protected Boolean UserDefinedCirclePipe { get; }
+    protected Boolean UserDefinedRectanglePipe { get; }
+    protected Boolean DefinedCirclePipe { get; }
+    protected Boolean DefinedRectanglePipe { get; }
+
+public class ShellChunkParametersWrapper : PipeNetworkExtendWrapper
+    public ShellChunkParametersWrapper(SegmentConstructionChunk chunk, CadView cadView, Boolean readOnly)
+    public String FoundationType { get; set; }
+    public String FoundationDepth { get; set; }
+    public String ShellProfileOffset { get; set; }
+    public String PipeToShellBottomDiff { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+=== namespace Topomatic.Pipes.Layers.Common.SegmentVertices ===
+
+public sealed class PlanVertexExtendWrapper : PipeNetworkExtendWrapper
+    public PlanVertexExtendWrapper(CadView cadView, PlanVertex vertex, Boolean readOnly)
+    public PlanVertex Vertex { get; }
+    public String Name { get; set; }
+    public String Radius { get; set; }
+    public VertexElementExtendWrapper ElementExtendWrapper { get; }
+    public VertexBlocksExtendWrapper BlockExtendWrapper { get; }
+    public String LineName { get; }
+    public SmdxTypeExtendedWrapper SmdxTypeExtendedWrapper { get; }
+    public VertexSectionsExtendWrapper SectionsExtendedWrapper { get; }
+    public Boolean ShowOnPlan { get; set; }
+    public Boolean ShowOnProfile { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public class PlanVertexProfileWrapperParams
+    public readonly PlanVertex Vertex
+    public readonly ProfilePlanVertexCacheDict VertexCacheDict
+    public PlanVertexProfileWrapperParams(PlanVertex vertex, ProfilePlanVertexCacheDict cacheDict)
+
+public sealed class ProfileVertexExtendWrapper : PipeNetworkExtendWrapper
+    public ProfileVertexExtendWrapper(CadView cadView, ProfileVertex vertex, Boolean readOnly)
+    public ProfileVertex Vertex { get; }
+    public PnSegment Segment { get; }
+    public String Name { get; set; }
+    public String Radius { get; set; }
+    public VertexElementExtendWrapper ElementExtendWrapper { get; }
+    public VertexBlocksExtendWrapper BlockExtendWrapper { get; }
+    public String LineName { get; }
+    public String Elevation { get; set; }
+    public SmdxTypeExtendedWrapper SmdxTypeExtendedWrapper { get; }
+    public VertexSectionsExtendWrapper SectionsExtendedWrapper { get; }
+    public Boolean ShowOnPlan { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public class ProfileVertexProfileWrapperParams
+    public readonly ProfileVertex Vertex
+    public readonly ProfileProfileVertexCacheDict VertexCacheDict
+    public ProfileVertexProfileWrapperParams(ProfileVertex vertex, ProfileProfileVertexCacheDict cacheDict)
+
+public class VertexBlocksExtendWrapper : PipeNetworkExtendWrapper
+    public VertexBlocksExtendWrapper(CadView cadView, LightweightLineVertex vertex, Boolean readOnly)
+    public String NodePlanSign { get; set; }
+    public String NodeProfileBotSign { get; set; }
+    public Double PlanBlockRotationAngle { get; set; }
+    public String NodeSimplifiedPlanSign { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public class VertexElementExtendWrapper : PipeNetworkExtendWrapper
+    public VertexElementExtendWrapper(CadView cadView, LightweightLineVertex vertex, Boolean readOnly)
+    public LightweightLineVertex Vertex { get; }
+    public String TemplateMark { get; set; }
+    public String Identifier { get; set; }
+    public DeterminationType DeterminationType { get; set; }
+    public ImElement NodeTypeName { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public class VertexSectionsExtendWrapper : PipeNetworkExtendWrapper
+    public VertexSectionsExtendWrapper(CadView cadView, LightweightLineVertex vertex, Boolean readOnly)
+    public Int32 Count { get; }
+    public Int32 CurrentSectionIndex { get; set; }
+    public String CurrentSectionName { get; }
+    public String LineSmdxType { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Vector2D CurrentSectionPosition { get; set; }
+    public Double CurrentSectionRotation { get; set; }
+    public SheetGroupedItemExtendWrapper SheetGroupedItemExtendWrapper { get; }
+    protected Boolean IsReadOnly { get; }
+    Boolean ShowSheetGroupedItemExtendWrapper { }
+
+=== namespace Topomatic.Pipes.Layers.CrossSections ===
+
+public sealed class CrossSectionsCompoundLayer : CompoundLayer
+    public static Guid Guid
+    public CrossSectionsCompoundLayer()
+    public PipeNetwork PipeNetwork { get; set; }
+    public EntityCollection<DwgEntity> ConstructionEntities { get; }
+    public EntityCollection<DwgEntity> EgSurfacesEntities { get; }
+    public EntityCollection<DwgEntity> PgSurfacesEntities { get; }
+    public EntityCollection<DwgEntity> CrSurfacesEntities { get; }
+    public EntityCollection<DwgEntity> DitchLayersEntities { get; }
+    public EntityCollection<DwgEntity> CapturedNetworkdEntities { get; }
+    public ICrossSectionsContainer Sections { get; set; }
+    public void Invalidate()
+
+=== namespace Topomatic.Pipes.Layers.CrossSections.Constructions ===
+
+public sealed class CrossSectionsConstructionLayer : CadViewLayer
+    public static Guid Guid
+    public CrossSectionsConstructionLayer(CrossSectionsCompoundLayer crossSectionsCompoundLayer)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+=== namespace Topomatic.Pipes.Layers.CrossSections.Dimensions ===
+
+public sealed class CrossSectionsDimensionsLayer : CadViewLayer
+    public static Guid Guid
+    public CrossSectionsDimensionsLayer(CrossSectionsCompoundLayer crossSectionsCompoundLayer)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+=== namespace Topomatic.Pipes.Layers.CrossSections.DitchLayers ===
+
+public sealed class CrossSectionsDitchLayersLayer : CadViewLayer
+    public static Guid Guid
+    public CrossSectionsDitchLayersLayer(CrossSectionsCompoundLayer crossSectionsCompoundLayer)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+=== namespace Topomatic.Pipes.Layers.CrossSections.Leaders ===
+
+public sealed class CrossSectionsLeadersLayer : CadViewLayer
+    public static Guid Guid
+    public CrossSectionsLeadersLayer(CrossSectionsCompoundLayer crossSectionsCompoundLayer)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+=== namespace Topomatic.Pipes.Layers.CrossSections.Surfaces ===
+
+public sealed class CrossSectionsEgSurfacesLayer : CadViewLayer
+    public static Guid Guid
+    public CrossSectionsEgSurfacesLayer(CrossSectionsCompoundLayer crossSectionsCompoundLayer)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+public sealed class CrossSectionsPgSurfacesLayer : CadViewLayer
+    public static Guid Guid
+    public CrossSectionsPgSurfacesLayer(CrossSectionsCompoundLayer crossSectionsCompoundLayer)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+=== namespace Topomatic.Pipes.Layers.CrossSections.Text ===
+
+public sealed class CrossSectionsTextLayer : CadViewLayer
+    public static Guid Guid
+    public CrossSectionsTextLayer(CrossSectionsCompoundLayer crossSectionsCompoundLayer)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+=== namespace Topomatic.Pipes.Layers.CrossSections.UserEntities ===
+
+public sealed class CrossSectionsUserEntitiesLayer : CadViewLayer
+    public static Guid Guid
+    public CrossSectionsUserEntitiesLayer(CrossSectionsCompoundLayer crossSectionsCompoundLayer)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    public IEnumerable<IWrapper> GetWrappers()
+
+=== namespace Topomatic.Pipes.Layers.Design ===
+
+public sealed class AlignmentRelativePathAttribute : ModelFinderAttribute
+    public AlignmentRelativePathAttribute(String[] modelTypes)
+
+public enum SegmentNodeConnectionGatherer.ConnectionType
+    Node = 0
+    Segment = 1
+
+public class CrossAtPipeTagStringPropertyEditor : TagStringPropertyEditor
+    public CrossAtPipeTagStringPropertyEditor()
+    public IEnumerable<KeyValuePair<String, String>> Tags { get; }
+
+public class DitchGroundInfoCollectionProvider : PropertyProvider
+    public DitchGroundInfoCollectionProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class DitchTemplateNamePropertyProvider : PropertyProvider
+    public DitchTemplateNamePropertyProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class LabelTagEditor.FixedRichTextBox : RichTextBox
+    public LabelTagEditor.FixedRichTextBox()
+    protected virtual void OnHandleCreated(EventArgs e)
+
+public class FondationTypePropertyProvider : PropertyProvider
+    public FondationTypePropertyProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public sealed class GeologyRelativePathAttribute : ModelFinderAttribute
+    public GeologyRelativePathAttribute(String[] modelTypes)
+
+public class LabelTagEditor : SimpleDlg
+    public LabelTagEditor()
+    public static Boolean Execute(String text, IEnumerable<KeyValuePair<String, String>> tags, Boolean showElementPropTag)
+    protected virtual void Dispose(Boolean disposing)
+    nested: FixedRichTextBox
+
+public class LongChunkLabelTagStringPropertyEditor : TagStringPropertyEditor
+    public LongChunkLabelTagStringPropertyEditor()
+    public IEnumerable<KeyValuePair<String, String>> Tags { get; }
+
+public class PointSignPropertyEditor : PropertyEditor
+    public PointSignPropertyEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public class SegmentIsolationPropertyProvider : PropertyProvider
+    public SegmentIsolationPropertyProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class SegmentLabelTagStringPropertyEditor : TagStringPropertyEditor
+    public SegmentLabelTagStringPropertyEditor()
+    public IEnumerable<KeyValuePair<String, String>> Tags { get; }
+
+public static class SegmentNodeConnectionGatherer
+    public static String[] GatherSegmentConnectionsNames(List<PnSegment> segments, Boolean atStart, SegmentNodeConnectionGatherer.ConnectionType connectionType)
+    public static String[] GatherSegmentConnectionsNames(PnNode node, SegmentNodeConnectionGatherer.ConnectionType connectionType)
+    public static String[] GatherSegmentConnectionsNames(List<PnNode> nodes, SegmentNodeConnectionGatherer.ConnectionType connectionType)
+    public static void GetConnectionsFromUser(CadView cadView, Nullable<Point> menuPos, String[] nodeConnections, String[] segmentConnections, Boolean atStart, List<String> selected, Boolean skip)
+    nested: ConnectionType
+
+public class ShellChunkLabelTagStringPropertyEditor : TagStringPropertyEditor
+    public ShellChunkLabelTagStringPropertyEditor()
+    public IEnumerable<KeyValuePair<String, String>> Tags { get; }
+
+public class ShoringTypePropertyProvider : PropertyProvider
+    public ShoringTypePropertyProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class SimpleStringPropertyEditor : PropertyEditor
+    public SimpleStringPropertyEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public abstract class TagStringPropertyEditor : PropertyEditor
+    public TagStringPropertyEditor()
+    public IEnumerable<KeyValuePair<String, String>> Tags { get; }
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+=== namespace Topomatic.Pipes.Layers.Design.EnumConverters ===
+
+public enum DepthHeaderType
+    Unknown = 0
+    SimpleDepthHeader = 1
+    ExtendedDepthHeader = 2
+    TemplateMark = 3
+
+public sealed class DitchCutRuleEnumConverter : BaseEnumConverter
+    public DitchCutRuleEnumConverter()
+
+public class DitchLayingMethodEnumConverter : BaseEnumConverter
+    public DitchLayingMethodEnumConverter()
+
+public sealed class DitchTypeEnumConverter : BaseEnumConverter
+    public DitchTypeEnumConverter()
+
+public sealed class LeaderTypeEnumConverter : BaseEnumConverter
+    public LeaderTypeEnumConverter()
+
+public sealed class ShellControlPipeCountConverter : BaseEnumConverter
+    public ShellControlPipeCountConverter()
+
+=== namespace Topomatic.Pipes.Layers.Dialogs ===
+
+public class GetStringListFromUserDlg : SimpleDlg
+    public GetStringListFromUserDlg()
+    public static Boolean Execute(String caption, String[] s)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Pipes.Layers.Extensions ===
+
+public static class PipeNetworkExtensions
+    public static ProfileSegmentDrawType GetFirstActiveSegmentDrawType(PipeNetwork pipeNetwork, IEnumerable<ProfileSegmentDrawType> drawTypeOrderedList)
+    public static ProfileSegmentDrawType GetLastActiveSegmentDrawType(PipeNetwork pipeNetwork, IEnumerable<ProfileSegmentDrawType> drawTypeOrderedList)
+
+public static class PnSegmentExtensions
+    public static String GetVertexCharacterPoint(PnSegment segment, Double station, LineSurfacesCache lineSurfacesCache)
+    public static Polyline3D GetSegmentProfile(SegmentProfileCache.DrawingData data, ProfileSegmentDrawType drawType)
+
+=== namespace Topomatic.Pipes.Layers.Plan ===
+
+public static class Converter
+    public static void AddToDwgPolyline(CompoundLine cl, DwgPolyline line)
+
+public class CrossAtPipePlanController : EditableItemsController
+    public static Guid c_Guid
+    public CrossAtPipePlanController(PlanCrossCacheDict crossCacheDict, PipeNetwork pipeNetwork)
+    protected PipesPlanLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public PipeNetwork PipeNetwork { get; set; }
+    public CrossAtPipePlanController.DrawingCrossCaches DrawingCaches { get; }
+    public TextStandard CreateTextStandard { get; }
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    protected virtual CadColor OnGetColor(EditableItemsKey editableItemsKey)
+    public void InvalidateAllCaches()
+    public virtual ILayer GetLayer()
+    protected virtual EditableItemsWrapper CreateWrapper(CadView cadView, EditableItemsKey editableItemsKey)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    public PlanCrossCacheData GetPlanCrossData(CrossAtSegmentPlanKey key)
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    public void RefreshCache(EditableItemsKey key)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    nested: DrawingCrossCaches
+
+public class CrossAtPipePlanWrapper : EditableItemsWrapper
+    public CrossAtPipePlanWrapper(PipeNetwork network, CadView cadView, PlanCrossCacheData planCrossData, CrossAtPipePlanController controller, CrossAtSegmentPlanKey key)
+    public CadColor Color { get; set; }
+    public String LayerName { get; }
+    public String PipeNetworkName { get; }
+    public String CrossName { get; set; }
+    public Boolean HideOnPlan { get; set; }
+    public String LabelOnPlan { get; set; }
+    public String CrossNetworkName { get; }
+    public String CrossNetworkType { get; }
+    public String CrossNetworkTypeDesignation { get; }
+    public String CrossStatus { get; }
+    public String DistInLightPipe { get; }
+    public String DistInLightShell { get; }
+    public PipeNetwork PipeNetwork { get; }
+    public virtual String ToString()
+    public void InvalidateCadView()
+    protected void RefreshCache()
+
+public class CrossPlanDrawer : EditableItemsDrawer
+    public CrossPlanDrawer(CrossAtPipePlanController controller, CadView cadView)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public static String ParseString(CrossAtPipePlanController crossPipeController, CrossAtSegmentPlanKey key, CrossAtSegmentPlanItem crossItem, Int32 number)
+    nested: DrawingData
+
+public class DitchPlanSubLayer : PlanSubLayer
+    public DitchPlanSubLayer(PlanLayer layer)
+    Boolean ShowElementsOn3dView { }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    protected PipesPlanLayerStyleItem Style { get; }
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    protected virtual void OnWrapperDynamicDraw(CadView cadView, CadPen pen, PlanWrapper planWrapper)
+    public void AfterWrapperErase()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public class DitchPlanWrapper : PlanWrapper
+    public DitchPlanWrapper(PlanSubLayer layer, Boolean readOnly, Ditch ditch, LineSurfacesCacheDict surfacesCache)
+    public Ditch Ditch { get; }
+    public ICreatableDitch CreatableDitch { get; }
+    public DitchParamsExtendWrapper DitchParamsExtendWrapper { get; }
+    public DitchGeometryExtendWrapper DitchGeometryExtendWrapper { get; }
+    public String GeologyModelRelativePath { get; set; }
+    public IList<GroundInfoContainer> GroundInfos { get; }
+    public Nullable<BoundingBox2D> PlanBounds { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+    public virtual void OnErase()
+    public void GetPolyline(IPolyline3D polyline)
+
+public class CrossAtPipePlanController.DrawingCrossCaches
+    public CrossAtPipePlanController.DrawingCrossCaches(CrossAtPipePlanController controller)
+    public PipeNetwork PipeNetwork { get; set; }
+    public CrossPlanDrawer.DrawingData GetData(EditableItemsKey key, EditableItem item)
+    public void InvalidateAllCaches()
+    public void Invalidate(EditableItemsKey key)
+
+public struct CrossPlanDrawer.DrawingData
+    public LeaderParams CrossLeader
+    public CrossPlanDrawer.DrawingData(CrossAtPipePlanController controller, DwgStyle style, CrossAtSegmentPlanKey key, CrossAtSegmentPlanItem item, Int32 number)
+
+public interface ICreatableDitchWrapper
+    public ICreatableDitch CreatableDitch { get; }
+
+public interface IPlanWrapper
+    public PipeNetwork PipeNetwork { get; }
+
+public class MassiveObjectPlanSubLayer : PlanSubLayer
+    public MassiveObjectPlanSubLayer(PlanLayer layer)
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    protected PipesPlanLayerStyleItem Style { get; }
+    Boolean ElementsLayerIsVisible { }
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    protected virtual void OnWrapperDynamicDraw(CadView cadView, CadPen pen, PlanWrapper planWrapper)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual Boolean TryGetWrapperBounds3D(PlanWrapper pnWrapper, BoundingBox3D bounds)
+    public IEnumerable<GeometryModelsCache> GetWholeSceneCache()
+    public GeometryModelsCache GetGeometryModelsCache(PlanWrapper pnWrapper)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public class NetworkSchemePlanSubLayer : PlanSubLayer
+    public NetworkSchemePlanSubLayer(PlanLayer layer, Func<Object, Vector2D, BasisPointInfo> getBasisInfo)
+    protected PipesPlanLayerStyleItem Style { get; }
+    CacheDictionary<
+, 
+> BoneCache { }
+    IEnumerable<
+> BoneKeys { }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    protected virtual Boolean SimplePaintWrappers(CadView cadView, PenStateHolder penHolder, IEnumerable<PlanWrapper> pnWrappers)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual void InvalidateNode(PnNode node, FieldChangedType changeType)
+    public virtual void InvalidateSegment(PnSegment segment, FieldChangedType changeType)
+    public virtual void InvalidateLine(PnLine line, FieldChangedType changeType)
+    public static Double GetPipeSchemeAngleStart(PnSegment segment)
+    public static Double GetPipeSchemeAngleEnd(PnSegment segment)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public IEnumerable<IGrip> GetSegmentGrips(CadView cadView, NetworkSchemePlanPipeWrapper wrapper)
+    public IEnumerable<IGrip> GetNodeGrips(CadView cadView, NetworkSchemePlanNodeWrapper wrapper)
+    public IEnumerable<IGrip> GetShellGrips(CadView cadView, NetworkSchemePlanShellWrapper wrapper)
+    public static IEnumerable<KeyValuePair<DwgEntity, Int32>> GetBlockEntities(PipeNetwork network, String blockName)
+    public static Vector2D GetDefaultSchemePlanSignPosition(PnSegment segment, Boolean atStart)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public class PlanCompoundLayer : CompoundLayer
+    public static Guid Guid
+    public static Guid ModelsGuid
+    public PlanCompoundLayer(String name, PipeNetwork pipeNetwork)
+    public PipeNetwork PipeNetwork { get; set; }
+    public Drawing Drawing { get; }
+    public ILayer ActiveLayer { get; set; }
+    public static IEnumerable<PlanCompoundLayer> GetPipeNetworkPlanLayers(CadView cadView)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    public Boolean RemoveLayer(ILayer layer)
+
+public class PlanLayer : CadViewLayer
+    public readonly PlanLayerCacheContainer Caches
+    public TextStandard NodeTextStandard

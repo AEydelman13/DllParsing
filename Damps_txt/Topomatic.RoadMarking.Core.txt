@@ -1,0 +1,9 @@
+﻿// Topomatic.RoadMarking.Core.txt (часть 1)
+// Topomatic.RoadMarking.Core, версия 16.0.67.40
+
+=== namespace Topomatic.RoadMarking.Core ===
+
+public sealed class RoadMarkingCorePluginHost : PluginHostInitializator
+    public RoadMarkingCorePluginHost()
+    public virtual void Initialize(PluginFactory factory)
+    protected virtual Type[] GetTypes()

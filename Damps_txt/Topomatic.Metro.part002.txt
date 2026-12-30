@@ -1,0 +1,529 @@
+﻿// Topomatic.Metro.part002.txt (часть 2)
+
+public struct MetroPlanSegments.StraightItem
+    public MetroPlanSegments.StraightItem(Double start, Double end)
+    public Double StartSta { get; }
+    public Double EndSta { get; }
+    public Double Lenght { get; }
+    public SegmentType SegmntType { get; }
+
+=== namespace Topomatic.Metro.MetroRailsSegments ===
+
+public struct MetroRailSegInfo
+    public Double Start
+    public Double End
+    public Double Radius
+    public Double Q
+    public Double K
+    public Double S
+    public Double Lx1
+    public Double Lx2
+    public Double C
+
+public class MetroRailsSegment : MetroRailsStringsSegment
+    public MetroRailsSegment(Object owner)
+    public ExecutionTableItem Execution { get; }
+    public Double RightGap { get; set; }
+    public Double LeftGap { get; set; }
+    public Double Length { get; }
+    public Double LeftLength { get; }
+    public Double RightLength { get; }
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+
+public enum MetroRailsSegmentStatus
+    Exist = 0
+    Project = 1
+    Rebuild = 2
+
+public class MetroRailsSegmentStatusConverter : BaseEnumConverter
+    public MetroRailsSegmentStatusConverter()
+
+public class MetroRailsSegmentTable : UndoObject
+    public MetroRailsSegmentTable(Object owner)
+    public ExecutionSchemeLibrary ExecutionLibrary { get; }
+    public MetroRailsSegment Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public void Clear()
+    public void Add(MetroRailsSegment segment)
+    public void Insert(Int32 index, MetroRailsSegment segment)
+    public void RemoveAt(Int32 index)
+    public Int32 FindIndex(Double sta)
+    public Int32 IndexOf(MetroRailsSegment segment)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public IEnumerator<MetroRailsSegment> GetEnumerator()
+
+public enum MetroRailsSegmentType
+    Common = 0
+    RailsString = 1
+
+public class MetroRailsSegmentTypeConverter : BaseEnumConverter
+    public MetroRailsSegmentTypeConverter()
+
+public class MetroRailsStringsSegment : UndoObject
+    public MetroRailsStringsSegment(Object owner)
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public String Name { get; set; }
+    public MetroRailsSegmentType Type { get; set; }
+    public MetroRailsSegmentStatus Status { get; set; }
+    public Double LengthOnPlan { get; }
+    public Double Length { get; }
+    public Double LeftLength { get; }
+    public Double RightLength { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public Boolean Equals(MetroRailsSegment other)
+    public static Double GetJointlesswayRailLength(Alignment alignment, Double startSta, Double endSta, Boolean left)
+    public static Double GetLenght(Alignment alignment, Double startSta, Double endSta, Double gaps, Boolean left)
+    public static Double GetMaxLenght(Alignment alignment, Double startSta, Double endSta, Double gaps)
+    public static Double GetLenghtToStation(Alignment alignment, Double startSta, Double len, Double gaps, Boolean fwd)
+    public static Double GetProjectLenght(Alignment alignment, Double startSta, Double len, Boolean left, Boolean fwd)
+    public static List<MetroRailSegInfo> GetSegments(Alignment alignment, Double startSta, Double len, Boolean fwd)
+    public static IEnumerable<MetroRailSegInfo> GetProfileItems(ProjectProfile profile, Double startSta, Double endSta, Double k, Double s, MetroPlanSegments.ClothoidItem cloth)
+    public static Double ApproximateLength(Alignment alignment, Double station, Double gaps, Double length)
+
+public class MetroRailsStringTable : UndoObject
+    public MetroRailsStringTable(Object owner)
+    public MetroRailsStringsSegment Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public void Clear()
+    public void Add(MetroRailsStringsSegment segment)
+    public void Insert(Int32 index, MetroRailsStringsSegment segment)
+    public void RemoveAt(Int32 index)
+    public Int32 FindIndex(Double sta)
+    public Int32 IndexOf(MetroRailsStringsSegment segment)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public IEnumerator<MetroRailsStringsSegment> GetEnumerator()
+
+public struct MetroSegmentEditParam
+    public Double LeftGap
+    public Double RightGap
+    public Double Lenght
+    public Boolean Forward
+
+=== namespace Topomatic.Metro.Parameters ===
+
+public class AdditionalElevation : UndoObject
+    public AdditionalElevation(Object owner, Double station, String description)
+    public AdditionalElevation(Object owner, Double station)
+    public AdditionalElevation(Object owner)
+    public Object Owner { get; set; }
+    public Double Station { get; set; }
+    public String Description { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 CompareTo(AdditionalElevation other)
+
+public class AdditionalElevationTable : UndoObject
+    public const Int32 PK = 1
+    public const Int32 STATIC_SIGN = 2
+    public const Int32 TURNOUT = 4
+    public const Int32 DOWN_ELEVATION = 8
+    public const Int32 DATUMS = 16
+    public AdditionalElevationTable(Object owner)
+    public Object Owner { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Alignment Alignment { get; }
+    public AdditionalElevation Item { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 IndexOf(AdditionalElevation item)
+    public void Insert(Int32 index, AdditionalElevation item)
+    public void RemoveAt(Int32 index)
+    public void Add(AdditionalElevation item)
+    public void Add(Double station)
+    public void Add(Double station, String description)
+    public void Clear()
+    public Boolean Contains(AdditionalElevation item)
+    public void CopyTo(AdditionalElevation[] array, Int32 arrayIndex)
+    public Boolean Remove(AdditionalElevation item)
+    public IEnumerator<AdditionalElevation> GetEnumerator()
+
+public interface IEditableMetroParameters
+    public abstract void Add(Object kvp)
+    public abstract void Clear()
+
+public interface IMetroParameter
+    public Object Item { get; }
+    public Int32 Count { get; }
+    public abstract IEnumerable<Double> GetIndexes()
+
+public class MetroCrossParameters : UndoObject
+    public MetroCrossParameters(UndoObject owner)
+    public Double MaxDistance { get; set; }
+    public Double CrossLineStep { get; set; }
+    public Boolean PlanMainLine { get; set; }
+    public Boolean PlanMetroLine { get; set; }
+    public Boolean PlanTonnelLine { get; set; }
+    public IList<Double> AdditionalPks { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum MetroCurveFactor
+    None = 0
+    Light = 1
+    Medium = 2
+    Hard = 3
+
+public class MetroElevations
+    public MetroElevations(UndoObject owner)
+    public Object Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public void Update()
+    public IEnumerable<Double> GetIndexes()
+    protected virtual Double GetValue(Double key)
+
+public class MetroParameters : UndoObject
+    public MetroParameters(UndoObject owner)
+    public TypedObject RailType { get; set; }
+    public MetroCurveFactor Factor { get; set; }
+    public TonnelTable TonnelTable { get; }
+    public MetroCrossParameters CrossParameters { get; }
+    public Boolean IsForwardDirection { get; set; }
+    public AdditionalElevationTable AdditionalElevations { get; }
+    public GeometricPointsTable GeometricTable { get; }
+    public Object Owner { get; set; }
+    public Boolean TryGetTableValue(String key, IMetroParameter tableValue)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+
+=== namespace Topomatic.Metro.Parameters.Tonnel ===
+
+public struct TonnelItem
+    public Double StartStation
+    public Double EndStation
+    public TonnelType TonnelType
+    public TonnelItem(Double start, Double end, TonnelType tonnelType)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class TonnelTable : UndoObject
+    public TonnelTable(UndoObject owner)
+    public TonnelItem Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public void Add(TonnelItem item)
+    public void Clear()
+    public Boolean Contains(TonnelItem item)
+    public void CopyTo(TonnelItem[] array, Int32 arrayIndex)
+    public IEnumerator<TonnelItem> GetEnumerator()
+    public Int32 IndexOf(TonnelItem item)
+    public void Insert(Int32 index, TonnelItem item)
+    public Boolean Remove(TonnelItem item)
+    public void RemoveAt(Int32 index)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void Sort()
+    public Boolean TryGetIndex(Double station, Int32 index)
+
+public enum TonnelType
+    D6 = 0
+    D10 = 1
+
+public class TonnelTypeConverter : BaseEnumConverter
+    public TonnelTypeConverter()
+
+=== namespace Topomatic.Metro.Signs ===
+
+public class StaticSign : UpdatableObject
+    public StaticSign(Object owner)
+    public StaticSign(Object owner, String name)
+    public StaticSign(StaticSign sign)
+    public String Name { get; set; }
+    public Vector2D Position { get; set; }
+    public Double Elevation { get; set; }
+    public Boolean Flipped { get; set; }
+    public Boolean TextFlipped { get; set; }
+    public String DistanceText { get; set; }
+    public Double Station { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class StaticSigns : UpdatableObject
+    public StaticSigns(Object owner)
+    public Object Owner { get; set; }
+    public StaticSign Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public event EventHandler Changed
+    public void Add(StaticSign item)
+    public void Clear()
+    public Boolean Contains(StaticSign item)
+    public void CopyTo(StaticSign[] array, Int32 arrayIndex)
+    public static List<DwgEntity> GetDwgEntities(Boolean isTurned, Vector2D middleRight, Double topHeight)
+    public static List<DwgEntity> GetDwgEntities(Boolean isTurned, CadColor color, Vector2D middleRight, Double topHeight)
+    public IEnumerator<StaticSign> GetEnumerator()
+    public Int32 IndexOf(StaticSign item)
+    public void Insert(Int32 index, StaticSign item)
+    public Boolean Remove(StaticSign item)
+    public void RemoveAt(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+=== namespace Topomatic.Metro.Style ===
+
+public class CrsReferenceStyle : AlignmentLayerStyleItem
+    public CrsReferenceStyle(Object owner)
+    public Boolean PrfMainLine { get; set; }
+    public Boolean PrfMetroLine { get; set; }
+    public Boolean PrfTonnelLine { get; set; }
+    public String StandardName { get; }
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public enum MetroProfileStyle.CurveShowMode
+    Default = 0
+    ArcInTop = 1
+    None = 2
+
+public enum MetroProfileStyle.CurveVertexMode
+    Draw = 0
+    None = 1
+
+public class GeometricPointsStyle : AlignmentLayerStyleItem
+    public GeometricPointsStyle(Object owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+
+public class MetroAlignmentStyle : AlignmentStyle
+    public MetroAlignmentStyle(MetroAlignment owner)
+    public MetroProfileStyle MetroProfileStyle { get; }
+    public MetroPlanStyle MetroPlanStyle { get; }
+    public MetroTonnelStyle MetroTonnelStyle { get; }
+    public MetroElementStyle MetroElementStyle { get; }
+    public MetroElementStyleExtension MetroElementStyleExtension { get; }
+    public MetroStationingCoordinatesStyle MetroStationingCoordinateStyle { get; }
+    public MetroAzimuthStyle MetroAzimuthStyle { get; }
+    public MetroDatumsNumberStyle MetroDatumsNumberStyle { get; }
+    public MetroDatumsStyle MetroDatumsStyle { get; }
+    public MetroStaticSignsStyle MetroStaticSignsStyle { get; }
+    public CrsReferenceStyle CrsReferenceStyle { get; }
+    public MetroClothoidElementStyle MetroClothoidElementStyle { get; }
+    public MetroCRSegmentStyle MetroCRSegmentStyle { get; }
+    public GeometricPointsStyle GeometricPointsStyle { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual IEnumerable<AlignmentStyleItem> GetStyles()
+
+public class MetroAzimuthStyle : AlignmentLayerStyleItem
+    public MetroAzimuthStyle(Object owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public Int32 PrecisionAngle { get; set; }
+    public AngleUnits AngleType { get; set; }
+    public String AngleFormat { get; }
+    public void CopyProperties(MetroAzimuthStyle style)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class MetroClothoidElementStyle : AlignmentLayerStyleItem
+    public MetroClothoidElementStyle(Object parent)
+    public String StandardName { get; }
+
+public class MetroCRSegmentStyle : AlignmentLayerStyleItem
+    public MetroCRSegmentStyle(Object parent)
+    public String StandardName { get; }
+
+public class MetroDatumsNumberStyle : AlignmentLayerStyleItem
+    public MetroDatumsNumberStyle(Object owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+
+public class MetroDatumsStyle : AlignmentLayerStyleItem
+    public MetroDatumsStyle(Object parent)
+    public Boolean OffsetIsEnable { get; set; }
+    public Double DatumRadius { get; set; }
+    public String StandardName { get; }
+    public void CopyProperties(MetroDatumsStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class MetroElementStyle : ElementsStyle
+    public MetroElementStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+    public String ElementsTextStandardName { get; }
+    public Boolean ShowC { get; set; }
+    public Boolean ShowElevation { get; set; }
+    public Boolean ShowZ { get; set; }
+    public Boolean ShowQ { get; set; }
+    public Int32 PrecisionC { get; set; }
+    public Int32 PrecisionElevation { get; set; }
+    public Int32 PrecisionZ { get; set; }
+    public Int32 PrecisionQ { get; set; }
+    public Int32 PrecisionAngle { get; set; }
+    public AngleUnits AngleType { get; set; }
+    public String AngleFormat { get; }
+    public virtual void CopyProperties(ElementsStyle style)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class MetroElementStyleExtension : MetroElementStyle
+    public MetroElementStyleExtension(AlignmentStyle owner)
+    public String StandardName { get; }
+    public String ElementsTextStandardName { get; }
+    public Boolean ShowStartCurvePk { get; set; }
+    public Boolean ShowStartCurveCoord { get; set; }
+    public Boolean ShowEndCurvePk { get; set; }
+    public Boolean ShowEndCurveCoord { get; set; }
+    public Boolean ShowCenterCurveCoord { get; set; }
+    public Boolean ShowVertexCoord { get; set; }
+    public virtual void CopyProperties(ElementsStyle style)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class MetroProfileStyle : AlignmentStyleItem
+    public MetroProfileStyle(AlignmentStyle owner)
+    public MetroProfileStyle.CurveShowMode CurvesShowMode { get; set; }
+    public MetroProfileStyle.CurveVertexMode CurvesVertexMode { get; set; }
+    public Boolean ShowRadius { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    nested: CurveShowMode
+    nested: CurveVertexMode
+
+public class MetroStaticSignsStyle : AlignmentLayerStyleItem
+    public MetroStaticSignsStyle(Object parent)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+
+public sealed class MetroStationingCoordinatesStyle : AlignmentLayerStyleItem
+    public MetroStationingCoordinatesStyle(Object owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public Boolean ReverseCoordinate { get; set; }
+    public Boolean WipeoutText { get; set; }
+    public void CopyProperties(MetroStationingCoordinatesStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public sealed class MetroTonnelStyle : AlignmentLayerStyleItem
+    public MetroTonnelStyle(Object owner)
+    public String StandardName { get; }
+    public CadColor TonnelColor { get; set; }
+    public void CopyProperties(MetroTonnelStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum TextSide
+    Left = -1
+    Right = 1
+
+public class TextSideConverter : BaseEnumConverter
+    public TextSideConverter()
+
+=== namespace Topomatic.Metro.Vcs ===
+
+public class MetroConflictResolver : AlgConflictResolver
+    public MetroConflictResolver()
+    protected virtual Boolean ResolveTransition(Transition origin, Transition local, Transition remote, Transition result, VcsContext context)
+
+=== namespace Topomatic.Metro.Wrapper ===
+
+public class DatumWrapper
+    public DatumWrapper(AlgLayer layer, MetroAlignment alignment, Int32 index)
+    public UInt32 Number { get; }
+    public Double Pk { get; }
+    public Nullable<Double> Distance { get; }
+    public String Elevation { get; }
+    public String Description { get; }
+    public OffsetDescription Side { get; set; }
+    public Double Offset { get; set; }
+    public ImElement Element { get; set; }
+    public IStationing Stationing { get; }
+    public Int32 Index { get; }
+    public Datum Datum { get; }
+    public ILayer Layer { get; set; }
+    public MetroDatumsStyle Style { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual String ToString()
+
+public class GeometricPointWrapper
+    public GeometricPointWrapper(GeometricPoint point, Boolean readOnly)
+    public GeometricPoint Value { get; }
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public Vector2D Position { get; set; }
+    public String Pk { get; }
+    public ILayer Layer { get; set; }
+    public GeometricPointsStyle Style { get; }
+    Boolean IsReadOnly { }
+    public virtual String ToString()
+
+public sealed class MetroPlanWrapper
+    public MetroPlanWrapper(MetroAlignment alignment, String name)
+    public MetroPlanLine MetroLine { get; }
+    public PlanLine Plan { get; }
+    public MetroAlignmentStyle Style { get; }
+    public String AlignmentName { get; }
+    public Double PlanLength { get; }
+    public Int32 VertexesCount { get; }
+    public Boolean MultiRadius { get; }
+    public Double MinRadius { get; }
+    public Double MaxRadius { get; }
+    public ILayer Layer { get; set; }
+    public Object WrappedObject { get; }
+    public Alignment Alignment { get; }
+    public virtual String ToString()
+    public void GetPolyline(IPolyline3D polyline)
+    public void GetPathList(IList<IPathItem> pathList)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public sealed class MetroTonnelWrapper
+    public MetroTonnelWrapper(MetroAlignment alignment, String name)
+    public String AlignmentName { get; }
+    public Double PlanLength { get; }
+    public MetroAlignmentStyle Style { get; }
+    public Polyline2DCurve TonnelLine { get; }
+    public ILayer Layer { get; set; }
+    public Alignment Alignment { get; }
+    public Object WrappedObject { get; }
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual String ToString()
+
+public class SignWrapper
+    public SignWrapper(StaticSign functionalSign, Boolean readOnly)
+    public StaticSign Value { get; }
+    public String Name { get; set; }
+    public String DistanceText { get; set; }
+    public Vector2D Position { get; set; }
+    public Boolean Flipped { get; set; }
+    public Double Elevation { get; set; }
+    public Boolean TextFlipped { get; set; }
+    public String Pk { get; }
+    public ILayer Layer { get; set; }
+    public MetroStaticSignsStyle Style { get; }
+    Boolean IsReadOnly { }
+    public virtual String ToString()

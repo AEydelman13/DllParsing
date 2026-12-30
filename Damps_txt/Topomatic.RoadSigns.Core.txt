@@ -1,0 +1,17 @@
+﻿// Topomatic.RoadSigns.Core.txt (часть 1)
+// Topomatic.RoadSigns.Core, версия 16.0.67.40
+
+=== namespace Topomatic.RoadSigns.Core ===
+
+public class DwgRoadSignStandController : DwgEntityController
+    public DwgRoadSignStandController()
+    public Boolean SupportPaint3d { get; }
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    protected virtual Boolean OnGetLimits3d(DwgEntity entity, BoundingBox3D limits)
+    protected virtual void OnPaintEntity3d(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual Nullable<Double> Fire(DwgEntity entity, Ray3D ray)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cv)
+
+public sealed class RoadSignsCorePluginHost : PluginHostInitializator
+    public RoadSignsCorePluginHost()
+    protected virtual Type[] GetTypes()

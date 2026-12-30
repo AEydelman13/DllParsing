@@ -1,0 +1,50 @@
+﻿// Topomatic.Dtm.Core.txt (часть 1)
+// Topomatic.Dtm.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Dtm.Core ===
+
+public class DtmCorePluginHost : PluginHostInitializator
+    public DtmCorePluginHost()
+    protected virtual Type[] GetTypes()
+
+public class Surface3dView : PluginInitializator
+    public Surface3dView()
+    protected virtual Boolean ValidateWindow(String cmd, IDocumentWindow window)
+
+public class VolumeRenderModule : PluginInitializator
+    public VolumeRenderModule()
+
+=== namespace Topomatic.Dtm.Core.Design ===
+
+public class ClassificatorSemanticConverter : PropertyTypeConverter
+    public const Char SPLITTER = |
+    public ClassificatorSemanticConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public sealed class ClassificatorSemanticDataStyleProvider : SemanticDataStyleProvider
+    public ClassificatorSemanticDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+public class ClassificatorSemanticEditor : PropertyEditor
+    public ClassificatorSemanticEditor()
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+
+public class RelatedDocumentsConverter : PropertyTypeConverter
+    public RelatedDocumentsConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class RelatedDocumentsEditor : PropertyEditor
+    public RelatedDocumentsEditor()
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+
+public class RelatedDocumentsSemanticDataStyleProvider : SemanticDataStyleProvider
+    public RelatedDocumentsSemanticDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)

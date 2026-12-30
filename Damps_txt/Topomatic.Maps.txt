@@ -1,0 +1,339 @@
+﻿// Topomatic.Maps.txt (часть 1)
+// Topomatic.Maps, версия 16.0.67.40
+
+=== namespace Topomatic.Maps.ConstructionGeodesicGrid ===
+
+public class Utils.CGGAxis
+    public List<LineSegment> Segments
+    public String Text
+    public Utils.CGGAxis()
+    public Double Angle { get; }
+    public Vector3D TextPos { get; }
+
+public sealed class CGGSettings
+    public CGGSettings()
+    public CGGSettings Instance { get; }
+    public Boolean Active { get; set; }
+    public Boolean RelativeXY { get; set; }
+    public Boolean ABForm { get; set; }
+    public Double X { get; set; }
+    public Double Y { get; set; }
+    public Double Rotation { get; set; }
+    public Double SquareSideLength { get; set; }
+    public Double GridStep { get; set; }
+    public Boolean ContourMode { get; set; }
+    public Vector2D[] Contour { get; set; }
+    public Double AxisNoteOffset { get; set; }
+    public Int32 HorAxisesStartIndex { get; set; }
+    public Int32 VertAxisesStartIndex { get; set; }
+    public Double AxisTextOffset { get; set; }
+    public Double AxisTextHeight { get; set; }
+    public Int32 HorAxisesEndIndex { get; set; }
+    public Int32 VertAxisesEndIndex { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerable GetMonikers()
+    public String GetPath(Object moniker)
+    public Int32 GetSortOrder(Object moniker)
+    public UserSettingsPanel CreatePanel(Object moniker)
+
+public static class Utils
+    public static Vector2D TransformToCGG(Vector2D point)
+    public static Vector2D TransformFromCGG(Vector2D point)
+    public static void TransformToGeographic(Vector2D point)
+    public static Double NormalizeAngle(Double value)
+    public static Vector2D[] SectLinePolygon(Line2D line, Vector2D[] polygon)
+    public static Vector2D[] SectSegmentPolygon(LineSegment lineSegment, Vector2D[] polygon)
+    public static void CalculateAxisesRange(IEnumerable<Vector2D> border, Double distance, Int32 horAxisesStartIndex, Int32 horAxisesEndIndex, Int32 vertAxisesStartIndex, Int32 vertAxisesEndIndex)
+    public static Utils.CGGAxis[] CalculateAxises(Boolean hor, Vector2D[] screenBorder)
+    public static String ValueToABText(Double value, Boolean isA)
+    public static String ValueToABText(Double value, Boolean isA, Int32 digits)
+    nested: CGGAxis
+
+=== namespace Topomatic.Maps.Design ===
+
+public class DependentStructureLineProvider.
+ : PropertyEditor
+    public DependentStructureLineProvider.
+(DependentStructureLineProvider.
+ )
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext )
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext , Int32 )
+    public virtual Object EditValue(IPropertyTypeDescriptorContext , IPropertyWindowsFormsEditorService , Int32 )
+
+public class DependentStructureLineProvider.
+ : SimpleProperty
+    public DependentStructureLineProvider.
+(DependentStructureLineProvider , PropertyInfo , Object , Object[] )
+    public Boolean IsEditable { get; }
+    public PropertyEditor Editor { get; }
+    public DependentStructureLineProvider 
+()
+    public virtual void SetValue(Object )
+
+=== namespace Topomatic.Maps.Entities ===
+
+public sealed class DwgEntityLeader : DwgDynamicLeader
+    public const String ENTITY_NAME = ENTITYLEADER
+    public DwgEntityLeader()
+    protected Boolean IsAnnotative { get; }
+    public String EntityName { get; }
+    public Boolean IsValid { get; }
+    public UInt32 DependentHandle { get; set; }
+    public String Content { get; set; }
+    public DwgStyle Style { get; set; }
+    public Boolean Annotative { get; set; }
+    public Boolean Mirror { get; set; }
+    public Boolean AutoMirror { get; set; }
+    public Double Height { get; set; }
+    public Boolean AutoRotate { get; set; }
+    public Double Rotation { get; set; }
+    public Double Ratio { get; set; }
+    public Double Oblique { get; set; }
+    public AcDimArrowheadType ArrowheadType { get; set; }
+    public String ArrowheadName { get; set; }
+    public ArrowheadInfo Arrowhead { get; set; }
+    public Double ArrowheadSize { get; set; }
+    public HorizontalAlignment HorizontalAlignment { get; set; }
+    public VerticalAlignment VerticalAlignment { get; set; }
+    public BackgroundFillType BackgroundFillType { get; set; }
+    public CadColor BackgroundColor { get; set; }
+    public CadFont Font { get; }
+    public UInt32[] DependentIds { get; }
+    public Vector2D PositionOffset { get; set; }
+    public Vector2D VertexOffset { get; set; }
+    public AcDimArrowbodyType ArrowbodyType { get; set; }
+    public String BlockName { get; set; }
+    public ArrowbodyInfo Arrowbody { get; set; }
+    public Vector2D Position { get; }
+    protected virtual DwgDynamicLeader.LeaderParams GetPrms()
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual Boolean OnIsUseReference(Object item)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    protected virtual void OnPrepare(Drawing drawing)
+    public void SetStyleWithoutPrametersAssignment(DwgStyle style)
+    public virtual String ToString()
+
+public abstract class DwgEntityLeaderArrowInfo
+    public DwgEntityLeaderArrowInfo(Vector2D position, Polyline2DCurve curve)
+    public Vector2D Vector { get; }
+    public Polyline2DCurve Curve { get; }
+    public static DwgEntityLeaderArrowInfo FindArrowInfo(Drawing drawing, UInt32 objectId, Vector2D offset)
+    public static DwgEntityLeaderArrowInfo FindArrowInfo(DwgObject obj, Vector2D offset)
+    protected abstract String OnParseTag(String tag)
+    public String ParseTags(String value)
+
+public interface IDwgEntityLeaderArrowInfoFactory
+    public abstract DwgEntityLeaderArrowInfo Create(Vector2D offset)
+
+public struct MapsLinearLeaderEntity.LeaderOffset
+    public Vector2D Offset
+    public Double Rotation
+    public Double GradeStation
+    public Boolean Mirror
+
+public static class LinearLeaderEntityUtils
+    public static Int32[] GetFractureIndexes(Drawing drawing, IEnumerable<BugleVector2D> polyline, Boolean closed)
+
+public enum LinearLeaderSide
+    Left = 0
+    Right = 1
+
+public enum MapsLeaderArrowbodyRotationMode
+    UserDefined = 0
+    ByView = 1
+    ByCoordinateSystem = 2
+
+public enum MapsLeaderArrowheadRotationMode
+    UserDefined = 0
+    ByExtensionLine = 1
+    ByCoordinateSystem = 2
+
+public enum MapsLeaderCoordinateType
+    Absolute = 0
+    Geographic = 1
+    Relative = 2
+    AB = 3
+
+public sealed class MapsLeaderEntity : DwgCoordinateLeader
+    public const String ENTITY_NAME = MAPSLEADER
+    public MapsLeaderEntity()
+    protected Boolean IsAnnotative { get; }
+    public String EntityName { get; }
+    public Vector2D Position { get; set; }
+    public Vector2D Item { set; }
+    public MapsLeaderStyle Style { get; set; }
+    public String Content { get; set; }
+    public Boolean Mirror { get; set; }
+    public Double Rotation { get; set; }
+    public Double ArrowheadRotation { get; set; }
+    Boolean ArrowheadRotationModeIsUserDefined { }
+    public Double AnnotationRotation { get; set; }
+    protected Boolean AllowMultiplyArrows { get; }
+    public static Boolean TryGetSurfaceInformation(Drawing drawing, Vector2D pos, Surface surface, Vector3D pt, SemanticDataSet semantic)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    protected virtual DwgDynamicLeader.LeaderParams GetPrms()
+    protected virtual Boolean OnIsUseReference(Object item)
+    protected virtual void OnTransform(Matrix matrix)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void SurfaceModified()
+    public virtual String ToString()
+
+public sealed class MapsLeaderStyle : DwgNamedObject
+    public MapsLeaderCoordinateType CooridnateType { get; set; }
+    public MapsLeaderArrowbodyRotationMode ArrowbodyRotationMode { get; set; }
+    public MapsLeaderArrowheadRotationMode ArrowheadRotationMode { get; set; }
+    public Int32 Precision { get; set; }
+    public Boolean DecimalFormat { get; set; }
+    public Guid HorizontalDatumId { get; set; }
+    public DwgStyle Style { get; set; }
+    public Boolean Annotative { get; set; }
+    public Boolean AutoMirror { get; set; }
+    public Double Height { get; set; }
+    public AcDimArrowheadType ArrowheadType { get; set; }
+    public String ArrowheadName { get; set; }
+    public AcDimArrowbodyType ArrowbodyType { get; set; }
+    public String ArrowbodyName { get; set; }
+    public ArrowheadInfo Arrowhead { get; set; }
+    public Double ArrowheadSize { get; set; }
+    public HorizontalAlignment HorizontalAlignment { get; set; }
+    public VerticalAlignment VerticalAlignment { get; set; }
+    public BackgroundFillType BackgroundFillType { get; set; }
+    public Double TextFillBoxScale { get; set; }
+    public CadColor BackgroundColor { get; set; }
+    public String LeaderContent { get; set; }
+    public ArrowbodyInfo Arrowbody { get; set; }
+    public Double ArrowbodyScale { get; set; }
+    public Boolean NorthY { get; set; }
+    public CadFont Font { get; }
+    public String DefaultLayer { get; set; }
+    public Double ExtensionLineAngle { get; set; }
+    public Double ExtensionLineLength { get; set; }
+    public Boolean ExtensionLineAutoRotate { get; set; }
+    public Boolean ExtensionLineVisible { get; set; }
+    public Vector2D DefaultOffset { get; }
+    Boolean IsGeographic { }
+    Boolean NorthYBrowsable { }
+    Boolean ArrowbodyBlockNotEmty { }
+    public virtual Boolean UseReference(DwgObject obj)
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnFieldChanged(Object sender, EventArgs e)
+
+public sealed class MapsLeaderStyles : DwgNamedCollection<MapsLeaderStyle>
+    public const String ENTITY_NAME = MAPSLEADERSTYLES
+    public MapsLeaderStyles(IDwgDatabase owner)
+    public String ObjectName { get; }
+    public MapsLeaderStyle Absoultes { get; }
+    public MapsLeaderStyle Relatives { get; }
+    public MapsLeaderStyle AandB { get; }
+    public MapsLeaderStyle Geographics { get; }
+    public MapsLeaderStyle Standard { get; }
+    protected virtual MapsLeaderStyle CreateInstance(String name)
+    protected virtual void CreateRequired(Predicate<String> match)
+    public virtual String ToString()
+
+public abstract class MapsLinearLeaderEntity : DwgComplexEntity
+    protected Boolean m_IsClosed
+    protected Polyline2DCurve m_CachedPolyline
+    protected Dictionary<Vector2D, MapsLinearLeaderEntity.LeaderOffset> m_LeaderOffsets
+    protected LinearLeaderSide m_Side
+    protected MapsLinearLeaderEntity()
+    public Int32[] Indexes { get; }
+    public Boolean ShowLeader { get; set; }
+    public String LeaderContent { get; set; }
+    public Boolean ShowGrade { get; set; }
+    public Boolean FractureOnly { get; set; }
+    public Lineweight GradeLineweight { get; set; }
+    public String GradeContent { get; set; }
+    public AcDimArrowheadType GradeArrowheadType { get; set; }
+    public String GradeArrowheadName { get; set; }
+    public ArrowheadInfo GradesArrowhead { get; set; }
+    public MapsLeaderStyle Style { get; set; }
+    public LinearLeaderSide Side { get; set; }
+    public Boolean ArrowheadRotationByObject { get; set; }
+    public Double AnnotationScale { get; set; }
+    public Double AnnotationRotation { get; set; }
+    public Boolean IsValid { get; }
+    public MapsLinearLeaderEntity.LeaderOffset Item { get; set; }
+    public Boolean IsPurged { get; }
+    protected Boolean ArrowheadRotationModeIsUserDefined { get; }
+    public abstract Polyline2DCurve GetPolyline()
+    protected abstract Boolean PrepareLine()
+    protected Boolean PrepareItems(IList<MapsLinearLeaderEntity.LeaderItem> items)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    protected virtual Boolean OnIsUseReference(Object item)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void Recreate()
+    public virtual BoundingBox2D GetAnnotativeBounds(Double scale)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void SurfaceModified()
+    public virtual String ToString()
+    nested: LeaderOffset
+
+public sealed class MapsPolylineLeaderEntity : MapsLinearLeaderEntity
+    public const String ENTITY_NAME = MAPSPOLYLINELEADER
+    public MapsPolylineLeaderEntity()
+    public String EntityName { get; }
+    public UInt32[] DependentIds { get; }
+    public UInt32 DependentHandle { get; set; }
+    public virtual Polyline2DCurve GetPolyline()
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    protected virtual Boolean PrepareLine()
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public class MapsStructureLineLeaderEntity : MapsLinearLeaderEntity
+    public const String ENTITY_NAME = MAPSSTRUCTURELINELEADER
+    public MapsStructureLineLeaderEntity()
+    public String EntityName { get; }
+    public Int32 DependentHandle { get; set; }
+    public virtual Polyline2DCurve GetPolyline()
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual Boolean PrepareLine()
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public static class StructureLineArcUtils
+    public static Polyline2DCurve StructureLineToPolyline2DCurve(StructureLine structureLine, Boolean breakOnFractures)
+    nested: StructureLineSegmentArc
+
+public class StructureLineArcUtils.StructureLineSegmentArc
+    protected StructureLine m_Line
+    protected Int32 m_StartIndex
+    protected Int32 m_EndIndex
+    public Int32 StartIndex { get; set; }
+    public Int32 EndIndex { get; set; }
+    public StructureLine Line { get; set; }
+    public Surface Surface { get; }
+    public Vector2D StartPos { get; }
+    public Vector2D MidPos { get; }
+    public Vector2D EndPos { get; }
+    public Int32 NodesCount { get; }
+    public Int32[] Indexes { get; }
+    public Vector2D Center { get; }
+    public Double Radius { get; }
+    public Double SegmentLength { get; }
+    public Double StartElevation { get; }
+    public Double EndElevation { get; }
+    public Double Grade { get; }
+    public static StructureLineArcUtils.StructureLineSegmentArc CreateFromIndex(StructureLine line, Int32 index, Boolean breakOnFractures)
+    public Boolean ContainsIndex(Int32 index)

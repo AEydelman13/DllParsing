@@ -1,0 +1,8 @@
+﻿// Topomatic.ExportDocumentation.Core.txt (часть 1)
+// Topomatic.ExportDocumentation.Core, версия 16.0.67.40
+
+=== namespace Topomatic.ExportDocumentation.Core ===
+
+public sealed class ExportDocumentationCorePluginHost : PluginHostInitializator
+    public ExportDocumentationCorePluginHost()
+    protected virtual Type[] GetTypes()

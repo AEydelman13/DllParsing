@@ -1,0 +1,59 @@
+﻿// Topomatic.Alg.LandAllotment.Core.txt (часть 1)
+// Topomatic.Alg.LandAllotment.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.LandAllotment.Core ===
+
+public sealed class AlgLandAllotmentCorePluginHost : PluginHostInitializator
+    public AlgLandAllotmentCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace Topomatic.Alg.LandAllotment.Core.GridPanel ===
+
+public sealed class LandAllotmentGridCrossSectionsLayer : SimpleGridPanelLayer
+    public LandAllotmentGridCrossSectionsLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnPopupMenu(GridPanelPopupMenuEventArgs e)
+
+public sealed class LandAllotmentGridDesignOffsetsLayer : LandAllotmentGridOffsetsLayer
+    public LandAllotmentGridDesignOffsetsLayer(BaseGridPanelManager manager, Boolean absoluteOffsets, Int32 sortOrder)
+    protected virtual IEnumerable<LandAllotmentLine> GetLines(Alignment alg)
+    protected virtual LandAllotmentLinesStyle GetStyle(Alignment alg)
+    protected virtual LandAllotmentLine GetRelLine(LandAllotmentLine line)
+
+public sealed class LandAllotmentGridExistentOffsetsLayer : LandAllotmentGridOffsetsLayer
+    public LandAllotmentGridExistentOffsetsLayer(BaseGridPanelManager manager, Boolean absoluteOffs, Int32 sortOrder)
+    protected virtual IEnumerable<LandAllotmentLine> GetLines(Alignment alg)
+    protected virtual LandAllotmentLinesStyle GetStyle(Alignment alg)
+
+public abstract class LandAllotmentGridOffsetsLayer : SimpleGridPanelLayer
+    public LandAllotmentGridOffsetsLayer(BaseGridPanelManager manager, String name, String description, Guid id, Int32 sortOrder)
+    protected abstract IEnumerable<LandAllotmentLine> GetLines(Alignment alg)
+    protected abstract LandAllotmentLinesStyle GetStyle(Alignment alg)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    protected virtual LandAllotmentLine GetRelLine(LandAllotmentLine line)
+
+public sealed class LandAllotmentGridPlanLayer : SimpleGridPanelLayer
+    public LandAllotmentGridPlanLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnPopupMenu(GridPanelPopupMenuEventArgs e)
+    public virtual void OnMouseMove(GridPanelMouseEventArgs e)
+
+public sealed class LandAllotmentGridStationingLayer : SimpleGridPanelLayer
+    public LandAllotmentGridStationingLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public sealed class LandAllotmentGridTempOffsetsLayer : LandAllotmentGridOffsetsLayer
+    public LandAllotmentGridTempOffsetsLayer(BaseGridPanelManager manager, Boolean absoluteOffset, Int32 sortOrder)
+    protected virtual IEnumerable<LandAllotmentLine> GetLines(Alignment alg)
+    protected virtual LandAllotmentLinesStyle GetStyle(Alignment alg)
+    protected virtual LandAllotmentLine GetRelLine(LandAllotmentLine line)
+
+=== namespace Topomatic.Alg.LandAllotment.Core.Plt.Crs ===
+
+public abstract class PltCrsFieldLandAllotmentLines : CrsField
+    protected PltCrsFieldLandAllotmentLines()
+    protected virtual void OnDrawField()
+    protected virtual IEnumerable<LandAllotmentLine> GetLines(LandAllotment la)
+    protected void DrawLandAllotmentLine(LandAllotmentLine line)
+    protected virtual String GetDisplayName(LandAllotmentLine line)

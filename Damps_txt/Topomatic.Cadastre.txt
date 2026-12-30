@@ -1,0 +1,259 @@
+﻿// Topomatic.Cadastre.txt (часть 1)
+// Topomatic.Cadastre, версия 16.0.67.40
+
+=== namespace Topomatic.Cadastre ===
+
+public class Address
+    public Address()
+    public String OKATO { get; set; }
+    public String KLADR { get; set; }
+    public String Region { get; set; }
+    public Address.TypedString District { get; set; }
+    public Address.TypedString City { get; set; }
+    public Address.TypedString Locality { get; set; }
+    public Address.TypedString Street { get; set; }
+    public Address.TypedString Level1 { get; set; }
+    public Address.TypedString Level2 { get; set; }
+    public Address.TypedString Level3 { get; set; }
+    public Address.TypedString Apartment { get; set; }
+    public Address.TypedString UrbanDistrict { get; set; }
+    public Address.TypedString SovietVillage { get; set; }
+    public String PostalCode { get; set; }
+    public String Other { get; set; }
+    public String Note { get; set; }
+    public String ReadableAddress { get; set; }
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    nested: TypedString
+
+public class Border
+    public Border()
+    public Int32 Spatial { get; set; }
+    public Int32 Point1 { get; set; }
+    public Int32 Point2 { get; set; }
+    public String[] Neighbours { get; set; }
+
+public class Borders : List<Border>
+    public Borders()
+
+public class Bound
+    public String RegNumbBorder
+    public String RegistrationDate
+    public Bound(BoundType boundType, Cadastre cadastre)
+    public IList<Boundary> Boundaries { get; }
+    public CadastralType Type { get; }
+    public BoundType BoundType { get; }
+    public Object Owner { get; set; }
+
+public class Boundary : List<EntitySpatial>
+    public Boundary(Bound owner)
+    public Bound Bound { get; }
+
+public enum BoundType
+    Municipal = 0
+    InhabitedLocality = 1
+    SpecialZone = 2
+    Coastline = 3
+
+public class CadastralNumber
+    public CadastralNumber(String district, String area, String quarter, String number)
+    public CadastralNumber(CadastralNumber cadastralNumber, String part)
+    public CadastralNumber(String sourceText)
+    public String District { get; }
+    public String Area { get; }
+    public String Quarter { get; }
+    public String Number { get; }
+    public String Part { get; }
+    public virtual Boolean Equals(Object cadastralNumber)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+    public Int32 CompareTo(CadastralNumber cadastralNumber)
+
+public abstract class CadastralObject
+    public CadastralNumber QuarterNumber
+    public Nullable<Double> Cost
+    protected List<String> m_PermittedUses
+    protected List<String> m_PermittedUsesByClassifier
+    public CadastralObject(Cadastre cadastre)
+    public CadastralNumber CadastralNumber { get; }
+    public String RegistrationDate { get; set; }
+    public String Area { get; set; }
+    public IList<OldNumber> OldNumbers { get; }
+    public EntitySpatial Spatial { get; }
+    public IList<String> PermittedUses { get; }
+    public IList<String> PermittedUsesByClassifier { get; }
+    public IList<CadastralNumber> AscendantCadNumbers { get; }
+    public IList<CadastralNumber> DescendantCadNumbers { get; }
+    public IList<RightRecord> RightRecords { get; }
+    public Object Owner { get; set; }
+    public void Supply(CadastralObject cadastralObject)
+
+public class CadastralQuarter : List<EntitySpatial>
+    public CadastralQuarter(Cadastre cadastre)
+    public CadastralNumber CadastralNumber { get; }
+    public Parcel[] Parcels { get; }
+    public Construction[] Constructions { get; }
+    public Object Owner { get; set; }
+
+public class CadastralType
+    public String Code
+    public String Value
+    public CadastralType()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public sealed class Cadastre : UpdatableObject
+    public Cadastre(Object owner)
+    public String RequestDate { get; }
+    public String[] Districts { get; }
+    public Parcel[] Parcels { get; }
+    public CadastralQuarter[] CadastralQuarters { get; }
+    public Bound[] Bounds { get; }
+    public Construction[] ObjectsRealty { get; }
+    public CadastralNumber CadastralNumber { get; }
+    public Object Owner { get; set; }
+    public void Supply(Cadastre cadastre)
+    public Parcel GetParcel(CadastralNumber cadastralNumber)
+    public Construction GetConstruction(CadastralNumber cadastralNumber)
+    public CadastralObject GetCadastralObject(CadastralNumber cadastralNumber)
+    public Boolean Contains(CadastralObject cadastralObject)
+    public Bound GetBound(String regNumber)
+    public String[] GetAreasForDistrict(String district)
+    public String[] GetQuartersForArea(String district, String area)
+    public void LoadFromFile(String fullpath)
+
+public class CoastlineBound : Bound
+    public String WaterObjectName
+    public CoastlineBound(Cadastre cadastre)
+    public CadastralType WaterObjectType { get; }
+
+public class Construction : CadastralObject
+    public Nullable<Byte> Floors
+    public Nullable<Byte> UndergroundFloors
+    public Nullable<UInt16> YearBuilt
+    public Nullable<UInt16> YearCommisioning
+    public Nullable<Double> DegreeReadiness
+    public String Assignation
+    public Construction(Cadastre cadastre)
+    public ConstructionType ConstructionType { get; set; }
+    public Address Address { get; }
+    public CadastralType Purpose { get; }
+    public IList<CadastralNumber> LandCadNumbers { get; }
+    public IList<Construction.Restriction> Restrictions { get; }
+    public void Supply(Construction construction)
+    nested: Restriction
+
+public enum ConstructionType
+    Building = 0
+    Construction = 1
+    Uncompleted = 2
+
+public class EntitySpatial
+    public String Sk_Id
+    public EntitySpatial(Object owner)
+    public Boolean HasContours { get; }
+    public SpatialElement[] OuterContours { get; }
+    public SpatialElement[] InnerContours { get; }
+    public IList<SpatialElement> Elements { get; }
+    public IList<Borders> Borders { get; }
+    public Object Owner { get; set; }
+
+public interface ICadastreContainer
+    public Cadastre Cadastre { get; }
+
+public class LandPlotPart
+    public String Date
+    public String Number
+    public String Mnemonic
+    public LandPlotPart(Parcel owner)
+    public CadastralNumber CadastralNumber { get; }
+    public String Area { get; set; }
+    public Restriction Restriction { get; }
+    public EntitySpatial Spatial { get; }
+    public Object Owner { get; set; }
+    public void Supply(LandPlotPart landPlotPart)
+    public virtual String ToString()
+
+public class OldNumber
+    public String Number
+    public String AssignmentDate
+    public String Assigner
+    public OldNumber()
+    public CadastralType Type { get; }
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class Parcel : CadastralObject
+    public Double Inaccuracy
+    public Parcel(Cadastre cadastre)
+    public CadastralType Category { get; }
+    public CadastralType SubType { get; }
+    public IList<Address> Addresses { get; }
+    public LandPlotPart[] SubParcels { get; }
+    public IList<Restriction> Restrictions { get; }
+    public IList<CadastralNumber> IncludedObjects { get; }
+    public void Supply(Parcel parcel)
+    public void AddSubParcel(LandPlotPart landPlotPart)
+    public LandPlotPart GetSubParcel(String partNumber)
+
+public class Construction.Restriction
+    public Construction.Restriction()
+    public CadastralType Type { get; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+
+public class Restriction
+    public String PartNumber
+    public String Content
+    public String RegNumberBorder
+    public Restriction()
+    public CadastralType Type { get; }
+    public Boolean IsEasement { get; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+
+public class RightHolder
+    public String Name
+    public Boolean Individual
+    public RightHolder()
+
+public class RightRecord
+    public CadastralType RightType
+    public String RightNumber
+    public List<RightHolder> RightHolders
+    public RightRecord()
+    public String RegistrationDate { get; set; }
+    public virtual String ToString()
+
+public class SpatialElement : List<SpelementUnit>
+    public SpatialElement(EntitySpatial entitySpatial)
+    public Boolean IsClosed { get; }
+    public Boolean IsOuter { get; }
+    public List<SpatialElement> InnerContours { get; }
+    public EntitySpatial EntitySpatial { get; }
+    public Vector2D[] Contour { get; }
+    public String Id { get; }
+
+public class SpelementUnit
+    public SpelementUnit()
+    public Int32 Number { get; set; }
+    public Double X { get; set; }
+    public Double Y { get; set; }
+    public Nullable<Double> R { get; set; }
+    public Vector2D ToVector2D()
+
+public class Address.TypedString
+    public Address.TypedString()
+    public String Value { get; set; }
+    public String Type { get; set; }
+    public virtual String ToString()
+
+public class ZoneBound : Bound
+    public String Number
+    public String Index
+    public ZoneBound(Cadastre cadastre)
+    public CadastralType TypeZone { get; }

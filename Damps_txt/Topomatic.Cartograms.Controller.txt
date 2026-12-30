@@ -1,0 +1,131 @@
+﻿// Topomatic.Cartograms.Controller.txt (часть 1)
+// Topomatic.Cartograms.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Cartograms.Controller ===
+
+public sealed class CartogramControllerPluginHost : PluginHostInitializator
+    public CartogramControllerPluginHost()
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.Cartograms.Controller.Dialogs ===
+
+public struct CartogramPropertiesDialog.
+
+    public Cartogram.CalculationMethod 
+
+    public Boolean 
+
+    public Boolean 
+
+    public Boolean 
+
+    public Boolean 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+    public Boolean 
+
+    public String 
+
+    public Boolean 
+
+    public Double 
+
+    public Double 
+
+    public String 
+
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+()
+    public 
+.
+(String )
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , String , Double , Double , Boolean )
+    public String 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public String 
+()
+    public void 
+(String )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Boolean 
+()
+    public void 
+(Boolean )

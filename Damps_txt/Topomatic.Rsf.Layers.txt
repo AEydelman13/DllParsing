@@ -1,0 +1,182 @@
+﻿// Topomatic.Rsf.Layers.txt (часть 1)
+// Topomatic.Rsf.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Rsf.Layers ===
+
+public static class AlignmentRsfExtension
+    public static AlignmentRsf GetRsf(Alignment alignment)
+
+public static class RsfStyleExtension
+    public static DwgLayer GetLayer(RsfLayerStyleItem style)
+    public static Boolean GetVisible(RsfLayerStyleItem style)
+    public static void SetVisible(RsfLayerStyleItem style, Boolean value)
+    public static Boolean GetEnable(RsfLayerStyleItem style)
+    public static void SetEnable(RsfLayerStyleItem style, Boolean value)
+    public static CadColor GetColor(RsfLayerStyleItem style)
+
+=== namespace Topomatic.Rsf.Layers.Design ===
+
+public static class DesignConsts
+    public static String ERR_CAN_NOT_CHANGE_BRIDGE_BOUNDS
+    public static String ERR_CAN_NOT_SET_INVALID_VALUE
+    public static String sPosts
+    public static String sBridge
+    public static String U
+    public static Boolean ValueIsLocationStr(String s)
+    public static Boolean ValueIsSFLStr(String s)
+    public static String GetFenceMarksDataBasePath()
+
+public interface IFenceWrapper
+    public Fence Fence { get; }
+
+=== namespace Topomatic.Rsf.Layers.Drawers ===
+
+public class FencesDrawer
+    public static Double DefaultDotStep
+    public static Double LineWidth
+    public static Double DotDiameter
+    public FencesDrawer(Object parent)
+    public void Invalidate()
+    public static void DrawFence(CadPen pen, CadView cadView, Fence fence)
+    public static void DrawFence(CadPen pen, Fence fence)
+    public Double GetAnnotationScale()
+    public void GetCachedCirclePointsList(FenceTable fenceTable, Fence fence, RsfPlanStyle style, RsfCommonPlanStyle commonStyle, List<Vector2D> list)
+    public void GetCachedCirclePointsList(FenceTable fenceTable, Fence fence, RsfPlanStyle style, RsfCommonPlanStyle commonStyle, List<Vector2D> list, Double annotationScale)
+
+=== namespace Topomatic.Rsf.Layers.Layers ===
+
+public abstract class FencesPlanLayer : AlgLayer
+    public FencesPlanLayer()
+    public RsfCommonPlanStyle CommonPlanStyle { get; }
+    public Boolean IsFullMode { get; }
+    public AlignmentRsf Rsf { get; set; }
+    public FenceTable FenceTable { get; }
+    public FencesDrawer Drawer { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    public abstract RsfPlanStyle GetPlanStyle(Fence fence)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    public void InvalidateDrawCache()
+
+public class ManuallyFencesPlanLayer : FencesPlanLayer
+    public static Guid Guid
+    public ManuallyFencesPlanLayer(String name)
+    public Boolean IsFullMode { get; }
+    public FenceTable FenceTable { get; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public virtual RsfPlanStyle GetPlanStyle(Fence fence)
+
+public class ManuallyFencesPlanLayerOld : AlgLayer
+    public static Guid Guid
+    public ManuallyFencesPlanLayerOld(String name)
+    public AlignmentRsf Rsf { get; }
+    public FenceTable FenceTable { get; }
+    public FencesDrawer Drawer { get; }
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+
+public class PreliminaryFencesPlanLayer : FencesPlanLayer
+    public static Guid Guid
+    public PreliminaryFencesPlanLayer()
+    public Boolean IsFullMode { get; }
+    public FenceTable FenceTable { get; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public virtual RsfPlanStyle GetPlanStyle(Fence fence)
+
+public class RoundedFencesPlanLayer : FencesPlanLayer
+    public static Guid Guid
+    public RoundedFencesPlanLayer()
+    public Boolean IsFullMode { get; }
+    public FenceTable FenceTable { get; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public virtual RsfPlanStyle GetPlanStyle(Fence fence)
+
+public class FencesPlanLayer.
+.
+ : Grip
+    public FencesPlanLayer.
+.
+(CadView , Fence )
+    public event DrawCursorEvent 
+
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Alignment 
+()
+    public void 
+(Alignment )
+    public virtual void OnPaint(PaintGripEventArgs )
+    public virtual void OnMove(Vector3D )
+    public static IEnumerable 
+(Fence , Object , Alignment )
+    public virtual void OnDynamicRender(DeviceContext , Vector3D )
+    public void 
+(Vector3D )
+    public void 
+(DrawCursorEvent )
+    public void 
+(DrawCursorEvent )
+
+=== namespace Topomatic.Rsf.Layers.Solvers ===
+
+public static class RsfCommonSolving
+    public static Int32 LocationSmtTitleTo_pcCode(String title)
+    public static Int32 LocationSmtTitleTo_Chord(String title)
+    public static Polyline3D MakeFencePoly(RoadAlignment alignment, Double station1, Double station2, Double indentDist, Int32 pcCode)
+    public static Polyline3D MakeFencePolyEx(RoadAlignment alignment, Double station1, Double station2, Double indentDist, Int32 pcCode, Dictionary<Double, Dictionary<Int32, Double>> dic)
+
+=== namespace Topomatic.Rsf.Layers.Utils ===
+
+public static class FencePktStuff
+    public static void UpdatePkSByFirstPoint(Alignment alg, Fence fence)
+    public static void UpdatePkEByLastPoint(Alignment alg, Fence fence)
+
+=== namespace Topomatic.Rsf.Layers.Wrappers ===
+
+public class FenceWrapper
+    public FenceWrapper(Fence fence)
+    public UpdatableTypedObjectWrapper TypedObject { get; }
+    public Fence Fence { get; set; }
+    Boolean IsNoPosts { }
+    Boolean IsPosts { }
+    Boolean IsUseVisAndPosts { }
+    Boolean IsUseVisAndNoPosts { }
+    public RsfObjectType ObjectType { get; set; }
+    public String FenceMark { get; set; }
+    public RsfSegmentType FenceType { get; set; }
+    public Double BeamLength { get; set; }
+    public Double PostsStep { get; set; }
+    public Double SegLength { get; }
+    public RsfFlag Flag { get; set; }
+    public Guid BeamModel { get; set; }
+    public Guid BearingModel { get; set; }
+    public Guid SignalBarModel { get; set; }
+    public RsfVisFencePosition VisFenceSide { get; set; }
+    public RsfVisFenceTexture VisFenceTexture { get; set; }
+    public RsfVisPostPosition VisSignalPostSide { get; set; }
+    public Fence WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    Boolean 
+ { }
+    public ILayer Layer { get; set; }
+    public virtual String ToString()
+    public void GetPolyline(IPolyline3D polyline)
+    public void GetPathList(IList<IPathItem> pathList)

@@ -1,0 +1,83 @@
+﻿// Topomatic.Visualization.part002.txt (часть 2)
+    protected virtual void OnLine(Vector3F a, Vector3F b)
+    public void Finallized(GeometryModel3D model)
+    public void Finallized(GeometryModel3D model, Boolean solidBack)
+    public IEnumerable<DwgSolid> PrepareDwgSolids()
+    public void Clear()
+    public KeyValuePair<CadColor, Double>[] CalculateArea()
+    protected virtual void OnTriangle(Vector3F a, Vector3F b, Vector3F c)
+    protected virtual void OnVertex(Vector3F pt)
+    protected virtual void UpdateBoundingFrustum()
+
+public class MapIncludeHandler : IncludeHandler
+    public MapIncludeHandler(VisualizationMap map)
+    public virtual Stream Open(IncludeHandlerType includeType, String filename)
+
+=== namespace Topomatic.Visualization.Leveling ===
+
+public class Lod
+    public Lod()
+    public Double Distance { get; set; }
+    public LodType LodType { get; set; }
+    public String Geometry { get; set; }
+    public BoundingBox3D BoundsInflater { get; set; }
+
+public class LodCollection : CollectionBase
+    public LodCollection()
+    public Lod Item { get; }
+    public void Add(Lod lod)
+    public void LoadFromStg(StgNode node, String geometry)
+    public void SaveToStg(StgNode node, String geometry)
+
+public enum LodType
+    Geometry = 0
+    FreeImpostor = 1
+    Simplified = 2
+
+=== namespace Topomatic.Visualization.Tools ===
+
+public abstract class CombineTypedPropertyManager : TypedPropertyManager
+    protected CombineTypedPropertyManager()
+    public abstract Boolean Split(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot, Vector3D position, Nullable<Matrix> pivot1, Nullable<Matrix> pivot2, ImAggregates value1, ImAggregates value2)
+    public abstract Boolean Join(Object obj, TypedObject tobj, ImAggregates value1, ImAggregates value2, Matrix pivot1, Matrix pivot2, Nullable<Matrix> pivot, ImAggregates value)
+
+public enum TypedPropertyManagerCollection.PropertyChangeState
+    None = 0
+    Done = 1
+    Cancel = 2
+
+public abstract class TypedPropertyManager
+    public TypedPropertyManager()
+    protected String ArgsValue { get; }
+    public String Name { get; }
+    public Int32 Order { get; }
+    protected static Object CloneAndChange(IEnumerable oldValue, Func<Int32, Object, Object[]> change)
+    protected static ImAggregates CloneAndChange(ImAggregates oldValue, String tag, Func<Int32, Object, Object[]> change)
+    public static Matrix GetCurveMatrix(Object obj, Vector3D position)
+    protected String FormatTitle(String value, String title)
+    protected String[] ConvertToArgs(TypedPropertyManager[] allowed)
+    protected TypedPropertyManager ConvertFromArgs(TypedPropertyManager[] allowed, String value)
+    public abstract ImAggregates Initialize(Object obj, TypedObject tobj, TypedPropertyManager[] allowed, String title, Nullable<Matrix> pivot)
+    public abstract ImAggregates Update(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual ImAggregates Downgrade(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual IEnumerable<Grip> GetGrips(CadView cadView, Object obj, UpdatableTypedObjectWrapper wrapper, ImProperty property, Matrix pivot)
+    public virtual Boolean CanApply(Object obj, TypedObject tobj)
+    public virtual ImTypeDescriptor DowngradeType(Object obj, TypedObject tobj)
+    public virtual IObjectDisjoiner GetObjectDisjoiner(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+
+public sealed class TypedPropertyManagerCollection
+    public const String REGISTER_COLLECTION_BROADCAST = register_tprops_collection
+    public TypedPropertyManagerCollection()
+    public TypedPropertyManagerCollection Current { get; }
+    public void Register(String type, TypedPropertyManager manager)
+    public void Register(ImTypeDescriptor type, TypedPropertyManager manager)
+    public TypedPropertyManagerCollection.PropertyChangeState InitializeProperty(Object obj, TypedObject tobj, ImProperty p, Nullable<Matrix> pivot)
+    public Boolean UpdateProperty(Object obj, TypedObject tobj, ImProperty p, Matrix pivot)
+    public Boolean DowngradeProperty(Object obj, TypedObject tobj, ImProperty p, Matrix pivot)
+    public Boolean CanDowngrade(Object obj, TypedObject tobj, ImProperty p)
+    public Boolean CanCombine(Object obj, TypedObject tobj, ImProperty p)
+    public IEnumerable<Grip> GetGrips(CadView cadView, Object obj, UpdatableTypedObjectWrapper wrapper, ImProperty property, Matrix pivot)
+    public TypedPropertyManagerCollection.PropertyChangeState SplitProperty(Object obj, TypedObject tobj, ImProperty p, Matrix pivot, Vector3D position, Nullable<Matrix> pivot1, Nullable<Matrix> pivot2, ImAggregates value1, ImAggregates value2)
+    public TypedPropertyManagerCollection.PropertyChangeState JoinProperty(Object obj, TypedObject tobj, ImProperty p, ImProperty join, Matrix pivot1, Matrix pivot2, Nullable<Matrix> pivot, ImAggregates value)
+    public IObjectDisjoiner GetObjectDisjoiner(Object obj, TypedObject tobj, ImProperty p, Matrix pivot)
+    nested: PropertyChangeState

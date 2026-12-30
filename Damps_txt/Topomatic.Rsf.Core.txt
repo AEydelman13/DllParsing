@@ -1,0 +1,9 @@
+﻿// Topomatic.Rsf.Core.txt (часть 1)
+// Topomatic.Rsf.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Rsf.Core ===
+
+public sealed class RsfCorePluginHost : PluginHostInitializator
+    public RsfCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)

@@ -1,0 +1,98 @@
+﻿// Topomatic.Sites.Core.txt (часть 1)
+// Topomatic.Sites.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Sites.Core ===
+
+public sealed class SiteModel : StateControllerObject
+    public const String MODEL_TYPE = site
+    public SiteModel()
+    public Guid Id { get; set; }
+    public Site Site { get; }
+    public Surface Surface { get; }
+    public Drawing Drawing { get; }
+    public IEnumerable<Surface> EgSurfaces { get; }
+    public IEnumerable<String> GetReferences()
+    public void UpdateSurface()
+    public void InvalidateSurface()
+    public void BuildSurface()
+    public void Dispose()
+    public void LoadFromFile(String fullpath)
+    public void LoadFromStream(Stream stream)
+    public void SaveToFile(String fullpath)
+    public void SaveToStream(Stream stream)
+
+public class SitesCorePluginHost : PluginHostInitializator
+    public SitesCorePluginHost()
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.Sites.Core.Design ===
+
+public sealed class ConstructionControllerSemanticDataStyleProvider : SemanticDataStyleProvider
+    public ConstructionControllerSemanticDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+=== namespace Topomatic.Sites.Core.Layers ===
+
+public class SitePlanCompoundLayer : CompoundLayer
+    public static Guid Guid
+    public SitePlanCompoundLayer(String name)
+    public SiteModel SiteModel { get; set; }
+    public Drawing Drawing { get; }
+    public Surface Surface { get; }
+    public ILayer ActiveLayer { get; set; }
+    public SelectionSet SelectionSet { get; }
+    public static IEnumerable<SitePlanCompoundLayer> GetLayers(CadView cadview)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    public Boolean RemoveLayer(ILayer layer)
+    public virtual void Dispose()
+    public void Invalidate3d()
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+
+=== namespace Topomatic.Sites.Core.Settings ===
+
+public class MergeSettings : UserSettingsPanel
+    public MergeSettings(Site site, URI folderUri)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SiteDtmSettings : UserSettingsPanel
+    public SiteDtmSettings(Site site, URI folderUri)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    public static IEnumerable<KeyValuePair<String, Boolean>> FilterSurfaces(URI folderUri, String currentRelativePath, IList<String> relativePaths)
+    public static IEnumerable<KeyValuePair<String, Boolean>> FilterModels(String[] modelTypes, URI folderUri, String currentRelativePath, IList<String> relativePaths)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SiteModifiersSettings : UserSettingsPanel
+    public SiteModifiersSettings(Site site)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public sealed class SitePropertiesSettings
+    public SitePropertiesSettings(Site site, URI folderUri)
+    public UserSettingsPanel CreatePanel(Object moniker)
+    public IEnumerable GetMonikers()
+    public String GetPath(Object moniker)
+    public Int32 GetSortOrder(Object moniker)
+
+public class SiteSolidModelSettings : UserSettingsPanel
+    public SiteSolidModelSettings(Site site)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SiteVerticelLayoutSettings : UserSettingsPanel
+    public SiteVerticelLayoutSettings(Site site, URI folderUri)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Sites.Core.Tools ===
+
+public static class SiteCoreTools
+    public static Boolean FindSurfaces(IProjectModel model, IList<String> paths, IList<Surface> result)

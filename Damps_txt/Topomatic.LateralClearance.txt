@@ -1,0 +1,293 @@
+﻿// Topomatic.LateralClearance.txt (часть 1)
+// Topomatic.LateralClearance, версия 1.0.0.0
+
+=== namespace Topomatic.LateralClearance ===
+
+public static class ClearanceCalculator
+    public static Boolean TryGetClearance(Object obj, Vector2D pos, Vector2D projection, Double clearance)
+
+public class LateralClearanceSettings
+    public LateralClearanceSettings Instance { get; }
+    public IList<IClearanceObject> Objects { get; }
+    public IDictionary<String, IClearanceTemplate> Templates { get; }
+    public IClearanceObject Item { get; }
+    public UserSettingsPanel CreatePanel(Object moniker)
+    public IEnumerable GetMonikers()
+    public String GetPath(Object moniker)
+    public Int32 GetSortOrder(Object moniker)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Object Clone()
+    public void Assign(Object src)
+
+public sealed class ModulePluginHost : PluginHostInitializator
+    public ModulePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace Topomatic.LateralClearance.Contexts ===
+
+public abstract class ClearanceContext
+    protected ClearanceContext()
+    public String Alias { get; }
+    public Double Clearance { get; set; }
+    public IList<String> ModelPaths { get; }
+    public ModelTypeMode ModelType { get; set; }
+    public Type[] ModelTypes { get; }
+    protected abstract void GetObjects(IProjectModel model, Dictionary<Object, Vector2D[]> objects)
+    public Dictionary<Object, Vector2D[]> GetObjects(IClearanceObject clearanceObject)
+    public virtual void Serialize(XmlDocument doc, XmlNode node)
+    public void Deserialize(XmlDocument doc, XmlNode node)
+    protected abstract void OnSerialize(XmlDocument doc, XmlNode node)
+    protected abstract void OnDeserialize(XmlDocument doc, XmlNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+    public Object Clone()
+    public virtual void Assign(Object src)
+
+public interface IClearanceContext
+    public String Alias { get; }
+    public Double Clearance { get; set; }
+    public IList<String> ModelPaths { get; }
+    public ModelTypeMode ModelType { get; set; }
+    public Type[] ModelTypes { get; }
+    public abstract Dictionary<Object, Vector2D[]> GetObjects(IClearanceObject clearanceObject)
+    public abstract void Serialize(XmlDocument doc, XmlNode node)
+    public abstract void Deserialize(XmlDocument doc, XmlNode node)
+
+public class PnLineClearanceContext : ClearanceContext
+    public static String ALIAS
+    public PnLineClearanceContext()
+    public String Alias { get; }
+    public Type[] ModelTypes { get; }
+    protected virtual void GetObjects(IProjectModel model, Dictionary<Object, Vector2D[]> objects)
+    protected virtual void OnSerialize(XmlDocument doc, XmlNode node)
+    protected virtual void OnDeserialize(XmlDocument doc, XmlNode node)
+    public virtual String ToString()
+
+public class SfcPointClearanceContext : SurfaceClearanceContext
+    public static String ALIAS
+    public SfcPointClearanceContext()
+    public Int32 Code { get; set; }
+    public String Alias { get; }
+    public Type[] ModelTypes { get; }
+    protected virtual void GetObjects(IProjectModel model, Dictionary<Object, Vector2D[]> objects)
+    protected virtual void OnSerialize(XmlDocument doc, XmlNode node)
+    protected virtual void OnDeserialize(XmlDocument doc, XmlNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void Assign(Object src)
+    public virtual String ToString()
+
+public class StrLineClearanceContext : SurfaceClearanceContext
+    public static String ALIAS
+    public StrLineClearanceContext()
+    public Int32 AreaCode { get; set; }
+    public Int32 LinearCode { get; set; }
+    public String Alias { get; }
+    public Type[] ModelTypes { get; }
+    protected virtual void GetObjects(IProjectModel model, Dictionary<Object, Vector2D[]> objects)
+    protected virtual void OnSerialize(XmlDocument doc, XmlNode node)
+    protected virtual void OnDeserialize(XmlDocument doc, XmlNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void Assign(Object src)
+    public virtual String ToString()
+
+public abstract class SurfaceClearanceContext : ClearanceContext
+    protected SurfaceClearanceContext()
+    protected Surface[] GetSurfaces(IProjectModel model)
+
+=== namespace Topomatic.LateralClearance.Design ===
+
+public class ModelPathEditor : PropertyEditor
+    public ModelPathEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext propertyTypeDescriptorContext)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public class SemanticCodeConverter : PropertyTypeConverter
+    public SemanticCodeConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class SfcPointCodePropertyEditor : PropertyEditor
+    public SfcPointCodePropertyEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+=== namespace Topomatic.LateralClearance.Interfaces ===
+
+public interface IAssignable
+    public abstract void Assign(Object src)
+
+public enum ModelTypeMode
+    Owner = 0
+    All = 1
+    UserChoice = 2
+
+=== namespace Topomatic.LateralClearance.Objects ===
+
+public class ClearanceObject
+    public ClearanceObject()
+    public IObjectPointer ObjectPointer { get; set; }
+    public IList<String> Templates { get; }
+    public Object Clone()
+    public virtual void Assign(Object src)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public virtual String ToString()
+
+public interface IClearanceObject
+    public IObjectPointer ObjectPointer { get; }
+    public IList<String> Templates { get; }
+
+=== namespace Topomatic.LateralClearance.Pointers ===
+
+public class AlignmentObjectPointer : ModelObjectPointer
+    public static String ALIAS
+    public AlignmentObjectPointer()
+    public String Alias { get; }
+    public virtual Boolean TryFindObject(Object obj)
+    public virtual String ToString()
+
+public abstract class DrawingObjectPointer : ModelObjectPointer
+    protected DrawingObjectPointer()
+    public Drawing Drawing { get; }
+
+public class DwgEntityObjectPointer : DrawingObjectPointer
+    public static String ALIAS
+    public DwgEntityObjectPointer()
+    public String Alias { get; }
+    public UInt32 ObjectId { get; set; }
+    public virtual Boolean TryFindObject(Object obj)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void Assign(Object src)
+    public virtual void SaveToStg(StgNode node)
+    public virtual String ToString()
+
+public interface IObjectPointer
+    public String Alias { get; }
+    public abstract Boolean TryFindObject(Object obj)
+
+public abstract class ModelObjectPointer : ObjectPointer
+    protected ModelObjectPointer()
+    public String ModelPathId { get; set; }
+    public IProjectModel ProjectModel { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void Assign(Object src)
+
+public abstract class ObjectPointer
+    protected ObjectPointer()
+    public String Alias { get; }
+    public abstract Boolean TryFindObject(Object obj)
+    public virtual void SaveToStg(StgNode node)
+    public abstract void LoadFromStg(StgNode node)
+    public Object Clone()
+    public abstract void Assign(Object src)
+
+public static class ObjectPointerFactory
+    public static IObjectPointer Create(Object obj)
+
+public abstract class PipeNetworkObjectPointer : ModelObjectPointer
+    protected PipeNetworkObjectPointer()
+    public PipeNetwork PipeNetwork { get; }
+
+public class PnLineObjectPointer : PipeNetworkObjectPointer
+    public static String ALIAS
+    public PnLineObjectPointer()
+    public String Alias { get; }
+    public UInt32 ObjectId { get; set; }
+    public virtual Boolean TryFindObject(Object obj)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void Assign(Object src)
+    public virtual String ToString()
+
+public class StrLineObjectPointer : SurfaceObjectPointer
+    public static String ALIAS
+    public StrLineObjectPointer()
+    public String Alias { get; }
+    public Int32 Uid { get; set; }
+    public virtual Boolean TryFindObject(Object obj)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void Assign(Object src)
+    public virtual String ToString()
+
+public abstract class SurfaceObjectPointer : ModelObjectPointer
+    protected SurfaceObjectPointer()
+    public Surface Surface { get; }
+
+=== namespace Topomatic.LateralClearance.Templates ===
+
+public class ClearanceTemplate
+    public ClearanceTemplate()
+    public IList<IClearanceContext> Contexts { get; }
+    public Double LimitLeft { get; set; }
+    public Double LimitRight { get; set; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public Object Clone()
+    public void Assign(Object src)
+    public void Add(IClearanceContext context)
+    public void Remove(IClearanceContext context)
+    public void RemoveAt(Int32 index)
+
+public interface IClearanceTemplate
+    public IList<IClearanceContext> Contexts { get; }
+    public Double LimitLeft { get; set; }
+    public Double LimitRight { get; set; }
+
+=== namespace Topomatic.LateralClearance.UI.Forms ===
+
+public class LateralClearanceSettingsDlg : Form
+    public LateralClearanceSettingsDlg()
+    public LateralClearanceSettings Settings { get; set; }
+    protected virtual void OnLoad(EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.LateralClearance.Wrappers ===
+
+public abstract class ClearanceContextWrapper
+    public ClearanceContextWrapper(IClearanceContext context)
+    public Object WrappedObject { get; }
+    public String Models { get; set; }
+    public Double Clearance { get; set; }
+
+public static class ClearanceContextWrapperFactory
+    public static IClearanceContextWrapper Create(IClearanceContext context)
+
+public class ClearanceObjectWrapper
+    public ClearanceObjectWrapper(IClearanceObject clearanceObject)
+    public Object WrappedObject { get; }
+    public String Object { get; }
+    public Boolean IsExist { get; }
+    public String ModelPathId { get; }
+    public String ObjectId { get; }
+
+public class ClearanceTemplateWrapper
+    public ClearanceTemplateWrapper(IClearanceTemplate template)
+    public ClearanceTemplateWrapper(IClearanceTemplate template, Boolean ro)
+    public Object WrappedObject { get; }
+    public Boolean Readonly { get; set; }
+    public Double LimitLeft { get; set; }
+    public Double LimitRight { get; set; }
+
+public interface IClearanceContextWrapper
+    public Double Clearance { get; set; }
+
+public class PnLineClearanceContextWrapper : ClearanceContextWrapper
+    public PnLineClearanceContextWrapper(IClearanceContext context)
+
+public class SfcPointClearanceContextWrapper : ClearanceContextWrapper
+    public SfcPointClearanceContextWrapper(SfcPointClearanceContext context)
+    public Int32 Code { get; set; }
+
+public class StrLineClearanceContextWrapper : ClearanceContextWrapper
+    public StrLineClearanceContextWrapper(StrLineClearanceContext context)
+    public Int32 LinearCode { get; set; }
+    public Int32 AreaCode { get; set; }

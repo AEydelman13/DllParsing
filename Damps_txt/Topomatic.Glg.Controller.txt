@@ -1,0 +1,1555 @@
+﻿// Topomatic.Glg.Controller.txt (часть 1)
+// Topomatic.Glg.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Glg.Controller ===
+
+public class GlgControllerModule : PluginInitializator
+    public GlgControllerModule()
+    public String SerializationKey { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public static Boolean FindOutSideContourByPosEx(Vector2D sp, Vector2D ep, GeologyContour root, GeologyContour controlContour, IList<SegmentStruc> inputList, GeologyContour contour)
+    public static GetPointResult GetLineSpec(CadView cadview, DrawCursorEvent dynamic_draw_common, DrawCursorEvent dynamic_draw_shifted, Nullable<Vector3D> startPoint, Vector3D point, Double shift, String message, String[] args)
+    protected virtual Boolean ValidateWindow(String cmd, IDocumentWindow window)
+    public static void DrawHint(CadView cadView, CadPen pen, Vector2D pos, String text, Image icon)
+
+public sealed class GlgControllerPluginHost : PluginHostInitializator
+    public GlgControllerPluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace Topomatic.Glg.Controller.Design ===
+
+public sealed class AreaSignWrapper
+    public AreaSignWrapper(Guid id)
+    public Guid Id { get; }
+    public AreaSign AreaSign { get; }
+    public String Caption { get; }
+    public virtual String ToString()
+
+public sealed class BoreholeFrostLevelsTableEditor : PropertyEditor
+    public BoreholeFrostLevelsTableEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public sealed class BoreholeFrostLevelsTableEditorAttribute : PropertyEditorAttribute
+    public BoreholeFrostLevelsTableEditorAttribute()
+
+public class BoreholeGuidWrapper
+    public Guid Id
+    public String Number
+    public BoreholeGuidWrapper(Borehole borehole)
+    public BoreholeGuidWrapper()
+    public virtual String ToString()
+
+public sealed class BoreholeWaterPlaneLevelsTableEditorAttribute : PropertyEditorAttribute
+    public BoreholeWaterPlaneLevelsTableEditorAttribute()
+
+public class CadColorSemanticDataStyleProvider : SemanticDataStyleProvider
+    public CadColorSemanticDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+public sealed class ContourGroundEditor : PropertyEditor
+    public ContourGroundEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public class DoubleDigitsConverter : DoubleConverter
+    public DoubleDigitsConverter(Nullable<Int32> digits)
+    protected virtual String TransformToString(Object value)
+    protected virtual Object TransformFromString(String value)
+
+public sealed class ElevationCalcerEditor : PropertyEditor
+    public ElevationCalcerEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public sealed class ElevationCalcerEditorAttribute : PropertyEditorAttribute
+    public ElevationCalcerEditorAttribute()
+
+public sealed class ImpellerKeyEditor : PropertyEditor
+    public ImpellerKeyEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public sealed class ImpellerKeyEditorAttribute : PropertyEditorAttribute
+    public ImpellerKeyEditorAttribute()
+
+public class IntColorConverter : PropertyTypeConverter
+    public IntColorConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class IntColorEditor : StandardValueEditor
+    public IntColorEditor()
+    public Boolean IsDropDownResizable { get; }
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Boolean GetPaintValueSupported(IPropertyTypeDescriptorContext context)
+    public virtual Int32 GetPreferedPaintWidth(Int32 height)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual void PaintValue(Rectangle bounds, Graphics g, IPropertyTypeDescriptorContext context)
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+
+public class MultiStringConverter : PropertyTypeConverter
+    public MultiStringConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+=== namespace Topomatic.Glg.Controller.Dialogs ===
+
+public class BoreholeExtendedPropertiesDialog : StoredDlg
+    public BoreholeExtendedPropertiesDialog()
+    public Borehole Borehole { get; set; }
+    protected virtual void DoInit()
+    protected virtual Boolean DoGetModifiedWarning()
+    protected virtual Boolean DoCommit()
+    public static Boolean ExecuteEditable(Borehole borehole)
+    protected virtual void Dispose(Boolean disposing)
+
+public class BoreholeGroundExtendedPropertiesDialog : StoredDlg
+    public BoreholeGroundExtendedPropertiesDialog()
+    public BoreholeGround BoreholeGround { get; set; }
+    protected virtual void DoInit()
+    protected virtual Boolean DoGetModifiedWarning()
+    protected virtual Boolean DoCommit()
+    public static Boolean ExecuteEditable(BoreholeGround boreholeGround)
+    protected virtual void Dispose(Boolean disposing)
+
+public class ConePenetrationTestExtendedSettingsDialog : SimpleDlg
+    public ConePenetrationTestExtendedSettingsDialog()
+    public static Boolean Execute()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class CreateReferencesMessageDlg : Form
+    public CreateReferencesMessageDlg()
+    public CreateReferencesMessageDlg.QuestionResult Result { get; }
+    public static CreateReferencesMessageDlg.QuestionResult ShowQuestionDialog()
+    protected virtual void Dispose(Boolean disposing)
+    nested: QuestionResult
+
+public class EnviConePenetrationDataImportDialog : Form
+    public EnviConePenetrationDataImportDialog(String filePath, RawConePenetrationData[] rawTests)
+    public RawConePenetrationData[] RawTests { get; }
+    public Int32 DepthIndex { get; }
+    public Int32 QcIndex { get; }
+    public Int32 FsIndex { get; }
+    public Int32 LastClickedColumnIndex { get; }
+    public String FilePath { get; }
+    protected virtual void Dispose(Boolean disposing)
+
+public class Geology3DLayerSelector : SimpleDlg
+    public static Boolean Execute(GeologyModel model, IEnumerable<BulkGround> selectedLayers, Boolean waterPlanes)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class GroundPropertiesApplyToBoreholesMessageDlg : Form
+    public GroundPropertiesApplyToBoreholesMessageDlg()
+    public static Boolean Execute(Ground ground, String boreholeNumber, Boolean forAll)
+    protected virtual void Dispose(Boolean disposing)
+
+public class ImpellerTestExtendedSettingsDialog : SimpleDlg
+    public ImpellerTestExtendedSettingsDialog()
+    public static Boolean Execute()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class PickBoreholesMessageDlg : Form
+    public PickBoreholesMessageDlg()
+    public PickBoreholesMessageDlg.QuestionResult Result { get; }
+    public static PickBoreholesMessageDlg.QuestionResult Execute()
+    protected virtual void Dispose(Boolean disposing)
+    nested: QuestionResult
+
+public enum PickBoreholesMessageDlg.QuestionResult
+    Rewrite = 0
+    Copy = 1
+    Skip = 2
+    Cancel = 3
+
+public enum CreateReferencesMessageDlg.QuestionResult
+    Rewrite = 0
+    Copy = 1
+    Skip = 2
+    Cancel = 3
+
+public class RemoveDeepGroundsAutoWedgingsDlg : SimpleDlg
+    public RemoveDeepGroundsAutoWedgingsDlg()
+    public static Boolean Execute(Double value)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SolidSectionBuilderDlg : SimpleDlg
+    public static GeologyModel[] Execute()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class SolidSectionBuilderListBox : CheckedListBox
+    public SolidSectionBuilderListBox()
+    protected virtual void OnDrawItem(DrawItemEventArgs e)
+    public void AddItem(String name, Boolean disabled, Boolean isChecked)
+    protected virtual void Dispose(Boolean disposing)
+
+public class CreateGeologySurfacesDlg.
+
+    public Ground 
+
+    public CreateGeologySurfacesDlg.
+()
+    public virtual String ToString()
+
+public enum ElevSolveCaseDlg.
+
+
+public enum MatchingBoreholesDialog.
+
+
+public class SelectLabTableDlg.
+
+    public SelectLabTableDlg.
+(KeyValuePair<LabTable, String> pair)
+    public String 
+()
+    public LabTable 
+()
+
+=== namespace Topomatic.Glg.Controller.Dialogs.SynchronizationWizard ===
+
+public enum SynchronizationWizardPage.
+
+
+public class SynchronizationWizardPage.
+
+    public SynchronizationWizardPage.
+(GroundTable , IProjectModel[] )
+    public SynchronizationWizardPage.
+ 
+()
+    public void 
+(SynchronizationWizardPage.
+ )
+    public GroundTable 
+()
+    public GroundTable 
+()
+    public void 
+(GroundTable )
+    public IProjectModel[] 
+()
+    public List<Ground> 
+()
+    public void 
+(List<Ground> value)
+
+=== namespace Topomatic.Glg.Controller.DwpToPatConverter ===
+
+public class DwpToPatConverter
+    public static String Path
+    public static Boolean AppendToFile
+    public static Boolean PointsInsteadIncorrectSegments
+    public static Double VerticalTraceStep
+    public static Int32 Tesselation
+    public static Int32 MaxPeriodicFactor
+    public static Double ImitationPointSegmentLength
+    public DwpToPatConverter(String name, DwgEntities entities, Double screenRatio, DwgPolyline boundingLine)
+    public void Convert()
+
+public class DwpToPatConverterParamsDlg : SimpleDlg
+    public static void Execute()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Glg.Controller.Geology3d ===
+
+public class GlgSection
+    public GlgSection()
+    public static void Execute(Alignment source, Int32 fromSection, Int32 toSection)
+
+=== namespace Topomatic.Glg.Controller.Plt ===
+
+public class GeologyStructureLineChooseFrame : WizardFrame
+    public GeologyStructureLineChooseFrame()
+    public virtual Boolean OnInitialize(Object arg)
+    public virtual void OnFinallize(Object arg)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Glg.Controller.ServiceClasses ===
+
+public enum ConfidenceProbability
+    a85 = 0
+    a90 = 1
+    a95 = 2
+    a975 = 3
+    a98 = 4
+    a99 = 5
+
+public static class LtgMap
+    public static Dictionary<String, String> Dictionary
+
+public class RawConePenetrationData
+    public RawConePenetrationData()
+    public String Number { get; set; }
+    public String Date { get; set; }
+    public String Description { get; set; }
+    public String[] Values { get; set; }
+
+=== namespace Topomatic.Glg.Controller.Settings ===
+
+public class CommonScalesEnvironmentSettings
+    public static CommonScalesEnvironmentSettings Instance
+    public CommonScalesEnvironmentSettings()
+    public Double DepthScaleCpt { get; set; }
+    public Double QcScale { get; set; }
+    public Double FsScale { get; set; }
+    public Double QsScale { get; set; }
+    public Double RfScale { get; set; }
+    public Double DepthScaleIt { get; set; }
+    public Double TScale { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Glg.Controller.Sheets ===
+
+public class GlgLocalConePenetrationTestSheetFrame : UserSheetWizardFrame
+    public GlgLocalConePenetrationTestSheetFrame()
+    public virtual void OnInitialize(UserSheet sheet)
+    public virtual Boolean OnFinallize(UserSheet sheet)
+    protected virtual void Dispose(Boolean disposing)
+
+public class TablesImpService
+    public TablesImpService()
+    public static TablesDocument ImportData(String path)
+
+=== namespace Topomatic.Glg.Controller.Wrappers ===
+
+public sealed class AssayRecordWrappersCollection
+    public AssayRecordWrappersCollection(LabTable table, Func<List<KeyValuePair<Double, Double>>> getDepthsForSelectedGroundsInGrid)
+    public AssayRecordWrappersCollection(LabTable table, IEnumerable<Int32> filterIndexes, Func<List<KeyValuePair<Double, Double>>> getDepthsForSelectedGroundsInGrid)
+    public LabTable LabTable { get; }
+    public Boolean CanCreateInstance { get; }
+    public Boolean IsFixedSize { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public event EventHandler Changed
+    public void Commit()
+    public void OnChanged()
+    public Object CreateInstance()
+    public void Remove(Object item)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public Int32 Add(Object item)
+    public void Insert(Int32 index, Object item)
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+
+public sealed class DTRowWrapper
+    public DTRowWrapper(DTRowWrappersCollection parent, Int32 index)
+    public DataTable Table { get; }
+    public Int32 Index { get; set; }
+
+public sealed class DTRowWrappersCollection
+    public DTRowWrappersCollection(DataTable table)
+    public DataTable Table { get; }
+    public Boolean CanCreateInstance { get; }
+    public Boolean IsFixedSize { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public Object CreateInstance()
+    public void Remove(Object item)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public Int32 Add(Object item)
+    public void Insert(Int32 index, Object item)
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+
+public class GroundParameterColumnWrapper
+    public GroundParameterColumnWrapper(TreeNode node, GroundParameterColumn column)
+    public GroundParameterColumn ParameterColumn { get; }
+    public String Identifier { get; set; }
+    public String Name { get; set; }
+    public String Category { get; }
+    public Boolean Visibility { get; set; }
+    public String Formula { get; set; }
+    public String Format { get; set; }
+    public String ColumnRef { get; set; }
+    public String SummaryFormula { get; set; }
+    public String SummaryFormat { get; set; }
+
+public sealed class RowWrapper
+    public RowWrapper(RowWrappersCollection parent, Int32 index)
+    public Table Table { get; }
+    public Int32 Index { get; set; }
+
+public sealed class RowWrappersCollection
+    public RowWrappersCollection(Table table)
+    public Table Table { get; }
+    public Boolean CanCreateInstance { get; }
+    public Boolean IsFixedSize { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public Object CreateInstance()
+    public void Remove(Object item)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public Int32 Add(Object item)
+    public void Insert(Int32 index, Object item)
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+
+public class SmdxGroundWrapper
+    public SmdxGroundWrapper(GroundReference groundReference, GroundParamsEqualityChecker paramChecker)
+    public SmdxGroundWrapper(Ground ground, GroundParamsEqualityChecker paramChecker)
+    public UpdatableTypedObjectWrapper Ground { get; }
+    public CadColor GroundColor { get; set; }
+    public AreaSignWrapper AreaSign { get; set; }
+    public Double AreaSignScale { get; set; }
+    public AreaSignWrapper AreaSignEx { get; set; }
+    public Double AreaSignExScale { get; set; }
+    public CadColor HatchExScale { get; set; }
+    public virtual String ToString()
+    public void Dispose()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , BoreholeGround , String )
+    public BoreholeGround 
+ { get; }
+    public Ground 
+ { get; set; }
+    public String 
+ { get; }
+    public CadColor 
+ { get; }
+    public Double 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public Int32 
+ { get; }
+    public Int32 
+ { get; }
+    public UInt32 
+ { get; }
+    public GroundSubsidence 
+ { get; }
+    public GroundState 
+ { get; }
+    public Boolean 
+ { get; }
+    Boolean ShowExtendedProperties { }
+    public UpdatableTypedObjectWrapper 
+ { get; }
+    public GroundRemoveValidator Validator { get; }
+    public GroundParamsEqualityChecker Checker { get; }
+    public GroundTable GroundTable { get; }
+    public BoreholeGround 
+()
+    public Ground 
+()
+    public void 
+(Ground )
+    public String 
+()
+    public CadColor 
+()
+    public Double 
+()
+    public void 
+(Double )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public Int32 
+()
+    public Int32 
+()
+    public UInt32 
+()
+    public GroundSubsidence 
+()
+    public GroundState 
+()
+    public Boolean 
+()
+    public UpdatableTypedObjectWrapper 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public Double 
+ { get; set; }
+    public Nullable<Double> 
+ { get; set; }
+    public Nullable<Double> 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Nullable<Double> 
+ { get; set; }
+    public Nullable<Double> 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public UpdatableTypedObjectWrapper 
+ { get; }
+    public BoreholeWaterPlaneLevel 
+ { get; }
+    public BoreholeWaterPlaneLevel WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public Double 
+()
+    public void 
+(Double )
+    public Nullable<Double> 
+()
+    public void 
+(Nullable<Double> value)
+    public Nullable<Double> 
+()
+    public void 
+(Nullable<Double> value)
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public Double 
+()
+    public void 
+(Double )
+    public Nullable<Double> 
+()
+    public void 
+(Nullable<Double> value)
+    public Nullable<Double> 
+()
+    public void 
+(Nullable<Double> value)
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public UpdatableTypedObjectWrapper 
+()
+    public BoreholeWaterPlaneLevel 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+()
+    public BoreholeSectionStyle 
+()
+    public void 
+(BoreholeSectionStyle )
+    public void 
+(CadPen , Borehole , Boolean , Vector2D , Double , Double , IEnumerable<Assay> assays, Boolean )
+    public void 
+(CadPen , Borehole , Boolean , Vector2D , Double , Double , Double , IEnumerable<Assay> assays, Boolean )
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public SondeType 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public List<
+.
+> 
+
+
+public struct 
+.
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public Boolean 
+
+    public Vector3D 
+
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public ConePenetrationTestReference 
+ { get; set; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public SondeType 
+ { get; }
+    public String 
+ { get; }
+    public Double Station { get; set; }
+    public Double Offset { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public String 
+ { get; }
+    public Boolean 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public UpdatableTypedObjectWrapper 
+ { get; }
+    public IStationing Stationing { get; }
+    public IKilometers 
+ { get; }
+    public Alignment Alignment { get; }
+    public Boolean ReferencedValueRemoved { get; }
+    public ConePenetrationTestReference 
+()
+    public void 
+(ConePenetrationTestReference )
+    public void 
+()
+    public String 
+()
+    public String 
+()
+    public String 
+()
+    public SondeType 
+()
+    public String 
+()
+    public void 
+(Double )
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public Double 
+()
+    public String 
+()
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public UpdatableTypedObjectWrapper 
+()
+    public IKilometers 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+.
+ , ConePenetrationTest )
+    public ConePenetrationTest 
+ { get; set; }
+    public String 
+ { get; set; }
+    public BoreholeGuidWrapper 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public String 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public UpdatableTypedObjectWrapper 
+ { get; }
+    public Boolean IsUsed { get; }
+    public Vector3D BasePoint { get; }
+    public Boolean LinkedToBorehole { get; }
+    public BoreholeTable BoreholeTable { get; }
+    public ConePenetrationTest WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public ConePenetrationTest 
+()
+    public void 
+(ConePenetrationTest )
+    public String 
+()
+    public void 
+(String )
+    public BoreholeGuidWrapper 
+()
+    public void 
+(BoreholeGuidWrapper )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public String 
+()
+    public void 
+(String )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public UpdatableTypedObjectWrapper 
+()
+
+public class 
+.
+ : 
+
+    public 
+.
+(ConePenetrationTestTable , Func<Guid, Boolean> isUsed)
+    public BoreholeTable BoreholeTable { get; }
+    public ConePenetrationTestNumberValidator 
+()
+    public virtual Object CreateItem()
+    public virtual void Finitalize(IEnumerable<Object> values)
+    public virtual IEnumerable<Object> Initialize()
+    public virtual void OnChanged()
+    public Boolean 
+(Guid )
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public SondeType 
+ { get; }
+    public String 
+ { get; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public String 
+ { get; }
+    public Boolean 
+ { get; }
+    public Boolean 
+ { get; }
+    public Boolean 
+ { get; }
+    public IStationing Stationing { get; }
+    public IKilometers 
+ { get; }
+    public Boolean ReferencedValueRemoved { get; }
+    public void 
+()
+    public String 
+()
+    public String 
+()
+    public String 
+()
+    public SondeType 
+()
+    public String 
+()
+    public Double 
+()
+    public Double 
+()
+    public Double 
+()
+    public Double 
+()
+    public Double 
+()
+    public String 
+()
+    public Boolean 
+()
+    public Boolean 
+()
+    public Boolean 
+()
+    public IKilometers 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(ConePenetrationTest )
+    public String 
+ { get; }
+    public BoreholeGuidWrapper 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; set; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public String 
+ { get; }
+    public String 
+()
+    public BoreholeGuidWrapper 
+()
+    public String 
+()
+    public String 
+()
+    public String 
+()
+    public void 
+(String )
+    public Double 
+()
+    public Double 
+()
+    public Double 
+()
+    public Double 
+()
+    public String 
+()
+
+=== namespace 
+ ===
+
+public delegate 
+.
+
+    public virtual void Invoke()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , ImpellerTestCalculation )
+    Boolean IsRefused { }
+    public ImpellerTestCalculation 
+ { get; }
+    public Double 
+ { get; set; }
+    public RefusingState 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public ImpellerTestCalculation 
+()
+    public Double 
+()
+    public void 
+(Double )
+    public RefusingState 
+()
+    public void 
+(RefusingState )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public Double 
+()
+    public Double 
+()
+    public String 
+()
+    public String 
+()
+    public String 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public ImpellerTestReference 
+ { get; set; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public Double Station { get; set; }
+    public Double Offset { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; }
+    public ImpellerConstKeyRec 
+ { get; }
+    public String 
+ { get; }
+    public Boolean 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public UpdatableTypedObjectWrapper 
+ { get; }
+    public IStationing Stationing { get; }
+    public IKilometers 
+ { get; }
+    public Alignment Alignment { get; }
+    public ImpellerConstTable ImpellerConstTable { get; }
+    public Boolean ReferencedValueRemoved { get; }
+    public ImpellerTestReference 
+()
+    public void 
+(ImpellerTestReference )
+    public void 
+()
+    public String 
+()
+    public String 
+()
+    public void 
+(Double )
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public ImpellerConstKeyRec 
+()
+    public String 
+()
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public UpdatableTypedObjectWrapper 
+()
+    public IKilometers 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public ImpellerTest 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public ImpellerConstKeyRec 
+ { get; set; }
+    public String 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public UpdatableTypedObjectWrapper 
+ { get; }
+    public ImpellerConstTable ImpellerConstTable { get; }
+    public Boolean IsUsed { get; }
+    public Vector3D BasePoint { get; }
+    public ImpellerTest WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public ImpellerTest 
+()
+    public void 
+(ImpellerTest )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public ImpellerConstKeyRec 
+()
+    public void 
+(ImpellerConstKeyRec )
+    public String 
+()
+    public void 
+(String )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public UpdatableTypedObjectWrapper 
+()
+
+public class 
+.
+ : 
+
+    public 
+.
+(ImpellerTestTable , Func<Guid, Boolean> isUsed)
+    public ImpellerConstTable ImpellerConstTable { get; }
+    public ImpellerTestNumberValidator 
+()
+    public virtual Object CreateItem()
+    public virtual void Finitalize(IEnumerable<Object> values)
+    public virtual IEnumerable<Object> Initialize()
+    public virtual void OnChanged()
+    public Boolean 
+(Guid )
+
+=== namespace 
+ ===
+
+public sealed class 
+.
+
+    public String 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Int32 
+ { get; }
+    public Double 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public ImpellerConstKeyRec 
+ { get; }
+    Boolean ReadOnly { }
+    public String 
+()
+    public void 
+(String )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Int32 
+()
+    public Double 
+()
+    public void 
+(Double )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public ImpellerConstKeyRec 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , BoreholeReference , Alignment )
+    public BoreholeReference 
+ { get; set; }
+    public IEnumerable<Assay> 
+ { get; }
+    public String 
+ { get; }
+    public BoreholeType 
+ { get; }
+    public Boolean 
+ { get; }
+    public String 
+ { get; }
+    public Double Station { get; set; }
+    public Double Offset { get; set; }
+    public Double 
+ { get; set; }
+    public String 
+ { get; }
+    public Nullable<Double> 
+ { get; }
+    public Nullable<Double> 
+ { get; }
+    public Double 
+ { get; }
+    public Boolean 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public DummyType 
+ { get; set; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public UpdatableTypedObjectWrapper 
+ { get; }
+    public IStationing Stationing { get; }
+    public IKilometers 
+ { get; }
+    public Alignment Alignment { get; }
+    public Boolean ReferencedValueRemoved { get; }
+    public BoreholeReference 
+()
+    public void 
+(BoreholeReference )
+    public IEnumerable<Assay> 
+()
+    public void 
+()
+    public String 
+()
+    public BoreholeType 
+()
+    public Boolean 
+()
+    public String 
+()
+    public void 
+(Double )
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public String 
+()
+    public Nullable<Double> 
+()
+    public Nullable<Double> 
+()
+    public Double 
+()
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public DummyType 
+()
+    public void 
+(DummyType )
+    public String 
+()
+    public String 
+()
+    public String 
+()
+    public UpdatableTypedObjectWrapper 
+()
+    public IKilometers 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , Borehole )
+    public Borehole 
+ { get; }
+    public String 
+ { get; set; }
+    public BoreholeType 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public String 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public String 
+ { get; set; }
+    public Nullable<Double> 
+ { get; set; }
+    public Nullable<Double> 
+ { get; set; }
+    public Double 
+ { get; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public Boolean IsFictive { get; set; }
+    public UpdatableTypedObjectWrapper 
+ { get; }
+    public Borehole WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public Boolean IsUsed { get; }
+    public Color FictiveColor { get; }
+    public Vector3D BasePoint { get; }
+    public Borehole 
+()
+    public String 
+()
+    public void 
+(String )
+    public BoreholeType 
+()
+    public void 
+(BoreholeType )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public String 
+()
+    public void 
+(String )
+    public Double 
+()
+    public void 
+(Double )
+    public String 
+()
+    public void 
+(String )
+    public Nullable<Double> 
+()
+    public void 
+(Nullable<Double> value)
+    public Nullable<Double> 
+()
+    public void 
+(Nullable<Double> value)
+    public Double 
+()
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public void 
+(Boolean )
+    public UpdatableTypedObjectWrapper 
+()
+
+public class 
+.
+ : 
+
+    public 
+.
+(BoreholeTable , Func<Guid, Boolean> isUsed)
+    public BoreholeNumberValidator 
+()
+    public virtual Object CreateItem()
+    public virtual void Finitalize(IEnumerable<Object> values)
+    public virtual IEnumerable<Object> Initialize()
+    public virtual void OnChanged()
+    public Boolean 
+(Guid )
+    public Color 
+()
+    public Boolean 
+(Guid )
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , BoreholeReference , Alignment )
+    public BoreholeReference 
+ { get; }
+    public IEnumerable<Assay> 
+ { get; }
+    public String 
+ { get; }
+    public BoreholeType 
+ { get; }
+    public Boolean Marked { get; }

@@ -1,0 +1,1024 @@
+﻿// Topomatic.Alg.Runtime.txt (часть 1)
+// Topomatic.Alg.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Runtime ===
+
+public static class AgOldBinarySerializer
+    public const Int32 RECORD_SIZE = 24
+    public static void PackNode(Double left, Double right, Double grade, Int32 code, Int32 tag)
+    public static void UnpackNode(Int32 code, Int32 tag, Double left, Double right, Double grade)
+    public static void SaveToStream(Stream stream, AgProfile profile)
+    public static void LoadFromStream(Stream stream, AgProfile profile)
+
+public abstract class AlgOldBinarySerializer
+    public const Int32 rsSECT = 24
+    public const Int32 rsMRK = 48
+    public const Int32 rsPOSARRAY = 16
+    public const Int32 rsPIPE = 56
+    public const Int32 rsTPL = 146
+    public const Int32 rsPOP = 180
+    public const Int32 rsDOD = 96
+    public const Int32 rsWRB = 136
+    public const Int32 rsGRB = 136
+    public const Int32 rsSRB = 104
+    public const Int32 rsVRB = 20
+    public const Int32 rsYRB = 24
+    public const Int32 rsTSR = 132
+    public const Int32 rsWSR = 64
+    public const Int32 rsVRG = 88
+    public const Int32 rsREN = 36
+    public const Int32 rsTIN = 112
+    public const Int32 rsDITCH_UKR_POP = 208
+    public const Int32 rsUKR_PROEKT_EXCLUDE_POP = 144
+    public const Int32 rsUKR_PROEKT_SLOPES_POP = 156
+    public const Int32 rsUKR_SIDE_POP = 176
+    public const Int32 rsURB_MASTER_DATA_WIDTH_MAIN = 88
+    public const Int32 rsURB_MASTER_DATA_WIDTH_ADD = 44
+    public const Int32 rsURB_MASTER_DATA_WIDTH_RAZD = 40
+    public const Int32 rsURB_MASTER_DATA_WIDTH_SIDES = 56
+    public const Int32 rsURB_MASTER_DATA_UKLON_MAIN = 88
+    public const Int32 rsURB_MASTER_DATA_UKLON_SIDES = 24
+    public const Int32 rsURB_MASTER_DATA_UKLON_RAZD = 24
+    public const Int32 rsURB_MASTER_DATA_CONSTRUCTION = 96
+    public const Int32 rsURB_MASTER_DATA_TYPES = 208
+    public const Int32 rsURB_MASTER_DATA_VARIABLES = 20
+    public const Int32 rsCUTTING_LEDGE = 160
+    public const Int32 rsOCCUPATION_EARTH_EXIST = 148
+    public const Int32 rsOCCUPATION_EARTH_PROJECT = 144
+    public const Int32 rsVIRAGE_OTGON = 64
+    public const Int32 rsURB_GROUPS = 68
+    public const Int32 rsOLD_URB = 496
+    public const Int32 rsPRF = 40
+    public const Int32 rsOLD_PRF = 32
+    public const Int32 ALG_ROAD_SIGNATURE = 1179077697
+    public const Int32 ALG_ROAD_VERSION = 21
+    public const Int32 ALG_ROAD_72_VERSION = 17
+    public const Int32 ALG_ROAD_73_VERSION = 20
+    public const Int32 ALG_ROAD_74_VERSION = 21
+    public const Int32 URB_SIGNATURE = 1431454291
+    public const Int32 URB_VERSION = 1
+    public const Int32 rsROAD_PKT = 24
+    public const Int32 rsROAD_TPK = 12
+    public const Int32 rsROAD_SLP = 408
+    public const Int32 rsROAD_OLD_SLP = 248
+    public const Int32 rsROAD_RBR = 36
+    public const Int32 rsROAD_OLD_RBR = 24
+    public const Int32 rsRSF = 495
+    public const Int32 rsRSFROUNDED = 495
+    public const Int32 rsRSFINTENSITIES = 12
+    public const Int32 rsBRIDGES = 80
+    public const Int32 rsRSFPIPES = 72
+    public const Int32 rsLOOSENINGSLOPES = 152
+    public const Int32 rsEXISTINGPAVEMENT = 152
+    public const Int32 ALG_RAIL_SIGNATURE = 1179077698
+    public const Int32 ALG_RAIL_VERSION = 19
+    public const Int32 rsRAIL_PKT = 28
+    public const Int32 rsRAIL_TPK = 28
+    public const Int32 rsRAIL_EGCS_POINT = 48
+    public const Int32 rsRAIL_URB = 1120
+    public const Int32 rsRAIL_SLP = 16412
+    public const Int32 rsRAIL_RBR = 24
+    public const Int32 rsRAIL_CRS_POINT = 24
+    public const Int32 rsRAIL_TPL = 144
+    public const Int32 GLG_SIGNATURE = 1179077703
+    public const Int32 GLG_VERSION = 1
+    public const Int32 DEFAULT_VERSION = 0
+    public AlgOldBinarySerializer()
+    protected void SaveArray(BinaryWriter writer, Int32 recSize)
+    protected Byte[] LoadArray(BinaryReader reader, Int32[] recSizes)
+    protected void LoadDummyGeology(BinaryReader reader)
+    protected void SaveDummyGeology(BinaryWriter writer)
+    public abstract void LoadFromStream(Stream stream, Alignment alg)
+    public abstract void SaveToStream(Stream stream, Alignment alg, AlgOldBinarySerializer.ProgramType type, Int32 version)
+    public void SaveToStream(Stream stream, Alignment alg, AlgOldBinarySerializer.ProgramType type)
+    nested: ProgramType
+
+public static class CompoundLineExploder
+    public static Vector2D SolvePtForClothoid(Double c, Double s, Double fi, Vector2D p)
+    public static void StraightItemToDwgLine(CompoundLine.StraightItem StraightItem, DwgLine Line)
+    public static void ArcItemToDwgArc(CompoundLine.ArcItem ArcItem, DwgArc Arc)
+    public static void ClothoidItemToDwgClothoid(CompoundLine.ClothoidItem ClothoidItem, DwgClothoid Clot)
+    public static Boolean IntersectWith(CompoundLine line, BoundingBox2D frame)
+    public static void ExplodeToEntitySet(CompoundLine line, List<DwgEntity> entityset)
+    public static void DrawCompoundLine(CompoundLine line, Color color, DwgBlock block)
+
+public class CrsDwlEditor : MockupDwlEditor
+    public CrsDwlEditor()
+    protected virtual void OnOpenWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual void OnCloseWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual MockupLayer CreateMockupLayer(IProjectModel model)
+
+public static class CrsSectionsOldBinarySerializer
+    public static void SaveToStream(Stream stream, Corridor corridor, Int32 recordSize)
+    public static void LoadFromStream(Stream stream, Corridor corridor, Int32[] recordSizes)
+
+public static class FixedPointsOldBinarySerializer
+    public const Int32 RECORD_SIZE = 56
+    public static void SaveToStream(Stream stream, FixedPoints fixedPoints)
+    public static void LoadFromStream(Stream stream, FixedPoints fixedPoints)
+
+public enum HOType
+    Both = 0
+    OnlyEg = 1
+    OnlyFg = 2
+
+public abstract class MockupDwlEditor : DocumentModelEditor
+    protected static String TEMPLATE
+    protected MockupDwlEditor()
+    protected String WindowClassUid { get; }
+    public virtual Object LoadFromFile(String fullpath)
+    public virtual void SaveToFile(Object model, String fullpath)
+    protected virtual void OpenWindow(IFramableDocumentWindow window, IProjectModel model, Boolean readOnly)
+    protected virtual void CloseWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual void Reload(IProjectModel model, DocumentModelEditor.EditorResult editorResult)
+    protected abstract MockupLayer CreateMockupLayer(IProjectModel model)
+    protected abstract void OnOpenWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected abstract void OnCloseWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected static String GetModelPathId(Drawing dwg)
+    protected static DwgBlock FindMockupBlock(Drawing dwg)
+    protected static Boolean TryGetGeneratorId(Drawing dwg, Int32 id)
+    protected static void InvalidateMockupLayers(IFramableDocumentWindow wnd)
+    nested: Model
+
+public class MockupDwlEditor.Model : DrawingModel
+    public MockupDwlEditor.Model()
+    public virtual void LoadFromFile(String path)
+    public virtual void SaveToFile(String path)
+
+public static class PlnOldBinarySerializer
+    public const Int32 RECORD_SIZE = 52
+    public const Int32 VERSION = 1
+    public static void SaveToStreamRoad(Stream stream, PlanLine plan)
+    public static void SaveToStreamRail(Stream stream, PlanLine plan)
+    public static void LoadFromStreamRoad(Stream stream, PlanLine planLine)
+    public static void LoadFromStreamRail(Stream stream, PlanLine planLine)
+
+public class PrfDwlEditor : MockupDwlEditor
+    public PrfDwlEditor()
+    protected virtual void OnOpenWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual void OnCloseWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual MockupLayer CreateMockupLayer(IProjectModel model)
+
+public static class ProfileOldBinarySerializer
+    public const Int32 RECORD_SIZE = 24
+    public static void SaveToStream(Stream stream, Profile profile)
+    public static void LoadFromStream(Stream stream, StaticProfile profile)
+
+public enum AlgOldBinarySerializer.ProgramType
+    Road = 0
+    Rail = 1
+
+public static class ProjectProfileOldBinarySerializer
+    public const Int32 RECORD_SIZE = 24
+    public const Int32 SPLINE_RECORD_SIZE = 40
+    public static void SaveToStream(Stream stream, ProjectProfile profile)
+    public static void LoadFromStream(Stream stream, ProjectProfile profile)
+    public static void SaveToStream(Stream stream, SplineProfile profile)
+    public static void LoadFromStream(Stream stream, SplineProfile profile)
+
+public sealed class RailStationingOldBinarySerializer : StationingOldBinarySerializer
+    public RailStationingOldBinarySerializer()
+    public void LoadFromStreamRail(Stream stream, AlgStationing stationing)
+    public void SaveToStreamRail(Stream stream, AlgStationing stationing)
+
+public sealed class RoadStationingSerializer : StationingOldBinarySerializer
+    public RoadStationingSerializer()
+    public void LoadFromStreamRoad(Stream stream, AlgStationing stationing)
+    public void SaveToStreamRoad(Stream stream, AlgStationing stationing)
+    public void SaveToStreamTpk(Stream stream, AlgStationing stationing)
+
+public abstract class StationingOldBinarySerializer
+    protected StationingOldBinarySerializer()
+    protected void SaveToStreamRail(Stream stream, IList<StationingOldBinarySerializer.RailRecord> records)
+    protected IList<StationingOldBinarySerializer.RailRecord> LoadFromStreamRail(Stream stream)
+    protected IList<StationingOldBinarySerializer.RoadRecord> LoadFromStreamRoad(Stream stream)
+    protected void SaveToStreamRoad(Stream stream, IList<StationingOldBinarySerializer.RoadRecord> records)
+
+public class TemplateBuilder : CrsTemplatePythonBuilder
+    protected Alignment m_Alignment
+    protected readonly Guid m_ModelsId
+    public TemplateBuilder(Alignment alignment)
+    protected virtual void BuildAgLine(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual void BuildGeology(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual ICrsParams GetParams(Double station, Boolean readOnly)
+    protected virtual void BuildExistentGround(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual void BuildCuttingGround(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual void BuildAlignmentCrossing(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual void BuildRedLine(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual void BeforeBuildConstruction(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual void AfterBuildRedLine(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual IDictionary<String, Object> GetVariables()
+
+public class TrcDbfReader
+    public TrcDbfReader()
+    public String FileName { get; set; }
+    public CompoundLine Line { get; set; }
+    public void Execute()
+
+public static class TrcOldBinarySerializer
+    public const Int32 RECORD_SIZE = 72
+    public static void SaveToStream(Stream stream, CompoundLine line)
+    public static void LoadFromStream(Stream stream, CompoundLine line)
+
+=== namespace Topomatic.Alg.Runtime.Communications ===
+
+public class AlignmentCommunication
+    public AlignmentCommunication(Double elevation, Double station, Alignment alignment, Boolean hasElevation, String text1, String text2, String name)
+    public Boolean HasElevation { get; }
+    public Double MaxElevation { get; set; }
+    public Boolean HasMaxElevation { get; set; }
+    public Double Station { get; }
+    public Double Elevation { get; }
+    public Boolean IsEditable { get; }
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+
+public class AlignmentCommunications : Communications
+    public AlignmentCommunications(Alignment alignment)
+    public String Id { get; }
+    public BoundingBox2D Bounds { get; }
+    public Alignment Alignment { get; }
+    protected virtual Transition GetTransition()
+    public virtual void GetIntersections(Vector2D a, Vector2D b, IList<Double> stations)
+    public virtual void GetIntersections(Vector2D center, Double radius, Double sangle, Double eangle, IList<Double> stations)
+    public virtual Vector2D StationToPos(Double station)
+    public virtual Double GetElevation(Double station)
+
+public class AreaCommunicationProvider : CommunicationProvider
+    public AreaCommunicationProvider()
+    public SemanticDependencyProperty Height { get; }
+    public Boolean Parallel { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public virtual Boolean InitializeProperties()
+    public virtual void CreateCommunication(Communications communications, Double station, Double elevation, IDictionary<String, String> parameters)
+    public void CreateCommunication(Communications communications, Double s1, Double s2, Double elevation1, Double elevation2, IDictionary<String, String> parameters)
+
+public class AreaCommunicationSemanticDataStyleProvider : SemanticDataStyleProvider
+    public AreaCommunicationSemanticDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+public sealed class BridgeCommunication
+    public BridgeCommunication(Bridge bridge)
+    public Double Station { get; }
+    public Double Elevation { get; }
+    public Boolean IsEditable { get; }
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+
+public static class CommunicationExtensions
+    public static void LayoutText(ICommunication communication, Drawing drawing, CommunicationStyle style, String str, Vector3D pos, Double rotation, TextAlignment justify, String id)
+    public static void LayoutLeader(ICommunication communication, Drawing drawing, CommunicationStyle style, String str, Vector2D pos, String id)
+    public static void LayoutLeader(ICommunication communication, Drawing drawing, CommunicationStyle style, String str1, String str2, Vector2D pos, String id)
+    public static void LayoutLeaderElevation(ICommunication communication, Drawing drawing, CommunicationStyle style, String str, Vector2D sign, Vector2D pos, String id)
+    public static void LayoutLeaderElevation(ICommunication communication, Drawing drawing, CommunicationStyle style, String str1, String str2, Vector2D sign, Vector2D pos, String id)
+    public static void LayoutMockupText(ICommunication communication, Drawing drawing, CommunicationStyle style, String content, Vector3D position, Double rotation, TextAlignment justify, String id)
+    public static void LayoutPosition(ICommunication communication, Drawing drawing, CommunicationStyle style, Vector3D pos, String id)
+    public static void LayoutPosition(ICommunication communication, Drawing drawing, CommunicationStyle style, Vector3D pos, Boolean hidden, String id)
+    public static void HideEntity(ICommunication communication, Drawing drawing, DwgEntity entity)
+
+public abstract class CommunicationProvider
+    public const String CommunicationProviderTag = <class>CommunicationProvider</class>
+    protected CommunicationProvider()
+    public static CommunicationProvider Deserialize(Byte[] buffer)
+    public static Byte[] Serialize(CommunicationProvider provider)
+    protected abstract void OnLoadFromStg(StgNode node)
+    protected abstract void OnSaveToStg(StgNode node)
+    public abstract Boolean InitializeProperties()
+    public abstract void CreateCommunication(Communications communications, Double station, Double elevation, IDictionary<String, String> parameters)
+
+public abstract class Communications : List<ICommunication>
+    public const String Profile = Profile
+    public const String CrossSection = CrossSection
+    public const String Section = Section
+    protected Communications()
+    public String Id { get; }
+    public BoundingBox2D Bounds { get; }
+    public abstract void GetIntersections(Vector2D a, Vector2D b, IList<Double> stations)
+    public abstract void GetIntersections(Vector2D center, Double radius, Double sangle, Double eangle, IList<Double> stations)
+    public abstract Vector2D StationToPos(Double station)
+    public abstract Double GetElevation(Double station)
+    public void Paint(CadPen pen, CommunicationStyle style)
+    public void Layout(Drawing drawing, CommunicationStyle style)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public abstract class CommunicationStyle
+    protected CommunicationStyle()
+    public CadFont Font { get; set; }
+    public Double FontHeight { get; set; }
+    public Double FontRatio { get; set; }
+    public Double FontOblique { get; set; }
+    public Double TopElevation { get; set; }
+    public Double BottomElevation { get; set; }
+    public Double PaperScale { get; set; }
+    public virtual String StationString(Double station)
+    public abstract Double ScaleStation(Double station)
+    public abstract Double ScaleElevation(Double elevation)
+
+public class CrossSectionCommunications : Communications
+    public CrossSectionCommunications(Alignment alignment, Int32 sectionIndex)
+    public String Id { get; }
+    public BoundingBox2D Bounds { get; }
+    public Double Station { get; }
+    public Int32 Index { get; }
+    public Vector2D Begin { get; }
+    public Vector2D End { get; }
+    public Alignment Alignment { get; }
+    public virtual Double GetElevation(Double station)
+    public virtual void GetIntersections(Vector2D a, Vector2D b, IList<Double> stations)
+    public virtual void GetIntersections(Vector2D center, Double radius, Double sangle, Double eangle, IList<Double> stations)
+    public virtual Vector2D StationToPos(Double station)
+
+public sealed class CuttingSurfaceCommunication
+    public CuttingSurfaceCommunication(String description, Int32 code, Alignment alignment)
+    public Double Station { get; }
+    public Double Elevation { get; }
+    public Boolean IsEditable { get; }
+    public IList<Vector2D> Items { get; }
+    public IList<Int32> Codes { get; }
+    public String Description { get; }
+    public Int32 Code { get; }
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public IEnumerable<Double> GetStations(Boolean onlyMarked)
+    public Boolean GetY(Double station, Double value)
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+
+public sealed class FixedPointCommunication
+    public FixedPointCommunication(FixedPointNode node)
+    public Double Station { get; }
+    public Double Elevation { get; }
+    public Boolean IsEditable { get; }
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+
+public interface IClearence
+    public abstract IEnumerable<KeyValuePair<Vector2D, Vector2D>> GetSegments()
+
+public interface ICommunication
+    public Double Station { get; }
+    public Double Elevation { get; }
+    public Boolean IsEditable { get; }
+    public abstract void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public abstract void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public abstract Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+
+public interface ICrossSectionCommunications
+    public Double Station { get; }
+
+public enum SimpleDrawingCommunication.LineAttachment
+    Top = 0
+    Bottom = 1
+    Cross = 2
+    FixedAbove = 3
+    FixedBelow = 4
+    AboweCross = 5
+
+public sealed class PipeCommunication
+    public PipeCommunication(Pipe pipe, Double station, Double elevation)
+    public Double Station { get; }
+    public Double Elevation { get; }
+    public Boolean IsEditable { get; }
+    public String Picket { get; set; }
+    public Double Angle { get; set; }
+    public Double LenghtStart { get; set; }
+    public Double LenghtEnd { get; set; }
+    public Double ElevationStart { get; set; }
+    public Double ElevationEnd { get; set; }
+    public PipeSection Section { get; set; }
+    public Double Diameter { get; set; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public Int32 HoleCount { get; set; }
+    public PipeMaterial Material { get; set; }
+    public PipeType Type { get; set; }
+    public PipeMode Mode { get; set; }
+    Boolean IsCircleSection { }
+    Boolean IsRectangularSection { }
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+
+public sealed class ProfileCommunications : AlignmentCommunications
+    public ProfileCommunications(Alignment alignment, Int32 transitionIndex)
+    public ProfileCommunications(Alignment alignment, Transition transition)
+    public Transition Transition { get; }
+    protected virtual Transition GetTransition()
+
+public class ScaleCommunicationStyle : CommunicationStyle
+    public ScaleCommunicationStyle()
+    public Double ScaleX { get; set; }
+    public Double ScaleY { get; set; }
+    public virtual Double ScaleStation(Double station)
+    public virtual Double ScaleElevation(Double elevation)
+
+public sealed class SectionPipeCommunication
+    public SectionPipeCommunication(Pipe pipe)
+    public Double Elevation { get; }
+    public Double Station { get; }
+    public Boolean IsEditable { get; }
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+
+public class SimpleCommunicationKey : EditableItemsKey
+    public SimpleCommunicationKey()
+    public SimpleCommunicationKey(Double station, String str)
+    public SimpleCommunicationKey(Double station, Int32 number, String str)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    protected virtual Int32 ResolveHashCode()
+
+public sealed class SimpleCommunicationSemanticDataStyleProvider : SemanticDataStyleProvider
+    public SimpleCommunicationSemanticDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+public class SimpleDrawingCommunication
+    public static String DEFAULT_COMMUNICATION_CATEGORY_PROPERTY
+    public SimpleDrawingCommunication(DwgBlock sign, Double station, Double elevation, IDictionary<String, String> parameters)
+    public Double Station { get; }
+    public Double Elevation { get; set; }
+    public Boolean IsEditable { get; }
+    public String DescriptionLeft { get; set; }
+    public String DescriptionRight { get; set; }
+    public Boolean OriginElevation { get; set; }
+    public Boolean DisplayElevation { get; set; }
+    public Boolean DisplayLine { get; set; }
+    public SimpleDrawingCommunication.LineAttachment LineFlag { get; set; }
+    public SimpleDrawingCommunication.TextAttachment TextFlag { get; set; }
+    public CadColor Color { get; set; }
+    public Nullable<Double> Scale { get; set; }
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+    public IEnumerable<KeyValuePair<Vector2D, Vector2D>> GetSegments()
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+    nested: LineAttachment
+    nested: TextAttachment
+
+public enum SimpleDrawingCommunication.TextAttachment
+    Above = 0
+    Below = 1
+    Top = 2
+    Bottom = 3
+    CrossUp = 4
+    CrossDown = 5
+
+public sealed class WaterDischargeCommunication
+    public WaterDischargeCommunication(Double station, Double elevation, Boolean leftSide)
+    public Double Station { get; }
+    public Double Elevation { get; }
+    public Boolean IsEditable { get; }
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+
+public class SimpleCommunicationProvider.
+
+    public SimpleCommunicationProvider.
+()
+    public void LoadFromStg(StgNode )
+    public void SaveToStg(StgNode )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public SimpleDrawingCommunication.LineAttachment 
+()
+    public void 
+(SimpleDrawingCommunication.LineAttachment )
+    public SimpleDrawingCommunication.TextAttachment 
+()
+    public void 
+(SimpleDrawingCommunication.TextAttachment )
+    public CadColor 
+()
+    public void 
+(CadColor )
+    public DwgBlock 
+()
+    public void 
+(DwgBlock )
+    public SimpleCommunicationSign 
+()
+    public void 
+(SimpleCommunicationSign )
+    public Double 
+()
+    public void 
+(Double )
+
+=== namespace Topomatic.Alg.Runtime.Controls ===
+
+public class GridPanelSettings : UserSettingsPanel
+    public GridPanelSettings(BaseGridPanelManager manger)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Alg.Runtime.Design ===
+
+public class AciveAlignmentRelativePathWrapper
+    public AciveAlignmentRelativePathWrapper()
+    public AciveAlignmentRelativePathWrapper(String path)
+    public String Path { get; }
+    public Alignment FindAlignment()
+    public virtual String ToString()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class ModalAlignmentRelativePathAttribute : RelativePathAttribute
+    public ModalAlignmentRelativePathAttribute(String[] modelTypes)
+    public ModalAlignmentRelativePathAttribute(Boolean hideSelf, String[] modelTypes)
+
+public class ModalAlignmentRelativePathProvider : RelativePathProvider
+    public ModalAlignmentRelativePathProvider()
+    protected virtual ModelFinderProvider.ValueEditor GetEditor(ModelFinderProvider.ModelFinderProperty property)
+
+public class StationFromPlanAttribute : Attribute
+    public StationFromPlanAttribute()
+    public StationFromPlanAttribute(String offset)
+    public StationFromPlanAttribute(String offset, String elevation)
+    public String Offset { get; }
+    public String Elevation { get; }
+
+public class StationFromProfileAttribute : Attribute
+    public StationFromProfileAttribute()
+    public StationFromProfileAttribute(Int32 transition)
+    public StationFromProfileAttribute(Int32 transition, String elevationPropertyName)
+    public Int32 Transition { get; }
+    public String ElevationPropertyName { get; }
+
+public class StationPropertyProvider : StationProvider
+    public StationPropertyProvider()
+    protected virtual Single WidthFromAttributes(Object[] attributes, Boolean hasDefault)
+    protected virtual StationProviderPkEditor GetPkEditor(StationProviderPkProperty property)
+    public virtual IStationing GetStationing(Object instance)
+
+public sealed class TransitionViolationTypeEnumConverter : BaseEnumConverter
+    public TransitionViolationTypeEnumConverter()
+
+=== namespace Topomatic.Alg.Runtime.Dialogs ===
+
+public class AlgMoveDlg : SimpleDlg
+    public AlgMoveDlg()
+    protected virtual Boolean DoCommit()
+    protected virtual void DoInit()
+    public static Boolean Execute(CadView cadView, Alignment alignment, IProfile profile, String caption, Double station, Double offset)
+    protected virtual void Dispose(Boolean disposing)
+    nested: ReturnResult
+
+public class AlgProjectProfileInformationDlg : StoredDlg
+    public const Int32 SEGMENT = 0
+    public const Int32 SPLINE = 1
+    public AlgProjectProfileInformationDlg()
+    public static void Execute(String station, Nullable<Double> redElevation, Nullable<Double> blackElevation, Nullable<Double> grade, Nullable<Int32> elementType, String sumStation, Nullable<Double> sumElevation)
+    protected virtual void Dispose(Boolean disposing)
+
+public class AlgPropertiesDlg : StoredDlg
+    public TabControl tcMain
+    public TabPage tpGeneral
+    public TabPage tpCuttingSurfaces
+    public TabPage tpCMR
+    public AlgPropertiesDlg()
+    public AlgPropertiesDlg(AlgPropertiesDlg.CreateAlignmentParams prms)
+    public URI FolderUri { get; set; }
+    public AlgPropertiesDlg.CreateAlignmentParams Prms { get; }
+    protected virtual void OnShown(EventArgs e)
+    protected virtual Boolean DoCommit()
+    protected virtual void DoInit()
+    protected void DoublePositiveFieldTextChanged(Object sender, EventArgs e)
+    protected void DoubleAnyFieldTextChanged(Object sender, EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+    nested: CreateAlignmentParams
+
+public class AlgSelectSectorStationDlg : StoredDlg
+    public AlgSelectSectorStationDlg()
+    protected virtual Boolean DoCommit()
+    protected virtual void DoInit()
+    public static Boolean Execute(IAlgStationing stationing, Double startStation, Double endStation, Double station, Double resultStation)
+    protected virtual void Dispose(Boolean disposing)
+
+public class AlgSelectStationDlg : StoredDlg
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(String title, Alignment alg, Predicate<Double> match, String matchError, Double station)
+    protected virtual void Dispose(Boolean disposing)
+
+public abstract class AlgPropertiesDlg.CreateAlignmentParams
+    public AlgPropertiesDlg.CreateAlignmentParams()
+    public String Name { get; }
+    public virtual void ApplyAlignmentParams(Alignment alignment)
+    protected void ConvertRelativePaths(IProjectModel folder, IList<String> source, IList<String> destination)
+    public virtual void FillTemplateParams(Alignment template, IProjectModel folder)
+    public virtual void InitDialog(AlgPropertiesDlg dialog)
+    public virtual Boolean CommitDialog(AlgPropertiesDlg dialog)
+
+public class MultiplyActionDlg : Form
+    Assembly EntryAssembly { }
+    public String AssemblyTitle { get; }
+    public static MultiplyActionDlg.Result Show(String text)
+    protected virtual void Dispose(Boolean disposing)
+    nested: Result
+
+public enum MultiplyActionDlg.Result
+    Yes = 0
+    YesToAll = 1
+    No = 2
+    NoToAll = 3
+    Cancel = 4
+
+public enum AlgMoveDlg.ReturnResult
+    None = 0
+    Station = 1
+
+public class SelectTableElementDlg : SimpleDlg
+    public PropertyGrid roburPropertyGrid
+    public SelectTableElementDlg()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(String caption, IEnumerable wrapper, Int32 selectedIndex)
+    public static Boolean ExecuteMultiply(String caption, IEnumerable wrapper, Int32[] indexes)
+    protected virtual void Dispose(Boolean disposing)
+
+public class StraighteningSimplePlanSolverDlg : StoredDlg
+    protected static Int32 m_MinimumCurvePoints
+    protected static Double m_AcceptableAdjustment
+    protected static Double m_SurveyFactor
+    protected static Int32 m_MaximumFracturesCount
+    protected static Boolean m_UseFractures
+    protected static Boolean m_WithoutClothoid
+    protected static StraighteningSimplePlanSolver.RoundTo m_L_RoundTo
+    protected static StraighteningSimplePlanSolver.RoundTo m_R_RoundTo
+    public StraighteningSimplePlanSolverDlg()
+    public static Boolean Execute(Double acceptableAdjust, Double surveyFactor, Int32 minimumCurvePoints, Int32 maximumFracturesCount, Boolean useFractures, Boolean withoutClothoids, StraighteningSimplePlanSolver.RoundTo l_RoundTo, StraighteningSimplePlanSolver.RoundTo r_RoundTo)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class UnderlayDlg : Form
+    public Vector2D StartPoint { get; set; }
+    public Vector2D EndPoint { get; set; }
+    public static Boolean Execute(Drawing drawing, Vector2D a, Vector2D b)
+    public static Boolean Execute(Drawing drawing, Vector2D a)
+    protected virtual void OnShown(EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class VolumeCipherDlg : StoredDlg
+    public VolumeCipherDlg()
+    public static Boolean Execute(Int32[] intervals, String[] applicability, Int32 userCode)
+    protected virtual void DoInit()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Alg.Runtime.ExpImp ===
+
+public class DbfFieldAttribute : Attribute
+    public DbfFieldAttribute(String name, Char fieldType, Int32 pos, Byte width, Byte decimals)
+    public DbfFieldAttribute(Byte width)
+    public DbfFieldAttribute()
+    public String Name { get; }
+    public Char FieldType { get; }
+    public Int32 Pos { get; }
+    public Byte Width { get; }
+    public Byte Decimals { get; }
+
+public abstract class ExchangeCsvProvider<T> : ExchangeProvider<T>
+    public ExchangeCsvProvider(Encoding encoding)
+    public Boolean CanExport { get; }
+    public Boolean CanImport { get; }
+    public String FileFilter { get; }
+    public String Name { get; }
+    public String Description { get; }
+    public String FileExtension { get; }
+    protected abstract List<String> PrepareStrings(T exchangeObject)
+    protected abstract void PrepareObject(List<String> list, T exchangeObject)
+    protected virtual void OnExport(String fileName, T value)
+    protected virtual void OnImport(String fileName, T value)
+
+public abstract class ExchangeDbfProvider<T, U> : ExchangeProvider<T>
+    protected ExchangeDbfProvider()
+    public Boolean CanExport { get; }
+    public Boolean CanImport { get; }
+    public String FileFilter { get; }
+    public String Name { get; }
+    public String Description { get; }
+    public String FileExtension { get; }
+    protected virtual ExchangeDbfProvider.DbfFieldInfo<T, U> GetInfo(PropertyInfo pi, DbfFieldAttribute attribute)
+    protected abstract List<U> PrepareFields(T exchangeObject)
+    protected abstract void PrepareObject(T exchangeObject, List<U> fields)
+    protected virtual Encoding GetEncoding()
+    protected virtual void OnExport(String fileName, T value)
+    protected virtual void OnImport(String fileName, T value)
+
+public abstract class ExchangeProvider
+    protected ExchangeProvider()
+    public Boolean CanExport { get; }
+    public Boolean CanImport { get; }
+    public String Name { get; }
+    public String Description { get; }
+    public String FileFilter { get; }
+    public String FileExtension { get; }
+    public Boolean IsEnhancementSettings { get; }
+    protected static List<String> ParseString(String value, Char symbol)
+    protected static String FloatToStr(Double value, Int32 size, Int32 decimals)
+    public virtual void ShowEnhancementSettings()
+    public virtual String GetFileName(String path, String name)
+
+public abstract class ExchangeProvider<T> : ExchangeProvider
+    protected ExchangeProvider()
+    protected static void ExecuteTask(String taskId, Object[] prms)
+    protected abstract void OnExport(String fileName, T value)
+    protected abstract void OnImport(String fileName, T value)
+    public void Export(String fileName, T value)
+    public Boolean Import(String fileName, T value)
+
+public abstract class ExchangeStgProvider<T> : ExchangeProvider<T>
+    protected ExchangeStgProvider()
+    public String FileExtension { get; }
+    public Boolean CanExport { get; }
+    public Boolean CanImport { get; }
+    public String FileFilter { get; }
+    public String Name { get; }
+    public String Description { get; }
+    protected abstract void DoExport(StgNode node, T exchangeObject)
+    protected abstract void DoImport(StgNode node, T exchangeObject)
+    protected virtual void OnExport(String fileName, T value)
+    protected virtual void OnImport(String fileName, T value)
+
+public abstract class ModelIndorXmlProvider : ExchangeProvider<AlignmentModel>
+    protected ModelIndorXmlProvider()
+    public Boolean CanExport { get; }
+    public Boolean CanImport { get; }
+    protected virtual void DoExport(StreamWriter writer, AlignmentModel model)
+    protected virtual void DoImport(XmlElement routeInfo, AlignmentModel model)
+    protected virtual void OnExport(String fileName, AlignmentModel model)
+    protected virtual void OnImport(String fileName, AlignmentModel model)
+
+public abstract class ModelLandXmlProvider : ExchangeProvider<AlignmentModel>
+    protected ModelLandXmlProvider()
+    protected Boolean ExportEg { get; }
+    protected Boolean ExportFg { get; }
+    protected Double StartStation { get; }
+    public static void ExportCompoundLine(StreamWriter writer, CompoundLine line, Double startStation)
+    public static void ExportStructureLine(StreamWriter writer, StructureLine line, String name, Double startStation)
+    public static void ExportProjectProfile(StreamWriter writer, ProjectProfile profile, String name, Double startStation)
+    public static void ExportStaticProfile(StreamWriter writer, Profile profile, String name, Double startStation)
+    public static void ExportCgPoints(StreamWriter writer, SurfacePoint point, String name)
+    public static void ExportCgPoints(StreamWriter writer, SurfacePointArray points, Predicate<Int32> pointMatch)
+    public static void ExportSurface(StreamWriter writer, Surface surface, Predicate<Int32> pointMatch, String name)
+    protected virtual void DoImport(XmlElement element, AlignmentModel model, String egName, String projectName)
+    protected virtual void DoExport(StreamWriter writer, AlignmentModel model)
+    protected virtual void OnImport(String fileName, AlignmentModel model)
+    protected virtual void OnExport(String fileName, AlignmentModel model)
+
+public abstract class ModelStgProvider : ExchangeProvider<AlignmentModel>
+    protected ModelStgProvider()
+    public Boolean CanImport { get; }
+    public Boolean CanExport { get; }
+    protected virtual void OnImport(String fileName, AlignmentModel model)
+    protected virtual void OnExport(String fileName, AlignmentModel model)
+
+public class SelectExchangeProviderDlg : StoredDlg
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static KeyValuePair<String, ExchangeProvider<T>> SelectImportProvider<...>(String text, String defaultPath, String defaultName, ExchangeProvider[] providers)
+    public static KeyValuePair<String, ExchangeProvider<T>> SelectExportProvider<...>(String text, String defaultPath, String defaultName, ExchangeProvider[] providers)
+    public static Boolean Import<...>(T importObject, String defaultFileName, ExchangeProvider[] providers)
+    public static void Export<...>(T exportObject, String defaultFileName, ExchangeProvider[] providers)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Alg.Runtime.GridPanel ===
+
+public sealed class AgProfileGridElevationLayer : SimpleGridPanelLayer
+    public AgProfileGridElevationLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public Boolean DefaultVisible { get; }
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public sealed class AgProfileGridGradeLayer : SimpleGridPanelLayer
+    public AgProfileGridGradeLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public Boolean DefaultVisible { get; }
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public static class GridLayerUtils
+    public static Point ProjectPoint(CadView cadView, Vector2D position)
+    public static Int32 ProjectX(CadView cadView, Double x)
+    public static Int32 ProjectY(Double y)
+    public static List<Int32> FilterProfileStations(Profile profile, CadView cadView, Int32 start, Int32 end, Int32 minWidth, Boolean makeOptimization)
+    public static List<Int32> FilterProjectProfileStations(SplineProfile profile, CadView cadView, Int32 start, Int32 end, Int32 minWidth, Boolean makeOptimization)
+    public static List<Int32> FilterProjectProfileStations(ProjectProfile profile, CadView cadView, Int32 start, Int32 end, Int32 minWidth, Boolean makeOptimization)
+    public static List<Int32> FilterSectionsStations(SectionList sections, CadView cadView, Int32 start, Int32 end, Int32 minWidth, Boolean makeOptimization)
+    public static List<Int32> FilterProfileStations(AgProfile profile, CadView cadView, Int32 start, Int32 end, Int32 minWidth, Boolean makeOptimization)
+    nested: StationFilter`1
+    nested: ListStationsFilter
+
+public class GridPanelCrsSectionMouseEventArgs : GridPanelMouseEventArgs
+    public GridPanelCrsSectionMouseEventArgs(Alignment alignment, CadView cadView, Rectangle clientBounds, Int32 x, Int32 y, MouseButtons button, Boolean ctrlPressed, Int32 currentSection, CrsDesignContext currentContext, Double profileElevation)
+    public Int32 CurrentSection { get; }
+    public CrsDesignContext CurrentContext { get; }
+    public Double ProfileElevation { get; }
+    public Alignment Alignment { get; }
+
+public class GridPanelCrsSectionPaintEventArgs : GridPanelPaintEventArgs
+    public GridPanelCrsSectionPaintEventArgs(Alignment alignment, CadView cadView, Rectangle clientBounds, Graphics graphics, Font font, Boolean isWhiteBackColor, Int32 currentSection, CrsDesignContext currentContext, Double profileElevation)
+    public Int32 CurrentSection { get; }
+    public CrsDesignContext CurrentContext { get; }
+    public Double ProfileElevation { get; }
+    public Alignment Alignment { get; }
+    public Boolean IsValid { get; }
+    public SmoothBorders SmoothBorders { get; }
+    public T FindCrsComponent<...>(T type, CrsContainer container)
+    public T FindCrsComponent<...>(T type)
+
+public class GridPanelProfileMouseEventArgs : GridPanelMouseEventArgs
+    public GridPanelProfileMouseEventArgs(Alignment alignment, CadView cadView, Rectangle clientBounds, Int32 x, Int32 y, MouseButtons button, Boolean ctrlPressed, Transition transition, Int32 startSection, Int32 endSection)
+    public Transition Transition { get; set; }
+    public Int32 StartSection { get; }
+    public Int32 EndSection { get; }
+    public Alignment Alignment { get; }
+
+public class GridPanelProfilePaintEventArgs : GridPanelPaintEventArgs
+    public GridPanelProfilePaintEventArgs(Alignment alignment, CadView cadView, Rectangle clientBounds, Graphics graphics, Font font, Boolean isWhiteBackColor, Transition transition, Int32 startSection, Int32 endSection)
+    public Transition Transition { get; set; }
+    public Int32 StartSection { get; }
+    public Int32 EndSection { get; }
+    public Alignment Alignment { get; }
+    public Boolean IsValid { get; }
+    public SmoothBorders SmoothBorders { get; }
+    public Int32 LeftSmoothBorder { get; }
+    public Int32 RightSmoothBorder { get; }
+
+public class GridPanelProfilePopupMenuEventArgs : GridPanelPopupMenuEventArgs
+    public GridPanelProfilePopupMenuEventArgs(Alignment alignment, CadView cadView, Rectangle clientBounds, Int32 x, Int32 y, MenuAction root, Transition transition, Int32 startSection, Int32 endSection)
+    public Transition Transition { get; set; }
+    public Int32 StartSection { get; }
+    public Int32 EndSection { get; }
+    public Alignment Alignment { get; }
+
+public class GridPanelProfileSnapEventArgs : GridPanelSnapEventArgs
+    public GridPanelProfileSnapEventArgs(Alignment alignment, Transition transition, GridPanelSnapEventArgs args)
+    public Alignment Alignment { get; }
+    public Transition Transition { get; }
+
+public sealed class GridLayerUtils.ListStationsFilter : GridLayerUtils.StationFilter<List<Double>>
+    public GridLayerUtils.ListStationsFilter()
+    protected virtual Double GetStation(List<Double> stations, Int32 index)
+    protected virtual Boolean TryGetMinMaxStations(List<Double> stations, Double min, Double max)
+    protected virtual List<Int32> GetFiltredIndexes(List<Double> stations, Double from, Double to)
+
+public sealed class ProfileGridCrossSectionsLayer : SimpleGridPanelLayer
+    public ProfileGridCrossSectionsLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public Single DefaultProportion { get; }
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnPopupMenu(GridPanelPopupMenuEventArgs e)
+
+public sealed class ProfileGridElevationLayer : SimpleGridPanelLayer
+    public ProfileGridElevationLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public Single DefaultProportion { get; }
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public sealed class ProfileGridGradeLayer : SimpleGridPanelLayer
+    public ProfileGridGradeLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public class ProfileGridPlanLayer : SimpleGridPanelLayer
+    public ProfileGridPlanLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    protected ProfileGridPlanLayer(BaseGridPanelManager manager, String name, String description, Guid id, Int32 sortOrder)
+    protected virtual Double ProjectStation(Alignment alignment, Alignment projectedAlignment, Double sta)
+    protected virtual Double UnProjectStation(Alignment alignment, Alignment projectedAlignment, Double sta)
+    protected virtual Alignment GetProjectedAlignment(Alignment alg)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnPopupMenu(GridPanelPopupMenuEventArgs e)
+    public virtual void OnMouseMove(GridPanelMouseEventArgs e)
+    public virtual void OnGetSnap(GridPanelSnapEventArgs e, IList<Double> list)
+
+public sealed class ProfileGridStationingLayer : SimpleGridPanelLayer
+    public ProfileGridStationingLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public Single DefaultProportion { get; }
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnGetSnap(GridPanelSnapEventArgs e, IList<Double> list)
+
+public sealed class ProjectProfileGradeDeltaLayer : SimpleGridPanelLayer
+    public ProjectProfileGradeDeltaLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public Single DefaultProportion { get; }
+    public Boolean DefaultVisible { get; }
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public sealed class ProjectProfileGridElevationLayer : SimpleGridPanelLayer
+    public ProjectProfileGridElevationLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public Single DefaultProportion { get; }
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public sealed class ProjectProfileGridGradeLayer : SimpleGridPanelLayer
+    public ProjectProfileGridGradeLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnMouseDown(GridPanelMouseEventArgs e)
+    public virtual void OnMouseMove(GridPanelMouseEventArgs e)
+    public virtual void OnMouseUp(GridPanelMouseEventArgs e)
+    public virtual void OnPopupMenu(GridPanelPopupMenuEventArgs e)
+    public virtual void OnGetSnap(GridPanelSnapEventArgs e, IList<Double> list)
+
+public sealed class ProjectTransitionsViolationsLayer : TransitionViolationsLayer
+    public static Guid LayerId
+    public ProjectTransitionsViolationsLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public Boolean DefaultVisible { get; }
+    protected virtual ITransitionViolations GetViolations(GridPanelLayerEventArgs e)
+
+public class SectionGridCuttingElevationLayer : SimpleGridPanelLayer
+    public SectionGridCuttingElevationLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public class SectionGridCuttingGradeLayer : SimpleGridPanelLayer
+    public SectionGridCuttingGradeLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public sealed class SectionGridElevationLayer : SimpleGridPanelLayer
+    public SectionGridElevationLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public sealed class SectionGridGradeLayer : SimpleGridPanelLayer
+    public SectionGridGradeLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public sealed class SectionGridRedElevationLayer : SimpleGridPanelLayer
+    public SectionGridRedElevationLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public sealed class SectionGridRedGradeLayer : SimpleGridPanelLayer
+    public SectionGridRedGradeLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public sealed class SituationPlanGridLayer : SimpleGridPanelCompoundLayer
+    public static Guid ID
+    public SituationPlanGridLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public Boolean DefaultVisible { get; }
+    public Single DefaultProportion { get; }
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public abstract class GridLayerUtils.StationFilter<T>
+    protected GridLayerUtils.StationFilter()
+    protected abstract Double GetStation(T stations, Int32 index)
+    protected abstract Boolean TryGetMinMaxStations(T stations, Double min, Double max)
+    protected abstract List<Int32> GetFiltredIndexes(T stations, Double from, Double to)
+    public List<Int32> Execute(CadView cadView, T stations, Int32 start, Int32 end, Int32 minWidth, Boolean makeOptimization)
+
+public class TableParameterGridLayer : SimpleGridPanelLayer
+    public static Guid[] ID
+    public TableParameterGridLayer(BaseGridPanelManager manger, String name, String description, Int32 index, Int32 sortOrder)

@@ -1,0 +1,962 @@
+﻿// Topomatic.Opr.part003.txt (часть 3)
+
+public class OprCapacityB10 : OprTable<OprCapacityB10Rec>
+    public OprCapacityB10(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public class OprCapacityB10Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] StateArray
+    public OprCapacityB10Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprCapacityB10StateEnum State { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB10Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprCapacityB10StateEnum
+    V0 = 0
+    V1 = 1
+    V2 = 2
+    V3 = 3
+    V4 = 4
+    V5 = 5
+
+public sealed class OprCapacityB10StateEnumConverter : BaseEnumConverter
+    public OprCapacityB10StateEnumConverter()
+
+public class OprCapacityB11 : OprTable<OprCapacityB11Rec>
+    public OprCapacityB11(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public class OprCapacityB11Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] RoadBedArray
+    public OprCapacityB11Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprCapacityB11RoadBedEnum RoadBed { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB11Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprCapacityB11RoadBedEnum
+    V0 = 0
+    V1 = 1
+    V2 = 2
+    V3 = 3
+    V4 = 4
+    V5 = 5
+
+public sealed class OprCapacityB11RoadBedEnumConverter : BaseEnumConverter
+    public OprCapacityB11RoadBedEnumConverter()
+
+public class OprCapacityB12 : OprTable<OprCapacityB12Rec>
+    public OprCapacityB12(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public class OprCapacityB12Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] ServiceArray
+    public OprCapacityB12Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprCapacityB12ServiceEnum Service { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB12Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprCapacityB12ServiceEnum
+    V0 = 0
+    V1 = 1
+    V2 = 2
+    V3 = 3
+
+public sealed class OprCapacityB12ServiceEnumConverter : BaseEnumConverter
+    public OprCapacityB12ServiceEnumConverter()
+
+public class OprCapacityB13 : OprTable<OprCapacityB13Rec>
+    public OprCapacityB13(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public enum OprCapacityB13MarkingEnum
+    V0 = 0
+    V1 = 1
+    V2 = 2
+    V3 = 3
+    V4 = 4
+    V5 = 5
+
+public sealed class OprCapacityB13MarkingEnumConverter : BaseEnumConverter
+    public OprCapacityB13MarkingEnumConverter()
+
+public class OprCapacityB13Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] MarkingArray
+    public OprCapacityB13Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprCapacityB13MarkingEnum Marking { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB13Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprCapacityB14 : OprTable<OprCapacityB14Rec>
+    public OprCapacityB14(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public enum OprCapacityB14PointersEnum
+    Yes = 0
+    No = 1
+
+public sealed class OprCapacityB14PointersEnumConverter : BaseEnumConverter
+    public OprCapacityB14PointersEnumConverter()
+
+public class OprCapacityB14Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] MarkingArray
+    public OprCapacityB14Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprCapacityB14PointersEnum Pointers { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB14Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprCapacityB15 : OprTable<OprCapacityB15Rec>
+    public OprCapacityB15(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public enum OprCapacityB15AutoCountEnum
+    v_70 = 0
+    v_50 = 1
+    v_40 = 2
+    v_30 = 3
+    v_20 = 4
+    v_10 = 5
+
+public sealed class OprCapacityB15AutoCountEnumConverter : BaseEnumConverter
+    public OprCapacityB15AutoCountEnumConverter()
+
+public enum OprCapacityB15BusCountEnum
+    v_1 = 0
+    v_5 = 1
+    v_10 = 2
+    v_15 = 3
+    v_20 = 4
+    v_30 = 5
+
+public sealed class OprCapacityB15BusCountEnumConverter : BaseEnumConverter
+    public OprCapacityB15BusCountEnumConverter()
+
+public class OprCapacityB15Rec : UpdatableObject
+    public Object m_Owner
+    public static Int32[] BusCountArray
+    public static Double[] AutoCountArray
+    public OprCapacityB15Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprCapacityB15BusCountEnum BusCount { get; set; }
+    public OprCapacityB15AutoCountEnum AutoCount { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB15Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprCapacityB1Rec : UpdatableObject
+    public Object m_Owner
+    public OprCapacityB1Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Width { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB1Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprCapacityB2 : OprTable<OprCapacityB2Rec>
+    public OprCapacityB2(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public class OprCapacityB2Rec : UpdatableObject
+    public Object m_Owner
+    public OprCapacityB2Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Width { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB2Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprCapacityB3 : OprTable<OprCapacityB3Rec>
+    public OprCapacityB3(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public enum OprCapacityB3DistEnum
+    v_2_5 = 0
+    v_2_0 = 1
+    v_1_5 = 2
+    v_1_0 = 3
+    v_0_5 = 4
+    v_0_0 = 5
+
+public sealed class OprCapacityB3DistEnumConverter : BaseEnumConverter
+    public OprCapacityB3DistEnumConverter()
+
+public class OprCapacityB3Rec : UpdatableObject
+    public Object m_Owner
+    public static Double[] DistArray
+    public static String[] SideArray
+    public OprCapacityB3Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprCapacityB3DistEnum Dist { get; set; }
+    public OprCapacityB3SideEnum Side { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB3Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprCapacityB3SideEnum
+    OneSide = 0
+    BothSides = 1
+
+public sealed class OprCapacityB3SideEnumConverter : BaseEnumConverter
+    public OprCapacityB3SideEnumConverter()
+
+public class OprCapacityB4 : OprTable<OprCapacityB4Rec>
+    public OprCapacityB4(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public Int32 Search(Double sta)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public enum OprCapacityB4AGCountEnum
+    v_10 = 0
+    v_20 = 1
+    v_50 = 2
+    v_60 = 3
+    v_70 = 4
+
+public sealed class OprCapacityB4AGCountEnumConverter : BaseEnumConverter
+    public OprCapacityB4AGCountEnumConverter()
+
+public enum OprCapacityB4APCountEnum
+    v_1 = 0
+    v_5 = 1
+    v_10 = 2
+    v_15 = 3
+    v_20 = 4
+    v_25 = 5
+    v_30 = 6
+
+public sealed class OprCapacityB4APCountEnumConverter : BaseEnumConverter
+    public OprCapacityB4APCountEnumConverter()
+
+public class OprCapacityB4Rec : UpdatableObject
+    public Object m_Owner
+    public static Int32[] APCountArray
+    public static Double[] AGCountArray
+    public OprCapacityB4Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprCapacityB4APCountEnum APCount { get; set; }
+    public OprCapacityB4AGCountEnum AGCount { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB4Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprCapacityB5 : OprTable<OprCapacityB5Rec>
+    public OprCapacityB5(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public enum OprCapacityB5APCountEnum
+    v_2 = 0
+    v_5 = 1
+    v_10 = 2
+    v_15 = 3
+
+public sealed class OprCapacityB5APCountEnumConverter : BaseEnumConverter
+    public OprCapacityB5APCountEnumConverter()
+
+public class OprCapacityB5Rec : UpdatableObject
+    public Object m_Owner
+    public static Int32[] APCountArray
+    public OprCapacityB5Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprCapacityB5APCountEnum APCount { get; set; }
+    public Double Uklon { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB5Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprCapacityB6 : OprTable<OprCapacityB6Rec>
+    public OprCapacityB6(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public class OprCapacityB6Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] VisibleArray
+    public OprCapacityB6Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprCapacityB6VisibleEnum Visible { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB6Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprCapacityB6VisibleEnum
+    V_Less50 = 0
+    V_50_100 = 1
+    V_100_150 = 2
+    V_150_250 = 3
+    V_250_350 = 4
+    V_More350 = 5
+
+public sealed class OprCapacityB6VisibleEnumConverter : BaseEnumConverter
+    public OprCapacityB6VisibleEnumConverter()
+
+public class OprCapacityB7 : OprTable<OprCapacityB7Rec>
+    public OprCapacityB7(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public class OprCapacityB7Rec : UpdatableObject
+    public Object m_Owner
+    public OprCapacityB7Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Radius { get; set; }
+    public Double Beta { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB7Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprCapacityB8 : OprTable<OprCapacityB8Rec>
+    public OprCapacityB8(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public enum OprCapacityB8OgrEnum
+    V_10 = 0
+    V_20 = 1
+    V_30 = 2
+    V_40 = 3
+    V_50 = 4
+    V_60 = 5
+
+public sealed class OprCapacityB8OgrEnumConverter : BaseEnumConverter
+    public OprCapacityB8OgrEnumConverter()
+
+public class OprCapacityB8Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] OgrArray
+    public OprCapacityB8Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprCapacityB8OgrEnum Ogr { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB8Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprCapacityB9 : OprTable<OprCapacityB9Rec>
+    public OprCapacityB9(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public virtual void SetSummaryKoeff(Object rec, Double koeff)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public enum OprCapacityB9ACountEnum
+    v_0 = 0
+    v_20 = 1
+    v_40 = 2
+    v_60 = 3
+    v_80 = 4
+
+public sealed class OprCapacityB9ACountEnumConverter : BaseEnumConverter
+    public OprCapacityB9ACountEnumConverter()
+
+public enum OprCapacityB9CrossTypeEnum
+    V0 = 0
+    V1 = 1
+    V2 = 2
+    V3 = 3
+    V4 = 4
+    V5 = 5
+
+public sealed class OprCapacityB9CrossTypeEnumConverter : BaseEnumConverter
+    public OprCapacityB9CrossTypeEnumConverter()
+
+public class OprCapacityB9Rec : UpdatableObject
+    public Object m_Owner
+    public static Int32[] ACountArray
+    public static String[] CrossTypeArray
+    public OprCapacityB9Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprCapacityB9ACountEnum ACount { get; set; }
+    public OprCapacityB9CrossTypeEnum CrossType { get; set; }
+    public Double Width { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityB9Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprCapacityBAll : OprTable<OprCapacityBAllRec>
+    public OprCapacityBAll(Object owner)
+    public String Name { get; }
+    public Double GetMaxPsp()
+    public Double GetMinPsp()
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public class OprCapacityBAllRec : UpdatableObject
+    public Object m_Owner
+    public OprCapacityBAllRec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Psp { get; set; }
+    public Double Zagr { get; set; }
+    public Double BResult { get; set; }
+    public Double B1 { get; set; }
+    public Double B2 { get; set; }
+    public Double B3 { get; set; }
+    public Double B4 { get; set; }
+    public Double B5 { get; set; }
+    public Double B6 { get; set; }
+    public Double B7 { get; set; }
+    public Double B8 { get; set; }
+    public Double B9 { get; set; }
+    public Double B10 { get; set; }
+    public Double B11 { get; set; }
+    public Double B12 { get; set; }
+    public Double B13 { get; set; }
+    public Double B14 { get; set; }
+    public Double B15 { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityBAllRec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprCapacityIntens : OprTable<OprCapacityIntensRec>
+    public OprCapacityIntens(Object owner)
+    public String Name { get; }
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public class OprCapacityIntensRec : UpdatableObject
+    public Object m_Owner
+    public OprCapacityIntensRec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Intens { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityIntensRec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprCapacityMng : UpdatableObject
+    public OprCapacityMng(Object owner)
+    public OprCapacityB1 B1 { get; set; }
+    public OprCapacityB2 B2 { get; set; }
+    public OprCapacityB3 B3 { get; set; }
+    public OprCapacityB4 B4 { get; set; }
+    public OprCapacityB5 B5 { get; set; }
+    public OprCapacityB6 B6 { get; set; }
+    public OprCapacityB7 B7 { get; set; }
+    public OprCapacityB8 B8 { get; set; }
+    public OprCapacityB9 B9 { get; set; }
+    public OprCapacityB10 B10 { get; set; }
+    public OprCapacityB11 B11 { get; set; }
+    public OprCapacityB12 B12 { get; set; }
+    public OprCapacityB13 B13 { get; set; }
+    public OprCapacityB14 B14 { get; set; }
+    public OprCapacityB15 B15 { get; set; }
+    public OprCapacityBAll Result { get; set; }
+    public OprCapacityIntens Intens { get; set; }
+    public OprCapacityPspMax PspMax { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityMng source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerable<BaseOprTable> GetKoeffsTables()
+    public void MakeSections()
+    public void Calculate()
+
+public class OprCapacityPspMax : OprTable<OprCapacityPspMaxRec>
+    public OprCapacityPspMax(Object owner)
+    public String Name { get; }
+    public Boolean TryGetSegmentBorders(Int32 index, OprCapacityStaRec rec)
+
+public class OprCapacityPspMaxRec : UpdatableObject
+    public Object m_Owner
+    public OprCapacityPspMaxRec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double PspMax { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprCapacityPspMaxRec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct OprCapacityStaRec
+    public OprCapacityStaRec(Double sta1, Double sta2)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public void Assign(OprCapacityStaRec source)
+
+=== namespace Topomatic.Opr.RatedSpeed ===
+
+public interface ISegBordersByIndexContainer
+    public Int32 Count { get; }
+    public abstract Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+    public abstract Int32 Search(Double sta)
+
+public class OprRatedSpeedAuto : OprTable<OprRatedSpeedAutoRec>
+    public OprRatedSpeedAuto(Object owner)
+    public String Name { get; set; }
+    public OprRatedSpeedAutoSortTypeEnum SortType { get; set; }
+    public void Assign(OprRatedSpeedAuto auto)
+    public Int32 Search(Int32 gear, Double throttle, Double a, Double b, Double mu, Double teta)
+    public Int32 GetGear(Double curSpeed)
+    public Double GetThrottle(Double g)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprRatedSpeedAutoCollection : UpdatableObject
+    public OprRatedSpeedAutoCollection(Object owner)
+    public Guid Id { get; set; }
+    public Object Owner { get; set; }
+    public OprRatedSpeedAuto Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Assign(OprRatedSpeedAutoCollection source)
+    public Int32 Search(String name)
+    public Int32 IndexOf(OprRatedSpeedAuto item)
+    public void Insert(Int32 index, OprRatedSpeedAuto item)
+    public void RemoveAt(Int32 index)
+    public void Add(OprRatedSpeedAuto item)
+    public void Clear()
+    public Boolean Contains(OprRatedSpeedAuto item)
+    public void CopyTo(OprRatedSpeedAuto[] array, Int32 arrayIndex)
+    public Boolean Remove(OprRatedSpeedAuto item)
+    public IEnumerator<OprRatedSpeedAuto> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprRatedSpeedAutoGearEnum
+    V_1 = 0
+    V_2 = 1
+    V_3 = 2
+    V_4 = 3
+    V_5 = 4
+    V_6 = 5
+
+public sealed class OprRatedSpeedAutoGearEnumConverter : BaseEnumConverter
+    public OprRatedSpeedAutoGearEnumConverter()
+
+public class OprRatedSpeedAutoRec : UpdatableObject
+    public OprRatedSpeedAutoRec(Object owner)
+    public OprRatedSpeedAutoGearEnum Gear { get; set; }
+    public Double Throttle { get; set; }
+    public Double A { get; set; }
+    public Double B { get; set; }
+    public Double Mu { get; set; }
+    public Double Teta { get; set; }
+    public Double Speed { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedAutoRec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprRatedSpeedAutoSortTypeEnum
+    ByGear = 0
+    ByThrottle = 1
+
+public sealed class OprRatedSpeedAutoSortTypeEnumConverter : BaseEnumConverter
+    public OprRatedSpeedAutoSortTypeEnumConverter()
+
+public class OprRatedSpeedGraphSpeed : OprTable<OprRatedSpeedGraphSpeedRec>
+    public OprRatedSpeedGraphSpeed(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public Int32 Search(Double sta)
+    public Double GetMinY()
+    public Double GetMaxY()
+    public Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+
+public class OprRatedSpeedGraphSpeedRec : UpdatableObject
+    public Object m_Owner
+    public OprRatedSpeedGraphSpeedRec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Vnf { get; set; }
+    public Double Vkf { get; set; }
+    public Double Vnb { get; set; }
+    public Double Vkb { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedGraphSpeedRec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprRatedSpeedK1 : OprTable<OprRatedSpeedK1Rec>
+    public OprRatedSpeedK1(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+
+public class OprRatedSpeedK1Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] VisibleArray
+    public OprRatedSpeedK1Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprRatedSpeedK1VisibleEnum Visible { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedK1Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprRatedSpeedK1VisibleEnum
+    V0 = 0
+    V1 = 1
+    V2 = 2
+    V3 = 3
+    V4 = 4
+
+public sealed class OprRatedSpeedK1VisibleEnumConverter : BaseEnumConverter
+    public OprRatedSpeedK1VisibleEnumConverter()
+
+public class OprRatedSpeedK2 : OprTable<OprRatedSpeedK2Rec>
+    public OprRatedSpeedK2(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+
+public class OprRatedSpeedK2Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] VisibleArray
+    public OprRatedSpeedK2Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprRatedSpeedK2VisibleEnum Visible { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedK2Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprRatedSpeedK2VisibleEnum
+    V0 = 0
+    V1 = 1
+    V2 = 2
+    V3 = 3
+
+public sealed class OprRatedSpeedK2VisibleEnumConverter : BaseEnumConverter
+    public OprRatedSpeedK2VisibleEnumConverter()
+
+public class OprRatedSpeedK3 : OprTable<OprRatedSpeedK3Rec>
+    public OprRatedSpeedK3(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+
+public class OprRatedSpeedK3Rec : UpdatableObject
+    public Object m_Owner
+    public OprRatedSpeedK3Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Radius { get; set; }
+    public Double Beta { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedK3Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprRatedSpeedK4 : OprTable<OprRatedSpeedK4Rec>
+    public OprRatedSpeedK4(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+
+public class OprRatedSpeedK4Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] WidthArray
+    public OprRatedSpeedK4Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprRatedSpeedK4WidthEnum Width { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedK4Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprRatedSpeedK4WidthEnum
+    V0 = 0
+    V1 = 1
+    V2 = 2
+    V3 = 3
+    V4 = 4
+
+public sealed class OprRatedSpeedK4WidthEnumConverter : BaseEnumConverter
+    public OprRatedSpeedK4WidthEnumConverter()
+
+public class OprRatedSpeedK5 : OprTable<OprRatedSpeedK5Rec>
+    public OprRatedSpeedK5(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+
+public enum OprRatedSpeedK5CrossTypeEnum
+    V0 = 0
+    V1 = 1
+
+public sealed class OprRatedSpeedK5CrossTypeEnumConverter : BaseEnumConverter
+    public OprRatedSpeedK5CrossTypeEnumConverter()
+
+public class OprRatedSpeedK5Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] CrossTypeArray
+    public OprRatedSpeedK5Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprRatedSpeedK5CrossTypeEnum CrossType { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedK5Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprRatedSpeedK6 : OprTable<OprRatedSpeedK6Rec>
+    public OprRatedSpeedK6(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+
+public class OprRatedSpeedK6Rec : UpdatableObject
+    public Object m_Owner
+    public OprRatedSpeedK6Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Width { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedK6Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprRatedSpeedK7 : OprTable<OprRatedSpeedK7Rec>
+    public OprRatedSpeedK7(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+
+public class OprRatedSpeedK7Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] SizeArray
+    public OprRatedSpeedK7Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprRatedSpeedK7SizeEnum Size { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedK7Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprRatedSpeedK7SizeEnum
+    V0 = 0
+    V1 = 1
+    V2 = 2
+    V3 = 3
+
+public sealed class OprRatedSpeedK7SizeEnumConverter : BaseEnumConverter
+    public OprRatedSpeedK7SizeEnumConverter()
+
+public class OprRatedSpeedK8 : OprTable<OprRatedSpeedK8Rec>
+    public OprRatedSpeedK8(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public virtual Boolean TryGetKoeff(Double searchSta, Dictionary<String, Object> dic, Double koeff)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+
+public class OprRatedSpeedK8Rec : UpdatableObject
+    public Object m_Owner
+    public static String[] SizeArray
+    public OprRatedSpeedK8Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public OprRatedSpeedK8SizeEnum Size { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedK8Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OprRatedSpeedK8SizeEnum
+    V0 = 0
+    V1 = 1
+    V2 = 2
+    V3 = 3
+
+public sealed class OprRatedSpeedK8SizeEnumConverter : BaseEnumConverter
+    public OprRatedSpeedK8SizeEnumConverter()
+
+public class OprRatedSpeedK9 : OprTable<OprRatedSpeedK9Rec>
+    public OprRatedSpeedK9(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+
+public class OprRatedSpeedK9Rec : UpdatableObject
+    public Object m_Owner
+    public OprRatedSpeedK9Rec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Speed { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedK9Rec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprRatedSpeedKAll : OprTable<OprRatedSpeedKAllRec>
+    public OprRatedSpeedKAll(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public Int32 Search(Double sta)
+    public Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+
+public class OprRatedSpeedKAllRec : UpdatableObject
+    public Object m_Owner
+    public OprRatedSpeedKAllRec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double SpeedFwd { get; set; }
+    public Double SpeedBwd { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedKAllRec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprRatedSpeedKResult : OprTable<OprRatedSpeedKResultRec>
+    public OprRatedSpeedKResult(Object owner)
+    public String Name { get; }
+    public virtual void FillStations(IList<Double> list)
+    public Int32 Search(Double sta)
+    public Double GetMinY()
+    public Double GetMaxY()
+    public Boolean TryGetSegmentBorders(Int32 index, OprRatedSpeedStaRec rec)
+
+public class OprRatedSpeedKResultRec : UpdatableObject
+    public Object m_Owner
+    public OprRatedSpeedKResultRec(Object owner)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public Double Result { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedKResultRec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class OprRatedSpeedMng : UpdatableObject
+    public OprRatedSpeedMng(Object owner)
+    public OprRatedSpeedAutoCollection AutoCollection { get; set; }
+    public OprRatedSpeedGraphSpeed Speed { get; set; }
+    public OprRatedSpeedGraphSpeed CorrectSpeed { get; set; }
+    public OprRatedSpeedKAll Result { get; set; }
+    public OprRatedSpeedKResult Safety { get; set; }
+    public OprRatedSpeedK1 K1 { get; set; }
+    public OprRatedSpeedK2 K2 { get; set; }
+    public OprRatedSpeedK3 K3 { get; set; }
+    public OprRatedSpeedK4 K4 { get; set; }
+    public OprRatedSpeedK5 K5 { get; set; }
+    public OprRatedSpeedK6 K6 { get; set; }
+    public OprRatedSpeedK7 K7 { get; set; }
+    public OprRatedSpeedK8 K8 { get; set; }
+    public OprRatedSpeedK9 K9 { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(OprRatedSpeedMng source)
+    public IEnumerable<BaseOprTable> GetKoeffsTables()
+    public void MakeSection()
+    public void Calculate(Alignment alg, Double f, Double fwdSpeed, Double bwdSpeed, Double throttle, Double curveStep, Int32 currentAutoCollectionItem)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct OprRatedSpeedStaRec
+    public OprRatedSpeedStaRec(Double sta1, Double sta2)
+    public Double Sta1 { get; set; }
+    public Double Sta2 { get; set; }
+    public void Assign(OprRatedSpeedStaRec source)

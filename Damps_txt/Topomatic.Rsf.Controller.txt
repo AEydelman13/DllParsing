@@ -1,0 +1,166 @@
+﻿// Topomatic.Rsf.Controller.txt (часть 1)
+// Topomatic.Rsf.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Rsf.Controller ===
+
+public sealed class RsfControllerPluginHost : PluginHostInitializator
+    public RsfControllerPluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public static class RsfSolving
+    public const Int32 ForLeftSide = -1
+    public const Int32 ForRightSide = 1
+    public const Int32 groupNULL = 0
+    public const Int32 groupA = 1
+    public const Int32 groupB = 2
+    public const Int32 groupV = 3
+    public const Int32 groupG = 4
+    public const Int32 groupD = 5
+    public static Double GetIndentDistForLocation(Int32 pcCode)
+    public static String Location_pcCodeToLocationSmtString(Int32 pcCode)
+    public static Double GetRadiusBySta(CompoundLine cL, Double sta, Int32 sideLeft, Int32 sideRight)
+    public static Boolean OnConcaveCurve(ProjectProfile prf, Double sta, Double maxRadius)
+    public static Double GetBridgeDistByCategory(RoadCategory category)
+    public static Int32 GetActualNumStripsByCategory(RoadCategory category)
+    public static Boolean GetNearBridge(RoadAlignment alg, RoadCategory category, Double sta)
+    public static Boolean GetOnBridge(RoadAlignment alg, RoadCategory category, Double sta)
+    public static Int32 GetIntensity(RoadAlignment alg, Double sta)
+    public static Boolean IsLess600InSideProlong(List<RsfSlpDataRec> slpDataList, Int32 index, Double dist, Int32 sideFor)
+    public static Boolean IsLess600OutSideProlong(List<RsfSlpDataRec> slpDataList, Int32 index, Double dist, Int32 sideFor)
+    public static Boolean CheckForGroupB(List<RsfSlpDataRec> slpDataList, Int32 index, RoadAlignment alg, RoadCategory category, Int32 sideFor)
+    public static Int32 SolveRoadConditionsGroup(List<RsfSlpDataRec> slpDataList, Int32 index, RoadAlignment alg, RoadCategory category, Int32 sideFor)
+    public static Int32 SolveSFLNum(List<RsfSlpDataRec> slpDataList, Int32 index, RoadAlignment alg, RoadCategory category, Int32 sideFor)
+    public static void SolveEdgesSegments(RoadAlignment alignment, List<RsfSFLFillRec> SFLList, Int32 sideFor, Dictionary<Double, Dictionary<Int32, Double>> dic, Action<RsfSegmentType, RsfFillRec> fillValue)
+    public static Int32 SolveBridgeConditionsGroup(Double staB, Double staE, List<RsfSlpDataRec> slpDataList, RoadCategory category, Int32 maxNumStrips)
+    public static Int32 SolveBridgeSFLNum(Double staB, Double staE, List<RsfSlpDataRec> slpDataList, RoadCategory category, Boolean hasBanquette)
+    public static void SolveBridgesSegments(RoadAlignment alg, List<RsfSlpDataRec> slpDataList, RoadCategory category, Dictionary<Double, Dictionary<Int32, Double>> dic, Action<RsfSegmentType, RsfFillRec> fillValue)
+    public static void FillSlpDataList(RoadAlignment alg, List<RsfSlpDataRec> slpDataList, Boolean clear)
+    public static void FillFenceTable(RoadAlignment alg, Dictionary<Double, Dictionary<Int32, Double>> dic, Action<RsfSegmentType, RsfFillRec> fillValue)
+    public static void FillSignalPostsTable(RoadAlignment alg, RsfTable<RsfFillRec> fencesToExclude, RsfTable<RsfFillRec> postSegs, Boolean clear)
+    public static void ExcludeFencesFromPostSegments(RsfTable<RsfFillRec> fences, RsfTable<RsfFillRec> prevPosts, RsfTable<RsfFillRec> dest, Int32 forSide, Boolean clear)
+    public static void PreparePostSegments(RoadAlignment alg, List<RsfSlpDataRec> slpDataList, Int32 forSide, RsfTable<RsfFillRec> dest, Boolean clear)
+    public static Boolean MakeCompoundLineByLocationLine(RoadAlignment alg, Int32 pcCode, Double indentDist, CompoundLine cL)
+    public static void RoundFenceSegments(RoadAlignment alg, CompoundLine locTrc, Boolean leftSide, RsfTable<RsfFillRec> source, RsfTable<RsfFillRec> dest, Boolean clear, Boolean oneWay, Boolean reverse)
+    public static void RoundFenceTable(RoadAlignment alg, FenceTable source, FenceTable destination, Boolean clear, Boolean oneWay, Boolean reverse, Dictionary<Double, Dictionary<Int32, Double>> dic)
+
+=== namespace Topomatic.Rsf.Controller.Design ===
+
+public class DisableConverter : PropertyTypeConverter
+    public DisableConverter()
+    public DisableConverter DefaultConverter { get; }
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public sealed class FenceTableEditor : PropertyEditor
+    public FenceTableEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public class FenceTypeConverter : PropertyTypeConverter
+    public FenceTypeConverter()
+    public FenceTypeConverter DefaultConverter { get; }
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class StationPropertyProviderEx : StationPropertyProvider
+    public StationPropertyProviderEx()
+    protected virtual StationProviderPkEditor GetPkEditor(StationProviderPkProperty property)
+
+=== namespace Topomatic.Rsf.Controller.Wrappers ===
+
+public delegate RsfFillRecWrappersCollection.FillSelectedListHandler
+    public virtual void Invoke(Object sender, List<Int32> list)
+
+public delegate RsfFillRecWrappersCollection.PickRecordHandler
+    public virtual void Invoke(Object sender, Object data)
+
+public delegate RsfFillRecWrappersCollection.RefreshCacheHandler
+    public virtual void Invoke(Object sender, Int32 index)
+
+public sealed class RsfFillRecWrapper
+    public RsfFillRecWrapper(RsfFillRecWrappersCollection owner, Fence rec)
+    public Fence Rec { get; set; }
+    public Double PkS { get; set; }
+    public Double PkE { get; set; }
+    public String Location { get; set; }
+    public Boolean Modified { get; set; }
+    Boolean IsPreliminary { }
+    public Double Offs { get; set; }
+    public String SFL { get; set; }
+    public String Mark { get; set; }
+    public Guid BeamModel { get; set; }
+    public Guid BearingModel { get; set; }
+    public Double BeamLen { get; set; }
+    public Double PostStep { get; set; }
+    public String Note { get; set; }
+    public IStationing Stationing { get; }
+    public IKilometers Kilometers { get; }
+    public Object Owner { get; set; }
+    public virtual String ToString()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void UpdateFencePoly()
+    public void UpdateFencePoly(Dictionary<Double, Dictionary<Int32, Double>> dic)
+
+public sealed class RsfFillRecWrappersCollection : List<RsfFillRecWrapper>
+    public RsfFillRecWrappersCollection(RoadAlignment alignment, FenceTable fillTable)
+    public FenceTable FillTable { get; }
+    public Boolean IsBasic { get; set; }
+    public RoadAlignment RoadAlignment { get; }
+    public Boolean CanCreateInstance { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public Object Owner { get; set; }
+    public event RsfFillRecWrappersCollection.PickRecordHandler PickRecord
+    public event RsfFillRecWrappersCollection.RefreshCacheHandler RefreshCache
+    public event RsfFillRecWrappersCollection.FillSelectedListHandler FillSelectedList
+    public void AcceptModifiedChanges_UpdadePolylines(Dictionary<Double, Dictionary<Int32, Double>> dic)
+    public Object CreateInstance()
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+    public void DoOnPickRecord(Object sender, Object data)
+    public void DoOnRefreshCache(Object sender, Int32 index)
+    public void DoOnFillSelectedList(Object sender, List<Int32> list)
+    public Boolean ExecEditMark(Int32 index)
+    nested: PickRecordHandler
+    nested: RefreshCacheHandler
+    nested: FillSelectedListHandler
+
+public sealed class RsfMarkRecWrapper
+    public RsfMarkRecWrapper(RsfMarkRec rec)
+    public RsfMarkRec Rec { get; set; }
+    public String Descr { get; set; }
+    public String SFL { get; set; }
+    public Int32 DoubleFace { get; set; }
+    public String Mark { get; set; }
+    public Double Step_Main { get; set; }
+    public Double LevelV_KJ { get; set; }
+    public Double Height { get; set; }
+    public String Mark_Beg { get; set; }
+    public Double Len_Beg { get; set; }
+    public String Mark_End { get; set; }
+    public Double Len_End { get; set; }
+    public String Mark_Conn { get; set; }
+    public Double Len_Conn { get; set; }
+    public Guid BeamModel { get; set; }
+    public Guid BearingModel { get; set; }
+    public virtual String ToString()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class RsfMarkRecWrappersCollection : List<RsfMarkRecWrapper>
+    public RsfMarkRecWrappersCollection(RsfMarkTable markTable)
+    public IList<RsfMarkRec> MarkTable { get; }
+    public Boolean CanCreateInstance { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public Object CreateInstance()
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)

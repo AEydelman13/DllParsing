@@ -1,0 +1,1007 @@
+﻿// Topomatic.Alg.Road.part002.txt (часть 2)
+    public void Insert(Int32 index, EdgeTray item)
+    public Boolean Remove(EdgeTray item)
+    public void RemoveAt(Int32 index)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class EdgeTraysStyle : AlignmentLayerStyleItem
+    public EdgeTraysStyle(Object parent)
+    public String StandardName { get; }
+    public String ArrowBlockName { get; set; }
+    public event EventHandler Changed
+    public static void PrepareDefaultBlocks(Drawing drawing)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum EdgeTrayType
+    B1 = 0
+    B2 = 1
+
+public class TelescopicTray : UndoObject
+    public TelescopicTray(Object owner)
+    public TelescopicTray(Object owner, TelescopicTray tray)
+    public Object Owner { get; set; }
+    public Double Station { get; set; }
+    public Double Offset { get; set; }
+    public Double Length { get; set; }
+    public Double Rotation { get; set; }
+    public TrayHeadType HeadType { get; set; }
+    public TrayBottomType BottomType { get; set; }
+    public TraySide Side { get; set; }
+    public Alignment Alignment { get; }
+    public TelescopicTrayType TrayType { get; set; }
+    public Vector2D TextOffset { get; set; }
+    public Vector2D AxisPosition { get; }
+    public Vector2D HeadPosition { get; }
+    public Vector2D StartPosition { get; }
+    public Vector2D EndPosition { get; }
+    public Boolean Valid { get; }
+    public TelescopicTrayWaterType WaterType { get; set; }
+    public static Boolean CreatePositions(RoadAlignment alignment, TraySide side, Double station, Double offset, Double length, Double rotation, Vector2D axis, Vector2D head, Vector2D start, Vector2D end)
+    protected virtual void OnModified()
+    public static TrayHeadType GetPrefferableHead(TraySide side, TrayDirection direction)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Invalidate()
+    public Boolean Equals(TelescopicTray other)
+
+public class TelescopicTrays : UndoObject
+    public TelescopicTrays(Object owner)
+    public TelescopicTray Item { get; set; }
+    public Alignment Alignment { get; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public void Add(TelescopicTray item)
+    public void Clear()
+    public Boolean Contains(TelescopicTray item)
+    public void CopyTo(TelescopicTray[] array, Int32 arrayIndex)
+    public IEnumerator<TelescopicTray> GetEnumerator()
+    public Int32 IndexOf(TelescopicTray item)
+    public void Insert(Int32 index, TelescopicTray item)
+    public Boolean Remove(TelescopicTray item)
+    public void RemoveAt(Int32 index)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void Invalidate()
+
+public class TelescopicTraysStyle : AlignmentLayerStyleItem
+    public TelescopicTraysStyle(Object parent)
+    public String StandardName { get; }
+    public String HeadForwardType1BlockName { get; set; }
+    public String HeadBackwardType1BlockName { get; set; }
+    public String HeadBothType1BlockName { get; set; }
+    public String HeadForwardType2BlockName { get; set; }
+    public String HeadBackwardType2BlockName { get; set; }
+    public String HeadBothType2BlockName { get; set; }
+    public String BottomQuencherBlockName { get; set; }
+    public String BottomDissectorBlockName { get; set; }
+    public String BodyBlockName { get; set; }
+    public Boolean ShowPkText { get; set; }
+    public String TextStandardName { get; }
+    public event EventHandler Changed
+    public static void PrepareDefaultBlocks(Drawing drawing)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum TelescopicTrayType
+    B6 = 0
+    B7 = 1
+
+public enum TelescopicTrayWaterType
+    Type1 = 0
+    Type2 = 1
+
+public enum TrayBottomType
+    None = 0
+    Quencher = 1
+    Dissector = 2
+
+public enum TrayDirection
+    Forward = 0
+    Backward = 1
+
+public enum TrayHeadType
+    None = 0
+    Forward = 1
+    Backward = 2
+    Both = 3
+
+public enum TrayPosition
+    InEdge = 0
+    OutEdge = 1
+
+public static class TraysExtensions
+    public static void Split(EdgeTrays trays, Double station, EdgeTrays before, EdgeTrays after)
+    public static void Split(TelescopicTrays trays, Double station, TelescopicTrays before, TelescopicTrays after)
+    public static void Join(EdgeTrays trays, AlignmentJoinType joinType, EdgeTrays first, EdgeTrays second, Double firstLength, Double secondLength)
+    public static void Join(TelescopicTrays trays, AlignmentJoinType joinType, TelescopicTrays first, TelescopicTrays second, Double firstLength, Double secondLength)
+
+public enum TraySide
+    Left = 0
+    Right = 1
+
+=== namespace Topomatic.Alg.Road.Urb ===
+
+public enum ExcludedPosition
+    Left = 0
+    Right = 1
+
+public struct ExcludedSegment
+    public Double StartStation
+    public Double EndStation
+    public ExcludedSegment(Double startStation, Double endStation)
+    public Double Length { get; }
+    public InsideSegmentPosition StationInside(Double station)
+
+public class ExcludedSegments
+    public ExcludedSegments()
+    public Int32 SegmentCount { get; }
+    public ExcludedSegment Item { get; }
+    public InsideSegmentPosition HasExcluded(Double station)
+    public Boolean TryAddSegment(Double startStation, Double endStation, ExcludedSegment excluded)
+    public void RemoveSegment(Int32 index)
+    public void Clear()
+
+public enum GradeOptions
+    SimpleCalc = 0
+    CalcOnlyIfHasWidth = 1
+
+public enum GradePosition
+    LeftCenter = 0
+    LeftDivider = 1
+    LeftDividerBorder = 2
+    Left1 = 3
+    Left2 = 4
+    Left3 = 5
+    Left4 = 6
+    Left5 = 7
+    LeftPsp = 8
+    SideLeft1 = 9
+    SideLeft2 = 10
+    SideLeft3 = 11
+    SandLeft = 12
+    RightCenter = 13
+    RightDivider = 14
+    RightDividerBorder = 15
+    Right1 = 16
+    Right2 = 17
+    Right3 = 18
+    Right4 = 19
+    Right5 = 20
+    RightPsp = 21
+    SideRight1 = 22
+    SideRight2 = 23
+    SideRight3 = 24
+    SandRight = 25
+
+public enum GradePriority
+    System = 0
+    Virage = 1
+    BusStop = 2
+    Maximum = 3
+
+public enum HolePosition
+    LeftCenter = 0
+    RightCenter = 1
+
+public struct HoleSegment
+    public Double StartStation
+    public Double EndStation
+    public Double StartOffset
+    public Double EndOffset
+    public HoleSegment(Double startStation, Double startOffset, Double endStation, Double endOffset)
+    public Double Length { get; }
+    public InsideSegmentPosition StationInside(Double station)
+    public InsideSegmentPosition TryGetOffset(Double station, Double offset)
+
+public class HoleSegments
+    public HoleSegments()
+    public Int32 SegmentCount { get; }
+    public HoleSegment Item { get; }
+    public InsideSegmentPosition HasHole(Double station, Double first, Double last)
+    public Boolean TryAddSegment(Double startStation, Double startOffset, Double endStation, Double endOffset, HoleSegment hole)
+    public void RemoveSegment(Int32 index)
+    public void Clear()
+
+public enum InsideSegmentPosition
+    Outside = 0
+    Indside = 1
+    Start = 2
+    End = 3
+
+public enum ParamOptions
+    None = 0
+    Replace = 1
+
+public enum ParamPosition
+    CenterLineElevation = 0
+    AsphaltLayerHeight = 1
+    StoneLayerHeight = 2
+    SandLayerHeight = 3
+    WorkingLayerHeight = 4
+    LeftBorderSide1Height = 5
+    LeftBorderSide2Height = 6
+    RightBorderSide1Height = 7
+    RightBorderSide2Height = 8
+    LeftDividerBorderHeight = 9
+    RightDividerBorderHeight = 10
+    FondationBroadening = 11
+
+public enum StripHatch
+    None = 0
+    Fill = 1
+
+public enum StripPosition
+    LeftCenter = 0
+    LeftDivider = 1
+    LeftDividerBorder = 2
+    Left1 = 3
+    Left2 = 4
+    Left3 = 5
+    Left4 = 6
+    Left5 = 7
+    LeftPspDivider = 8
+    LeftPsp = 9
+    SideLeft1 = 10
+    SideLeft2 = 11
+    SideLeft3 = 12
+    RightCenter = 13
+    RightDivider = 14
+    RightDividerBorder = 15
+    Right1 = 16
+    Right2 = 17
+    Right3 = 18
+    Right4 = 19
+    Right5 = 20
+    RightPspDivider = 21
+    RightPsp = 22
+    SideRight1 = 23
+    SideRight2 = 24
+    SideRight3 = 25
+
+public static class StripTools
+    public static ArcStruc[] SplitArc(ArcStruc arc, Double minimumLength)
+    public static void ConvertToPolyLine(IEnumerable<IPathItem> paths, CompoundLine mainLine, Polyline3D polyline)
+    public static Boolean ValueBetween(Double val1, Double val2, Double value)
+    public static Boolean EqualVectorPosition(Vector3D pos1, Vector3D pos2)
+    public static Boolean EqualVectorPosition(Vector2D pos1, Vector2D pos2)
+    public static void SectArcAndPolyline(Vector3D center, Double radius, Double startAngle, Double endAngle, IPolyline3D poly, IList<Vector3D> result)
+    public static Vector3D[] SectPolyLine3D(IPolyline3D poly1, IPolyline3D poly2)
+    public static Int32 StripPositionToCategory(StripPosition position)
+    public static Int32 GradePositionToCategory(GradePosition position)
+    public static Int32 ParamPositionToCategory(ParamPosition position)
+    public static Int32 BorderPositionToCategory(BorderPosition position)
+    public static Int32 GradePriorityToPriority(GradePriority priority)
+    public static Int32 HolePositionToCategory(HolePosition position)
+    public static Boolean ReversalAreaCalculateCirclePositions(Double distance, Double mainOffset, Double dividerOffset, Double mainRadius, Double dividerRadius, Boolean forward, Vector2D mainCenter, Vector2D dividerCenter)
+
+public static class UrbConsts
+    public const Int32 CenterLine = 0
+    public const Int32 LeftCenterLine = -1
+    public const Int32 RightCenterLine = 1
+    public const Int32 CenterLineCompensationLeft = -5
+    public const Int32 CenterLineCompensationRight = 5
+    public const Int32 DividerCompensationLeft = -8
+    public const Int32 DividerCompensationRight = 8
+    public const Int32 LeftUserStrip0_1 = -51
+    public const Int32 LeftUserStrip0_2 = -52
+    public const Int32 LeftUserStrip0_3 = -53
+    public const Int32 LeftUserStrip0_4 = -54
+    public const Int32 LeftMainStripOffset1 = -55
+    public const Int32 LeftMainStrip1 = -60
+    public const Int32 LeftUserStrip1_1 = -61
+    public const Int32 LeftUserStrip1_2 = -62
+    public const Int32 LeftUserStrip1_3 = -63
+    public const Int32 LeftUserStrip1_4 = -64
+    public const Int32 LeftMainStripOffset2 = -65
+    public const Int32 LeftMainStrip2 = -70
+    public const Int32 LeftUserStrip2_1 = -71
+    public const Int32 LeftUserStrip2_2 = -72
+    public const Int32 LeftUserStrip2_3 = -73
+    public const Int32 LeftUserStrip2_4 = -74
+    public const Int32 LeftMainStripOffset3 = -75
+    public const Int32 LeftMainStrip3 = -80
+    public const Int32 LeftUserStrip3_1 = -81
+    public const Int32 LeftUserStrip3_2 = -82
+    public const Int32 LeftUserStrip3_3 = -83
+    public const Int32 LeftUserStrip3_4 = -84
+    public const Int32 LeftMainStripOffset4 = -85
+    public const Int32 LeftMainStrip4 = -90
+    public const Int32 LeftUserStrip4_1 = -91
+    public const Int32 LeftUserStrip4_2 = -92
+    public const Int32 LeftUserStrip4_3 = -93
+    public const Int32 LeftUserStrip4_4 = -94
+    public const Int32 LeftMainStripOffset5 = -95
+    public const Int32 LeftMainStrip5 = -100
+    public const Int32 LeftUserStrip5_1 = -101
+    public const Int32 LeftUserStrip5_2 = -102
+    public const Int32 LeftUserStrip5_3 = -103
+    public const Int32 LeftUserStrip5_4 = -104
+    public const Int32 RightUserStrip0_1 = 51
+    public const Int32 RightUserStrip0_2 = 52
+    public const Int32 RightUserStrip0_3 = 53
+    public const Int32 RightUserStrip0_4 = 54
+    public const Int32 RightMainStripOffset1 = 55
+    public const Int32 RightMainStrip1 = 60
+    public const Int32 RightUserStrip1_1 = 61
+    public const Int32 RightUserStrip1_2 = 62
+    public const Int32 RightUserStrip1_3 = 63
+    public const Int32 RightUserStrip1_4 = 64
+    public const Int32 RightMainStripOffset2 = 65
+    public const Int32 RightMainStrip2 = 70
+    public const Int32 RightUserStrip2_1 = 71
+    public const Int32 RightUserStrip2_2 = 72
+    public const Int32 RightUserStrip2_3 = 73
+    public const Int32 RightUserStrip2_4 = 74
+    public const Int32 RightMainStripOffset3 = 75
+    public const Int32 RightMainStrip3 = 80
+    public const Int32 RightUserStrip3_1 = 81
+    public const Int32 RightUserStrip3_2 = 82
+    public const Int32 RightUserStrip3_3 = 83
+    public const Int32 RightUserStrip3_4 = 84
+    public const Int32 RightMainStripOffset4 = 85
+    public const Int32 RightMainStrip4 = 90
+    public const Int32 RightUserStrip4_1 = 91
+    public const Int32 RightUserStrip4_2 = 92
+    public const Int32 RightUserStrip4_3 = 93
+    public const Int32 RightUserStrip4_4 = 94
+    public const Int32 RightMainStripOffset5 = 95
+    public const Int32 RightMainStrip5 = 100
+    public const Int32 RightUserStrip5_1 = 101
+    public const Int32 RightUserStrip5_2 = 102
+    public const Int32 RightUserStrip5_3 = 103
+    public const Int32 RightUserStrip5_4 = 104
+    public const Int32 LeftSide1 = -160
+    public const Int32 RightSide1 = 160
+    public const Int32 LeftSide2 = -215
+    public const Int32 RightSide2 = 215
+    public const Int32 LeftSide3 = -230
+    public const Int32 RightSide3 = 230
+    public const Int32 LeftSideCompensation = -213
+    public const Int32 RightSideCompensation = 213
+    public const Int32 LeftSidePspCompensation = -214
+    public const Int32 RightSidePspCompensation = 214
+    public const Int32 LeftDivider = -10
+    public const Int32 RightDivider = 10
+    public const Int32 LeftForceDivider = -20
+    public const Int32 RightForceDivider = 20
+    public const Int32 LeftPspDivider = -110
+    public const Int32 LeftPsp = -120
+    public const Int32 RightPspDivider = 110
+    public const Int32 RightPsp = 120
+    public const Int32 LeftPocket = -130
+    public const Int32 RightPocket = 130
+    public const Int32 LeftWaitArea = -200
+    public const Int32 RightWaitArea = 200
+    public const Int32 LeftSand = -500
+    public const Int32 RightSand = 500
+    public const Int32 GradePrioritySystem = 0
+    public const Int32 GradePriorityVirage = 1
+    public const Int32 GradePriorityBusStop = 2
+    public const Int32 WidthPrioritySystem = 0
+    public const Int32 WidthPriorityReplace = 1
+    public const Int32 ReversalAreaLeftDivider = -9
+    public const Int32 ReversalAreaRightDivider = 9
+    public const Int32 ReversalAreaLeftPsp = -25
+    public const Int32 ReversalAreaRightPsp = 25
+    public const Int32 DirectIslandLeft = -30
+    public const Int32 DirectIslandRight = 30
+    public const Int32 CenterLineElevation = 0
+    public const Int32 AsphaltLayerHeight = 100
+    public const Int32 StoneLayerHeight = 110
+    public const Int32 SandLayerHeight = 120
+    public const Int32 WorkingLayerHeight = 130
+    public const Int32 LeftBorderSide1Height = 200
+    public const Int32 LeftBorderSide2Height = 204
+    public const Int32 RightBorderSide1Height = 210
+    public const Int32 RightBorderSide2Height = 214
+    public const Int32 LeftDividerBorderHeight = 220
+    public const Int32 RightDividerBorderHeight = 230
+    public const Int32 FondationBroadening = 300
+
+public enum UrbMoveState
+    Complete = 0
+    NeedRemove = 1
+
+public abstract class UrbObject : UndoObject
+    public UrbObject(UrbParams owner, UrbObjectOptions options)
+    public UrbObject(UrbParams owner, UrbObject value)
+    public UrbParams Urb { get; }
+    public Boolean IsHidden { get; }
+    public Boolean IsUserDefined { get; }
+    public Object Owner { get; set; }
+    public Guid Id { get; set; }
+    public Alignment Alignment { get; }
+    public String Name { get; set; }
+    protected internal abstract void RegisterObject(UrbObjectRecorder recorder)
+    protected internal abstract void Refresh()
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    protected internal virtual ExcludedSegments GetExcluded(ExcludedPosition position, Int32 category)
+    protected internal virtual ExcludedSegments GetSectionExcluded(ExcludedPosition position)
+    protected internal virtual HoleSegments GetHoles(HolePosition side)
+    protected internal virtual IEnumerable<Strip> GetGradeStrip(Int32 category)
+    protected internal virtual IEnumerable<Strip> GetParamStrip(Int32 category)
+    protected internal virtual void GetGradeOptions(Int32 category, Int32 priority, GradeOptions options)
+    protected internal virtual void GetWidthOptions(Int32 category, WidthOptions options)
+    protected internal virtual void GetParamOptions(Int32 category, ParamOptions options)
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public abstract String CanSplit(Double station)
+    public abstract void Split(Double station, UrbParams before, UrbParams after)
+    public abstract void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public abstract void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    protected static Boolean RemoveOnMove(Double startStation, Double endStation, Double station, Double delta)
+    public abstract UrbMoveState Move(Double station, Double delta)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    protected abstract void OnLoadFromStg(StgNode node)
+    protected abstract void OnSaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public virtual Boolean Equals(UrbObject other)
+    public abstract UrbObject Clone(UrbParams parent)
+    public abstract Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+    public Boolean ObjectInLimits()
+
+public class UrbObjectEventArgs : EventArgs
+    public UrbObjectEventArgs(UrbObject obj)
+    public UrbObject Object { get; }
+
+public enum UrbObjectMarking
+    None = 0
+    Linear = 1
+    Island = 2
+
+public enum UrbObjectOptions
+    None = 0
+    System = 1
+    Hidden = 2
+    UserDefined = 4
+
+public abstract class UrbObjectRecorder
+    protected UrbObjectRecorder()
+    public abstract void RegisterAsWidthObject(Int32 category, UrbObject obj)
+    public abstract void RegisterAsExcludedObject(ExcludedPosition side, UrbObject obj)
+    public abstract void RegisterAsSectionExcludedObject(ExcludedPosition side, UrbObject obj)
+    public abstract void RegisterAsHoleObject(HolePosition side, UrbObject obj)
+    public abstract void RegisterAsGradeObject(Int32 category, UrbObject obj)
+    public abstract void RegisterAsParamObject(Int32 category, UrbObject obj)
+
+public class UrbParams : UndoObject
+    public UrbParams(Object owner)
+    public UrbObject Item { get; }
+    public MainStrips MainStrips { get; }
+    public SideStrips SideStrips { get; }
+    public DividerStrips DividerStrips { get; }
+    public ConstructionStrip Construction { get; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public UrbObject Item { get; }
+    public Int32 Count { get; }
+    public event EventHandler<UrbObjectEventArgs> BeforeRemove
+    public Strip GetWidths(Int32 category1, Int32 category2)
+    public Strip GetWidths(Double startStation, Double endStation, Int32 category1, Int32 category2, Nullable<Double> strongLength)
+    public Boolean GetWidthAndElevation(Double station, Int32 category1, Int32 category2, Double firstWidth, Double lastWidth, Double firstElevation, Double lastElevation)
+    public IList<UrbParams.UrbStationItem> GetWidthsAndElevations(Double station)
+    public IPolyline3D PlanOffset(StripPosition position, Double offset)
+    public IPolyline3D PlanOffset(Double startStation, Double endStation, StripPosition position, Double offset)
+    public Boolean GetElevation(Double station, Double offset, Nullable<Double> lastGrade, Int32 stopCategory, Double firstElevation, Double lastElevation)
+    public Boolean GetElevation(Double station, Double offset, Double firstElevation, Double lastElevation)
+    public Boolean GetWidthAndElevation(Double station, StripPosition position, Double firstWidth, Double lastWidth, Double firstElevation, Double lastElevation)
+    public Boolean GetParamValue(Double station, ParamPosition position, Double firstValue, Double lastValue)
+    public Boolean GetGrade(Double station, GradePosition position, GradePriority priority, Boolean ignoreOptions, Double firstGrade, Double lastGrade)
+    public InsideSegmentPosition HasHole(Double station, StripPosition position, Double firstHole, Double lastHole)
+    public InsideSegmentPosition HasExcluded(Double station, StripPosition position)
+    public InsideSegmentPosition HasSectionExcluded(Double station, StripPosition position)
+    public void FillChangingStations(List<Double> stations)
+    public void FillSections(Double from, Double to, Boolean append, Boolean interpolate, Boolean mark, Nullable<Int32> template, Nullable<Int32> variables, Func<UrbObject, Nullable<Int32>> findMatchAndMask)
+    public void Invalidate()
+    public Boolean TryGetObject(Guid id, UrbObject value)
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void RemoveAt(Int32 index)
+    public void Add(UrbObject item)
+    public void Clear()
+    public Boolean Contains(UrbObject item)
+    public Boolean Contains(Guid id)
+    public Boolean Remove(UrbObject item)
+    public Boolean Remove(Guid id)
+    public Int32 IndexOf(UrbObject item)
+    public void Insert(Int32 index, UrbObject item)
+    public void Move(Double station, Double offset)
+    public IEnumerator<UrbObject> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: UrbStationItem
+
+public struct UrbParams.UrbStationItem
+    public Double FirstWidth
+    public Double LastWidth
+    public Double FirstElevation
+    public Double LastElevation
+    public Int32 Code
+    public UrbParams.UrbStationItem(Double firstWidth, Double lastWidth, Double firstElevation, Double lastElevation, Int32 code)
+
+public enum WidthOptions
+    None = 0
+    Replace = 1
+
+public class UrbParams.
+.
+
+    public UrbParams.
+.
+(UrbParams.
+ , Double )
+    public Boolean 
+(Int32 , Double , Double , Double , Double )
+    public IList<UrbParams.UrbStationItem> 
+()
+
+=== namespace Topomatic.Alg.Road.Urb.Border ===
+
+public enum BorderPosition
+    LeftDivider = 0
+    LeftSide1 = 1
+    LeftSide2 = 2
+    RightDivider = 3
+    RightSide1 = 4
+    RightSide2 = 5
+
+public class BorderStrip : UrbObject
+    public BorderStrip(UrbParams urb)
+    public BorderStrip(UrbParams urb, CadColor color, Double startStation, Double endStation, String description, Double startHeight, Double endHeight, BorderPosition position, String mark, Boolean leaderDraw, Boolean leaderMirror, Double leaderOffset, Double leaderRotation, Vector2D leaderPositon, Guid modelId)
+    public BorderStrip(UrbParams urb, BorderStrip clone)
+    public String Name { get; set; }
+    public Int32 UrbCategory { get; }
+    public Boolean LeaderDraw { get; set; }
+    public Boolean LeaderMirror { get; set; }
+    public Double LeaderOffset { get; set; }
+    public Vector2D LeaderPosition { get; set; }
+    public Double LeaderRotation { get; set; }
+    public Guid Id { get; set; }
+    public CadColor Color { get; set; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public Double StartHeight { get; set; }
+    public Double EndHeight { get; set; }
+    public BorderPosition Position { get; set; }
+    public String Mark { get; set; }
+    public IPolyline3D Border { get; }
+    public Guid ModelId { get; set; }
+    public String Description { get; set; }
+    public Vector2D Center { get; }
+    public Vector2D Normal { get; }
+    public Vector2D LeaderNormal { get; }
+    public Vector2D LeaderCenter { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual IEnumerable<Strip> GetParamStrip(Int32 category)
+    protected internal virtual void Refresh()
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    public Boolean Move(Double start, Double end, IPolyline3D border)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    public void GetPathList(IList<IPathItem> pathList)
+    public void GetPolyline(IPolyline3D polyline)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+=== namespace Topomatic.Alg.Road.Urb.Descent ===
+
+public enum DescentDirectionPosition
+    Before = 0
+    After = 1
+
+public enum DescentExcludedPosition
+    Center = 0
+    Divider = 1
+    DividerBorder = 2
+    First = 3
+    Second = 4
+    Third = 5
+    Four = 6
+    Five = 7
+    Psp = 8
+    Side1 = 9
+    Side2 = 10
+    Side3 = 11
+
+public enum DescentPosition
+    LeftCenter = 0
+    RightCenter = 1
+
+public class DescentStrip : UrbObject
+    public DescentStrip(UrbParams urb)
+    public DescentStrip(UrbParams urb, String name, CadColor stripColor, StripHatch stripHatch, CadColor dividerColor, StripHatch dividerHatch, DescentPosition descentPosition, Double startHole, Double startHoleOffset, Double endHole, Double endHoleOffset, Boolean useUrbSides, Boolean useExcludedHole, DescentExcludedPosition excludedPosition, DescentDirectionPosition directionPosition, Boolean hasPsp, Double pspLength, Double pspOtgon, Double pspJump, Double pspWidth, Double extendedPspLength, Double extendedPspOtgon, Double extendedPspWidth, Double dividerLength, Double dividerOtgon, Double dividerWidth, Double pspGrade, Boolean usePspGrade, Double sideWidthStart, Double side1WidthStart, Double side3WidthStart, Double sideWidthMiddle, Double side1WidthMiddle, Double side3WidthMiddle, Double sideWidthEnd, Double side1WidthEnd, Double side3WidthEnd, Boolean fromCrossing)
+    public DescentStrip(UrbParams urb, DescentStrip clone)
+    public Guid Id { get; set; }
+    public String Name { get; set; }
+    public CadColor StripColor { get; set; }
+    public StripHatch StripHatch { get; set; }
+    public CadColor DividerColor { get; set; }
+    public StripHatch DividerHatch { get; set; }
+    public DescentPosition DescentPosition { get; set; }
+    public DescentExcludedPosition ExcludedPosition { get; set; }
+    public DescentDirectionPosition DirectionPosition { get; set; }
+    public Boolean UseExcludedHole { get; set; }
+    public Boolean UseUrbSides { get; set; }
+    public Boolean FromCrossing { get; }
+    public Boolean HasPsp { get; set; }
+    public Double PspLength { get; set; }
+    public Double PspOtgon { get; set; }
+    public Double PspWidth { get; set; }
+    public Double PspJump { get; set; }
+    public Double DividerLength { get; set; }
+    public Double DividerOtgon { get; set; }
+    public Double DividerWidth { get; set; }
+    public Double Side1WidthStart { get; set; }
+    public Double SideWidthStart { get; set; }
+    public Double Side3WidthStart { get; set; }
+    public Double Side1WidthMiddle { get; set; }
+    public Double SideWidthMiddle { get; set; }
+    public Double Side3WidthMiddle { get; set; }
+    public Double Side1WidthEnd { get; set; }
+    public Double SideWidthEnd { get; set; }
+    public Double Side3WidthEnd { get; set; }
+    public Double StartHole { get; set; }
+    public Double StartHoleOffset { get; set; }
+    public Double EndHole { get; set; }
+    public Double EndHoleOffset { get; set; }
+    public DescentStrip.Lengths AdditionalLengths { get; }
+    public DescentStrip.Grades AdditionalGrades { get; }
+    public Double ExtendedPspLength { get; set; }
+    public Double ExtendedPspWidth { get; set; }
+    public Double ExtendedPspOtgon { get; set; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    public BoundingBox2D PspBounds { get; }
+    public BoundingBox2D DividerBounds { get; }
+    public BoundingBox2D HoleBounds { get; }
+    public IPolyline3D PspBorder { get; }
+    public IPolyline3D DividerBorder { get; }
+    public IPolyline3D HoleLine { get; }
+    public IPolyline3D[] Lines { get; }
+    public Boolean UsePspGrade { get; set; }
+    public Double PspGrade { get; set; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual HoleSegments GetHoles(HolePosition side)
+    protected internal virtual void GetWidthOptions(Int32 category, WidthOptions options)
+    protected internal virtual IEnumerable<Strip> GetGradeStrip(Int32 category)
+    protected internal virtual void GetGradeOptions(Int32 category, Int32 priority, GradeOptions options)
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    protected internal virtual ExcludedSegments GetExcluded(ExcludedPosition position, Int32 category)
+    protected internal virtual void Refresh()
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected static HolePosition HoleSide(DescentPosition position)
+    protected static ExcludedPosition ExcludedCategory(DescentPosition position)
+    protected static Int32 ExcludedCategory(DescentPosition position, DescentExcludedPosition excludedPosition)
+    protected static Int32 SideCompensationCategory(DescentPosition position)
+    protected static Int32 PspCategory(DescentPosition position)
+    protected static Int32 Side1Category(DescentPosition position)
+    protected static Int32 Side2Category(DescentPosition position)
+    protected static Int32 Side3Category(DescentPosition position)
+    protected static Int32 DividerCategory(DescentPosition position)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+    nested: Lengths
+    nested: Grades
+
+public struct DescentStrip.Grades.GradeItem
+    public Double Length
+    public Double PspGrade
+    public Double Side1Grade
+    public Double SideGrade
+    public Boolean Equals(DescentStrip.Grades.GradeItem other)
+
+public class DescentStrip.Grades : UpdatableObject
+    public DescentStrip.Grades(Object owner)
+    public DescentStrip.Grades(Object owner, DescentStrip.Grades grades)
+    public DescentStrip.Grades.GradeItem Item { get; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public void RemoveAt(Int32 index)
+    public void Add(DescentStrip.Grades.GradeItem item)
+    public void Assign(DescentStrip.Grades lengths)
+    public void Clear()
+    public Boolean Contains(DescentStrip.Grades.GradeItem item)
+    public void CopyTo(DescentStrip.Grades.GradeItem[] array, Int32 arrayIndex)
+    public Boolean Remove(DescentStrip.Grades.GradeItem item)
+    public IEnumerator<DescentStrip.Grades.GradeItem> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: GradeItem
+
+public struct DescentStrip.Lengths.LengthItem
+    public Double Length
+    public Double PspWidth
+    public Double Side1Width
+    public Double Side2Width
+    public Double Side3Width
+    public Boolean Equals(DescentStrip.Lengths.LengthItem other)
+
+public class DescentStrip.Lengths : UpdatableObject
+    public DescentStrip.Lengths(Object owner)
+    public DescentStrip.Lengths(Object owner, DescentStrip.Lengths lengths)
+    public DescentStrip.Lengths.LengthItem Item { get; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public void RemoveAt(Int32 index)
+    public void Add(DescentStrip.Lengths.LengthItem item)
+    public void Assign(DescentStrip.Lengths lengths)
+    public void Clear()
+    public Boolean Contains(DescentStrip.Lengths.LengthItem item)
+    public void CopyTo(DescentStrip.Lengths.LengthItem[] array, Int32 arrayIndex)
+    public Boolean Remove(DescentStrip.Lengths.LengthItem item)
+    public IEnumerator<DescentStrip.Lengths.LengthItem> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: LengthItem
+
+=== namespace Topomatic.Alg.Road.Urb.GeneralStrips ===
+
+public class CenterStrip : UrbObject
+    public static Guid CenterStripId
+    public CenterStrip(UrbParams urb)
+    public CenterStrip(UrbParams urb, CenterStrip clone)
+    public Guid Id { get; set; }
+    public String Name { get; set; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    protected internal virtual IEnumerable<Strip> GetParamStrip(Int32 category)
+    protected internal virtual void Refresh()
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+public struct ConstructionItem
+    public Double Station
+    public Double AsphaltLayerHeight
+    public Double StoneLayerHeight
+    public Double SandLayerHeight
+    public Double WorkingLayerHeight
+    public Double LeftSandGrade
+    public Double RightSandGrade
+    public Double FondationBroadening
+    public String Description
+    public ConstructionItem(ConstructionItem item)
+    public ConstructionItem(Double station, String description, Double asphaltLayerHeight, Double stoneLayerHeight, Double sandLayerHeight, Double workingLayerHeight, Double leftSandGrade, Double rightSandGrade, Double fondationBroadering)
+    public static ConstructionItem LoadFromStg(StgNode stgNode)
+    public static ConstructionItem LoadFromStg(StgNode stgNode, ConstructionItem defaultValue)
+    public static void SaveToStg(ConstructionItem node, StgNode stgNode)
+    public static void SaveToStg(ConstructionItem node, StgNode stgNode, ConstructionItem defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, ConstructionItem defaultValue)
+    public Boolean Equals(ConstructionItem other)
+
+public class ConstructionStrip : UrbObject
+    public static Guid ConstructionStripId
+    public ConstructionStrip(UrbParams urb)
+    public ConstructionStrip(UrbParams urb, ConstructionStrip clone)
+    public Guid Id { get; set; }
+    public String Name { get; set; }
+    public IList<ConstructionItem> ConstructionItems { get; }
+    public IList<GradeItem> SandGrades { get; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual IEnumerable<Strip> GetParamStrip(Int32 category)
+    protected internal virtual IEnumerable<Strip> GetGradeStrip(Int32 category)
+    protected internal virtual void GetGradeOptions(Int32 category, Int32 priority, GradeOptions options)
+    protected internal virtual void Refresh()
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public ConstructionItem GetConstruction(Double station)
+    public GradeItem GetGrades(Double station)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+public struct DividerItem
+    public Double Station
+    public Double LeftFull
+    public Double LeftBorder
+    public Double RightFull
+    public Double RightBorder
+    public String Description
+    public DividerItem(Double station, String description, Double leftFull, Double leftBorder, Double rightFull, Double rightBorder)
+    public DividerItem(DividerItem item)
+    public static DividerItem LoadFromStg(StgNode stgNode)
+    public static DividerItem LoadFromStg(StgNode stgNode, DividerItem defaultValue)
+    public static void SaveToStg(DividerItem node, StgNode stgNode)
+    public static void SaveToStg(DividerItem node, StgNode stgNode, DividerItem defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, DividerItem defaultValue)
+    public Boolean Equals(DividerItem other)
+
+public class DividerStrips : UrbObject
+    public static Guid DividerStripsId
+    public DividerStrips(UrbParams urb)
+    public DividerStrips(UrbParams urb, DividerStrips clone)
+    public Guid Id { get; set; }
+    public String Name { get; set; }
+    public IList<DividerItem> Widths { get; }
+    public IList<GradeItem> Grades { get; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual void Refresh()
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    protected internal virtual IEnumerable<Strip> GetGradeStrip(Int32 category)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    public DividerItem GetWidth(Double station)
+    public GradeItem GetGrade(Double station)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+public struct GradeItem
+    public Double Station
+    public Double Left
+    public Double Right
+    public String Description
+    public GradeItem(Double station, String description, Double left, Double right)
+    public GradeItem(GradeItem item)
+    public static GradeItem LoadFromStg(StgNode stgNode)
+    public static GradeItem LoadFromStg(StgNode stgNode, GradeItem defaultValue)
+    public static void SaveToStg(GradeItem node, StgNode stgNode)
+    public static void SaveToStg(GradeItem node, StgNode stgNode, GradeItem defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, GradeItem defaultValue)
+    public Boolean Equals(GradeItem other)
+
+public struct MainItem
+    public Double Station
+    public Double Left1
+    public Double Left2
+    public Double Left3
+    public Double Left4
+    public Double Left5
+    public Double Right1
+    public Double Right2
+    public Double Right3
+    public Double Right4
+    public Double Right5
+    public String Description
+    public MainItem(Double station, String description, Double left1, Double left2, Double left3, Double left4, Double left5, Double right1, Double right2, Double right3, Double right4, Double right5)
+    public MainItem(MainItem item)
+    public Int32 LeftStripsCount { get; }
+    public Int32 RightStripsCount { get; }
+    public Double LeftFull { get; }
+    public Double RightFull { get; }
+    public static MainItem LoadFromStg(StgNode stgNode)
+    public static MainItem LoadFromStg(StgNode stgNode, MainItem defaultValue)
+    public static void SaveToStg(MainItem node, StgNode stgNode)
+    public static void SaveToStg(MainItem node, StgNode stgNode, MainItem defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, MainItem defaultValue)
+    public Boolean Equals(MainItem other)
+
+public class MainStrips : UrbObject
+    public static Guid MainStripsId
+    public MainStrips(UrbParams urb)
+    public MainStrips(UrbParams urb, MainStrips clone)
+    public Guid Id { get; set; }
+    public String Name { get; set; }
+    public IList<MainItem> Widths { get; }
+    public IList<MainItem> Grades { get; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual void Refresh()
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    protected internal virtual IEnumerable<Strip> GetGradeStrip(Int32 category)
+    protected internal virtual void GetGradeOptions(Int32 category, Int32 priority, GradeOptions options)
+    public void GetStripsCounts(Double station, Int32 leftCount, Int32 rightCount)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public MainItem GetWidth(Double station)
+    public MainItem GetGrade(Double station)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+public struct SideGradeItem
+    public Double Station
+    public Double Left
+    public Double Right
+    public Double LeftSide1Grade
+    public Double LeftSide3Grade
+    public Double RightSide1Grade
+    public Double RightSide3Grade
+    public String Description
+    public SideGradeItem(Double station, String description, Double left, Double right, Double leftSide1Grade, Double rightSide1Grade, Double leftSide3Grade, Double rightSide3Grade)
+    public SideGradeItem(SideGradeItem item)
+    public static SideGradeItem LoadFromStg(StgNode stgNode)
+    public static SideGradeItem LoadFromStg(StgNode stgNode, SideGradeItem defaultValue)
+    public static void SaveToStg(SideGradeItem node, StgNode stgNode)
+    public static void SaveToStg(SideGradeItem node, StgNode stgNode, SideGradeItem defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, SideGradeItem defaultValue)
+    public Boolean Equals(SideGradeItem other)
+
+public struct SideItem
+    public Double Station
+    public Double LeftFull
+    public Double LeftGrass
+    public Double LeftConcrete
+    public Double RightFull
+    public Double RightGrass
+    public Double RightConcrete
+    public String Description
+    public SideItem(Double station, String description, Double leftFull, Double leftGrass, Double leftConcrete, Double rightFull, Double rightGrass, Double rightConcrete)
+    public SideItem(SideItem item)
+    public static SideItem LoadFromStg(StgNode stgNode)
+    public static SideItem LoadFromStg(StgNode stgNode, SideItem defaultValue)
+    public static void SaveToStg(SideItem node, StgNode stgNode)
+    public static void SaveToStg(SideItem node, StgNode stgNode, SideItem defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, SideItem defaultValue)
+    public Boolean Equals(SideItem other)
+
+public class SideStrips : UrbObject
+    public static Guid SideStripsId
+    public SideStrips(UrbParams urb)
+    public SideStrips(UrbParams urb, SideStrips clone)
+    public Guid Id { get; set; }
+    public String Name { get; set; }
+    public Boolean UseFixedSide2Width { get; set; }
+    public Boolean UseSide1Grade { get; set; }
+    public Boolean UseSide3Grade { get; set; }
+    public IList<SideItem> Widths { get; }
+    public IList<SideGradeItem> Grades { get; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)

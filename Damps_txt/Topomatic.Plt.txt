@@ -1,0 +1,618 @@
+﻿// Topomatic.Plt.txt (часть 1)
+// Topomatic.Plt, версия 16.0.67.40
+
+=== namespace Topomatic.Plt ===
+
+public static class DictionaryExtentions
+    public static void CopyFrom(DynamicDictionary dst, DwgDictionary src)
+    public static void CopyFrom(DynamicList dst, DwgDictionary src)
+    public static void CopyFrom(DwgDictionary dst, DynamicDictionary src)
+    public static void CopyFrom(DwgDictionary dst, DynamicList src)
+
+public class DwgGenerator
+    public DwgGenerator()
+    public Drawing Drawing { get; set; }
+    protected Boolean DoOnBeforeGenerateDrawing()
+    protected void DoOnAfterGenerateDrawing()
+    protected virtual Boolean OnGenerateDrawing()
+    protected virtual Boolean OnBeforeGenerateDrawing()
+    protected virtual void OnAfterGenerateDrawing()
+    public Boolean GenerateDrawing()
+
+public class DwgTag : DwgText
+    public DwgTag()
+    public String Type { get; }
+    public TemplateField Field { get; set; }
+    public TemplateProcessor.SimpleTagDescriptor Descriptor { get; set; }
+    public String Content { get; set; }
+    public Boolean IsBreakable { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBackgroud { get; }
+    public String EntityName { get; }
+    protected EntityCollection<DwgEntity> EntityCollection { get; }
+    public virtual String ToString()
+    public void SyncField()
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public IEnumerator<DwgEntity> GetEnumerator()
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnModify(EventArgs e)
+    protected void Recreate()
+    protected virtual Boolean OnIsUseReference(Object item)
+
+public class DwgTagController : DwgEntityController
+    public DwgTagController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public static class MockupUtils
+    public static void ReplaceTagWithText(Drawing dwg)
+    public static void ReplaceTextWithTag(Drawing dwg)
+    public static void WriteMockupVariablesToDrawing(DwgDictionary dict, Drawing dwg)
+    public static void InvalidateMockupLayers(IFramableDocumentWindow wnd)
+
+public class PltParamsFrame : WizardFrame
+    protected PropertyInspector properties
+    public PltParamsFrame()
+    public virtual Boolean OnInitialize(Object arg)
+    public virtual void OnFinallize(Object arg)
+    protected virtual void Dispose(Boolean disposing)
+
+public class PltSelectTemplateFrame : WizardFrame
+    public ComboBox cbFormat
+    public PltSelectTemplateFrame()
+    public virtual Boolean OnInitialize(Object arg)
+    public virtual void OnFinallize(Object arg)
+    protected virtual void Dispose(Boolean disposing)
+
+public class PltSetting
+    protected DynamicDictionary Dictionary
+    public PltSetting()
+    public String TemplateName { get; set; }
+    public Boolean IsUserTemplate { get; set; }
+    public String UserTemplateName { get; set; }
+    public String Provider { get; set; }
+    public DynamicDictionary Template { get; }
+    public DynamicDictionary Variables { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    protected virtual void DefineProperties()
+
+public class PltSettings
+    public PltSettings()
+    public T GetSetting<...>(String model, String task)
+    public void SetSettings<...>(String model, String task, T value)
+    public Boolean HasSetting(String model, String task)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class PltSimpleWizardController : SimpleWizardController
+    public PltSimpleWizardController(WizardFrame[] frames)
+    public virtual Boolean Validate(Object arg)
+
+public class PltStampFrame : WizardFrame
+    public PltStampFrame()
+    public virtual Boolean OnInitialize(Object arg)
+    public virtual void OnFinallize(Object arg)
+    protected virtual void Dispose(Boolean disposing)
+
+public class PltStamps
+    public PltStamps()
+    public StampData GetStamp(String task)
+    public void SetStamp(String task, StampData stamp)
+    public Boolean HasStamp(String task)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class PltTemplateStampFrame : WizardFrame
+    public PltTemplateStampFrame()
+    public virtual Boolean OnInitialize(Object arg)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Plt.Design ===
+
+public class PltTemplateValueEditor : StandardValueEditor
+    public PltTemplateValueEditor(String hvar, String vvar)
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+=== namespace Topomatic.Plt.Mockup ===
+
+public interface IMockupable
+    public abstract void BeginMockup(DynamicDictionary key, Vector2D pos)
+    public abstract void EndMockup()
+    public abstract MockupItem BeginMockupDelayed(DynamicDictionary key, Vector2D pos)
+    public abstract void EndMockupDelayed()
+    public abstract void MockupEntity(DwgEntity entity)
+    public abstract Boolean ContainsMockupItem(DynamicDictionary key)
+    public abstract Boolean TryGetChangedItem(DynamicDictionary key, MockupItem item)
+
+public class MockupGenerator : TemplateDwgGenerator
+    public MockupGenerator(UInt32 id)
+    public UInt32 Id { get; }
+    public void PrepareFields()
+    public void PrepareVariables()
+    protected virtual void BeforeProcessTemplate()
+
+public abstract class MockupLayer : DrawingLayer
+    public MockupLayer(TemplateDwgGenerator generator)
+    public MockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public Drawing Drawing { get; set; }
+    public DwgBlock ActiveBlock { get; set; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public Vector2D Origin { get; set; }
+    public String SectionId { get; }
+    protected String ModelId { get; }
+    protected Boolean IsMockup { get; }
+    protected Boolean IsTemplate { get; }
+    protected TemplateDwgGenerator TemplateGenerator { get; }
+    public static MockupLayer GetMockupLayer(CadView cadView)
+    public abstract void Invalidate()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnMenuAction(CreateMenuEventArgs e)
+    protected abstract Boolean DoRefresh()
+    protected abstract void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+public class MockupText
+    public Vector3D Position { get; set; }
+    public Double Rotation { get; set; }
+    public Double Ratio { get; set; }
+    public Boolean Hidden { get; set; }
+    public Double Height { get; set; }
+    public TextAlignment Justify { get; set; }
+    public Double TextLength { get; }
+    public String Content { get; set; }
+    public BoundingBox2D Bounds { get; }
+    public DwgLayer Layer { get; set; }
+    public Vector3D Offset { get; }
+    public void Move(Double dx, Double dy, Double dz)
+
+=== namespace Topomatic.Plt.Stamp ===
+
+public sealed class StampData
+    public String LogoPath
+    public StampData()
+    public StampData(StampData data)
+    public WorkItem[] Workers { get; set; }
+    public String ProjectCipher { get; set; }
+    public String ProjectDescription { get; set; }
+    public String ProjectWorkDescription { get; set; }
+    public String SheetDescription { get; set; }
+    public String Stage { get; set; }
+    public Int32 SheetNum { get; set; }
+    public Int32 SheetCount { get; set; }
+    public Dictionary<String, String> Attributes { get; }
+    public String Item { get; set; }
+    public void Applay(DwgTemplateSheet sheet)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class StampDrawer
+    public const Double STAMP_WIDTH = 185
+    public const Double BIG_STAMP_HEIGHT = 60
+    public const Double SMALL_STAMP_HEIGHT = 20
+    public static void DrawFormat(DwgBlock block, BoundingBox2D bounds, Boolean smallStamp, StampData stampData)
+    public static void DrawBigStamp(IEntityFactory factory, Double x, Double y, StampData stampData)
+    public static void DrawSmallStamp(IEntityFactory factory, Double x, Double y, StampData stampData)
+    public static void DrawArchiveStamp(IEntityFactory factory, Double x, Double y)
+
+public class StampFrame : UserControl
+    public StampFrame()
+    public void OnInitialize(StampData stampData)
+    public void OnFinallize(StampData stampData)
+    public void OnInitialize(IDictionary<String, ModelAttributes.ModelAttribute> attributes)
+    public void OnFinallize(IDictionary<String, ModelAttributes.ModelAttribute> attributes)
+    public static StampData FillDefault(String projectName, String projectDescription, String person)
+    protected virtual void Dispose(Boolean disposing)
+
+public struct WorkItem
+    public String Name
+    public String Person
+    public String Date
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Plt.SysClasses ===
+
+public class ProfileBreak
+    public ProfileBreak()
+    public Double Station { get; set; }
+    public ProfileBreakType Type { get; set; }
+
+public enum ProfileBreakType
+    NewSheet = 0
+    NewBreak = 1
+
+public class StaRange
+    public StaRange()
+    public Int32 TransitionIndex { get; set; }
+    public Double StartSta { get; set; }
+    public Double EndSta { get; set; }
+
+=== namespace Topomatic.Plt.Templates ===
+
+public class PltStandardValueEditor : StandardValueEditor
+    public PltStandardValueEditor(Double[] scales)
+    public PltStandardValueEditor(IEnumerable<Double> roadScales, IEnumerable<Double> railScales)
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+
+public abstract class TemplateFieldProvider
+    protected TemplateFieldProvider()
+    public abstract void Provide(TemplateProcessor templateProcessor)
+
+=== namespace Topomatic.Plt.Templates.Common ===
+
+public class PltCommonVariablesProvider : PltVariableProvider
+    public PltCommonVariablesProvider()
+    public virtual void Provide(PltVariables variables)
+
+public class PltProperties
+    public PltProperties(UInt32 id, IEnumerable<KeyValuePair<String, PltVariable>> varialbes, Dictionary<String, Object> modified)
+    public IEnumerable<KeyValuePair<String, PltVariable>> Variables { get; }
+    public UInt32 Id { get; }
+    public PltVariableLevel Level { get; set; }
+    public Dictionary<String, Object> Modified { get; }
+
+public abstract class PltValidator
+    protected PltValidator()
+    public static void Clear()
+    public static void Register(UInt32 task, PltValidator validator)
+    public static IEnumerable<PltValidator> GetValidators(UInt32 task)
+    public abstract Nullable<KeyValuePair<PltValidType, String>> Validate(TemplateDwgGenerator tg)
+
+public enum PltValidType
+    Error = 0
+    Warning = 1
+    Info = 2
+
+public sealed class PltVariable
+    public PltVariable(String name, Object value)
+    public PltVariable(String name, String category, Object value)
+    public PltVariable(String name, String category, Object value, PropertyEditor editor)
+    public String Category { get; set; }
+    public String DisplayName { get; set; }
+    public Object Value { get; set; }
+    public Boolean Browsable { get; set; }
+    public Boolean Serializable { get; set; }
+    public PltVariableLevel Level { get; set; }
+    public PropertyEditor Editor { get; set; }
+
+public enum PltVariableLevel
+    All = 0
+    Mockup = 100
+    Drawing = 300
+
+public abstract class PltVariableProvider
+    protected PltVariableProvider()
+    public abstract void Provide(PltVariables variables)
+
+public sealed class PltVariables
+    public PltVariables()
+    public void Add(String tag, PltVariable variable)
+    public Boolean TryGetValue(String name, PltVariable variable)
+    public IEnumerator<KeyValuePair<String, PltVariable>> GetEnumerator()
+
+public class TemplateProcessor.SimpleTagDescriptor
+    public TemplateProcessor.SimpleTagDescriptor(String className)
+    public TemplateProcessor.SimpleTagDescriptor(String className, String localizedName)
+    public String ClassName { get; }
+    public String LocalizedName { get; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Add(String item, String associatedVariable)
+    public void Add(String item)
+    public void Clear()
+    public Boolean Contains(String item)
+    public void CopyTo(String[] array, Int32 arrayIndex)
+    public Boolean Remove(String item)
+    public IEnumerator<String> GetEnumerator()
+
+public abstract class TemplateDwgGenerator : DwgGenerator
+    public const Int32 TASK_PRF = 1
+    public const Int32 TASK_CRS = 2
+    public const Int32 TASK_SECTIONS = 4
+    public const Int32 TASK_POWERLINECROSS = 8
+    public const Int32 TASK_SHAFTS = 32
+    public const Int32 TASK_PIPENETWORK_GNB = 64
+    public const Int32 TASK_PIPENETWORK_PLAN_CROSS = 128
+    public const Int32 TASK_STATIONEDPLAN = 512
+    public const Int32 TASK_CULVERTS = 1024
+    public const Int32 TASK_METRO = 2048
+    public const Int32 TASK_COMMON = 15
+    public const Int32 TASK_MASK = 65535
+    public const Int32 TASK_SHR = 0
+    public const Int32 MODEL_ROAD = 65536
+    public const Int32 MODEL_RAIL = 131072
+    public const Int32 MODEL_SRV = 262144
+    public const Int32 MODEL_NONE = 524288
+    public const Int32 MODEL_PIPENETWORK = 1048576
+    public const Int32 MODEL_GEOLOGY = 2097152
+    public const Int32 MODEL_CULVERTS = 4194304
+    public const Int32 MODEL_METRO = 8388608
+    public const Int32 MODEL_COMMON = 9371648
+    public const Int32 MODEL_MASK = -65536
+    public const Int32 MODEL_SHR = 16
+    public const Int32 ID_COMMON = 9371663
+    public const Int32 ID_PRF_COMMON = 9371649
+    public const Int32 ID_PRF_ROAD = 65537
+    public const Int32 ID_PRF_RAIL = 131073
+    public const Int32 ID_PRF_SRV = 262145
+    public const Int32 ID_PRF_METRO = 8388609
+    public const Int32 ID_CRS_COMMON = 9371650
+    public const Int32 ID_CRS_ROAD = 65538
+    public const Int32 ID_CRS_RAIL = 131074
+    public const Int32 ID_CRS_SRV = 262146
+    public const Int32 ID_CRS_METRO = 8388610
+    public const Int32 ID_PIPENETWORK_PRF = 1048577
+    public const Int32 ID_PIPENETWORK_SHAFT = 1048608
+    public const Int32 ID_PIPENETWORK_GNB = 1048640
+    public const Int32 ID_PIPENETWORK_PLAN_CROSS = 1048704
+    public TemplateDwgGenerator()
+    public UInt32 Id { get; }
+    public IDictionary<String, Object> DataManager { get; }
+    public IEnumerable<KeyValuePair<String, PltVariable>> Variables { get; }
+    public Drawing Template { get; set; }
+    public TemplateProcessor TemplateProcessor { get; }
+    public StampData StampData { get; set; }
+    public Boolean SeparateLayout { get; set; }
+    public Boolean FrameOnLayout { get; set; }
+    public Boolean Underlay { get; set; }
+    protected UInt32 SectionId { get; }
+    public Boolean CreateMockupBlockInsert { get; set; }
+    public DwgDictionary Mockup { get; set; }
+    public Dictionary<UInt32, Dictionary<DynamicDictionary, MockupItemWrapper>> MockupItems { get; }
+    public Object GetVariable(String name)
+    protected virtual Boolean OnGenerateDrawing()
+    protected void PrepareVariables()
+    protected void DrawFields()
+    protected void PrepareFields()
+    protected virtual void BeforeProcessTemplate()
+    protected virtual void AfterProcessTemplate()
+    protected DwgBlock AddMockupBlock(UInt32 sectionId, String description, Vector2D position)
+    protected DwgBlock AddMockupBlock(String sectionId, String description, Vector2D position)
+    protected DwgBlock AddMockupBlock(String sectionId, String description, Vector2D position, Int32 regionIndex, Double startSta, Double endSta)
+    public DwgBlock AddTemplateBlock(Drawing template, String pathId, String modelId, DynamicDictionary settings, Vector2D origin)
+    protected internal void BeginMockup(TemplateField field, DynamicDictionary key, Vector2D pos)
+    protected internal void EndMockup()
+    protected internal MockupItem BeginMockupDelayed(TemplateField field, DynamicDictionary key, Vector2D pos)
+    protected internal void EndMockupDelayed()
+    protected internal void MockupEntity(DwgEntity entity)
+    protected internal Boolean ContainsMockupItem(TemplateField field, DynamicDictionary itemId)
+    protected internal Boolean TryGetChangedItem(TemplateField field, DynamicDictionary itemId, MockupItem item)
+    protected void HideEntity(DwgEntity e)
+
+public class TemplateField
+    public TemplateField()
+    public DwgEntity TagEntity { get; set; }
+    public Vector3D TagPosition { get; }
+    public IDictionary<String, Object> DataManager { get; }
+    public Drawing Drawing { get; }
+    protected Double TextHeightScale { get; }
+    protected Double DefaultTextHeight { get; }
+    protected TextAlignment DefaultTextJustify { get; }
+    protected TemplateDwgGenerator Generator { get; }
+    public virtual void DrawField()
+    public void PrepareField(TemplateDwgGenerator dwgGenerator)
+    protected void HideEntity(DwgEntity e)
+    protected DwgText DrawText(String content, Vector3D position)
+    protected static DwgWipeout WipeoutText(DwgText text)
+    protected DwgMText DrawMText(String content, Vector3D position, AttachmentPoint attachment)
+    protected MockupText DrawMockupText(String content, Vector3D position, DynamicDictionary key)
+    protected MockupText DrawMockupText(String content, Vector3D position, DynamicDictionary key, Boolean wipeout)
+    protected void HideEntity(MockupText entity)
+    protected virtual void OnDrawField()
+    protected virtual void OnPrepareField()
+    public void BeginMockup(DynamicDictionary key, Vector2D pos)
+    public void EndMockup()
+    public MockupItem BeginMockupDelayed(DynamicDictionary key, Vector2D pos)
+    public void EndMockupDelayed()
+    public void MockupEntity(DwgEntity entity)
+    public Boolean ContainsMockupItem(DynamicDictionary key)
+    public Boolean TryGetChangedItem(DynamicDictionary key, MockupItem item)
+
+public class TemplateProcessor
+    public TemplateProcessor(UInt32 id)
+    public UInt32 Id { get; set; }
+    public Drawing Template { get; set; }
+    public IEnumerable<TemplateField> Fields { get; }
+    public PltVariables Variables { get; }
+    public IEnumerable<KeyValuePair<String, TemplateProcessor.SimpleTagDescriptor>> FieldAliases { get; }
+    public Object GetVariable(String name)
+    public void Execute()
+    public TemplateProcessor.SimpleTagDescriptor RegisterFieldAlias(String alias, String className)
+    public TemplateProcessor.SimpleTagDescriptor RegisterFieldAlias(String alias, String className, String localizedName)
+    public void ReleaseFieldAlias(String alias)
+    nested: SimpleTagDescriptor
+
+=== namespace Topomatic.Plt.Templates.Common.Fields ===
+
+public class PltFieldTemplateInfo : TemplateField
+    public PltFieldTemplateInfo()
+    public String Title { get; set; }
+
+public class Title : TemplateField
+    public Title()
+    public String Name { get; set; }
+
+=== namespace Topomatic.Plt.Templates.Crs ===
+
+public class CrsField : TemplateField
+    protected const Double DX = 1
+    protected const Double DY = 1
+    public CrsField()
+    protected Int32 SectionIndex { get; }
+    protected Int32 SectionNumber { get; }
+    protected BoundingBox2D SectionBounds { get; }
+    public Double HorizontalScale { get; }
+    public Double VerticalScale { get; }
+    public Double VerticalHatOffset { get; }
+    protected static DynamicDictionary GenerateSimpleKey(CrsField field, Double offset, Int32 lineNumber)
+    protected static DynamicDictionary GenerateConstantKey(CrsField field, String name)
+    protected static void PrepareSimpleKey(CrsField field, DynamicDictionary key)
+    protected void MockupPosition(String str, Vector3D pos)
+    protected void MockupPosition(String str, Vector3D pos, Boolean hidden)
+    protected void MockupPosition(String str, Vector3D pos, Boolean hidden, Boolean flipped)
+    protected void AlignElevations(MockupText prev, MockupText cur)
+    protected Double ScaleOffset(Double offset)
+    protected Double ScaleElevation(Double elevation)
+    protected Double UnscaleElevation(Double elevation)
+    protected virtual void OnPrepareField()
+
+public static class PltCrsConsts
+    public static String Alignment
+    public static String SV
+    public static String SH
+    public static String HO
+    public static String LT1
+    public static String LV1
+    public static String LH1
+    public static String LT2
+    public static String LV2
+    public static String LH2
+    public static String ONE
+    public static String ALWAYS_HAT
+    public static String CUT
+    public static String CUT_OFFSTE
+    public static String NEW_ROW
+    public static String SHEET_LAYOUT
+    public static String Stamp
+    public static String SectionIndex
+    public static String SectionNumber
+    public static String SectionBounds
+    public static String SelectedSections
+    public static String AlignElevations
+    public static String SeparateLayout
+    public static String FrameOnLayout
+    public static String Underlay
+    public static String ExportProvider
+    public static String Communications
+
+public class PltCrsVariableProvider : PltVariableProvider
+    public PltCrsVariableProvider()
+    public virtual void Provide(PltVariables variables)
+
+=== namespace Topomatic.Plt.Templates.Prf ===
+
+public static class PltPrfConsts
+    public static String Ranges
+    public static String Sheets
+    public static String Range
+    public static String Sheet
+    public static String SheetEnd
+    public static String SheetStart
+    public static String StartSta
+    public static String EndSta
+    public static String Min
+    public static String Max
+    public static String SheetEndSta
+    public static String SheetStartSta
+    public static String RegionIndex
+    public static String Name
+    public static String Alignment
+    public static String ActiveTransition
+    public static String SV
+    public static String SH
+    public static String SG
+    public static String HO
+    public static String LV
+    public static String Reverse
+    public static String Stamp
+    public static String AlignElevations
+    public static String SecondProjectId
+    public static String MainAlignId
+    public static String MainProjectId
+    public static String ReferenceAlignments
+    public static String Communications
+    public static String ProfileType
+    public static String ExportProvider
+    public const Int32 SecondProjectIndex = 1
+    public const Int32 MainAlignIndex = 2
+    public const Int32 MainProjectIndex = 3
+    public const Int32 SimpleProfileType = 0
+    public const Int32 DrainageProfileType = 1
+    public const Int32 ContractedProfileType = 2
+    public const Int32 SecondTrackProfileType = 3
+    public const Int32 KapRemProfileType = 4
+
+public class PltPrfVariableProvider : PltVariableProvider
+    public PltPrfVariableProvider()
+    public virtual void Provide(PltVariables variables)
+
+public class PrfField : TemplateField
+    protected Double m_SH
+    protected const Double DY = 1
+    protected const Int32 m_ProfileThick = 20
+    public PrfField()
+    public Double HorizontalScale { get; }
+    public Double VerticalScale { get; }
+    public Double StartSta { get; }
+    public Double EndSta { get; }
+    protected Double Min { get; }
+    protected Double Max { get; }
+    protected Double StartSheet { get; }
+    protected Double EndSheet { get; }
+    protected static DynamicDictionary GenerateSimpleKey(PrfField field, Double station)
+    protected static DynamicDictionary GenerateSimpleKey(PrfField field, Double station, String name)
+    protected static void PrepareSimpleKey(PrfField field, DynamicDictionary key)
+    protected Double ScaleElevaion(Double elevation)
+    protected Double ScaleStation(Double station)
+    protected virtual void OnPrepareField()
+
+public struct TemplateFieldProcessor<T>
+    public Double Station
+    public T Value
+    public Single Offset
+    public Int32 Flags
+    public const Int32 TYPE_EXISTING = 0
+    public const Int32 TYPE_PROJECT = 1
+    public const Int32 TYPE_MASK = 255
+    public const Int32 TYPE_SHR = 0
+    public const Int32 FLAG_HIDDEN = 256
+    public TemplateFieldProcessor(Double station, T value, Int32 type)
+    public Double GetDisplayPosition()
+    public Int32 CompareTo(TemplateFieldProcessor<...> other)
+    public static void AlignElevations(List<TemplateFieldProcessor<...>> items, Int32 type, Double ts, Boolean alignElevations)
+    public static void AlignElevations(List<TemplateFieldProcessor<...>> items, Int32 type, Double ts, Boolean alignElevations, Func<T, T, Boolean> equals)
+
+=== namespace Topomatic.Plt.Wrappers ===
+
+public sealed class PltProfileBreaksWrapper
+    public PltProfileBreaksWrapper(IAlgStationing stationing, IList<ProfileBreak> breaks)
+    public Boolean IsFixedSize { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public Boolean CanCreateInstance { get; }
+    public Int32 Add(Object value)
+    public void Clear()
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+    public Object CreateInstance()
+
+public sealed class StampWrapper
+    public StampWrapper(StampData data, String[] lists)
+    public Object Fields { get; set; }

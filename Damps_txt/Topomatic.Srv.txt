@@ -1,0 +1,853 @@
+﻿// Topomatic.Srv.txt (часть 1)
+// Topomatic.Srv, версия 16.0.67.40
+
+=== namespace  ===
+
+public enum DirectionAngleType
+    FromBasePointToTargetPoint = 0
+    FromTaregtPointToBasePoint = 1
+
+=== namespace Topomatic.Srv ===
+
+public enum AngleType
+    Left = 0
+    Right = 1
+
+public abstract class Basis : SurveyItem
+    public Basis(SurveyItem parent, Point basePoint, DirectionAngleType directionAngleType)
+    public DirectionAngleType DirectionAngleType { get; }
+    public Point BasePoint { get; }
+    public Point TargetPoint { get; set; }
+    public Nullable<Double> TargetPointNorthing { get; set; }
+    public Nullable<Double> TargetPointEasting { get; set; }
+    public Nullable<Double> DirectionAngle { get; set; }
+    public virtual void Assign(Basis source)
+
+public enum DeviceType
+    Tacheometer = 0
+    Theodolite = 1
+
+public class DirectionAngleBasis : Basis
+    public DirectionAngleBasis(SurveyItem parent, Point basePoint, DirectionAngleType directionAngleType)
+    public DirectionAngle DirectionAngleRef { get; set; }
+    public Nullable<Double> DirectionAngle { get; set; }
+    public Point TargetPoint { get; set; }
+    public Nullable<Double> TargetPointNorthing { get; set; }
+    public Nullable<Double> TargetPointEasting { get; set; }
+    public virtual void Assign(Basis source)
+    public void Dispose()
+
+public enum ElevationIdentType
+    Source = 0
+    Calculated = 1
+
+public enum ElevationStatus
+    Equated = 0
+    Calculated = 1
+    Polar = 2
+    Unprocessed = 3
+
+public class EmptyBasis : Basis
+    public EmptyBasis(SurveyItem parent, Point basePoint, DirectionAngleType directionAngleType)
+    public Nullable<Double> DirectionAngle { get; set; }
+    public Point TargetPoint { get; set; }
+    public Nullable<Double> TargetPointNorthing { get; set; }
+    public Nullable<Double> TargetPointEasting { get; set; }
+
+public class HeightMeasuringPrecisionClass : SurveyItemWithId
+    public String Name { get; set; }
+    public Double SectionLengthAllowedDiscrepancy { get; set; }
+    public Double TripodNumberAllowedDiscrepancy { get; set; }
+    public Double TrigonometricAllowedDiscrepancy { get; set; }
+
+public class HeightMeasuringPrecisionClasses : SurveyItemWithIdCollection<HeightMeasuringPrecisionClass>
+    public Boolean CanCreateInstance { get; }
+    public void SetDefaults()
+    public Object CreateInstance()
+
+public interface IProcessible
+    public Boolean Enabled { get; set; }
+
+public interface ISrvContainer
+    public Survey Srv { get; }
+
+public enum MeasuringMethod
+    SlantDistance_VerticalAngle = 0
+    HorizontalDistance_OverElevation = 1
+    SlantDistance_OverElevation = 2
+    HorizontalDistance_VerticalAngle = 3
+
+public enum NEIdentType
+    Source = 0
+    Preliminary = 1
+    Calculated = 2
+
+public enum NEStatus
+    Equated = 0
+    Calculated = 1
+    Polar = 2
+    Unprocessed = 3
+
+public class PlanMeasuringPrecisionClass : SurveyItemWithId
+    public String Name { get; set; }
+    public Double AngleMeanSquareError { get; set; }
+    public Double DirectionMeanSquareError { get; set; }
+    public Double DirectionAngleMeanSquareError { get; set; }
+    public Double TraverseAngleMeanSquareError { get; set; }
+    public Double PhototachymeterNetVertexMeanSquareError { get; set; }
+    public Double TapeNetVertexMeanSquareError { get; set; }
+    public Double PhototachymeterTraverseVertexesMeanSquareError { get; set; }
+    public Double TapeTraverseVertexesMeanSquareError { get; set; }
+
+public class PlanMeasuringPrecisionClasses : SurveyItemWithIdCollection<PlanMeasuringPrecisionClass>
+    public Boolean CanCreateInstance { get; }
+    public void SetDefaults()
+    public Object CreateInstance()
+
+public class Point : SurveyItemWithId
+    public Point(Points points)
+    public Points Points { get; }
+    PointSystemAttributes SystemAttributes { }
+    public String Name { get; set; }
+    public Nullable<Double> Northing { get; set; }
+    public Nullable<Double> Easting { get; set; }
+    public NEIdentType NEIdentType { get; set; }
+    public NEStatus NEStatus { get; set; }
+    public Nullable<Double> Elevation { get; set; }
+    public ElevationIdentType ElevationIdentType { get; set; }
+    public ElevationStatus ElevationStatus { get; set; }
+    public String SurveyCode { get; set; }
+    public String AlignmentName { get; set; }
+    public String StationStr { get; set; }
+    public RailSide RailSide { get; set; }
+    public Boolean EgProfile { get; set; }
+    public Boolean Enabled { get; set; }
+    public event EventHandler Modify
+
+public sealed class Points.PointModifiedEventArgs : EventArgs
+    public Points.PointModifiedEventArgs(Point point)
+    public Point point { get; }
+
+public class Points : SurveyItemWithIdCollection<Point>
+    public Point NullValue { get; }
+    public event EventHandler<Points.PointModifiedEventArgs> PointModified
+    public virtual Point LoadItemByIdFormStg(StgNode node, String itemNodeName)
+    public virtual void SaveItemIdToStg(StgNode node, Point item, String itemNodeName)
+    nested: PointModifiedEventArgs
+
+public class PointSemantics : SurveyItem
+    public String Code { get; set; }
+    public Point Point { get; }
+
+public enum RailSide
+    Undefined = 0
+    Left = 1
+    Right = 2
+
+public class ReferencePointBasis : Basis
+    public ReferencePointBasis(SurveyItem parent, Point basePoint, DirectionAngleType directionAngleType)
+    public Point ReferencePoint { get; set; }
+    public Nullable<Double> DirectionAngle { get; set; }
+    public Point TargetPoint { get; set; }
+    public Nullable<Double> TargetPointNorthing { get; set; }
+    public Nullable<Double> TargetPointEasting { get; set; }
+    public virtual void Assign(Basis source)
+    public void Dispose()
+
+public class Survey : SurveyItem
+    public Survey(Object owner)
+    public Survey Srv { get; }
+    public Points Points { get; }
+    public Points MeasurementPoints { get; }
+    public DirectionAngles DirectionAngles { get; }
+    public CompilationSurvey CompilationSurvey { get; }
+    public Tacheometry Tacheometry { get; }
+    public SurveyTraverses SurveyTraverses { get; }
+    public SurveyTraverseSystems SurveyTraverseSystems { get; }
+    public LevelingLines LevelingLines { get; }
+    public HeightMeasuringPrecisionClasses HeightMeasuringPrecisionClasses { get; }
+    public PlanMeasuringPrecisionClasses PlanMeasuringPrecisionClasses { get; }
+    public SurveyTasks SurveyTasks { get; }
+    public Boolean IsEmpty { get; }
+    public Guid Id { get; set; }
+    public String Name { get; set; }
+    public void Assign(Survey source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum TraverseSolveMethod
+    Solve = 0
+    Equate = 1
+
+public enum VerticalAngleFormula
+    LM0_M0R = 0
+
+public enum VerticalWheelPosition
+    Left = 0
+    Right = 1
+
+=== namespace Topomatic.Srv.CompilationSurvey ===
+
+public class CompilationSurvey : SurveyItem
+    public Stations Stations { get; }
+
+public class DirectionAngle : SurveyItemWithId
+    public Point BasePoint { get; set; }
+    public Point TargetPoint { get; set; }
+    public Nullable<Double> Azimuth { get; set; }
+    public PlanMeasuringPrecisionClass PlanMeasuringPrecisionClass { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class DirectionAngles : SurveyItemWithIdCollection<DirectionAngle>
+    public DirectionAngle NullValue { get; }
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+    public void Dispose()
+
+public class Observation : SurveyItemWithId
+    public Point Point { get; set; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+    public MeasuringMethod MeasuringMethod { get; set; }
+    public Observations Observations { get; }
+    public Station Station { get; }
+    public ObservationMeasurings Measurings { get; }
+    public ObservationMeasuringsManagementRule MeasuringsManagementRule { get; set; }
+    public String AnalyzeResult { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class ObservationMeasuring : SurveyItemWithId
+    public ObservationMeasurings Measurings { get; }
+    public Int32 Number { get; }
+    public VerticalWheelPosition VerticalWheelPosition { get; set; }
+    public Nullable<Double> HorizontalLimbValue { get; set; }
+    public Nullable<Double> SlantDistance { get; set; }
+    public Nullable<Double> ReflectorHeight { get; set; }
+    public Double Temperature { get; set; }
+    public Double Pressure { get; set; }
+    public Double Humidity { get; set; }
+    public Nullable<Double> VerticalLimbValue { get; set; }
+    public Nullable<Double> HorizontalDistance { get; set; }
+    public Nullable<Double> OverElevation { get; set; }
+    public PlanMeasuringPrecisionClass PlanMeasuringPrecisionClass { get; set; }
+    public HeightMeasuringPrecisionClass HeightMeasuringPrecisionClass { get; set; }
+    public String AnalyzeResult { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class ObservationMeasurings : SurveyItemCollection<ObservationMeasuring>
+    protected ObservationMeasurings(SurveyItem parent)
+    public Observation Observation { get; }
+    public Boolean CanCreateInstance { get; }
+    public virtual Object CreateInstance()
+
+public abstract class ObservationMeasuringsManagementRule : SurveyItem
+    public ObservationMeasuringsManagementRule(Observation observation)
+    public Observation Observation { get; }
+    public Nullable<Double> SlantDistance { get; }
+    public Nullable<Double> HorizontalLimbValue { get; }
+    public Nullable<Double> VerticalLimbValue { get; }
+    public Nullable<Double> ReflectorHeight { get; }
+    public Nullable<Double> HorizontalDistance { get; }
+    public Nullable<Double> OverElevation { get; }
+
+public class ObservationMeasuringsManagementRuleAverage : ObservationMeasuringsManagementRule
+    public ObservationMeasuringsManagementRuleAverage(Observation observation)
+    public Nullable<Double> SlantDistance { get; }
+    public Nullable<Double> HorizontalLimbValue { get; }
+    public Nullable<Double> VerticalLimbValue { get; }
+    public Nullable<Double> ReflectorHeight { get; }
+    public Nullable<Double> HorizontalDistance { get; }
+    public Nullable<Double> OverElevation { get; }
+    protected internal Nullable<Double> CalcAverageValue(ObservationMeasuringsManagementRuleAverage.GetValueDelegate getValueDelegate)
+    protected internal Nullable<Double> CalcAverageVAngleValue(ObservationMeasuringsManagementRuleAverage.GetValueDelegate getValueDelegate)
+    protected internal Nullable<Double> ProcessHLimbValue(Nullable<Double> value, VerticalWheelPosition verticalWheelPosition)
+    public virtual String ToString()
+
+public class Observations : SurveyItemWithIdCollection<Observation>
+    public Boolean CanCreateInstance { get; }
+    public Station Station { get; }
+    public Object CreateInstance()
+    public void Dispose()
+
+public class Station : SurveyItemWithId
+    public Stations Stations { get; }
+    public Point Point { get; set; }
+    public Nullable<Double> DeviceElevation { get; set; }
+    public Nullable<Double> ZeroAngle { get; set; }
+    public DeviceType DeviceType { get; set; }
+    public DateTime Date { get; set; }
+    public Double Temperature { get; set; }
+    public Double Pressure { get; set; }
+    public Double Humidity { get; set; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+    public Observations Observations { get; }
+    public String AnalyzeResult { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class Stations : SurveyItemWithIdCollection<Station>
+    public Station NullValue { get; }
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+    public virtual Station LoadItemByIdFormStg(StgNode node, String itemNodeName)
+    public void Dispose()
+
+=== namespace Topomatic.Srv.Leveling ===
+
+public abstract class LevelingLine : SurveyItemWithId
+    public String Name { get; set; }
+    public LevelingType LevelingType { get; }
+    public Point StartReper { get; }
+    public Point EndReper { get; }
+    public Nullable<Double> Length { get; set; }
+    public TraverseSolveMethod SolveMethod { get; set; }
+    public Nullable<Int32> SolvedAllowedDiscrepancy { get; set; }
+    public Nullable<Int32> SolvedMeasuringCount { get; set; }
+    public Int32 AllowedDiscrepancy { get; set; }
+    public Int32 StoredAllowedDiscrepancy { get; set; }
+    public Nullable<Double> SolvedRmse { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class LevelingLines : SurveyItemCollection<LevelingLine>
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+
+public enum LevelingType
+    Geometric = 0
+    ElNiv = 1
+    Trigonometric = 2
+
+=== namespace Topomatic.Srv.Leveling.ElNiv ===
+
+public class ElNivLevelingLine : LevelingLine
+    public LevelingType LevelingType { get; }
+    public Point StartReper { get; }
+    public Point EndReper { get; }
+    public ElNivLevelingLineSections Sections { get; }
+    public Nullable<Int32> SolvedDiscrepancy { get; set; }
+    public Nullable<Double> Length { get; set; }
+
+public class ElNivLevelingLineObservation : SurveyItemWithId
+    public ElNivLevelingLineObservations Observations { get; }
+    public ElNivLevelingLineStation Station { get; }
+    public Point Point { get; set; }
+    public String Description { get; set; }
+    public Nullable<Double> Distance { get; set; }
+    public Nullable<Double> Reading { get; set; }
+    public Nullable<Double> Offset { get; set; }
+    public ElNivObservationType ObservationType { get; set; }
+    public Nullable<Double> Correction { get; set; }
+
+public class ElNivLevelingLineObservations : SurveyItemCollection<ElNivLevelingLineObservation>
+    public ElNivLevelingLineStation Station { get; }
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+
+public class ElNivLevelingLineSection : SurveyItemWithId
+    public ElNivLevelingLineSections Sections { get; }
+    public String Name { get; set; }
+    public ElNivLevelingLineStations Stations { get; }
+    public Nullable<Double> Length { get; }
+    public Nullable<Double> Discrepancy { get; set; }
+    public Point StartReper { get; }
+    public Point EndReper { get; }
+
+public class ElNivLevelingLineSections : SurveyItemCollection<ElNivLevelingLineSection>
+    public ElNivLevelingLine LevelingLine { get; }
+    public ElNivLevelingLineSection First { get; }
+    public ElNivLevelingLineSection Last { get; }
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+
+public class ElNivLevelingLineStation : SurveyItemWithId
+    public ElNivLevelingLineStations Stations { get; }
+    public String Name { get; set; }
+    public Nullable<Double> CalculatedElevation { get; set; }
+    public ElNivLevelingLineObservation ForwardObservation { get; }
+    public ElNivLevelingLineObservation BackwardObservation { get; }
+    public ElNivLevelingLineObservations Observations { get; }
+
+public class ElNivLevelingLineStations : SurveyItemCollection<ElNivLevelingLineStation>
+    public ElNivLevelingLineSection Section { get; }
+    public ElNivLevelingLineStation First { get; }
+    public ElNivLevelingLineStation Last { get; }
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+
+public enum ElNivObservationType
+    Forward = 0
+    Backward = 1
+    Intermediate = 2
+
+=== namespace Topomatic.Srv.Leveling.Geometric ===
+
+public class GeometricLevelingLine : LevelingLine
+    public LevelingType LevelingType { get; }
+    public GeometricLevelingLinePoints Points { get; }
+    public Point StartReper { get; }
+    public Point EndReper { get; }
+    public GeometricLevelingLineSections Sections { get; }
+    public Nullable<Int32> SolvedDiscrepancy { get; set; }
+    public Nullable<Double> Length { get; set; }
+
+public class GeometricLevelingLinePoint : SurveyItemWithId
+    public GeometricLevelingLinePoints Points { get; }
+    public Point Point { get; set; }
+    public Nullable<Int32> AverageOverElevation { get; set; }
+    public Nullable<Double> DeviceElevation { get; set; }
+    public Nullable<Double> CalculatedElevation { get; set; }
+    public Nullable<Int32> Correction { get; set; }
+    Boolean IsMeasuringPoint { }
+
+public class GeometricLevelingLinePoints : SurveyItemWithIdCollection<GeometricLevelingLinePoint>
+    public LevelingLine LevelingLine { get; }
+    public GeometricLevelingLinePoint NullValue { get; }
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+    public virtual GeometricLevelingLinePoint LoadItemByIdFormStg(StgNode node, String itemNodeName)
+    public virtual void SaveItemIdToStg(StgNode node, GeometricLevelingLinePoint item, String itemNodeName)
+    protected virtual void Items_BeforeRemove(Object sender, IndexerEventArgs e)
+
+public class GeometricLevelingLineSection : SurveyItemWithId
+    public GeometricLevelingLineSections Sections { get; }
+    public String Name { get; set; }
+    public Nullable<Double> Length { get; set; }
+    public Nullable<Int32> StaffSampleDifference { get; set; }
+    public Nullable<Int32> AvgOverElevation { get; set; }
+    public Nullable<Int32> Correction { get; set; }
+    public Nullable<Int32> CorrectedOverelevation { get; }
+    public LevelingDirection Direction { get; }
+    public Point StartReper { get; }
+    public Point EndReper { get; }
+    public GeometricLevelingLineSectionTries Tries { get; }
+
+public class GeometricLevelingLineSections : SurveyItemCollection<GeometricLevelingLineSection>
+    public GeometricLevelingLine LevelingLine { get; }
+    public GeometricLevelingLineSection First { get; }
+    public GeometricLevelingLineSection Last { get; }
+    public Boolean CanCreateInstance { get; }
+    public event EventHandler MeasuringsChange
+    public Object CreateInstance()
+
+public class GeometricLevelingLineSectionTries : SurveyItemWithIdCollection<GeometricLevelingLineSectionTry>
+    public GeometricLevelingLineSection Section { get; }
+    public GeometricLevelingLineSectionTry FinalCalcTry { get; set; }
+    public Boolean CanCreateInstance { get; }
+    protected virtual void Items_AfterInsert(Object sender, IndexerEventArgs e)
+    protected virtual void Items_AfterModify(Object sender, IndexerEventArgs e)
+    protected virtual void Items_AfterRemove(Object sender, IndexerEventArgs e)
+    public Object CreateInstance()
+
+public class GeometricLevelingLineSectionTry : SurveyItemWithId
+    public PointMeasurings Measurings { get; }
+    public GeometricLevelingLineSectionTries Tries { get; }
+    public String Name { get; set; }
+    public DateTime Date { get; set; }
+    public LevelingDirection Direction { get; set; }
+    public Boolean SelectedForFinalCalc { get; set; }
+    public Nullable<Int32> DZR { get; set; }
+    public Nullable<Int32> DZB { get; set; }
+    public Nullable<Int32> DZA { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class GeometricLevelingStaffReading
+    public GeometricLevelingStaffReading()
+    public Nullable<Int32> BlackScaleReading { get; set; }
+    public Nullable<Int32> RedScaleReading { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum LevelingDirection
+    Forward = 0
+    Backward = 1
+
+public class PointMeasuring : SurveyItemWithId
+    public PointMeasurings Measurings { get; }
+    public String Name { get; }
+    public GeometricLevelingLinePoint LevelingLinePoint { get; set; }
+    public GeometricLevelingStaffReading BackwardStaffReading { get; set; }
+    public GeometricLevelingStaffReading IntermediateStaffReading { get; set; }
+    public GeometricLevelingStaffReading ForwardStaffReading { get; set; }
+
+public class PointMeasurings : SurveyItemCollection<PointMeasuring>
+    public GeometricLevelingLineSectionTry Try { get; }
+    public PointMeasuring Last { get; }
+    public PointMeasuring First { get; }
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+    protected virtual void Items_BeforeRemove(Object sender, IndexerEventArgs e)
+
+=== namespace Topomatic.Srv.Leveling.Trigonometric ===
+
+public class TrigLevelingLine : LevelingLine
+    public LevelingType LevelingType { get; }
+    public TrigLevelingLinePoints Points { get; }
+    public Point StartReper { get; }
+    public Point EndReper { get; }
+    public Nullable<Double> Length { get; set; }
+    public Nullable<Double> OverElevationSum { get; set; }
+    public Nullable<Double> RepersElevationDiff { get; }
+    public Nullable<Double> SolvedDiscrepancy { get; set; }
+
+public class TrigLevelingLinePoint : SurveyItemWithId
+    public TrigLevelingLinePoints Points { get; }
+    public Point Point { get; set; }
+    public TrigLevelingLinePointMeasuring BackwardMeasuring { get; }
+    public TrigLevelingLinePointMeasuring ForwardMeasuring { get; }
+    public Nullable<Double> OverElevation { get; set; }
+    public Nullable<Double> AverageOverElevation { get; set; }
+    public Nullable<Int32> OverElevationCorrection { get; set; }
+
+public class TrigLevelingLinePointMeasuring : SurveyItemWithId
+    public TrigLevelingLinePointMeasuring(TrigLevelingLinePoint point)
+    public TrigLevelingLinePoint Point { get; }
+    public TrigLevelingMeasuringMethod MeasuringMethod { get; set; }
+    public Nullable<Double> HorizontalDistance { get; set; }
+    public Nullable<Double> SlantDistance { get; set; }
+    public Nullable<Double> ReflectorHeight { get; set; }
+    public Nullable<Double> DeviceElevation { get; set; }
+    public Nullable<Double> VerticalAngle { get; set; }
+    public Nullable<Double> SubOverElevation1 { get; set; }
+    public Nullable<Double> SubOverElevation2 { get; set; }
+
+public class TrigLevelingLinePoints : SurveyItemWithIdCollection<TrigLevelingLinePoint>
+    public LevelingLine LevelingLine { get; }
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+
+public enum TrigLevelingMeasuringMethod
+    SlantDistance_VerticalAngle = 0
+    HorizontalDistance_VerticalAngle = 1
+    HorizontalDistance_OverElevation = 2
+    SlantDistance_OverElevation = 3
+
+=== namespace Topomatic.Srv.ObjectInspectionHelpers ===
+
+public class DirectionAngleProperty : SimpleProperty
+    public DirectionAngleProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Type PropertyType { get; }
+    public Boolean IsEditable { get; }
+    public PropertyTypeConverter Converter { get; }
+    public virtual void SetValue(Object value)
+    public virtual Object GetValue()
+
+=== namespace Topomatic.Srv.ObjectInspectionHelpers.PropertyTypeConverters ===
+
+public class NullableAngleConverter : DoubleConverter
+    public NullableAngleConverter()
+    public NullableAngleConverter Default { get; }
+    public AngleUnits AngleUnit { get; set; }
+    public Int32 AngleDigits { get; set; }
+    public Boolean ShowAngleEndZeroFeet { get; set; }
+    protected Type TargetType { get; }
+    protected virtual Object TransformFromString(String value)
+    protected virtual String TransformToString(Object value)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+
+public class NullableCoordsConverter : NullableDoubleConverter
+    public NullableCoordsConverter()
+    public NullableCoordsConverter Default { get; }
+    protected virtual String TransformToString(Object value)
+
+public class NullableDistanceConverter : NullableDoubleConverter
+    public NullableDistanceConverter()
+    public NullableDistanceConverter Default { get; }
+    protected virtual String TransformToString(Object value)
+
+public class NullableDoubleConverter : DoubleConverter
+    public NullableDoubleConverter()
+    public NullableDoubleConverter Default { get; }
+    protected Type TargetType { get; }
+    protected virtual String TransformToString(Object value)
+    protected virtual Object TransformFromString(String value)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+
+public class NullableElevConverter : NullableDoubleConverter
+    public NullableElevConverter()
+    public NullableElevConverter Default { get; }
+    protected virtual String TransformToString(Object value)
+
+public class NullableIntConverter : IntegerConverter
+    public NullableIntConverter()
+    public NullableIntConverter Default { get; }
+    protected Type TargetType { get; }
+    protected virtual String TransformToString(Object value)
+    protected virtual Object TransformFromString(String value)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+
+public sealed class RailSidePropertyTypeConverter : BaseEnumConverter
+    public RailSidePropertyTypeConverter()
+
+=== namespace Topomatic.Srv.SurveyTasks ===
+
+public class DirectNotchTask : SurveyTask
+    public DirectNotchTask(SurveyTasks surveyTasks)
+    public DirectNotchType DirectNotchType { get; set; }
+    public SurveyTaskObservations Observations1 { get; }
+    public SurveyTaskObservations Observations2 { get; }
+    public Station BaseStation1 { get; }
+    public Station BaseStation2 { get; }
+    public Point SolvePoint { get; set; }
+    public SurveyTaskObservation AP { get; }
+    public SurveyTaskObservation BP { get; }
+    public SurveyTaskObservation AB { get; }
+    public SurveyTaskObservation BA { get; }
+    public Nullable<Double> Alfa { get; }
+    public Nullable<Double> Betta { get; }
+
+public enum DirectNotchType
+    Angular = 0
+
+public class HansenTask : SurveyTask
+    public HansenTask(SurveyTasks surveyTasks)
+    public SurveyTaskObservations Observations1 { get; }
+    public SurveyTaskObservations Observations2 { get; }
+    public Station SolveStation1 { get; }
+    public Station SolveStation2 { get; }
+    public Point BasePoint1 { get; set; }
+    public Point BasePoint2 { get; set; }
+    public SurveyTaskObservation PA { get; }
+    public SurveyTaskObservation PB { get; }
+    public SurveyTaskObservation PQ { get; }
+    public SurveyTaskObservation QA { get; }
+    public SurveyTaskObservation QB { get; }
+    public SurveyTaskObservation QP { get; }
+    public Nullable<Double> Betta1 { get; }
+    public Nullable<Double> Betta2 { get; }
+    public Nullable<Double> Betta3 { get; }
+    public Nullable<Double> Betta4 { get; }
+
+public class ResectionTask : SurveyTask
+    public ResectionTask(SurveyTasks surveyTasks)
+    public SurveyTaskObservations Observations { get; }
+    public Point Point { get; }
+    public ResectionType ResectionType { get; set; }
+    public Nullable<Double> DeviceElevation { get; }
+    public Nullable<Double> ZeroAngle { get; }
+    public DeviceType DeviceType { get; }
+    public DateTime Date { get; }
+    public Double Temperature { get; }
+    public Double Pressure { get; }
+    public Double Humidity { get; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+
+public enum ResectionType
+    Angular = 0
+    Linear = 1
+
+public abstract class SurveyTask : SurveyItemWithId
+    public SurveyTask(SurveyTasks surveyTasks)
+    public String Name { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class SurveyTaskObservation : SurveyItemWithId
+    public Observation SourceObservation { get; set; }
+    public Point Point { get; set; }
+    public MeasuringMethod MeasuringMethod { get; set; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+    public Nullable<Double> SlantDistance { get; set; }
+    public Nullable<Double> ReflectorHeight { get; set; }
+    public Nullable<Double> HorizontalLimbValue { get; set; }
+    public Nullable<Double> VerticalLimbValue { get; set; }
+    public Nullable<Double> OverElevation { get; set; }
+    public Nullable<Double> HorizontalDistance { get; set; }
+    public Nullable<Double> DirectionAngle { get; set; }
+    public SurveyTaskObservations Observations { get; }
+    public Boolean Enabled { get; set; }
+
+public class SurveyTaskObservations : SurveyItemCollection<SurveyTaskObservation>
+    public Station SourceStation { get; set; }
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+    public void Dispose()
+
+public class SurveyTasks : SurveyItemCollection<SurveyTask>
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+
+=== namespace Topomatic.Srv.SurveyTraversing ===
+
+public class SurveyTraverse : SurveyItemWithId
+    public SurveyTraverses SurveyTraverses { get; }
+    public String Name { get; set; }
+    public DateTime Date { get; set; }
+    public Basis InitialBasis { get; set; }
+    public Basis FiniteBasis { get; set; }
+    public SurveyTraversePoints TraversePoints { get; }
+    public DeviceType DeviceType { get; set; }
+    public PlanMeasuringPrecisionClass PlanMeasuringPrecisionClass { get; set; }
+    public HeightMeasuringPrecisionClass HeightMeasuringPrecisionClass { get; set; }
+    public MeasuringMethod MeasuringMethod { get; set; }
+    public Double Temperature { get; set; }
+    public Double Pressure { get; set; }
+    public Double Humidity { get; set; }
+    public AngleType AnglesTypes { get; set; }
+    public Int32 NormativeAngleDiscrepancy { get; set; }
+    public Int32 NormativeLinearDiscrepancy { get; set; }
+    public Int32 StoredNormativeAngleDiscrepancy { get; set; }
+    public Int32 StoredNormativeLinearDiscrepancy { get; set; }
+    public Nullable<Double> SolvedHorizontalAnglesSum { get; set; }
+    public Nullable<Double> SolvedAngleDiscrepancy { get; set; }
+    public Nullable<Double> SolvedLinearDiscrepancy { get; set; }
+    public Nullable<Double> AllowedAngleDiscrepancy { get; set; }
+    public Nullable<Double> SolvedXAxisDiscrepancy { get; set; }
+    public Nullable<Double> SolvedYAxisDiscrepancy { get; set; }
+    public Nullable<Double> MeasuredDistanceSum { get; set; }
+    public Nullable<Double> SolvedXYRmse { get; set; }
+    public Boolean Enabled { get; set; }
+    public TraverseSolveMethod SolveMethod { get; set; }
+
+public class SurveyTraversePoint : SurveyItemWithId
+    public SurveyTraversePoints TraversePoints { get; }
+    public Point Point { get; set; }
+    public Nullable<Double> HorizontalAngle { get; set; }
+    public Nullable<Double> SolvedHorizontalAngleDelta { get; set; }
+    public Nullable<Double> SolvedHorizontalAngle { get; set; }
+    public Nullable<Double> VerticalAngle { get; set; }
+    public Nullable<Double> Distance { get; set; }
+    public Nullable<Double> SolvedHorizontalDistance { get; set; }
+    public Nullable<Double> OverElevation { get; set; }
+    public Nullable<Double> SolvedDirectionAngle { get; set; }
+    public Nullable<Double> SolvedDeltaX { get; set; }
+    public Nullable<Double> SolvedDeltaY { get; set; }
+    public void Assign(SurveyTraversePoint source)
+
+public class SurveyTraversePoints : SurveyItemCollection<SurveyTraversePoint>
+    public SurveyTraverse Traverse { get; }
+    public SurveyTraversePoint First { get; }
+    public SurveyTraversePoint Last { get; }
+    public Boolean CanCreateInstance { get; }
+    protected virtual void OnBeforeInsertItemTransactableUnsafe(Int32 index, Object value)
+    protected virtual void OnBeforeRemoveItemTransactableUnsafe(Int32 index, Object value)
+    protected virtual void OnBeforeSetItemTransactableUnsafe(Int32 index, Object value)
+    public Object CreateInstance()
+    public void Dispose()
+
+public class SurveyTraverses : SurveyItemCollection<SurveyTraverse>
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+
+public class SurveyTraverseSystem : SurveyItemWithId
+    public String Name { get; set; }
+    public Boolean Enabled { get; set; }
+    public SurveyTraverses Traverses { get; }
+
+public class SurveyTraverseSystems : SurveyItemCollection<SurveyTraverseSystem>
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+
+=== namespace Topomatic.Srv.SystemClasses ===
+
+public abstract class SurveyItem : UpdatableObject
+    public Survey Srv { get; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public SurveyItem Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class SurveyItemCollection<T> : SurveyItem
+    TransactableList<T> Items { }
+    Boolean System.Collections.IList.IsFixedSize { }
+    Object System.Collections.IList.Item { }
+    Boolean System.Collections.ICollection.IsSynchronized { }
+    Object System.Collections.ICollection.SyncRoot { }
+    public T Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public event EventHandler Modify
+    public event EventHandler<IndexerEventArgs> AfterInsert
+    public event EventHandler<IndexerEventArgs> BeforeInsert
+    public event EventHandler<IndexerEventArgs> AfterRemove
+    public event EventHandler<IndexerEventArgs> BeforeRemove
+    public event EventHandler<IndexerEventArgs> AfterModify
+    public event EventHandler<IndexerEventArgs> BeforeModify
+    protected virtual void Items_AfterModify(Object sender, IndexerEventArgs e)
+    protected virtual void Items_AfterRemove(Object sender, IndexerEventArgs e)
+    protected virtual void Items_BeforeRemove(Object sender, IndexerEventArgs e)
+    protected virtual void Items_AfterInsert(Object sender, IndexerEventArgs e)
+    protected internal virtual T CreateItemInstance(Type itemType)
+    protected virtual void OnBeforeInsertItemTransactableUnsafe(Int32 index, Object value)
+    protected virtual void OnBeforeRemoveItemTransactableUnsafe(Int32 index, Object value)
+    protected virtual void OnBeforeSetItemTransactableUnsafe(Int32 index, Object value)
+    public IEnumerator<T> GetEnumerator()
+    public Int32 IndexOf(T item)
+    public void Insert(Int32 index, T item)
+    public void RemoveAt(Int32 index)
+    public void Add(T item)
+    public void Clear()
+    public Boolean Contains(T item)
+    public void CopyTo(T[] array, Int32 arrayIndex)
+    public Boolean Remove(T item)
+
+public class SurveyItemWithId : SurveyItem
+    public Guid Id { get; set; }
+    public void Assign(SurveyItemWithId source)
+
+public class SurveyItemWithIdCollection<T> : SurveyItemCollection<T>
+    public virtual T LoadItemByIdFormStg(StgNode node, String itemNodeName)
+    public virtual void SaveItemIdToStg(StgNode node, T item, String itemNodeName)
+
+=== namespace Topomatic.Srv.TacheometricSurveying ===
+
+public class TacheometricObservation : SurveyItemWithId
+    public Observation SourceObservation { get; set; }
+    public Point Point { get; set; }
+    public MeasuringMethod MeasuringMethod { get; set; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+    public Nullable<Double> SlantDistance { get; set; }
+    public Nullable<Double> ReflectorHeight { get; set; }
+    public Nullable<Double> HorizontalLimbValue { get; set; }
+    public Nullable<Double> VerticalLimbValue { get; set; }
+    public Nullable<Double> OverElevation { get; set; }
+    public Nullable<Double> HorizontalDistance { get; set; }
+    public Nullable<Double> DirectionAngle { get; set; }
+    public TacheometricObservations Observations { get; }
+    public TacheometricStation Station { get; }
+    public Boolean Enabled { get; set; }
+
+public class TacheometricObservationMeasuring : ObservationMeasuring
+
+public class TacheometricObservationMeasurings : ObservationMeasurings
+    public virtual Object CreateInstance()
+
+public class TacheometricObservations : SurveyItemCollection<TacheometricObservation>
+    public Boolean CanCreateInstance { get; }
+    public TacheometricStation Station { get; }
+    public Object CreateInstance()
+    public void Dispose()
+
+public class TacheometricStation : SurveyItemWithId
+    public TacheometricObservations Observations { get; }
+    public Point Point { get; }
+    public Station SourceStation { get; set; }
+    public Basis Basis { get; set; }
+    public Boolean Enabled { get; set; }
+    public Nullable<Double> DeviceElevation { get; set; }
+    public Nullable<Double> ZeroAngle { get; set; }
+    public DeviceType DeviceType { get; set; }
+    public DateTime Date { get; set; }
+    public Double Temperature { get; set; }
+    public Double Pressure { get; set; }
+    public Double Humidity { get; set; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+
+public class TacheometricStations : SurveyItemCollection<TacheometricStation>
+    public Boolean CanCreateInstance { get; }
+    public Object CreateInstance()
+    public void Dispose()
+
+public class Tacheometry : SurveyItem
+    public TacheometricStations Stations { get; }

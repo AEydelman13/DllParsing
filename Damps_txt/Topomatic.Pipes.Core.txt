@@ -1,0 +1,194 @@
+﻿// Topomatic.Pipes.Core.txt (часть 1)
+// Topomatic.Pipes.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Pipes.Core ===
+
+public class PipeNetworkCorePluginHost : PluginHostInitializator
+    public PipeNetworkCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public class PipeNetworkModelElevationProvider : StateElevationProvider
+    public PipeNetworkModelElevationProvider(PipeNetwork pipeNetwork)
+    public virtual IEnumerable<StateElevationValue> GetElevations(Vector2D p)
+    public virtual IEnumerable<IElevationProvider> GetReferences()
+
+=== namespace Topomatic.Pipes.Core.Design ===
+
+public class PipeNetworkSurfaceSelector : UserControl
+    public PipeNetworkSurfaceSelector()
+    public void SetProperties(PipeNetwork pipeNetwork, URI uri, IList<String> egSurfacesIDs, IList<String> pgSurfacesIDs, IList<String> crSurfacesIDs)
+    public void OnInit()
+    public void OnCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class PnCrsSectionNameWrapper
+    public PnCrsSectionNameWrapper(PnCrsSectionBase crsItem)
+    public PnCrsSectionBase Section { get; }
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+=== namespace Topomatic.Pipes.Core.Dialogs ===
+
+public class AcceptableDistancesDlg : SimpleDlg
+    public AcceptableDistancesDlg(PipeNetwork network, Boolean readOnly)
+    public static Boolean Execute(PipeNetwork network, Boolean readOnly)
+    protected virtual void Dispose(Boolean disposing)
+
+public class CrossingsDlg : SimpleDlg
+    public CrossingsDlg(PipeNetwork network, Boolean hightligthSelected)
+    public static Boolean Execute(CadView cadView, PipeNetwork network, List<KeyValuePair<String, PipesCrossing>> pipesCrossings, Boolean highLightSelected, Boolean ReadOnly)
+    protected virtual void DoInit()
+    protected virtual void Dispose(Boolean disposing)
+    nested: CrossingsWrapper
+
+public class CrossingsDlg.CrossingsWrapper : SimpleChangeTrackingWrapper
+    public CrossingsDlg.CrossingsWrapper(CadView cadView, PipeNetwork network, List<KeyValuePair<String, PipesCrossing>> crossings, CrossAtPipePlanController controller, Boolean readOnly)
+    public CadView CadView { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean CanCreateInstance { get; }
+    public void Invalidate()
+    public virtual void AcceptChanges()
+    public Object CreateInstance()
+
+public class PipeNetworkSelectSurfacesDlg : SimpleDlg
+    public PipeNetworkSelectSurfacesDlg(PipeNetwork pipeNetwork, URI uri, IList<String> egSurfacesIDs, IList<String> pgSurfacesIDs, IList<String> crSurfacesIDs)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Pipes.Core.Dialogs.AcceptableDistancesDialog ===
+
+public class AcceptableDistancesTableEditorFrame : SimpleFrame
+    public AcceptableDistancesTableEditorFrame()
+    public PipeNetwork Network { get; set; }
+    public Boolean ReadOnly { get; set; }
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public void HideOtherTypes(Boolean hide)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Pipes.Core.Dwl ===
+
+public sealed class CrossSectionsDwlEditor : MockupDwlEditor
+    public CrossSectionsDwlEditor()
+    protected virtual MockupLayer CreateMockupLayer(IProjectModel model)
+    protected virtual void OnCloseWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual void OnOpenWindow(IFramableDocumentWindow window, IProjectModel model)
+
+public class PipeGnbDwlEditor : MockupDwlEditor
+    public PipeGnbDwlEditor()
+    protected virtual MockupLayer CreateMockupLayer(IProjectModel model)
+    protected virtual void OnOpenWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual void OnCloseWindow(IFramableDocumentWindow window, IProjectModel model)
+
+public class PipePrfDwlEditor : MockupDwlEditor
+    public PipePrfDwlEditor()
+    protected virtual MockupLayer CreateMockupLayer(IProjectModel model)
+    protected virtual void OnOpenWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual void OnCloseWindow(IFramableDocumentWindow window, IProjectModel model)
+
+public class PlanCrossDwlEditor : MockupDwlEditor
+    public PlanCrossDwlEditor()
+    protected virtual MockupLayer CreateMockupLayer(IProjectModel model)
+    protected virtual void OnOpenWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual void OnCloseWindow(IFramableDocumentWindow window, IProjectModel model)
+
+=== namespace Topomatic.Pipes.Core.GridPanel ===
+
+public static class GridLayerUtils
+    public static Point ProjectPoint(CadView cadView, Vector2D position)
+
+public class GridPanelPipesPaintEventArgs : GridPanelPaintEventArgs
+    public GridPanelPipesPaintEventArgs(PipeNetwork pipeNetwork, CadView cadView, Rectangle clientBounds, Graphics graphics, Font font, Boolean isWhiteBackColor)
+    public PipeNetwork PipeNetwork { get; }
+
+=== namespace Topomatic.Pipes.Core.ServiceClasses ===
+
+public static class UserControlTools
+    public static void AddItemsToComboBox(ComboBox cmb, Type enumType, BaseEnumConverter converter)
+
+=== namespace Topomatic.Pipes.Core.Settings ===
+
+public class PipeNetworkGeneralDefaultParams : PipeNetworkSettingsPanel
+    public PipeNetworkGeneralDefaultParams(PipeNetwork pipeNetwork, Action refreshAllCaches)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class PipeNetworkModelSettings : PipeNetworkSettingsPanel
+    public PipeNetworkModelSettings(PipeNetwork pipeNetwork, Action refreshAllCaches)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class PipeNetworkProfileTableSettings : PipeNetworkSettingsPanel
+    public PipeNetworkProfileTableSettings(PipeNetwork pipeNetwork)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class PipeNetworkSettingsPanel : UserSettingsPanel
+    public PipeNetworkSettingsPanel()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Pipes.Core.TypedProperty ===
+
+public class SmdxNetworkNodeConnecionPointPropertyManager : TypedPropertyManager
+    public const String SMDX_AGGREGATE_NAME = SmdxNetworkNodeConnection
+    public SmdxNetworkNodeConnecionPointPropertyManager()
+    public String Name { get; }
+    public virtual ImAggregates Initialize(Object obj, TypedObject tobj, TypedPropertyManager[] allowed, String title, Nullable<Matrix> pivot)
+    public virtual ImAggregates Update(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual IEnumerable<Grip> GetGrips(CadView cadView, Object obj, UpdatableTypedObjectWrapper wrapper, ImProperty property, Matrix pivot)
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public Guid 
+
+    public String 
+
+    public String 
+
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public DwgBlock 
+
+    public String 
+
+    public String 
+
+    public DwgLayer 
+
+    public IList<DwgEntity> 
+
+    public CadColor 
+
+    public Vector2D 
+
+    public Double 
+
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public readonly LineSurfacesCacheDict 
+
+    public readonly SegmentPlanCacheDict 
+
+    public 
+.
+(LineSurfacesCacheDict , SegmentPlanCacheDict )

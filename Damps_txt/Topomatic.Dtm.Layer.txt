@@ -1,0 +1,49 @@
+﻿// Topomatic.Dtm.Layer.txt (часть 1)
+// Topomatic.Dtm.Layer, версия 16.0.67.40
+
+=== namespace Topomatic.Dtm.Layer ===
+
+public class DtmLayer : CompoundLayer
+    public static Guid Guid
+    public DtmLayer(String name)
+    public SelectionSet SelectionSet { get; }
+    public DrawingLayer DrawingLayer { get; }
+    public SurfaceLayer SurfaceLayer { get; }
+    public TerrainModel TerrainModel { get; set; }
+    public Surface Surface { get; }
+    public ILayer ActiveLayer { get; set; }
+    public static DtmLayer GetDtmLayer(CadView cadview)
+    public static DtmLayer GetDtmLayer(CadView cadview, Boolean readOnly)
+    public static IEnumerable<DtmLayer> GetDtmLayers(CadView cadview)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+    public virtual void Dispose()
+    public Boolean RemoveLayer(ILayer layer)
+    public void Invalidate3d()
+
+public class VisualizationCache
+    public VisualizationCache(SurfaceLayer layer)
+    protected virtual void Finalize()
+    public void OnPaint3d(DeviceContext dc)
+    public void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    public void OnHighlightObject3d(DeviceContext dc, Object obj)
+    public IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public IEnumerable<KeyValuePair<Double, Triangle3D>> GetTrianglesAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public void Dispose()
+    public void OnStructureLinesAddLine(Object sender, IndexerEventArgs e)
+    public void OnStructureLinesRemoveLine(Object sender, IndexerEventArgs e)
+    public void OnStructureLinesAddNode(Object sender, IndexerEventArgs e)
+    public void OnStructureLinesRemoveNode(Object sender, IndexerEventArgs e)
+    public void OnStructureLinesModifyLine(Object sender, EventArgs e)
+    public void OnSurfacePatchFlagsModify(Object sender, PatchFlagsModifyEventArgs e)
+    public void OnSurfacePatchModify(Object sender, IndexerEventArgs e)
+    public void OnSurfacePatchSemanticModify(Object sender, SurfaceSemanticModify e)
+    public void OnSurfaceInvalidated(Object sender, EventArgs e)
+    public void OnPointCodeChanged(Object sender, IndexerEventArgs e)
+    public void OnPointRemoved(Object sender, PointRemoveEventArgs e)
+    public void OnPointModify(Object sender, PointModifyEventArgs e)
+    public void OnPointAdd(Object sender, IndexerEventArgs e)
+    public void OnPointSemanticModify(Object sender, SurfaceSemanticModify e)

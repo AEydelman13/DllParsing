@@ -1,0 +1,287 @@
+﻿// Topomatic.GenPlan.Controller.txt (часть 1)
+// Topomatic.GenPlan.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.GenPlan.Controller ===
+
+public class GenPlanParams.ConcentrationPointsParams
+    public Int32 PointCode
+    public Double OnLineStep
+    public Double InLineStep
+    public Double InLineThreshold
+    public Boolean ExecuteInSline
+    public Boolean ExecuteOnSline
+    public GenPlanParams.ConcentrationPointsParams(String[] eParams)
+
+public static class GeneralLayoutExtensions
+    public static Boolean IsBase(SurfacePoint point)
+    public static Boolean IsFixed(SurfacePoint point)
+    public static Boolean IsRelative(SurfacePoint point)
+    public static Boolean IsConcentration(SurfacePoint point)
+    public static void RefreshPointSign(Surface surface, SurfacePointExtensiveInformation information)
+    public static void RefreshStructureLineSign(Surface surface, Int32 index)
+    public static void RefreshLineSign(Surface surface, Int32 index)
+    public static void RefreshPolygonSign(Surface surface, Int32 index)
+    public static UInt32 GetLayer(Surface surface, xLibraryNode node)
+
+public sealed class GenPlanControllerPluginHost : PluginHostInitializator
+    public GenPlanControllerPluginHost()
+    protected virtual Type[] GetTypes()
+
+public class GenPlanLine
+    public Boolean IsClosed
+    public GenPlanLine(List<Vector3D> pline)
+    public GenPlanLine(StructureLine structureLine)
+    public GenPlanLine.GLPoint Item { get; }
+    public List<GenPlanLine.GLPoint> Points { get; }
+    public Double Length { get; }
+    public Int32 Count { get; }
+    public Boolean ExtractPart(Double startSta, Double endSta, GenPlanLine extractedPart)
+    public List<Vector2D> GetPositionsBetweenStations(Double startSta, Double endSta, Boolean reverse)
+    public Vector2D StaOffsetToPos(Double station, Double offset)
+    public Vector2D StaOffsetToPos(Double station)
+    public Vector3D StaOffsetToPosWithElevation(Double station)
+    public Boolean StaOffsetToPos(Double station, Double offset, Vector2D pos)
+    public Vector2D[] StaOffsetToPos(Double station, Double offset, Double angleThreshold)
+    public Boolean PosToStaOffset(Vector3D pos, Double sta, Double offset)
+    public Boolean PosToStaOffset(Vector2D pos, Double sta, Double offset)
+    public Double PosToSta(Vector2D pos)
+    public Double PosToSta(Vector3D vertex)
+    public Nullable<Double> TryGetElevation(Vector2D pos)
+    public Nullable<Double> TryGetElevation(Double sta)
+    public Boolean TryGetElevation(Double sta, Double elevation)
+    public Boolean TryGetElevation(Vector2D pos, Double elevation)
+    public Boolean PointIsCorner(Double station)
+    public Boolean PointIsCorner(Int32 index)
+    public Boolean PointIsInnerCorner(Int32 index, Double offsetSign)
+    public Boolean StationInLimits(Double station, Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+    public Boolean StationInLimits(Double station, Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd, Double eps)
+    nested: GLPoint
+
+public class GenPlanParams
+    public const String c_GenPlanNameTag = GenPlanName
+    public const String c_GenPlanDepthTag = GenPlanDepth
+    public GenPlanParams()
+    nested: ObjectParams
+    nested: ConcentrationPointsParams
+    nested: SetPlaneElevationsMethod
+    nested: SetPlaneElevationsParams
+
+public class GenPlanLine.GLPoint
+    public GenPlanLine.GLPoint(Double station, Vector3D position, Double directionKx, Double directionKy, Double length, Double vertexKx, Double vertexKy)
+    public Double Station { get; }
+    public Vector3D Vertex { get; }
+    public Double Length { get; }
+    public Vector2D DirectionKxKy { get; }
+    public Vector2D VertexKxKy { get; }
+    public Vector2D StaOffsetToPos(Double station, Double offset)
+    public Vector2D OffsetToPosFromVertex(Double offset)
+    public Boolean PosToStaOffset(Vector2D pos, Double sta, Double offset)
+
+public class GenPlanParams.ObjectParams
+    public String Description
+    public Int32 LinearCode
+    public Int32 AreaCode
+    public Int32 PointCode
+    public Double Offset
+    public Boolean IsLimitation
+    public Boolean IsClosed
+    public Boolean ShowDialog
+    public Boolean CreatePatch
+    public GenPlanParams.ObjectParams(String[] parameters)
+
+public enum GenPlanParams.SetPlaneElevationsMethod
+    Unknown = 0
+    ByThreePoints = 1
+    ByApproximatePlane = 2
+
+public class GenPlanParams.SetPlaneElevationsParams
+    public GenPlanParams.SetPlaneElevationsMethod Method
+    public Boolean Regen
+    public GenPlanParams.SetPlaneElevationsParams(String[] eParams)
+
+=== namespace Topomatic.GenPlan.Controller.Builders ===
+
+public class GenPlanConcentrationPointsBuilder
+    public GenPlanConcentrationPointsBuilder()
+    public static void GenerateConcentrationPointsOnSline(Surface surface, StructureLine sline, Double step, Int32 pointCode)
+    public static void GenerateConcentrationPointsInsideSline(Surface surface, StructureLine sline, Double step, Double threshold, Int32 pointCode)
+    public static void ClearConcentrationPointsOnSline(Surface surface, StructureLine sline)
+    public static void ClearConcentrationPointsInsideSline(Surface surface, StructureLine sline)
+
+=== namespace Topomatic.GenPlan.Controller.PartialDynamic ===
+
+public class AttributeEditorDlg : SimpleDlg
+    public AttributeEditorDlg()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(Nullable<Int32> code, Nullable<Double> depth, Nullable<CadColor> color)
+    protected virtual void Dispose(Boolean disposing)
+
+public enum PartDynamicGrip.eClickType
+    Move = 0
+    Menu = 1
+    AdvancedGrip = 2
+
+public class PartDynamicGrip
+    public String MenuMsg
+    public String[] MenuItems
+    public Object[] StoredObjects
+    public PartDynamicGrip.eClickType ClickType
+    public String SelectedItem
+    public PartDynamicGrip(Vector2D position, String[] menuItems, String menuMsg, Object[] storedObjects)
+    public PartDynamicGrip(Vector2D position, String menuItem, String menuMsg, Object[] storedObjects)
+    public PartDynamicGrip(Vector3D position, String moveMsg)
+    public PartDynamicGrip(Vector3D position, String menuMsg, String[] menuItems, String selectedMenuItem)
+    public Vector3D Position { get; set; }
+    public GripType Type { get; set; }
+    public Double Angle { get; }
+    public Vector2D DrawedPosition(CadView cadView)
+    public void SetAngle(Vector2D dirPos, CadView cadView)
+    public void SetAngle(Double angle, CadView cadView)
+    public Object GetInfo(String key)
+    public void SetInfo(String key, Object value)
+    nested: eClickType
+
+=== namespace Topomatic.GenPlan.Controller.PartialDynamic.EarthWork ===
+
+public class EarthVolumesProgressBar : ProgressBar
+    public EarthVolumesProgressBar()
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.GenPlan.Controller.PartialDynamic.Road ===
+
+public class Road
+    public String ContourLineID
+    public Boolean SetAddPoints
+    public Double AddPointsStep
+    public Boolean AddPointsEvenly
+    public Vector2D StartBasePos
+    public Vector2D EndBasePos
+    public String EdgeLineID
+    public Vector2D StartEdgePos
+    public Vector2D EndEdgePos
+    public Double Grade
+    public Boolean UseEndGrade
+    public Double EndGrade
+    public Boolean DrawTestLines
+    public Int32 Code
+    public Double Depth
+    public CadColor Color
+    public Road()
+    public Road(StgNode node)
+    public String ID { get; }
+    public Road Clone()
+    public void SaveToStg(StgNode node)
+
+public class RoadDlg : SimpleDlg
+    public RoadDlg()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(Road road)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public Double 
+
+    public Int32 
+
+    public Nullable<Vector3D> 
+
+    public Int32 
+
+    public 
+.
+(Double )
+    public virtual String ToString()
+
+public class 
+.
+
+    public Double 
+
+    public Double 
+
+    public 
+.
+(
+.
+ , 
+.
+ )
+    public 
+.
+ 
+(Int32 )
+    public Int32 
+()
+    public void 
+(
+.
+ )
+    public Boolean 
+(Double )
+    public void 
+(Int32 )
+    public IEnumerator<
+.
+> GetEnumerator()
+
+public class 
+.
+
+    public Int32 
+
+    public Boolean 
+
+    public Nullable<Double> 
+
+    public 
+.
+(Int32 )
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public Double 
+
+    public Boolean 
+
+    public Vector3D 
+
+    public 
+.
+(
+ , Double )
+    public 
+.
+(
+ , StgNode )
+    public Double 
+(Boolean )
+    public void 
+(Double )
+    public void 
+(StgNode )
+
+=== namespace 
+ ===
+
+public class 
+.
+ : List<IList<SectionNode>>
+    public 
+.
+()
+    public Surface 
+()
+    public void 
+(Surface )

@@ -1,0 +1,532 @@
+﻿// Topomatic.Soilworks.txt (часть 1)
+// Topomatic.Soilworks, версия 16.0.67.40
+
+=== namespace Topomatic.Soilworks ===
+
+public class Applicability : UpdatableObject
+    public Applicability()
+    public Applicability(Soilworks soilworks)
+    public Applicability(Applicability applicability)
+    public Guid Id { get; }
+    public String Name { get; set; }
+    public Object Owner { get; set; }
+    public virtual String ToString()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public abstract class BaseLinearSector : Sector
+    public BaseLinearSector()
+    public BaseLinearSector(LinearSoilworksObject owner)
+    public BaseLinearSector(BaseLinearSector baseLinearSector)
+    public Double Start { get; set; }
+    public Double End { get; set; }
+    public Double Length { get; set; }
+    public Double YOffset { get; set; }
+    public Vector2D Center { get; }
+    public Double Height { get; }
+    public LinearSoilworksObject LinearSoilworksObject { get; }
+    public Double YTopOffset { get; }
+    public IStationing Stationing { get; }
+    public IKilometers Kilometers { get; }
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class ConnectionLink : UpdatableObject
+    public ConnectionLink(Soilworks owner)
+    public ConnectionLink(ConnectionPoint soilworksConnectionPoint1, ConnectionPoint soilworksConnectionPoint2, Soilworks owner)
+    public ConnectionPoint ConnectionPoint1 { get; set; }
+    public ConnectionPoint ConnectionPoint2 { get; set; }
+    public Double Distance { get; set; }
+    public Double YPosition { get; set; }
+    public CadColor LineColor { get; set; }
+    public Soilworks Soilworks { get; }
+    public Object Owner { get; set; }
+    public void AutoSetYPosition()
+    public void AutoSetDistance()
+    public virtual String ToString()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class ConnectionPoint : UpdatableObject
+    protected BaseTransactableField<Object> m_Value
+    protected SoilworksObject m_Object
+    public ConnectionPoint(ConnectionLink owner)
+    public ConnectionPoint(ConnectionLink owner, SoilworksObject soilworksObject, Object value)
+    public SoilworksObject Object { get; }
+    public Object Value { get; set; }
+    public String ValueText { get; set; }
+    public Vector2D Position { get; }
+    public ConnectionLink ConnectionLink { get; }
+    public Object Owner { get; set; }
+    public static ConnectionPoint Create(ConnectionLink owner, SoilworksObject soilworksObject, Object value)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public abstract class ContainerSoilworksObject : SoilworksObject
+    protected TransactableList<Sector> m_Sectors
+    public ContainerSoilworksObject()
+    public ContainerSoilworksObject(Soilworks owner)
+    public ContainerSoilworksObject(ContainerSoilworksObject containerSoilworksObject)
+    public Int32 SectorsCount { get; }
+    public Sector[] Sectors { get; }
+    protected abstract Sector LoadSector(StgNode sectorNode)
+    public abstract void AddSector(Sector sector)
+    public abstract void RemoveSector(Sector sector)
+    public Sector GetSector(Int32 index)
+    public Sector GetSector(Guid id)
+    public abstract Double DistanceBetweenSectors(Sector sector1, Sector sector2)
+    public virtual Boolean Contains(IMassContainer massContainer)
+    public abstract Double InnerDistance(Sector sector, ConnectionPoint connectionPoint)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class Haulage : UpdatableObject
+    public Haulage()
+    public Haulage(Soilworks owner)
+    public Haulage(Haulage haulage)
+    public Material Material { get; set; }
+    public Double TotalCompactionCoeff { get; }
+    public Double FillVolume { get; set; }
+    public Double CutVolume { get; set; }
+    public Double Distance { get; set; }
+    public HaulageType Type { get; set; }
+    public Boolean Handled { get; set; }
+    public CadColor LineColor { get; }
+    public IMassContainer Supplier { get; set; }
+    public IMassContainer Recipient { get; set; }
+    public Vector2D SupplierConnectionPoint { get; set; }
+    public Vector2D RecipientConnectionPoint { get; set; }
+    public Double YPosition { get; set; }
+    public Soilworks Soilworks { get; }
+    public Object Owner { get; set; }
+    public Boolean IsSame(Haulage haulage)
+    public void SetAutoYPos()
+    public virtual String ToString()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum HaulagesGenerateMode
+    Same = 0
+    MinDistance = 1
+
+public class HaulageType : UpdatableObject
+    public HaulageType(Soilworks owner)
+    public Soilworks Soilworks { get; }
+    public Guid Id { get; }
+    public String Name { get; set; }
+    public Double LossCoeff { get; set; }
+    public Double LossCoeffDist { get; set; }
+    public CadColor LineColor { get; set; }
+    public Double MinDistance { get; set; }
+    public Double MaxDistance { get; set; }
+    public Material[] Materials { get; }
+    public Object Owner { get; set; }
+    public Double GetLossCoeffForDist(Double distance)
+    public void AddMaterial(Material material)
+    public void RemovaApplicability(Material material)
+    public Boolean ApplicableForMaterial(Material material)
+    public virtual String ToString()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public interface IMassContainer
+    public String Name { get; }
+    public Guid Id { get; }
+    public SoilworksObject SoilworksObject { get; }
+    public Boolean IsRecipient { get; }
+    public Boolean IsSupplier { get; }
+    public MaterialContainer MaterialContainer { get; }
+    public Double Volume { get; }
+    public Double RemainingVolume { get; }
+    public Applicability[] Applicabilities { get; }
+    public Vector2D Center { get; }
+    public Double Height { get; }
+    public Boolean ReHaulageAllowed { get; }
+    public Boolean MustBeSolved { get; }
+
+public interface IMassContainerWrapper
+    public IMassContainer MassContainer { get; }
+
+public interface IMaterialsContainer
+    public Material[] Materials { get; }
+    public abstract void RemoveMaterial(Material material)
+    public abstract void AddMaterial(Material material)
+
+public interface ISoilworksContainer
+    public Soilworks Soilworks { get; }
+
+public interface ISoilworksObjectWrapper
+    public SoilworksObject SoilworksObject { get; }
+
+public interface ITemplateItemsContainer
+    public TemplateItem[] TemplateItems { get; }
+    public Applicability[] Applicabilities { get; }
+    public abstract void RemoveTemplateItem(TemplateItem templateItem)
+    public abstract void AddTemplateItem(TemplateItem templateItem)
+
+public class LinearConnectionPoint : ConnectionPoint
+    public LinearConnectionPoint(ConnectionLink connectionLink)
+    public LinearConnectionPoint(ConnectionLink connectionLink, LinearSoilworksObject connectableObject, Double value)
+    public Double ValueDouble { get; set; }
+    public String ValueText { get; set; }
+    public Vector2D Position { get; }
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class LinearSector : BaseLinearSector
+    public LinearSector()
+    public LinearSector(LinearSoilworksObject owner)
+    public LinearSector(LinearSector linearSector)
+    public Boolean IsRecipient { get; }
+    public Boolean IsSupplier { get; }
+    public SectorType Type { get; set; }
+    public virtual String ToString()
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class LinearSoilworksObject : ContainerSoilworksObject
+    public LinearSoilworksObject()
+    public LinearSoilworksObject(Soilworks owner)
+    public LinearSoilworksObject(LinearSoilworksObject linearSoilworksObject)
+    public Double Length { get; }
+    public Double Start { get; set; }
+    public Double End { get; set; }
+    public StaticStationing Stationing { get; }
+    public AlgExtendedKilometres Kilometres { get; }
+    public Vector2D Center { get; }
+    public BaseLinearSector[] BaseLinearSectors { get; }
+    public LinearSector[] LinearSectors { get; }
+    public ParallelSector[] ParalleSectors { get; }
+    public LinearSoilworksObjectCreationSettings CreationSettings { get; }
+    public ParallelSector[] ParallelSectors { get; }
+    public virtual void AddSector(Sector sector)
+    public List<LinearSector> GetSortedBYXSectorsList()
+    public List<ParallelSector> GetSortedBYXParallelsSectorsList()
+    public void RefreshSectors()
+    public void ClearSectors(Boolean saveHandled)
+    public List<LinearSector> GetCrossingsByXYSectors(LinearSector sector)
+    public virtual void RemoveSector(Sector sector)
+    public void RemoveSector(Sector sector, Boolean refresh)
+    public void CalculateYOffsetForSector(BaseLinearSector sector)
+    public virtual Double DistanceBetweenSectors(Sector sector1, Sector sector2)
+    public virtual Double InnerDistance(Sector sector, ConnectionPoint connectionPoint)
+    protected virtual Sector LoadSector(StgNode node)
+    public virtual Boolean GetConnectionPointValueFromPosition(Vector2D position, Object result)
+    public void MergeSectors(LinearSector[] linearSectors)
+    public virtual IMassContainer[] GetSpecialMassContainers(Boolean IsSupplier, Boolean IsRecipient)
+    public virtual String ToString()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class LinearSoilworksObjectCreationSettings : UpdatableObject
+    public LinearSoilworksObjectCreationSettings(LinearSoilworksObject linearSoilworksObject)
+    public LinearSoilworksObjectCreationSettings(LinearSoilworksObjectCreationSettings linearSoilworksObjectCreationSettings)
+    public Double[] Stations { get; set; }
+    public String PathId { get; set; }
+    public TemplateItem[] TemplateItems { get; }
+    public Applicability[] Applicabilities { get; }
+    public Object Owner { get; set; }
+    public void RemoveTemplateItem(TemplateItem templateItem)
+    public void AddTemplateItem(TemplateItem templateItem)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class Material : UpdatableObject
+    public Material(Guid groundHash)
+    public Material(IMaterialsContainer owner)
+    public Material(Material material)
+    public CadColor DefaultColor { get; }
+    public CadColor DefaultForegroundColor { get; }
+    public CadColor DefaultBackGroundColor { get; }
+    public String Id { get; }
+    public Guid GroundHash { get; }
+    public String Name { get; set; }
+    public CadColor Color { get; set; }
+    public Double CompactionCoeff { get; set; }
+    public Int32 Priority { get; set; }
+    public String Cipher { get; set; }
+    public Applicability[] Applicabilities { get; set; }
+    public Boolean IsUsed { get; }
+    public Soilworks Soilworks { get; }
+    public Object Owner { get; set; }
+    public void AddApplicability(Applicability applicability)
+    public void RemovaApplicability(Applicability applicability)
+    public virtual String ToString()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class MaterialContainer : UpdatableObject
+    public MaterialContainer(IMassContainer owner)
+    public Material[] BaseMaterials { get; }
+    public Material[] CurrentMaterials { get; }
+    public MaterialContainer.MaterialData[] BaseMaterialsValues { get; }
+    public MaterialContainer.MaterialData[] CurrentMaterialsValues { get; }
+    public IMassContainer MassContainer { get; }
+    public Object Owner { get; set; }
+    public void AddMaterial(Material material)
+    public void SetMaterialVolume(Material material, Double value)
+    public void AddMaterialVolume(Material material, Double value)
+    public void SetMaterialsData(MaterialContainer.MaterialData[] materialsData)
+    public void RemoveMaterial(Material material)
+    public Double GetBaseVolume(Material material)
+    public Double GetHaulagableValue(Material material)
+    public Double GetCurrentValue(Material material)
+    public Boolean ContainsBaseMaterial(Material material)
+    public void ScaleBaseValues(Double scale)
+    public Boolean EqualBaseMaterials(MaterialContainer.MaterialData[] materialDatas)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    nested: MaterialData
+    nested: MaterialValue
+
+public class MaterialContainer.MaterialData
+    public Material m_Material
+    public Double m_BaseValue
+    public Double m_CurrentValue
+    public Double m_HaulagableValue
+    public MaterialContainer.MaterialData()
+    public MaterialContainer.MaterialData(MaterialContainer.MaterialData materialData)
+
+public class MaterialContainer.MaterialValue : UpdatableObject
+    public MaterialContainer.MaterialValue(MaterialContainer materialContainer)
+    public MaterialContainer.MaterialValue(MaterialContainer materialContainer, Material material)
+    public Double Value { get; set; }
+    public Material Material { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class ParallelSector : BaseLinearSector
+    public ParallelSector()
+    public ParallelSector(LinearSoilworksObject owner)
+    public ParallelSector(ParallelSector parallelSector)
+    public Double Distance { get; set; }
+    public Boolean MustBeSolved { get; }
+    public Boolean IsRecipient { get; set; }
+    public Boolean IsSupplier { get; set; }
+    public virtual String ToString()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PointConnectionPoint : ConnectionPoint
+    public PointConnectionPoint(ConnectionLink connectionLink)
+    public PointConnectionPoint(ConnectionLink connectionLink, PointSoilworksObject soilworksObject, Vector2D value)
+    public Vector2D ValueVector2D { get; set; }
+    public String ValueText { get; set; }
+    public Vector2D Position { get; }
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class PointSoilworksObject : SoilworksObject
+    protected BaseTransactableField<Double> m_Volume
+    protected BaseTransactableField<Double> m_Height
+    protected BaseTransactableField<Double> m_Width
+    protected BaseTransactableField<Boolean> m_IsRecipient
+    protected BaseTransactableField<Boolean> m_IsSupplier
+    protected TransactableList<Applicability> m_Applicabilities
+    protected MaterialContainer m_MaterialContainer
+    public PointSoilworksObject(Soilworks owner)
+    public Double Volume { get; set; }
+    public Vector2D Center { get; }
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public Boolean IsRecipient { get; set; }
+    public Boolean IsSupplier { get; set; }
+    public Boolean ReHaulageAllowed { get; }
+    public Double RemainingVolume { get; }
+    public Double HauledVolume { get; }
+    public MaterialContainer.MaterialData[] MaterialData { get; set; }
+    public MaterialContainer MaterialContainer { get; }
+    public Applicability[] Applicabilities { get; set; }
+    public SoilworksObject SoilworksObject { get; }
+    public Boolean MustBeSolved { get; }
+    public void AddApplicability(Applicability applicability)
+    public void RemovaApplicability(Applicability applicability)
+    public virtual Boolean Contains(IMassContainer massContainer)
+    public virtual Boolean GetConnectionPointValueFromPosition(Vector2D position, Object value)
+    public Vector2D[] OrderHaulagesConnectionPoints()
+    public virtual String ToString()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public abstract class Sector : UpdatableObject
+    protected BaseTransactableField<String> m_Name
+    protected BaseTransactableField<String> m_Description
+    protected BaseTransactableField<Double> m_Volume
+    protected MaterialContainer m_MaterialContainer
+    protected TransactableList<Applicability> m_Applicabilities
+    protected BaseTransactableField<CadColor> m_Color
+    protected BaseTransactableField<Boolean> m_Handled
+    protected ContainerSoilworksObject m_Owner
+    public Sector()
+    public Sector(ContainerSoilworksObject owner)
+    public Sector(Sector sector)
+    public Guid Id { get; }
+    public SoilworksObject SoilworksObject { get; }
+    public Double Volume { get; set; }
+    public Double RemainingVolume { get; }
+    public Double HauledVolume { get; }
+    public Boolean IsRecipient { get; set; }
+    public Boolean IsSupplier { get; set; }
+    public Boolean Handled { get; set; }
+    public CadColor Color { get; set; }
+    public MaterialContainer MaterialContainer { get; }
+    public String Description { get; set; }
+    public String Name { get; set; }
+    public Applicability[] Applicabilities { get; }
+    public Boolean ReHaulageAllowed { get; }
+    public Vector2D Center { get; }
+    public Double Height { get; }
+    public Boolean MustBeSolved { get; }
+    public Haulage[] IncomingHaulages { get; }
+    public Haulage[] OutgoingHaulages { get; }
+    public Object Owner { get; set; }
+    public void AddApplicability(Applicability applicability)
+    public void AddApplicabilities(Applicability[] applicabilities)
+    public void RemoveApplicability(Applicability applicability)
+    public Boolean ApplicabilitiesEquals(Sector sector)
+    public void AddMaterial(Material material)
+    public void RemoveMaterial(Material material)
+    public Boolean MaterialsEquals(Sector sector)
+    public Boolean MaterialApplicability(Material material)
+    public void ScaleVolumes(Double scale)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public enum SectorType
+    Cut = 0
+    Fill = 1
+
+public class Soilworks : UpdatableObject
+    public Soilworks(Object owner)
+    public IList<HaulageType> TransportTypes { get; }
+    public HaulageType[] HaulageTypes { get; }
+    public Int32 HaulageTypesCount { get; }
+    public HaulageType DefaultHaulageType { get; }
+    public Int32 HaulagesCount { get; }
+    public Haulage[] Haulages { get; }
+    public Int32 MaterialsCount { get; }
+    public Material[] Materials { get; }
+    public Int32 SoilworksObjectsCount { get; }
+    public SoilworksObject[] SoilworksObjects { get; }
+    public ContainerSoilworksObject[] ContainerSoilworksObjects { get; }
+    public PointSoilworksObject[] PointSoilworksObjects { get; }
+    public LinearSoilworksObject[] LinearSoilworksObjects { get; }
+    public Int32 ConnectionLinksCount { get; }
+    public ConnectionLink[] ConnectionLinks { get; }
+    public TemplateItem[] TemplateItems { get; }
+    public Applicability[] Applicabilities { get; }
+    public Double MinimumVolume { get; set; }
+    public CadColor DefaultJunkyardColor { get; set; }
+    public CadColor DefaultSpoilBankColor { get; set; }
+    public CadColor DefaultDumpColor { get; set; }
+    public CadColor DefaultPitColor { get; set; }
+    public Object Owner { get; set; }
+    public void AddHaulageType(HaulageType transportType)
+    public void RemoveHaulageType(HaulageType haulageType)
+    public HaulageType GetHaulageType(Int32 index)
+    public HaulageType GetHaulageType(Guid id)
+    public Boolean ContainsHaulageType(HaulageType haulageType)
+    public void CreateDefaultHaulageTypes()
+    public void AddHaulage(Haulage haulage)
+    public void RemoveHaulage(Haulage haulage)
+    public Haulage GetHaulage(Int32 index)
+    public Haulage[] GetHaulages(IMassContainer massContainer)
+    public void OrganizeHaulages(IMassContainer[] massContainers)
+    public void AddMaterial(Material material)
+    public void RemoveMaterial(Material material)
+    public Material GetMaterial(Int32 index)
+    public Material GetMaterial(String materialId)
+    public Material[] GetMaterials(String name)
+    public Material[] GetAvailableMaterials(IMassContainer[] suppliers, IMassContainer[] recipients, HaulageType haulageType)
+    public Material[] GetAvailableMaterials(IMassContainer[] suppliers, IMassContainer[] recipients, Boolean checkApplicability)
+    public void AddSoilworksObject(SoilworksObject soilworksObject)
+    public void RemoveSoilworksObject(SoilworksObject soilworksObject)
+    public SoilworksObject GetSoilworksObject(Int32 index)
+    public SoilworksObject GetSoilworksObject(String name)
+    public SoilworksObject GetSoilworksObject(Guid id)
+    public ConnectionLink GetConnectionLink(Int32 index)
+    public void AddConnectionLink(ConnectionLink soilworksConnectionLink)
+    public void RemoveConnectionLink(ConnectionLink soilworksConnectionLink)
+    public IMassContainer GetMassContainer(Guid id)
+    public void AddSectorsLink(Sector sector1, Sector sector2, Double distance)
+    public void RemoveSectorsLink(Sector sector1, Sector sector2)
+    public Double DistanceBetweenMassContainers(IMassContainer sector1, IMassContainer sector2)
+    public void AddTemplateItem(TemplateItem templateItem)
+    public void RemoveTemplateItem(TemplateItem templateItem)
+    public void AddApplicability(Applicability applicability)
+    public void RemoveApplicability(Applicability applicability)
+    public Applicability GetApplicability(Guid id)
+    public Applicability GetApplicability(String name)
+    public Boolean IsApplicable(IMassContainer recipient, Material material)
+    public void CreateDefaultTemplateItems()
+    public static Boolean CanHaulage(Material material, IMassContainer recipient)
+    public static Boolean CanHaulageFrom(IMassContainer massContainer)
+    public static Boolean CanHaulageTo(IMassContainer recipient)
+    public Boolean IsValidHaulageType(IMassContainer supplier, IMassContainer recipient, Material material, HaulageType haulageType, Boolean checkMaterialToRecipientApplicability)
+    public HaulageType[] GetAvailableHaulageTypes(IMassContainer[] suppliers, IMassContainer[] recipients, Material material, Boolean checkMaterialToRecipientApplicability)
+    public HaulageType GetPreferredHaulageType(IMassContainer supplier, IMassContainer recipient, Material material)
+    public void Clear()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class SoilworksConsts
+    public const String MODEL_TYPE = soilworks
+    public const UInt32 MINIMUM_SEGMENT_VISIBLE_QUANTITY = 300
+    public const UInt32 MAXIMUM_SEGMENT_VISIBLE_QUANTITY = 10000
+    public const UInt32 SEGMENT_HEIGHT_VISIBLE_COEFF = 20
+    public const Double HAULAGE_DEFAULT_Y_POSITION_OFFSET = 20
+    public const Int32 POINT_SOILWORKS_OBJECT_DEFAULT_HEIGHT = 50
+    public const Int32 POINT_SOILWORKS_OBJECT_DEFAULT_WIDTH = 50
+    public const Int32 DEFAULT_POINT_SOILWORKS_OBJECT_AREA_QUANTITY = 10000
+    public const Double PARALLEL_SECTOR_DEFAULT_OFFSET = 20
+    public const Int32 DEFAULT_SECTOR_COLOR = 15
+    public const Double LINEAR_SECTOR_AXIS_DIST = 10
+    public const Int32 MATERIAL_PRIORITIES_COUNT = 10
+
+public abstract class SoilworksObject : UpdatableObject
+    protected Soilworks m_Soilworks
+    protected BaseTransactableField<Vector2D> m_Position
+    public SoilworksObject()
+    public SoilworksObject(Soilworks owner)
+    public SoilworksObject(SoilworksObject soilworksObject)
+    public Vector2D Position { get; set; }
+    public String Name { get; set; }
+    public CadColor Color { get; set; }
+    public Boolean Transit { get; set; }
+    public Soilworks Soilworks { get; }
+    public Guid Id { get; }
+    public ConnectionLink[] ConnectionLinks { get; }
+    public PointSoilworksObject[] ConnectedPointObjects { get; }
+    public Object Owner { get; set; }
+    public abstract Boolean Contains(IMassContainer massContainer)
+    public abstract Boolean GetConnectionPointValueFromPosition(Vector2D position, Object value)
+    public Boolean ConnectedWith(SoilworksObject soilworksObject)
+    public virtual IMassContainer[] GetSpecialMassContainers(Boolean IsSupplier, Boolean IsRecipient)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class TemplateItem : UpdatableObject
+    public TemplateItem(ITemplateItemsContainer owner)
+    public TemplateItem(ITemplateItemsContainer owner, TemplateItemModelType modelType)
+    public TemplateItem(ITemplateItemsContainer owner, TemplateItem templateItem)
+    public Guid Id { get; }
+    public Int32 Code { get; set; }
+    public Boolean SummSides { get; set; }
+    public String Name { get; set; }
+    public SectorType Type { get; set; }
+    public CadColor Color { get; set; }
+    public TemplateItemModelType ModelType { get; }
+    public Applicability[] Applicabilities { get; }
+    public ITemplateItemsContainer TemplateItemsContainer { get; }
+    public Object Owner { get; set; }
+    public void AddApplicability(Applicability applicability)
+    public void RemoveApplicability(Applicability applicability)
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum TemplateItemModelType
+    Road = 0
+    Rail = 1

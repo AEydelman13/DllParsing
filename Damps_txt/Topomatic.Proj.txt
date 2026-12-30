@@ -1,0 +1,853 @@
+﻿// Topomatic.Proj.txt (часть 1)
+// Topomatic.Proj, версия 16.0.67.40
+
+=== namespace Topomatic.Proj ===
+
+public enum Degree.CoordinatePosition
+    N = 0
+    E = 1
+    S = 2
+    W = 3
+
+public class DefaultFoldersGenerator
+    public static void GenerateDefaultFolders(ProjEngine projEngine, Boolean createUserFolder)
+    public static void GenerateLocaleFolder(ProjEngine projEngine)
+
+public class Degree
+    public Double Degrees { get; }
+    public Double Minutes { get; }
+    public Double Seconds { get; }
+    public String Position { get; }
+    public static Degree LatFromDouble(Double value)
+    public static Degree LonFromDouble(Double value)
+    public virtual String ToString()
+    nested: CoordinatePosition
+
+public class Folder : NamedInfo
+    public Folder()
+    public Folder(String name, Folder.FolderType folderType)
+    public WKTNode WktNode { get; }
+    public Boolean Locale { get; set; }
+    public Folder.FolderType Type { get; set; }
+    public NamedInfo[] Children { get; }
+    public Boolean Removable { get; }
+    public Boolean IsAncestorOf(Folder folder)
+    public virtual Boolean EqualParams(Object obj)
+    nested: FolderType
+
+public enum Folder.FolderType
+    CRS = 0
+    Datum = 1
+    Ellipsoid = 2
+
+public interface IProjConsoleListener
+    public abstract void WriteLine(String text)
+    public abstract void WriteLine(String text, Double x, Double y)
+    public abstract void WriteLine(String text, Double x, Double y, Double z)
+
+public static class ProjConsts
+    public const String EPSG = EPSG
+    public const String ESRI = ESRI
+    public const String DEFAULT_NAME = UNDEFINED
+    public const String CUSTOM_OBJECT_NAME = CUSTOM
+
+public class ProjEngine
+    public static Boolean DevMode
+    public static String UserDatabaseFilePath
+    public static IProjConsoleListener ConsoleListener
+    public ProjEngine Current { get; }
+    public ProjEngine Instance { get; }
+    public Area[] Areas { get; }
+    public AxisCoordinateSystem[] AxisCoordinateSystems { get; }
+    public ConversedCoordinateSystem[] ConversedCoordinateSystems { get; }
+    public DerivedCoordinateSystem[] DerivedCoordinateSystems { get; }
+    public DerivingConversion[] DerivingConversions { get; }
+    public DerivingConversionMethod[] DerivingConversionMethods { get; }
+    public Ellipsoid[] Ellipsoids { get; }
+    public HorizontalDatum[] HorizontalDatums { get; }
+    public HorizontalCoordinateSystem[] HorizontalCoordinateSystems { get; }
+    public GeographicCoordinateSystem[] GeographicCoordinateSystems { get; }
+    public PrimeMeridian[] PrimeMeridians { get; }
+    public ProjectedConversionMethod[] ProjectedConversionMethods { get; }
+    public ProjectedCoordinateSystem[] ProjectedCoordinateSystems { get; }
+    public HelmertTransformation[] HelmertTransformations { get; }
+    public Projection[] Projections { get; }
+    public LengthUnit[] LengthUnits { get; }
+    public AngleUnit[] AngleUnits { get; }
+    public ScaleUnit[] ScaleUnits { get; }
+    public Unit[] Units { get; }
+    public Scope[] Scopes { get; }
+    public Folder[] Folders { get; }
+    public void ClearUserData()
+    public void WriteLog(String text)
+    public void WriteLog(String text, Double x, Double y)
+    public void WriteLog(String text, Double x, Double y, Double z)
+    public void CommitChanges()
+    public void UndoChanges()
+    public void ClearLocales()
+    public void SetFolderForObject(NamedInfo namedInfo, Folder folder)
+    public Ellipsoid GetEllipsoid(Guid id)
+    public HorizontalDatum GetHorizontalDatum(Guid id)
+    public HelmertTransformation GetHelmertTransformation(Guid id)
+    public HelmertTransformation GetHelmertTransformation(HorizontalDatum sourceDatum, HorizontalDatum targetDatum, Boolean inverted)
+    public HorizontalCoordinateSystem GetHorizontalCoordinateSystem(Guid id)
+    public ProjectedConversionMethod GetProjectedConversionMethod(ProjectedConversionMethodType type)
+    public DerivingConversionMethod GetDerivingConversionMethod(DerivingConversionMethodType type)
+    public void AddArea(Area area)
+    public void AddUnit(Unit unit)
+    public void AddAxisCoordinateSystem(AxisCoordinateSystem axisCoordinateSystem)
+    public void AddDerivingConversionMethod(DerivingConversionMethod derivingConversionMethod)
+    public void AddProjectedConversionMethod(ProjectedConversionMethod projectedConversionMethod)
+    public void AddConversion(Conversion conversion)
+    public void AddPrimeMeridian(PrimeMeridian primeMeridian)
+    public void AddEllipsoid(Ellipsoid ellipsoid)
+    public void AddHorizontalDatum(HorizontalDatum horizontalDatum)
+    public void AddHorizontalCoordinateSystem(HorizontalCoordinateSystem horizontalCRS)
+    public void AddHelmertTransformation(HelmertTransformation helmertTransformation)
+    public void AddScope(Scope scope)
+    public void AddFolder(Folder folder)
+    public void RemoveEllipsoid(Ellipsoid ellipsoid)
+    public void RemoveHorizontalDatum(HorizontalDatum horizontalDatum)
+    public void RemoveArea(Area area)
+    public void RemoveConversedCoordinateSystem(ConversedCoordinateSystem conversedCRS)
+    public void RemoveHelmertTransformation(HelmertTransformation helmertTransformation)
+    public void RemoveFolder(Folder folder)
+    public Boolean IsExistsArea(Area area, Area existingArea)
+    public Boolean IsExistsUnit(Unit unit, Unit existingUnit)
+    public Boolean IsExistsAxisCoordinateSystem(AxisCoordinateSystem axisCoordinateSystem, AxisCoordinateSystem existingAxisCoordianteSystem)
+    public Boolean IsExistsConversion(Conversion conversion, Conversion existingConversion)
+    public Boolean IsExistsPrimeMeridian(PrimeMeridian primeMeridian, PrimeMeridian existingPrimeMeridian)
+    public Boolean IsExistsEllipsoid(Ellipsoid ellipsoid, Ellipsoid existingEllipsoid)
+    public Boolean IsExistsHorizontalDatum(HorizontalDatum horizontalDatum, HorizontalDatum existingHorizontalDatum)
+    public Boolean IsExistsHorizontalCRS(HorizontalCoordinateSystem horizontalCRS, HorizontalCoordinateSystem existingHorizontalCRS)
+    public Boolean IsExistsScope(Scope scope, Scope existingScope)
+    public HorizontalCoordinateSystem GetHorizontalCoordinateSystem(Authority authority)
+    public void SaveToStg(StgNode node)
+    public void SaveToStg(StgNode node, Boolean locale)
+    public void LoadFromStg(StgNode node)
+    public void LoadFolders(StgNode node)
+    public String GenerateUniqueCRSName(String baseName)
+
+=== namespace Topomatic.Proj.CoordinateSystems ===
+
+public class Alias
+    public Alias(String name, String source)
+    public String Name { get; }
+    public String Source { get; }
+    protected virtual void LoadFromStg(StgNode node)
+
+public class AngleUnit : Unit
+    public AngleUnit Degrees { get; }
+    public AngleUnit Radian { get; }
+    public AngleUnit Grad { get; }
+    public AngleUnit Gon { get; }
+    public AngleUnit ArcSecond { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public class Area : DescriptedInfo
+    public Area(String name, Double southLat, Double westLon, Double northLat, Double eastLon, Authority authority, String description)
+    public Area World { get; }
+    public Area EuropeETRS89 { get; }
+    public Area EuropeED50 { get; }
+    public Double SouthLat { get; set; }
+    public Double NorthLat { get; set; }
+    public Double WestLon { get; set; }
+    public Double EastLon { get; set; }
+    public WKTNode WktNode { get; }
+    public void NormalizeLat(Double value)
+    public void NormalizeLon(Double value)
+    public virtual Boolean EqualParams(Object obj)
+
+public class Authority
+    public Authority(String name, String code)
+    public Authority(String name, Int32 code)
+    public Authority Default { get; }
+    public String Name { get; }
+    public String Code { get; }
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public virtual String ToString()
+
+public abstract class AuthorityInfo
+    protected AuthorityInfo()
+    public AuthorityInfo(Authority authority)
+    public Authority Authority { get; set; }
+    public Boolean ReadOnly { get; }
+    public Guid Id { get; }
+    public WKTNode WktNode { get; }
+    public abstract Boolean EqualParams(Object obj)
+
+public class AxisCoordinateSystem : AuthorityInfo
+    public AxisCoordinateSystem(AxisCoordinateSytemType axisCoordinateSystemType, AxisInfo[] axisInfo, Authority authority)
+    public AxisCoordinateSystem DefaultProjected { get; }
+    public AxisCoordinateSystem DefaultGeodetic { get; }
+    public AxisCoordinateSystem DefaultGeocentric { get; }
+    public Int32 Dimension { get; }
+    public AxisInfo Item { get; }
+    public AxisCoordinateSytemType Type { get; }
+    protected AxisInfo[] Axises { get; }
+    public WKTNode WktNode { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public enum AxisCoordinateSytemType
+    Cartesian = 0
+    Vertical = 1
+    Ellipsoidal = 2
+    Spherical = 3
+    Ordinal = 4
+
+public class AxisInfo : NamedInfo
+    public AxisInfo(String name, AxisOrientation axisOrientation, Meridian meridian, Unit unit, Byte order, String abbrev, Authority authority)
+    public AxisInfo DefaultX { get; }
+    public AxisInfo DefaultY { get; }
+    public AxisInfo DefaultLat { get; }
+    public AxisInfo DefaultLon { get; }
+    public AxisInfo DefaultGeocentricX { get; }
+    public AxisInfo DefaultGeocentricY { get; }
+    public AxisInfo DefaultGeocentricZ { get; }
+    public Unit Unit { get; }
+    public Int32 Order { get; }
+    public AxisOrientation AxisOrientation { get; }
+    public String Abbrev { get; }
+    public Meridian Meridian { get; }
+    public WKTNode WktNode { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public enum AxisOrientation
+    other = 0
+    north = 1
+    south = 2
+    east = 3
+    west = 4
+    up = 5
+    down = 6
+    geocentricX = 7
+    geocentricY = 8
+    geocentricZ = 9
+
+public class BoundCoordinateSystem
+    public BoundCoordinateSystem(CoordinateSystem geocCrsSource, CoordinateSystem geocCrsTarget, HelmertTransformation helmertTransformation)
+    public virtual String ToString()
+
+public abstract class ConversedCoordinateSystem : HorizontalCoordinateSystem
+    protected Conversion m_Conversion
+    protected HorizontalCoordinateSystem m_BaseCoordianteSystem
+    protected ConversedCoordinateSystem()
+    public Folder Parent { get; set; }
+    public Boolean Locale { get; set; }
+    public GeographicCoordinateSystem GeographicCRS { get; set; }
+    public HorizontalCoordinateSystem BaseCoordinateSystem { get; }
+    protected AxisCoordinateSytemType[] AllowedCoordianateSystemTypes { get; }
+    public virtual Boolean EqualParams(Object obj)
+    public void Copy(ConversedCoordinateSystem conversedCoordinateSystem)
+
+public abstract class Conversion : DescriptedInfo
+    protected ConversionParameter[] m_Parameters
+    public ConversionParameter[] Parameters { get; }
+    protected void SetParameters(ConversionParameter[] parameters)
+    public ConversionParameter GetParameter(ConversionParameterType type)
+    public virtual Boolean EqualParams(Object obj)
+    public virtual void Copy(Conversion conversion)
+
+public class ConversionParameter : AuthorityInfo
+    public Double Value { get; set; }
+    public Unit Unit { get; set; }
+    public ConversionParameterType Type { get; }
+    public WKTNode WktNode { get; }
+    public Double ConvertValue(Unit unit)
+    public virtual Boolean EqualParams(Object obj)
+
+public static class ConversionParameterFactory
+    public static String GetAlias(ConversionParameterType conversionParameterType)
+    public static ConversionParameter CreateConversionParameter(String alias, Double value, Unit unit)
+    public static ConversionParameter CreateConversionParameter(ConversionParameterType type, Double value, Unit unit)
+
+public enum ConversionParameterType
+    CoLatitudeOfConeAxis = 1036
+    XAxisTranslation = 8605
+    YAxisTranslation = 8606
+    ZAxisTranslation = 8607
+    XAxisRotation = 8608
+    YAxisRotation = 8609
+    ZAxisRotation = 8610
+    ScaleDifference = 8611
+    A0 = 8623
+    A1 = 8624
+    A2 = 8625
+    B0 = 8639
+    B1 = 8640
+    B2 = 8641
+    LatitudeOfNaturalOrigin = 8801
+    LongitudeOfNaturalOrigin = 8802
+    ScaleFactorAtNaturalOrigin = 8805
+    FalseEasting = 8806
+    FalseNorthing = 8807
+    LatitudeOfProjectionCentre = 8811
+    LongitudeOfProjectionCentre = 8812
+    AzimuthOfInialLine = 8813
+    AngleFromRectifiedtoSkewGrid = 8814
+    ScaleFactorOfInitialLine = 8815
+    EastingAtProjectionCentre = 8816
+    NorthingAtProjectionCentre = 8817
+    LatitudeOfPseudoStandardParallel = 8818
+    ScaleFactorOnPseudoStandardParallel = 8819
+    LatitudeOfFalseOrigin = 8821
+    LongitudeOfFalseOrigin = 8822
+    EastingOfFalseOrigin = 8826
+    NorthingOfFalseOrigin = 8827
+    LatitudeOfFirstStandartParallel = 8823
+    LatitudeOfSecondStandartParallel = 8824
+    LongitudeOfOrigin = 8833
+
+public abstract class CoordinateSystem : ScopedInfo
+    protected AxisCoordinateSystem m_AxisCoordinateSystem
+    protected String m_TextDefinition
+    protected CoordinateSystem()
+    public Int32 Dimension { get; }
+    public String TextDefinition { get; }
+    public AxisCoordinateSystem AxisCoordinateSystem { get; set; }
+    protected AxisCoordinateSytemType[] AllowedCoordianateSystemTypes { get; }
+    protected Int32[] AllowedCoordianateSystemDimensions { get; }
+    public AxisInfo GetAxis(Int32 dimension)
+    public Unit GetUnit(Int32 dimension)
+    public virtual Boolean EqualParams(Object obj)
+
+public static class CoordinateSystemFactory
+    public static FittedCoordinateSystem CreateFittedCoordinateSystem(String name, CoordinateSystem baseCoordinateSystem, String toBaseWkt, List<AxisInfo> arAxes)
+    public static ProjectedCoordinateSystem CreateProjectedCoordinateSystem(String name)
+    public static Ellipsoid CreateEllipsoid(String name)
+    public static HorizontalDatum CreateHorizontalDatum(String name)
+    public static Ellipsoid CreateEllipsoid(String name, Double semiMajorAxis, Double semiMinorAxis, LengthUnit axisUnit, Authority authority, String description)
+    public static Ellipsoid CreateFlattenedSphere(String name, Double semiMajorAxis, Double invFlattening, LengthUnit axisUnit, Authority authority, String description)
+    public static PrimeMeridian CreatePrimeMeridian(String name, Double longitude, AngleUnit angularUnit, Authority authority)
+    public static GeographicCoordinateSystem CreateGeographicCoordinateSystem(String name)
+    public static GeocentricCoordinateSystem CreateGeocentricCoordinateSystem(String name, AxisCoordinateSystem axisCoordinateSystem, HorizontalDatum datum, Usage usage, Authority authority, String description, String textDefinition)
+    public static GeocentricCoordinateSystem CreateGeocentricCoordinateSystem(String name, AxisCoordinateSystem axisCoordinateSystem, HorizontalDatum datum, Usage usage)
+    public static LengthUnit CreateLengthUnit(String name, Double metersPerUnit, Authority authority)
+    public static AngleUnit CreateAngleUnit(String name, Double radiansPerUnit, Authority authority)
+    public static ScaleUnit CreateScaleUnit(String name, Double scaleFactor, Authority authority)
+    public static Authority CreateAuthority(String name, String code)
+    public static Projection CreateProjection(String name)
+    public static Projection CreateProjection(String name, ProjectedConversionMethod method)
+    public static AxisInfo CreateAxisInfo(String name, AxisOrientation axisOrientation, Meridian meridian, Unit unit, Byte order, String abbrev, Authority authority)
+    public static Meridian CreateMeridian(Double longitude, AngleUnit angleUnit)
+    public static AxisCoordinateSystem CreateAxisCoordinateSystem(AxisCoordinateSytemType axisCoordinateSystemType, AxisInfo[] axisInfo, Authority authority)
+    public static DerivedCoordinateSystem CreateDerivedAffineCoordinateSystem()
+    public static DerivedCoordinateSystem CreateDerivedAffineCoordinateSystem(String name)
+    public static HelmertTransformation CreateHelmertTransformation(HorizontalDatum sourceDatum, HorizontalDatum targetDatum, ConversionParameter[] parameters, Usage usage, Authority authority)
+    public static CoordinateSystem CreateFromWKTText(String wktText)
+    public static CoordinateSystem CreateFromFile(String fileName)
+
+public abstract class Datum : ScopedInfo
+    protected Datum()
+    public String PublicationDate { get; }
+    public Boolean Removable { get; }
+
+public enum DatumType
+    HD_Min = 1000
+    HD_Other = 1000
+    HD_Classic = 1001
+    HD_Geocentric = 1002
+    HD_Max = 1999
+    VD_Min = 2000
+    VD_Other = 2000
+    VD_Orthometric = 2001
+    VD_Ellipsoidal = 2002
+    VD_AltitudeBarometric = 2003
+    VD_Normal = 2004
+    VD_GeoidModelDerived = 2005
+    VD_Depth = 2006
+    VD_Max = 2999
+    LD_Min = 10000
+    LD_Max = 32767
+
+public class DerivedCoordinateSystem : ConversedCoordinateSystem
+    protected DerivedCoordinateSystem()
+    public DerivedCoordinateSystem(String name, AxisCoordinateSystem axisCoordinateSystem, ProjectedCoordinateSystem projectedCoordinateSystem, DerivingConversion derivingConversion, Usage usage, Authority authority, String description, String textDefinition)
+    public ProjectedCoordinateSystem ProjectedCRS { get; set; }
+    public GeographicCoordinateSystem GeographicCRS { get; set; }
+    public HorizontalDatum HorizontalDatum { get; set; }
+    public DerivingConversion DerivingConversion { get; set; }
+    protected AxisCoordinateSytemType[] AllowedCoordianateSystemTypes { get; }
+    public WKTNode WktNode { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public class DerivingConversion : Conversion
+    protected DerivingConversionMethod m_Method
+    protected DerivingConversion()
+    public DerivingConversion(String name, DerivingConversionMethod conversionMethod, ConversionParameter[] parameters, Authority authority, String description)
+    public DerivingConversionMethod Method { get; }
+    public WKTNode WktNode { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public class DerivingConversionMethod : AuthorityInfo
+    public DerivingConversionMethodType Type { get; }
+    public DerivingConversionMethod Affine { get; }
+    public WKTNode WktNode { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public static class DerivingConversionMethodFactory
+    public static String GetDefaultAlias(DerivingConversionMethodType type)
+    public static DerivingConversionMethod CreateConversionMethod(String alias)
+    public static DerivingConversionMethod GetConversionMethod(DerivingConversionMethodType type)
+
+public enum DerivingConversionMethodType
+    Affine = 9624
+
+public abstract class DescriptedInfo : NamedInfo
+    protected DescriptedInfo()
+    public DescriptedInfo(String name, Authority authority, String description)
+    public String Description { get; set; }
+
+public class Ellipsoid : DescriptedInfo
+    public Boolean Removable { get; }
+    public Double SemiMajorAxis { get; set; }
+    public Double SemiMinorAxis { get; set; }
+    public Double E { get; }
+    public Double InverseFlattening { get; set; }
+    public LengthUnit AxisUnit { get; }
+    public Ellipsoid WGS84 { get; }
+    public Ellipsoid WGS72 { get; }
+    public Ellipsoid GRS80 { get; }
+    public Ellipsoid International1924 { get; }
+    public Ellipsoid Clarke1880 { get; }
+    public Ellipsoid Clarke1866 { get; }
+    public Ellipsoid Sphere { get; }
+    public WKTNode WktNode { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public class FittedCoordinateSystem : CoordinateSystem
+    protected internal FittedCoordinateSystem(String name, AxisCoordinateSystem axisCoordinateSystem, Usage usage, CoordinateSystem baseSystem, MathTransform transform, Authority authority, String description, String scope, String textDefinition)
+    public CoordinateSystem BaseCoordinateSystem { get; }
+    public MathTransform ToBaseTransform { get; }
+    public WKTNode WktNode { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public class GeocentricCoordinateSystem : CoordinateSystem
+    public HorizontalDatum HorizontalDatum { get; set; }
+    public GeocentricCoordinateSystem WGS84 { get; }
+    public WKTNode WktNode { get; }
+    protected AxisCoordinateSytemType[] AllowedCoordianateSystemTypes { get; }
+    protected Int32[] AllowedCoordianateSystemDimensions { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public class GeographicCoordinateSystem : HorizontalCoordinateSystem
+    public GeographicCoordinateSystem(String name, AxisCoordinateSystem axisCoordinateSystem, HorizontalDatum horizontalDatum, Usage usage, Authority authority, String description, String textDefinition)
+    public HorizontalDatum HorizontalDatum { get; set; }
+    public GeographicCoordinateSystem Pulkovo1942 { get; }
+    public GeographicCoordinateSystem Pulkovo1995 { get; }
+    public GeographicCoordinateSystem PZ1990 { get; }
+    public GeographicCoordinateSystem WGS66 { get; }
+    public GeographicCoordinateSystem WGS72 { get; }
+    public GeographicCoordinateSystem WGS84 { get; }
+    public WKTNode WktNode { get; }
+    protected AxisCoordinateSytemType[] AllowedCoordianateSystemTypes { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public class HelmertTransformation : Conversion
+    public HelmertTransformation(String name, HorizontalDatum sourceDatum, HorizontalDatum targetDatum, ConversionParameter[] parameters, Authority authority, String description)
+    public HelmertTransformation[] IntermediateTransfroms { get; }
+    public HorizontalDatum SourceDatum { get; set; }
+    public HorizontalDatum TargetDatum { get; set; }
+    public WKTNode WktNode { get; }
+    public void AddIntermediateTransform(HelmertTransformation helmertTransformation)
+    public void RemoveLastIntermediateTransform()
+    public virtual Boolean EqualParams(Object obj)
+
+public abstract class HorizontalCoordinateSystem : CoordinateSystem
+    protected HorizontalCoordinateSystem()
+    public HorizontalDatum HorizontalDatum { get; set; }
+    protected Int32[] AllowedCoordianateSystemDimensions { get; }
+
+public class HorizontalDatum : Datum
+    protected HorizontalDatum()
+    public HorizontalDatum(String name, Ellipsoid ellipsoid, PrimeMeridian primeMeridian, Usage usage, Authority authority, String description, String publicationDate)
+    public Ellipsoid Ellipsoid { get; set; }
+    public HelmertTransformation ToWgs84 { get; }
+    public PrimeMeridian PrimeMeridian { get; set; }
+    public HorizontalDatum Pulkovo1942 { get; }
+    public HorizontalDatum Pulkovo1995 { get; }
+    public HorizontalDatum PZ1990 { get; }
+    public HorizontalDatum PZ1990_02 { get; }
+    public HorizontalDatum PZ1990_11 { get; }
+    public HorizontalDatum GSK2011 { get; }
+    public HorizontalDatum WGS84 { get; }
+    public HorizontalDatum WGS72 { get; }
+    public HorizontalDatum ETRF89 { get; }
+    public WKTNode WktNode { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public class LengthUnit : Unit
+    public LengthUnit Metre { get; }
+    public LengthUnit Foot { get; }
+    public LengthUnit USSurveyFoot { get; }
+    public LengthUnit ClarkesFoot { get; }
+    public LengthUnit NauticalMile { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public class Meridian
+    public Meridian(Double longitude, AngleUnit angularUnit)
+    public Double Longitude { get; }
+    public AngleUnit AngularUnit { get; }
+    public Boolean EqualParams(Object obj)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public abstract class NamedInfo : AuthorityInfo
+    protected String m_Name
+    protected NamedInfo()
+    public NamedInfo(String name, Authority authority)
+    public Boolean Removable { get; }
+    public String Name { get; set; }
+    public Folder Parent { get; set; }
+    public Boolean Hidden { get; set; }
+    public Alias[] Aliases { get; }
+    public Boolean IsMatch(String text)
+    public void AddAlias(Alias alias)
+    public virtual String ToString()
+
+public class PrimeMeridian : NamedInfo
+    public PrimeMeridian Greenwich { get; }
+    public PrimeMeridian Lisbon { get; }
+    public PrimeMeridian Paris { get; }
+    public PrimeMeridian Bogota { get; }
+    public PrimeMeridian Madrid { get; }
+    public PrimeMeridian Rome { get; }
+    public PrimeMeridian Bern { get; }
+    public PrimeMeridian Jakarta { get; }
+    public PrimeMeridian Ferro { get; }
+    public PrimeMeridian Brussels { get; }
+    public PrimeMeridian Stockholm { get; }
+    public PrimeMeridian Athens { get; }
+    public PrimeMeridian Oslo { get; }
+    public Double Longitude { get; }
+    public AngleUnit AngleUnit { get; }
+    public WKTNode WktNode { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public class ProjectedConversionMethod : AuthorityInfo
+    public ProjectedConversionMethodType Type { get; }
+    public KeyValuePair<ConversionParameterType, Unit>[] ParameterTypes { get; }
+    public ProjectedConversionMethod TransverseMercator { get; }
+    public WKTNode WktNode { get; }
+    public virtual Boolean EqualParams(Object obj)
+    public virtual String ToString()
+
+public static class ProjectedConversionMethodFactory
+    public static String GetDefaultAlias(ProjectedConversionMethodType conversionMethodType)
+    public static ProjectedConversionMethod CreateConversionMethod(String alias)
+
+public enum ProjectedConversionMethodType
+    PopularVisualiationPseudoMercator = 1024
+    TransverseMercator = 9807
+    LambertConicConformal2SP = 9802
+    MercatorVariantA = 9804
+    MercatorVariantB = 9805
+    ObliqueStereographic = 9809
+    HotineObliqueMercatorVarA = 9812
+    HotineObliqueMercatorVarB = 9815
+    AmericanPolyconic = 9818
+    Krovak = 9819
+    AlbersEqualArea = 9822
+    LambertAzimuthalEqualArea = 9820
+    CassiniSoldner = 9806
+
+public class ProjectedCoordinateSystem : ConversedCoordinateSystem
+    protected ProjectedCoordinateSystem()
+    public ProjectedCoordinateSystem(String name, AxisCoordinateSystem axisCoordinateSystem, GeographicCoordinateSystem geographicCoordinateSystem, Projection projection, Usage usage, Authority authority, String description, String textDefinition)
+    public GeographicCoordinateSystem GeographicCRS { get; set; }
+    public HorizontalDatum HorizontalDatum { get; set; }
+    public Projection Projection { get; set; }
+    public ProjectedCoordinateSystem WebMercator { get; }
+    public WKTNode WktNode { get; }
+    public static ProjectedCoordinateSystem WGS84_UTM(Int32 zone, Boolean zoneIsNorth)
+    public virtual Boolean EqualParams(Object obj)
+
+public class Projection : Conversion
+    protected ProjectedConversionMethod m_Method
+    protected Projection()
+    public Projection(String name, ProjectedConversionMethod conversionMethod, ConversionParameter[] parameters, Authority authority, String description)
+    public ProjectedConversionMethod Method { get; set; }
+    public WKTNode WktNode { get; }
+    public virtual Boolean EqualParams(Object obj)
+    public virtual void Copy(Conversion conversion)
+
+public class ScaleUnit : Unit
+    public ScaleUnit Unity { get; }
+    public ScaleUnit PartsPerMillion { get; }
+    public virtual Boolean EqualParams(Object obj)
+
+public class Scope : AuthorityInfo
+    protected String m_Name
+    protected Scope()
+    public Scope(String name, Authority authority)
+    public Scope Default { get; }
+    public String Name { get; }
+    public WKTNode WktNode { get; }
+    public virtual String ToString()
+    public virtual Boolean EqualParams(Object obj)
+
+public abstract class ScopedInfo : DescriptedInfo
+    protected ScopedInfo()
+    public ScopedInfo(String name, Usage usage, Authority authority, String description)
+    public Usage Usage { get; set; }
+    public virtual Boolean EqualParams(Object obj)
+
+public abstract class Unit : NamedInfo
+    protected Unit()
+    public Double ConversionFactor { get; }
+    public WKTNode WktNode { get; }
+
+public class Usage
+    protected Usage()
+    public Usage(Area area, Scope scope)
+    public Usage Default { get; }
+    public Scope Scope { get; }
+    public Area Area { get; }
+    protected void LoadFromStg(StgNode node)
+    public Boolean EqualParams(Object obj)
+
+public class Wgs84ConversionInfo
+    public Double Dx
+    public Double Dy
+    public Double Dz
+    public Double Ex
+    public Double Ey
+    public Double Ez
+    public Double Ppm
+    public String AreaOfUse
+    public Wgs84ConversionInfo()
+    public Wgs84ConversionInfo(Double dx, Double dy, Double dz, Double ex, Double ey, Double ez, Double ppm)
+    public Wgs84ConversionInfo(Double dx, Double dy, Double dz, Double ex, Double ey, Double ez, Double ppm, String areaOfUse)
+    public String WKT { get; }
+    public String XML { get; }
+    public Boolean HasZeroValuesOnly { get; }
+    public Double[] GetAffineTransform()
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public Boolean Equals(Wgs84ConversionInfo obj)
+
+=== namespace Topomatic.Proj.CoordinateSystems.Projections ===
+
+public class LambertAzimuthalEqualAreaProjection : MapProjection
+    public LambertAzimuthalEqualAreaProjection(Ellipsoid ellipsoid, AxisCoordinateSystem csSource, AxisCoordinateSystem csTarget, IEnumerable<ConversionParameter> parameters)
+    public LambertAzimuthalEqualAreaProjection(Ellipsoid ellipsoid, AxisCoordinateSystem csSource, AxisCoordinateSystem csTarget, IEnumerable<ConversionParameter> parameters, MapProjection inverse)
+    protected virtual void RadiansToMeters(Double lon, Double lat)
+    protected virtual void MetersToRadians(Double x, Double y)
+
+public abstract class MapProjection : CoordinateSystemsTransform
+    protected readonly Double m_E
+    protected readonly Double m_Es
+    protected readonly Double m_SemiMajor
+    protected readonly Double m_SemiMinor
+    protected Ellipsoid m_Ellipsoid
+    protected readonly Double m_ScaleFactor
+    protected Double m_OriginLongitude
+    protected readonly Double m_OriginLatitude
+    protected readonly Double m_FalseNorthing
+    protected readonly Double m_FalseEasting
+    protected readonly Double m_En0
+    protected readonly Double m_En1
+    protected readonly Double m_En2
+    protected readonly Double m_En3
+    protected readonly Double m_En4
+    protected internal readonly ProjectionParameterSet m_Parameters
+    protected MathTransform m_Inverse
+    protected const Double EPS10 = 1E-10
+    protected const Double EPS7 = 1E-07
+    protected const Double HUGE_VAL = NaN
+    protected const Double PI = 3.14159265358979
+    protected const Double FORT_PI = 0.785398163397448
+    protected const Double HALF_PI = 1.5707963267949
+    protected const Double TWO_PI = 6.28318530717959
+    protected const Double EPSLN = 1E-10
+    protected const Double S2R = 4.84813681109536E-06
+    protected const Double MAX_VAL = 4
+    protected const Double prjMAXLONG = 2147483647
+    protected const Double DBLLONG = 4.61168601E+18
+    protected MapProjection(Ellipsoid ellipsoid, AxisCoordinateSystem csGeog, AxisCoordinateSystem csProj, IEnumerable<ConversionParameter> parameters, MapProjection inverse)
+    protected MapProjection(Ellipsoid ellipsoid, AxisCoordinateSystem csGeog, AxisCoordinateSystem csProj, IEnumerable<ConversionParameter> parameters)
+    protected ConversionParameterType OriginalLongitudeParameterType { get; }
+    protected ConversionParameterType OriginalLatitudeParameterType { get; }
+    protected ConversionParameterType FalseEastingParameterType { get; }
+    protected ConversionParameterType FalseNorthingParameterType { get; }
+    protected ConversionParameterType ScaleFactorParamterType { get; }
+    public Int32 DimSource { get; }
+    public Int32 DimTarget { get; }
+    public void Transform(Double x, Double y, Double z)
+    protected abstract void RadiansToMeters(Double lon, Double lat)
+    protected abstract void MetersToRadians(Double x, Double y)
+    public virtual void Invert()
+    protected void Invert(Boolean invertInverse)
+    protected static Double CUBE(Double x)
+    protected static Double QUAD(Double x)
+    protected static Double IMOD(Double A, Double B)
+    protected static Double sign(Double x)
+    protected static Double adjust_lon(Double x)
+    protected static Double msfnz(Double eccent, Double sinphi, Double cosphi)
+    protected static Double qsfnz(Double sinphi, Double eccent)
+    protected static Double qsfn(Double sinphi, Double eccent, Double one_es)
+    protected static void sincos(Double val, Double sin_val, Double cos_val)
+    protected static Double tsfnz(Double eccent, Double phi, Double sinphi)
+    protected static Double phi1z(Double eccent, Double qs, Int64 flag)
+    protected static Double asinz(Double con)
+    protected static Double phi2z(Double eccent, Double ts, Int64 flag)
+    protected static Double e0fn(Double x)
+    protected static Double e1fn(Double x)
+    protected static Double e2fn(Double x)
+    protected static Double e3fn(Double x)
+    protected static Double e4fn(Double x)
+    protected static Double mlfn(Double e0, Double e1, Double e2, Double e3, Double phi)
+    protected Double mlfn(Double phi, Double sphi, Double cphi)
+    protected Double inv_mlfn(Double arg)
+    protected Double ThirdFlatteningFactor()
+    public static Int64 CalcUtmZone(Double lon)
+    protected static Double LongitudeToRadians(Double x, Boolean edge)
+    protected static Double LatitudeToRadians(Double y, Boolean edge)
+    protected static Double[] authset(Double es)
+    protected static Double authlat(Double beta, Double[] APA)
+    protected static Double hypot(Double x, Double y)
+    public virtual MathTransform Inverse()
+
+public class ProjectionParameterSet
+    public Int32 Count { get; }
+    public ConversionParameter Item { get; }
+    public IEnumerable<ConversionParameter> ToProjectionParameter()
+    public Double GetOptionalParameterValue(ConversionParameterType type, Unit unit, Double defaultValue)
+    public Boolean Equals(ProjectionParameterSet other)
+
+=== namespace Topomatic.Proj.CoordinateSystems.Transformations ===
+
+public class AffineTransform : CoordinateSystemsTransform
+    protected internal readonly ProjectionParameterSet m_Parameters
+    public AffineTransform(AxisCoordinateSystem csSource, AxisCoordinateSystem csTarget, IEnumerable<ConversionParameter> parameters)
+    public Int32 DimSource { get; }
+    public Int32 DimTarget { get; }
+    public virtual MathTransform Inverse()
+    public virtual void Transform(Double x, Double y, Double z)
+    public virtual void Invert()
+
+public class ConversedCoordinateTransformation : CoordinateTransformation
+    public ConversedCoordinateTransformation(ConversedCoordinateSystem sourceCRS, ConversedCoordinateSystem targetCRS, TransformType transformType, MathTransform mathTransform)
+    public Matrix GetMatrix()
+    public Matrix GetMatrix(Vector2D point, Double l)
+
+public abstract class CoordinateSystemsTransform : MathTransform
+    protected AxisCoordinateSystem m_AxisCoordinateSystemSource
+    protected AxisCoordinateSystem m_AxisCoordinateSystemTarget
+    protected CoordinateSystemsTransform(AxisCoordinateSystem csSource, AxisCoordinateSystem csTarget)
+    protected Boolean IsInverse { set; }
+    protected void SourceToStandartUnits(Double x, Double y, Double z)
+    protected void ResultToTargetUnits(Double x, Double y, Double z)
+
+public class CoordinateTransformation
+    public CoordinateSystem SourceCS { get; }
+    public CoordinateSystem TargetCS { get; }
+    public TransformType TransformType { get; }
+    public MathTransform MathTransform { get; }
+
+public static class CoordinateTransformationFactory
+    public static CoordinateTransformation CreateFromCoordinateSystems(CoordinateSystem sourceCS, CoordinateSystem targetCS)
+
+public class GeographicTransform : MathTransform
+    public Boolean IsInverse { get; }
+    public GeographicCoordinateSystem SourceGCS { get; }
+    public GeographicCoordinateSystem TargetGCS { get; }
+    public Int32 DimSource { get; }
+    public Int32 DimTarget { get; }
+    public virtual MathTransform Inverse()
+    public void Transform(Double x, Double y, Double z)
+    public virtual void Invert()
+
+public interface ICoordinateTransformationCore
+    public CoordinateSystem SourceCS { get; }
+    public CoordinateSystem TargetCS { get; }
+
+public abstract class MathTransform
+    protected const Double D2R = 0.0174532925199433
+    protected const Double R2D = 57.2957795130823
+    protected MathTransform()
+    public Int32 DimSource { get; }
+    public Int32 DimTarget { get; }
+    public abstract MathTransform Inverse()
+    public abstract void Invert()
+    protected static Double DegreesToRadians(Double deg)
+    protected static void DegreesToRadians(Double[] degrees)
+    protected static Double RadiansToDegrees(Double rad)
+    protected static void RadiansToDegrees(Double[] radians)
+    public Double[] Transform(Double[] point)
+    public IList<Double[]> TransformList(IList<Double[]> points)
+    public XY Transform(Double x, Double y)
+    public XYZ Transform(Double x, Double y, Double z)
+    public void Transform(Double x, Double y)
+    public abstract void Transform(Double x, Double y, Double z)
+    protected virtual XY Transform(XY xyz)
+    protected virtual XYZ Transform(XYZ xyz)
+    public Vector2D Transform(Vector2D vector2D)
+    public XY[] Transform(XY[] xy)
+    public XYZ[] Transform(XYZ[] xyz)
+    protected static void AddInPlace(Double[] vals, Double addend)
+    protected static void MultiplyInPlace(Double[] vals, Double multiplier)
+    protected static void MultiplyThenAddInPlace(Double[] vals, Int32 stride, Double multiplier, Double addend)
+    protected static void AddThenMultiplyInPlace(Double[] vals, Double addend, Double multiplier)
+
+public enum TransformType
+    Other = 0
+    Conversion = 1
+    Transformation = 2
+    ConversionAndTransformation = 3
+
+=== namespace Topomatic.Proj.Geometries ===
+
+public struct XY
+    public Double X
+    public Double Y
+    public XY(Double x, Double y)
+    public Double Item { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public Boolean Equals(XY other)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+
+public struct XYZ
+    public Double X
+    public Double Y
+    public Double Z
+    public XYZ(Double x, Double y, Double z)
+    public Double Item { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public Boolean Equals(XYZ other)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+
+=== namespace Topomatic.Proj.Utils ===
+
+public static class StringUtils
+    public static Boolean IsNullOrWhiteSpaces(String s)
+
+public static class Translations
+    public static String GetTranslation(String value)
+
+=== namespace Topomatic.Proj.WKT ===
+
+public class WKTException : Exception
+
+public class WKTNode
+    public WKTNode(String name)
+    public String Name { get; set; }
+    public Int32 Shifting { get; set; }
+    public WKTNode[] SubNodes { get; }
+    public static WKTNode CreateFromByteArray(Byte[] array)
+    public static WKTNode CreateFromWKTText(String wktText)
+    public WKTNode AddSubNode(WKTNode subNode)
+    public String GetStringValue(Int32 index)
+    public Int32 GetIntValue(Int32 index)
+    public Double GetDoubleValue(Int32 index)
+    public Object GetEnumValue(Int32 index, Type type)
+    public WKTNode[] GetSubNodesByAlias(String alias)
+    public String GenerateString(Int32 offset)
+    public Byte[] ToByteArray()
+    public virtual String ToString()

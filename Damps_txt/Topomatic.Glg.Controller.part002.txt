@@ -1,0 +1,431 @@
+﻿// Topomatic.Glg.Controller.part002.txt (часть 2)
+    public String 
+ { get; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public String 
+ { get; }
+    public BoreholeWaterPlaneLevelsTable 
+ { get; }
+    public BoreholeFrostLevelsTable 
+ { get; }
+    public Nullable<Double> 
+ { get; }
+    public Nullable<Double> 
+ { get; }
+    public Double 
+ { get; }
+    public Boolean 
+ { get; }
+    public Boolean 
+ { get; }
+    public Boolean 
+ { get; }
+    public DummyType 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public UpdatableTypedObjectWrapper 
+ { get; }
+    public IStationing Stationing { get; }
+    public IKilometers 
+ { get; }
+    public Boolean ReferencedValueRemoved { get; }
+    public BoreholeReference 
+()
+    public IEnumerable<Assay> 
+()
+    public String 
+()
+    public BoreholeType 
+()
+    public String 
+()
+    public Double 
+()
+    public Double 
+()
+    public Double 
+()
+    public String 
+()
+    public BoreholeWaterPlaneLevelsTable 
+()
+    public BoreholeFrostLevelsTable 
+()
+    public Nullable<Double> 
+()
+    public Nullable<Double> 
+()
+    public Double 
+()
+    public Boolean 
+()
+    public Boolean 
+()
+    public Boolean 
+()
+    public DummyType 
+()
+    public String 
+()
+    public String 
+()
+    public String 
+()
+    public UpdatableTypedObjectWrapper 
+()
+    public IKilometers 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(Borehole )
+    public Borehole 
+ { get; }
+    public String 
+ { get; }
+    public BoreholeType 
+ { get; }
+    public Boolean Marked { get; }
+    public String 
+ { get; }
+    public Double 
+ { get; }
+    public String 
+ { get; }
+    public BoreholeWaterPlaneLevelsTable 
+ { get; }
+    public BoreholeFrostLevelsTable 
+ { get; }
+    public Nullable<Double> 
+ { get; }
+    public Nullable<Double> 
+ { get; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public Double 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public Boolean 
+ { get; }
+    public Borehole 
+()
+    public String 
+()
+    public BoreholeType 
+()
+    public String 
+()
+    public Double 
+()
+    public String 
+()
+    public BoreholeWaterPlaneLevelsTable 
+()
+    public BoreholeFrostLevelsTable 
+()
+    public Nullable<Double> 
+()
+    public Nullable<Double> 
+()
+    public Double 
+()
+    public Double 
+()
+    public Double 
+()
+    public String 
+()
+    public String 
+()
+    public String 
+()
+    public Boolean 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , GroundReference )
+    public GroundReference 
+ { get; set; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public CadColor 
+ { get; }
+    public String 
+ { get; }
+    public GroundDensity 
+ { get; }
+    public GroundSubsidence 
+ { get; }
+    public GroundState 
+ { get; }
+    public AreaSignWrapper 
+ { get; }
+    public AreaSignWrapper 
+ { get; }
+    public String 
+ { get; }
+    public Boolean 
+ { get; }
+    public Int32 
+ { get; }
+    public Boolean 
+ { get; set; }
+    public UpdatableTypedObjectWrapper 
+ { get; }
+    public GroundRemoveValidator Validator { get; }
+    public Boolean ReferencedValueRemoved { get; }
+    public GroundReference 
+()
+    public void 
+(GroundReference )
+    public void 
+()
+    public String 
+()
+    public String 
+()
+    public String 
+()
+    public CadColor 
+()
+    public String 
+()
+    public GroundDensity 
+()
+    public GroundSubsidence 
+()
+    public GroundState 
+()
+    public AreaSignWrapper 
+()
+    public AreaSignWrapper 
+()
+    public String 
+()
+    public Boolean 
+()
+    public Int32 
+()
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public UpdatableTypedObjectWrapper 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , Ground )
+    public Ground 
+ { get; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public CadColor 
+ { get; set; }
+    public String 
+ { get; set; }
+    public GroundDensity 
+ { get; set; }
+    public GroundSubsidence 
+ { get; set; }
+    public GroundState 
+ { get; set; }
+    public AreaSignWrapper 
+ { get; set; }
+    public AreaSignWrapper 
+ { get; set; }
+    public CadColor 
+ { get; set; }
+    public String 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public Int32 
+ { get; set; }
+    public UpdatableTypedObjectWrapper 
+ { get; }
+    public Boolean IsUsed { get; }
+    public Ground 
+()
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public CadColor 
+()
+    public void 
+(CadColor )
+    public String 
+()
+    public void 
+(String )
+    public GroundDensity 
+()
+    public void 
+(GroundDensity )
+    public GroundSubsidence 
+()
+    public void 
+(GroundSubsidence )
+    public GroundState 
+()
+    public void 
+(GroundState )
+    public AreaSignWrapper 
+()
+    public void 
+(AreaSignWrapper )
+    public AreaSignWrapper 
+()
+    public void 
+(AreaSignWrapper )
+    public CadColor 
+()
+    public void 
+(CadColor )
+    public String 
+()
+    public void 
+(String )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Int32 
+()
+    public void 
+(Int32 )
+    public UpdatableTypedObjectWrapper 
+()
+
+public class 
+.
+ : 
+
+    public 
+.
+(GroundTable , Func<Guid, Boolean> isUsed)
+    public virtual Object CreateItem()
+    public virtual void Finitalize(IEnumerable<Object> values)
+    public virtual IEnumerable<Object> Initialize()
+    public Boolean 
+(Guid )
+
+=== namespace 
+ ===
+
+public sealed class 
+.
+
+    public Ground 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public CadColor 
+ { get; }
+    public String 
+ { get; }
+    public Ground 
+()
+    public String 
+()
+    public String 
+()
+    public String 
+()
+    public String 
+()
+    public CadColor 
+()
+    public String 
+()
+
+=== namespace 
+ ===
+
+public sealed class 
+.
+
+    public 
+ 
+ { get; }
+    public String 
+ { get; }
+    public 
+ 
+ { get; set; }
+    public String 
+ { get; }
+    public 
+ 
+()
+    public String 
+()
+    public 
+ 
+()
+    public void 
+(
+ )
+    public String 
+()

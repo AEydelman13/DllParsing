@@ -1,0 +1,295 @@
+﻿// Topomatic.Dwg.Layer.txt (часть 1)
+// Topomatic.Dwg.Layer, версия 16.0.67.40
+
+=== namespace Topomatic.Dwg.Layer ===
+
+public class DrawingLayer : CadViewLayer
+    public static Guid Guid
+    public DrawingLayer(String name)
+    public DrawingLayer()
+    public Drawing Drawing { get; set; }
+    public DwgLayout ActiveLayout { get; set; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public Boolean PasteAsBlock { get; set; }
+    protected Matrix Transform { get; }
+    protected Double Scale { get; }
+    public ILayer ActiveLayer { get; set; }
+    public IEnumerable<DwgEntity> SelectedEntitys { get; }
+    public IEnumerable<Int32> SelectedEntityIndexes { get; }
+    public IEnumerable<DwgEntity> SortedSelectedEntitys { get; }
+    public event EventHandler LayerOverride
+    public static DrawingLayer GetDrawingLayer(CadView cadview)
+    public static DrawingLayer GetDrawingLayer(CadView cadview, Boolean readOnly)
+    public static IEnumerable<DrawingLayer> GetDrawingLayers(CadView cadview)
+    public virtual void Dispose()
+    protected virtual DwgBlock GetActiveSpace()
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+    protected virtual void OnPrint(CadPen pen, PrintPageEventArgs e)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual Boolean OnGetLimits3d(BoundingBox3D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual Boolean OnMouseDoubleClick(MouseEventArgs e)
+    protected virtual String OnGetAuxiliaryText(Vector3D location)
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected void OnDynamicDraw3d(CadPen pen, Vector3D location)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    public Boolean RemoveLayer(ILayer layer)
+    public void ClearDisabledEntitys()
+    public Boolean SelectEntities(Predicate<DwgEntity> match, String message)
+    public GetPointResult SelectEntities(Predicate<DwgEntity> match, String message, String[] args)
+    public DwgEntity SelectOneEntity(Predicate<DwgEntity> match, String message)
+    public GetPointResult SelectOneEntity(Predicate<DwgEntity> match, DwgEntity entity, String message, String[] args)
+    public DwgEntity PickOneEntity(Predicate<DwgEntity> match, String message)
+    public GetPointResult PickOneEntity(Predicate<DwgEntity> match, DwgEntity entity, String message, String[] args)
+    public Boolean PickLine(Predicate<DwgEntity> match, LineSegment line, String message)
+    public Boolean PickArc(Predicate<DwgEntity> match, ArcSegment arc, String message)
+    public Boolean ExtractLineSegment(DwgEntity entity, Vector3D point, LineSegment line)
+    public Boolean ExtractArcSegment(DwgEntity entity, Vector3D point, ArcSegment arc)
+    public void ExtractAllArcSegments(DwgEntity entity, List<ArcSegment> list)
+    public void BringToFront()
+    public void SendToBack()
+    public void AboveObject()
+    public void UnderObject()
+    public void BringTextToFront(Boolean text, Boolean dimension)
+    nested: DrawingSelectionSet
+
+public class DrawingLayer.DrawingSelectionSet : SelectionSet
+    public DrawingLayer.DrawingSelectionSet(DrawingLayer layer)
+    public Int32 Count { get; }
+    public Boolean SupportClipboard { get; }
+    public Boolean SupportTransform { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public IEnumerable<KeyValuePair<Double, Int32>> GetIndexesAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public void GetIndexesByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Int32> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual void Select(IEnumerable pSelSet, Boolean bFlag)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual Boolean IsEnable(Object obj)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    protected virtual IStgSerializable GetClipboardData()
+    protected virtual void PaintClipboardData(IStgSerializable data, CadPen pen)
+    protected virtual void AddClipboardData(IStgSerializable data, Matrix transform, Vector3D basePoint, Boolean select)
+    public virtual Object GetTransformData()
+    public virtual void PaintTransformData(Object data, CadPen pen)
+    public virtual void Transform(Object data, Matrix transform, Boolean copy)
+    public virtual void Move(Object data, Double x, Double y, Double z, Boolean copy)
+    public virtual void Scale(Object data, Vector2D basePoint, Double scaleFactorX, Double scaleFactorY, Boolean copy)
+    public virtual void Rotate(Object data, Vector2D basePoint, Double rotationAngle, Boolean copy)
+    public virtual void Mirror(Object data, Vector2D a, Vector2D b, Boolean copy)
+    public virtual void Align(Object data, Vector2D sourceA, Vector2D sourceB, Vector2D destA, Vector2D destB, Boolean scale, Boolean copy)
+    public virtual Boolean SupportCopyProperties(Object obj)
+    public virtual Boolean SupportPasteProperties(Object obj, StgNode data)
+    public virtual void CopyProperties(Object obj, StgNode data)
+    public virtual void PasteProperties(Object obj, StgNode data)
+
+public sealed class DwgAlignmentPolylineController : DwgDynamicPolylineController
+    public DwgAlignmentPolylineController()
+    public static Boolean CheckGeometry(List<DwgAlignmentPolylineVertex> vertexes)
+    public static Vector2D[] CaclulateArcTangent(Vector2D prev, Vector2D position, Vector2D next, Double radius)
+    public static List<DwgAlignmentPolylineVertex> PrepareVertexes(DwgAlignmentPolyline line, Action<List<DwgAlignmentPolylineVertex>, Int32> modify, Int32 index, Int32 step)
+    public static Boolean ChangeVertex(DwgAlignmentPolyline line, DwgAlignmentPolylineVertex vertex, Int32 index)
+    public static Boolean InsertVertex(DwgAlignmentPolyline line, DwgAlignmentPolylineVertex vertex, Int32 index)
+    public static Boolean RemoveVertex(DwgAlignmentPolyline line, Int32 index)
+    public static Boolean ChangeLine(DwgAlignmentPolyline line, DwgAlignmentPolylineVertex prev, DwgAlignmentPolylineVertex vertex, Int32 index)
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgArcController : DwgEntityController
+    public DwgArcController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgCircleController : DwgEntityController
+    public DwgCircleController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgClothoidController : DwgEntityController
+    public DwgClothoidController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public class DwgComplexEntityController : DwgEntityController
+    public DwgComplexEntityController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+
+public sealed class DwgConnectedPolylineController : DwgDynamicPolylineController
+    public DwgConnectedPolylineController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgDimensionAngularController : DwgDimensionController
+    public DwgDimensionAngularController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public abstract class DwgDimensionController : DwgComplexEntityController
+    protected DwgDimensionController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+
+public sealed class DwgDimensionOrdinateController : DwgDimensionController
+    public DwgDimensionOrdinateController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgDimensionRadialLargeController : DwgDimensionController
+    public DwgDimensionRadialLargeController()
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgDimensionRadiusController : DwgDimensionController
+    public DwgDimensionRadiusController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public class DwgDimensionRotatedController : DwgDimensionController
+    public DwgDimensionRotatedController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public class DwgDynamicPolylineController : DwgEntityController
+    public DwgDynamicPolylineController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+
+public sealed class DwgEllipseController : DwgEntityController
+    public DwgEllipseController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgFaceController : DwgEntityController
+    public DwgFaceController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgHatchController : DwgEntityController
+    public DwgHatchController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgImageController : DwgEntityController
+    public DwgImageController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgInsertController : DwgEntityController
+    public DwgInsertController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+    public IEnumerable<DwgEntity> GetAttribs(DwgInsert e)
+    public IEnumerable<DwgEntity> GetEntitiesWithoutAttributes(DwgEntities entities)
+
+public class DwgLeaderController : DwgComplexEntityController
+    public DwgLeaderController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgLineController : DwgEntityController
+    public DwgLineController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgMLineController : DwgEntityController
+    public DwgMLineController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public class DwgMTextController : DwgEntityController
+    public DwgMTextController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgOffsetedPolylineController : DwgDynamicPolylineController
+    public DwgOffsetedPolylineController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgPointController : DwgEntityController
+    public DwgPointController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgPolyline3DController : DwgEntityController
+    public DwgPolyline3DController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public class DwgPolylineController : DwgEntityController
+    public DwgPolylineController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgRayController : DwgEntityController
+    public DwgRayController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgShapeController : DwgEntityController
+    public DwgShapeController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgSolidController : DwgEntityController
+    public DwgSolidController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgSplineController : DwgEntityController
+    public DwgSplineController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgTextController : DwgEntityController
+    public DwgTextController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgViewportController : DwgEntityController
+    public DwgViewportController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+    public static void PaintSubstrait(DwgViewport vport, PaintEntityEventArgs args)
+
+public sealed class DwgWipeoutController : DwgEntityController
+    public DwgWipeoutController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgXLineController : DwgEntityController
+    public DwgXLineController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public class EntityGrip : Grip
+    public EntityGrip(CadView cadview, DwgEntity entity)
+    public event DrawCursorEvent Auxiliary
+    public virtual void OnPaint(PaintGripEventArgs e)
+    public virtual void OnMove(Vector3D vertex)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D vertex)
+    public void PerformMove(Vector3D vertex)
+
+public class EntityStretchGrip : EntityGrip
+    public EntityStretchGrip(CadView cadview, DwgEntity entity, Vector3D basePoint)
+    protected virtual Vector3D GetBasePoint(CadView cadView)
+
+public class GripPaintAuxiliaryEventArgs : PaintAuxiliaryEventArgs
+    public GripPaintAuxiliaryEventArgs(CadPen pen, Int32 index)
+    public Int32 Index { get; }
+
+public class PaintAuxiliaryEventArgs : EventArgs
+    public PaintAuxiliaryEventArgs(CadPen pen)
+    public CadPen Pen { get; }

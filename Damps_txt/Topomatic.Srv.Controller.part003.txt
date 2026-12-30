@@ -1,0 +1,472 @@
+﻿// Topomatic.Srv.Controller.part003.txt (часть 3)
+    public TrigLevelingLineSummaryWrapper Summary { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+=== namespace Topomatic.Srv.Controller.UIHelpers.SurveyTasks ===
+
+public class DirectNotchTaskObservationsWrapper : SurveyItemCollectionWrapper<DirectNotchTaskObservationWrapper, SurveyTaskObservation>
+    public SurveyTaskObservations Observations { get; }
+    protected virtual SurveyTaskObservation GetItem(DirectNotchTaskObservationWrapper itemWrapper)
+    protected virtual SurveyTaskObservation CreateItem()
+    protected virtual void OnBeforeDelete(SurveyItemWrapper<SurveyTaskObservation> itemWrapper)
+
+public class DirectNotchTaskObservationWrapper : SurveyItemWithIdWrapper<SurveyTaskObservation>
+    public SurveyTaskObservation Observation { get; }
+    public Point Point { get; set; }
+    public Nullable<Int32> HorizontalLimbValueDeg { get; set; }
+    public Nullable<Int32> HorizontalLimbValueMin { get; set; }
+    public Nullable<Int32> HorizontalLimbValueSec { get; set; }
+    public String SurveyCode { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class DirectNotchTaskWrapper : SurveyTaskWrapper
+    public SummaryDirectNotchWrapper SummaryWrapper { get; }
+    public DirectNotchTaskObservationsWrapper Observations1 { get; }
+    public DirectNotchTaskObservationsWrapper Observations2 { get; }
+    public String TaskType { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class HansenTaskObservationsWrapper : SurveyItemCollectionWrapper<HansenTaskObservationWrapper, SurveyTaskObservation>
+    public SurveyTaskObservations Observations { get; }
+    protected virtual SurveyTaskObservation GetItem(HansenTaskObservationWrapper itemWrapper)
+    protected virtual SurveyTaskObservation CreateItem()
+    protected virtual void OnBeforeDelete(SurveyItemWrapper<SurveyTaskObservation> itemWrapper)
+
+public class HansenTaskObservationWrapper : SurveyItemWithIdWrapper<SurveyTaskObservation>
+    public SurveyTaskObservation Observation { get; }
+    public Point Point { get; set; }
+    public Nullable<Int32> HorizontalLimbValueDeg { get; set; }
+    public Nullable<Int32> HorizontalLimbValueMin { get; set; }
+    public Nullable<Int32> HorizontalLimbValueSec { get; set; }
+    public String SurveyCode { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class HansenTaskWrapper : SurveyTaskWrapper
+    public SummaryHansenWrapper SummaryWrapper { get; }
+    public HansenTaskObservationsWrapper Observations1 { get; }
+    public HansenTaskObservationsWrapper Observations2 { get; }
+    public String TaskType { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class ResectionTaskWrapper : SurveyTaskWrapper
+    public SummaryResectionWrapper SummaryWrapper { get; }
+    public SurveyTaskObservationsWrapper SourceObservations { get; }
+    public String TaskType { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class SurveyTasksWrapper.StubItemWrapper : SurveyTaskWrapper
+    public SurveyTasksWrapper.StubItemWrapper(SurveyTasksWrapper parent, SurveyTask task)
+
+public class SurveyTasksWrapper.StubTask : SurveyTask
+    public SurveyTasksWrapper.StubTask(SurveyTasks surveyTasks)
+
+public class SummaryDirectNotchWrapper : SurveyItemWrapper<DirectNotchTask>
+    public DirectNotchType DirectNotchType { get; set; }
+    public Station BaseStation1 { get; set; }
+    public Station BaseStation2 { get; set; }
+    public Point SolvePoint { get; set; }
+    public Nullable<Double> SolvePointNorthing { get; }
+    public Nullable<Double> SolvePointEasting { get; }
+    protected DirectNotchTask DirectNotchTask { get; }
+
+public class SummaryHansenWrapper : SurveyItemWrapper<HansenTask>
+    public Point BasePoint1 { get; set; }
+    public Point BasePoint2 { get; set; }
+    public Station SolveStation1 { get; set; }
+    public Nullable<Double> SolveStation1Northing { get; }
+    public Nullable<Double> SolveStation1Easting { get; }
+    public Station SolveStation2 { get; set; }
+    public Nullable<Double> SolveStation2Northing { get; }
+    public Nullable<Double> SolveStation2Easting { get; }
+    protected HansenTask HansenTask { get; }
+
+public class SummaryResectionWrapper : SurveyItemWrapper<ResectionTask>
+    public Station SourceStation { get; set; }
+    protected ResectionTask ResectionTask { get; }
+    public ResectionType ResectionType { get; set; }
+    public Nullable<Double> DeviceElevation { get; }
+    public Nullable<Double> ZeroAngle { get; }
+    public DeviceType DeviceType { get; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+    public String SurveyCode { get; }
+    public DateTime Date { get; }
+
+public class SurveyTaskObservationsWrapper : SurveyItemCollectionWrapper<SurveyTaskObservationWrapper, SurveyTaskObservation>
+    public SurveyTaskObservations Observations { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    protected virtual SurveyTaskObservation GetItem(SurveyTaskObservationWrapper itemWrapper)
+    protected virtual SurveyTaskObservation CreateItem()
+    protected virtual void OnBeforeDelete(SurveyItemWrapper<SurveyTaskObservation> itemWrapper)
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+
+public class SurveyTaskObservationWrapper : SurveyItemWithIdWrapper<SurveyTaskObservation>
+    public SurveyTaskObservation Observation { get; }
+    public Point Point { get; set; }
+    public MeasuringMethod MeasuringMethod { get; set; }
+    public Nullable<Double> ReflectorHeight { get; set; }
+    public Nullable<Double> SlantDistance { get; set; }
+    public Nullable<Int32> HorizontalLimbValueDeg { get; set; }
+    public Nullable<Int32> HorizontalLimbValueMin { get; set; }
+    public Nullable<Int32> HorizontalLimbValueSec { get; set; }
+    public Nullable<Int32> VerticalLimbValueDeg { get; set; }
+    public Nullable<Int32> VerticalLimbValueMin { get; set; }
+    public Nullable<Int32> VerticalLimbValueSec { get; set; }
+    public Nullable<Double> OverElevation { get; set; }
+    public Nullable<Double> HorizontalDistance { get; set; }
+    public String SurveyCode { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class SurveyTasksWrapper : SurveyItemCollectionWrapper<SurveyTaskWrapper, SurveyTask>
+    public SurveyTasks Tasks { get; }
+    public PointsWrapper Points { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    protected virtual SurveyTask GetItem(SurveyTaskWrapper itemWrapper)
+    protected virtual void RecreateItems()
+    protected virtual SurveyTaskWrapper CreateItemWrapper(SurveyTask item)
+    protected virtual SurveyTask CreateItem()
+    public virtual void Dispose()
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+    nested: StubTask
+    nested: StubItemWrapper
+
+public class SurveyTaskWrapper : SurveyItemWithIdWrapper<SurveyTask>
+    public SurveyTask Task { get; }
+    public SurveyTasksWrapper Tasks { get; }
+    public String Name { get; set; }
+    public String TaskType { get; }
+    public Boolean Enabled { get; set; }
+
+=== namespace Topomatic.Srv.Controller.UIHelpers.SurveyTraversing ===
+
+public class SolvedPointsWrapper : SurveyItemCollectionWrapper<SolvedPointWrapper, SurveyTraversePoint>
+    public SurveyTraversePoints SurveyTraversePoints { get; }
+    public SurveyTraverseWrapper SurveyTraverse { get; }
+    public Boolean CanCreateInstance { get; }
+    protected virtual SurveyTraversePoint GetItem(SolvedPointWrapper itemWrapper)
+    public virtual void Dispose()
+
+public class SolvedPointWrapper : SurveyItemWrapper<SurveyTraversePoint>
+    public SurveyTraversePoint SurveyTraversePoint { get; }
+    public Point Point { get; }
+    public Nullable<Double> SolvedHorizontalAngle { get; }
+    public Nullable<Double> SolvedHorizontalAngleDelta { get; }
+    public Nullable<Double> SolvedDirectionAngle { get; }
+    public Nullable<Double> Distance { get; }
+    public Nullable<Double> SolvedVerticalAngle { get; }
+    public Nullable<Double> SolvedHorizontalDistance { get; }
+    public Nullable<Double> SolvedDeltaX { get; }
+    public Nullable<Double> SolvedDeltaY { get; }
+    public Nullable<Double> SolvedX { get; }
+    public Nullable<Double> SolvedY { get; }
+
+public class SourcePointsWrapper : SurveyItemCollectionWrapper<SourcePointWrapper, SurveyTraversePoint>
+    public SurveyTraversePoints SurveyTraversePoints { get; }
+    public SurveyTraverseWrapper SurveyTraverse { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    protected virtual SurveyTraversePoint GetItem(SourcePointWrapper itemWrapper)
+    protected virtual SourcePointWrapper CreateItemWrapper(SurveyTraversePoint item)
+    public virtual void Dispose()
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+
+public class SourcePointWrapper : SurveyItemWithIdWrapper<SurveyTraversePoint>
+    public SurveyTraversePoint SurveyTraversePoint { get; }
+    public Point Point { get; set; }
+    public Nullable<Int32> HorizontalAngleDeg { get; set; }
+    public Nullable<Int32> HorizontalAngleMin { get; set; }
+    public Nullable<Int32> HorizontalAngleSec { get; set; }
+    public Nullable<Double> Distance { get; set; }
+    public Nullable<Int32> VerticalAngleDeg { get; set; }
+    public Nullable<Int32> VerticalAngleMin { get; set; }
+    public Nullable<Int32> VerticalAngleSec { get; set; }
+    public Nullable<Double> OverElevation { get; set; }
+
+public class SummarySurveyTraverseWrapper : SurveyItemWrapper<SurveyTraverse>
+    public SurveyTraverse SurveyTraverse { get; }
+    public SurveyTraversesWrapper SurveyTraverses { get; }
+    public Basis InitialBasis { get; set; }
+    public String StartPointName { get; }
+    public Nullable<Double> StartPointNorthing { get; set; }
+    public Nullable<Double> StartPointEasting { get; set; }
+    public String EndPointName { get; }
+    public Nullable<Double> EndPointNorthing { get; set; }
+    public Nullable<Double> EndPointEasting { get; set; }
+    public Basis FiniteBasis { get; set; }
+    public TraverseSolveMethod SolveMethod { get; set; }
+    public AngleType AnglesTypes { get; set; }
+    public Int32 NormativeAngleDiscrepancy { get; set; }
+    public Int32 NormativeLinearDiscrepancy { get; set; }
+    public Nullable<Double> SolvedHorizontalAnglesSum { get; }
+    public Nullable<Double> SolvedAngleDiscrepancy { get; }
+    public Nullable<Double> MeasuredDistanceSum { get; }
+    public Nullable<Double> SolvedLinearDiscrepancy { get; }
+    public Nullable<Double> SolvedXAxisDiscrepancy { get; }
+    public Nullable<Double> SolvedYAxisDiscrepancy { get; }
+
+public class SurveyTraversesWrapper : SurveyItemCollectionWrapper<SurveyTraverseWrapper, SurveyTraverse>
+    public SurveyWrapper Survey { get; }
+    public SurveyTraverses SurveyTraverses { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    protected virtual SurveyTraverse GetItem(SurveyTraverseWrapper itemWrapper)
+    public virtual Int32 Add(Object value)
+    protected virtual void OnBeforeDelete(SurveyItemWrapper<SurveyTraverse> itemWrapper)
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+
+public class SurveyTraverseSystemsWrapper : SurveyItemCollectionWrapper<SurveyTraverseSystemWrapper, SurveyTraverseSystem>
+    public SurveyWrapper Survey { get; }
+    public SurveyTraverseSystems SurveyTraverseSystems { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    protected virtual SurveyTraverseSystem GetItem(SurveyTraverseSystemWrapper itemWrapper)
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+
+public class SurveyTraverseSystemWrapper : SurveyItemWithIdWrapper<SurveyTraverseSystem>
+    public SurveyTraverseSystem SurveyTraverseSystem { get; }
+    public SurveyTraverseSystemsWrapper SurveyTraverseSystems { get; }
+    public SurveyTraversesWrapper Traverses { get; }
+    public String Name { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class SurveyTraverseWrapper : SurveyItemWithIdWrapper<SurveyTraverse>
+    public SurveyTraverse SurveyTraverse { get; }
+    public SurveyTraversesWrapper SurveyTraverses { get; }
+    public String Name { get; set; }
+    public SourcePointsWrapper SourcePoints { get; }
+    public SolvedPointsWrapper SolvedPoints { get; }
+    public DeviceType DeviceType { get; set; }
+    public MeasuringMethod MeasuringMethod { get; set; }
+    public TraverseSolveMethod SolveMethod { get; set; }
+    public Boolean Enabled { get; set; }
+    public SummarySurveyTraverseWrapper SummaryWrapper { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+=== namespace Topomatic.Srv.Controller.UIHelpers.TacheometricSurveying ===
+
+public class TacheometricStationsWrapper.AfterSourceStationSetEventArgs : EventArgs
+    public TacheometricStationsWrapper.AfterSourceStationSetEventArgs(TacheometricStationWrapper station, Station prevSourceStation)
+    public TacheometricStationWrapper Station { get; }
+    public Station PrevSourceStation { get; }
+
+public class TacheometricStationsWrapper.BeforeSourceStationSetEventArgs : EventArgs
+    public TacheometricStationsWrapper.BeforeSourceStationSetEventArgs(TacheometricStationWrapper station, Station sourceStation)
+    public TacheometricStationWrapper Station { get; }
+    public Station SourceStation { get; }
+
+public class SolvedTacheometricObservationsWrapper : SurveyItemCollectionWrapper<SolvedTacheometricObservationWrapper, TacheometricObservation>
+    public TacheometricObservations Observations { get; }
+    public Boolean CanCreateInstance { get; }
+    protected virtual TacheometricObservation GetItem(SolvedTacheometricObservationWrapper itemWrapper)
+    protected virtual TacheometricObservation CreateItem()
+
+public class SolvedTacheometricObservationWrapper : SurveyItemWrapper<TacheometricObservation>
+    public TacheometricObservation Observation { get; }
+    public Point Point { get; }
+    public Nullable<Double> ReflectorHeight { get; }
+    public Nullable<Double> SlantDistance { get; }
+    public Nullable<Double> HorizontalLimbValue { get; }
+    public Nullable<Double> DirectionAngle { get; }
+    public Nullable<Double> VerticalLimbValue { get; }
+    public Nullable<Double> OverElevation { get; }
+    public Nullable<Double> HorizontalDistance { get; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+    public String SurveyCode { get; }
+
+public class SourceTacheometricObservationsWrapper : SurveyItemCollectionWrapper<SourceTacheometricObservationWrapper, TacheometricObservation>
+    public TacheometricObservations Observations { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    protected virtual TacheometricObservation GetItem(SourceTacheometricObservationWrapper itemWrapper)
+    protected virtual TacheometricObservation CreateItem()
+    protected virtual void OnBeforeDelete(SurveyItemWrapper<TacheometricObservation> itemWrapper)
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+
+public class SourceTacheometricObservationWrapper : SurveyItemWithIdWrapper<TacheometricObservation>
+    public TacheometricObservation Observation { get; }
+    public Point Point { get; set; }
+    public MeasuringMethod MeasuringMethod { get; set; }
+    public Nullable<Double> ReflectorHeight { get; set; }
+    public Nullable<Double> SlantDistance { get; set; }
+    public Nullable<Int32> HorizontalLimbValueDeg { get; set; }
+    public Nullable<Int32> HorizontalLimbValueMin { get; set; }
+    public Nullable<Int32> HorizontalLimbValueSec { get; set; }
+    public Nullable<Int32> VerticalLimbValueDeg { get; set; }
+    public Nullable<Int32> VerticalLimbValueMin { get; set; }
+    public Nullable<Int32> VerticalLimbValueSec { get; set; }
+    public Nullable<Double> OverElevation { get; set; }
+    public Nullable<Double> HorizontalDistance { get; set; }
+    public String SurveyCode { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class SummaryTacheometricStationWrapper : SurveyItemWrapper<TacheometricStation>
+    public TacheometricStation Station { get; }
+    public Basis Basis { get; set; }
+
+public class TacheometricStationsWrapper : SurveyItemCollectionWrapper<TacheometricStationWrapper, TacheometricStation>
+    public PointsWrapper Points { get; }
+    public TacheometricStations Stations { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public event EventHandler<TacheometricStationsWrapper.AfterSourceStationSetEventArgs> AfterSourceStationSet
+    public event EventHandler<TacheometricStationsWrapper.BeforeSourceStationSetEventArgs> BeforeSourceStationSet
+    protected virtual TacheometricStation GetItem(TacheometricStationWrapper itemWrapper)
+    public virtual void Dispose()
+    protected virtual void OnBeforeDelete(SurveyItemWrapper<TacheometricStation> itemWrapper)
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+    nested: BeforeSourceStationSetEventArgs
+    nested: AfterSourceStationSetEventArgs
+
+public class TacheometricStationWrapper : SurveyItemWithIdWrapper<TacheometricStation>
+    public TacheometricStation Station { get; }
+    public Point Point { get; set; }
+    public Station SourceStation { get; set; }
+    public Nullable<Double> DeviceElevation { get; set; }
+    public Nullable<Double> ZeroAngle { get; set; }
+    public DeviceType DeviceType { get; set; }
+    public Nullable<Double> Northing { get; set; }
+    public Nullable<Double> Easting { get; set; }
+    public Nullable<Double> Elevation { get; set; }
+    public String SurveyCode { get; set; }
+    public DateTime Date { get; set; }
+    public SourceTacheometricObservationsWrapper SourceObservations { get; }
+    public SolvedTacheometricObservationsWrapper SolvedObservations { get; }
+    public Boolean Enabled { get; set; }
+    public SummaryTacheometricStationWrapper SummaryWrapper { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+=== namespace Topomatic.Srv.ObjectInspectionHelpers ===
+
+public class CompilationSurveyHorizontalDistanceProperty : SimpleProperty
+    public CompilationSurveyHorizontalDistanceProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+public class CompilationSurveyOverElevationProperty : SimpleProperty
+    public CompilationSurveyOverElevationProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+public class CompilationSurveySlantDistanceProperty : SimpleProperty
+    public CompilationSurveySlantDistanceProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+public class CompilationSurveyVerticalLimbValueProperty : SimpleProperty
+    public CompilationSurveyVerticalLimbValueProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+public class CompilationSurveyVerticalWheelPositionProperty : SimpleProperty
+    public CompilationSurveyVerticalWheelPositionProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+public class SurveyTaskHorizontalDistanceProperty : SimpleProperty
+    public SurveyTaskHorizontalDistanceProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+public class SurveyTaskOverElevationProperty : SimpleProperty
+    public SurveyTaskOverElevationProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+public class SurveyTaskSlantDistanceProperty : SimpleProperty
+    public SurveyTaskSlantDistanceProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+public class SurveyTaskVerticalLimbValueProperty : SimpleProperty
+    public SurveyTaskVerticalLimbValueProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+public class TacheometryOverElevationProperty : SimpleProperty
+    public TacheometryOverElevationProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+public class TacheometrySlantDistanceProperty : SimpleProperty
+    public TacheometrySlantDistanceProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+public class TacheometryVerticalLimbValueProperty : SimpleProperty
+    public TacheometryVerticalLimbValueProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+public class TrigLevelingDeviceElevationProperty : SimpleProperty
+    public TrigLevelingDeviceElevationProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual Object GetValue()
+
+public class TrigLevelingHorizontalDistanceProperty : SimpleProperty
+    public TrigLevelingHorizontalDistanceProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual Object GetValue()
+
+public class TrigLevelingMeasuringMethodProperty : SimpleProperty
+    public TrigLevelingMeasuringMethodProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public PropertyEditor Editor { get; }
+    public PropertyTypeConverter Converter { get; }
+    public virtual Object GetValue()
+
+public class TrigLevelingOverElevationProperty : SimpleProperty
+    public TrigLevelingOverElevationProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual Object GetValue()
+
+public class TrigLevelingReflectorHeightProperty : SimpleProperty
+    public TrigLevelingReflectorHeightProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual Object GetValue()
+
+public class TrigLevelingSlantDistanceProperty : SimpleProperty
+    public TrigLevelingSlantDistanceProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual Object GetValue()
+
+public class TrigLevelingVerticalLimbValueProperty : SimpleProperty
+    public TrigLevelingVerticalLimbValueProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual Object GetValue()

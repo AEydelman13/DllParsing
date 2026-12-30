@@ -1,0 +1,644 @@
+﻿// Topomatic.Sites.txt (часть 1)
+// Topomatic.Sites, версия 16.0.67.40
+
+=== namespace Topomatic.Sites ===
+
+public struct ArcInfo
+    public Vector2D Center
+    public Vector2D StartPos
+    public Vector2D EndPos
+    public Boolean Ccw
+    public Double StartAngle
+    public Double EndAngle
+    public Double Length
+    public Double Tangent
+    public Double Beta
+    public Double StartSta
+    public Double EndSta
+
+public interface ISiteContainer
+    public Site Site { get; }
+
+public interface IVertexNumerator3D
+    public Nullable<Vector3D> CurrentVertex { get; }
+
+public class MaterialsLayers.MaterialLayer
+    public MaterialsLayers.MaterialLayer()
+    public String Id { get; set; }
+    public Double Thickness { get; set; }
+    public virtual String ToString()
+    public static MaterialsLayers.MaterialLayer CreateFromString(String value)
+
+public class MaterialsLayers : List<MaterialsLayers.MaterialLayer>
+    public MaterialsLayers()
+    public virtual String ToString()
+    public static MaterialsLayers CreateFromString(String value)
+    nested: MaterialLayer
+
+public struct Profile.Node
+    public Double Station
+    public Double Elevation
+    public Double Elevation2
+    public Profile.Node(Double sta, Double elev)
+    public Profile.Node(Double sta, Double elev, Double elev2)
+    public static Profile.Node LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class Profile : UpdatableObject
+    public Profile(Object owner)
+    public Profile.Node Item { get; set; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public void Add(Profile.Node node)
+    public void Insert(Int32 index, Profile.Node node)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public Boolean GetY(Double sta, Double elev1, Double elev2)
+    public Boolean GetY(Double sta, Double elev)
+    public Boolean Search(Double sta, Int32 index)
+    public void Split(Double sta, Profile before, Profile after)
+    public void Join(Profile first, Profile second, Double length)
+    public Profile Reversed(Double length)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    nested: Node
+
+public enum Side
+    Left = 0
+    Right = 1
+
+public class Site : UndoObject
+    public Site()
+    public Site(Object owner)
+    public Object Owner { get; set; }
+    public SiteStyle Style { get; }
+    public String Description { get; set; }
+    public Boolean DynamicSurface { get; set; }
+    public IList<String> EgSurfaceRelativePathes { get; }
+    public String ElevationSurfaceRelativePath { get; set; }
+    public IList<String> MergeSurfaceRelativePathes { get; }
+    public SiteObjectCollection Collection { get; }
+    public SiteObjectCollection ActiveCollection { get; set; }
+    public PavementLayer Fill { get; set; }
+    public PavementLayer Cut { get; set; }
+    public SiteObjectMap LineMap { get; }
+    public SiteObjectMap PatchMap { get; }
+    public Dictionary<SiteObject, String> Errors { get; }
+    public event IndexerEventHandler AfterInsert
+    public event IndexerEventHandler AfterRemove
+    public event EventHandler ValueChanged
+    public event EventHandler NameChanged
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    protected internal virtual void OnAfterInsert(Object sender, IndexerEventArgs e)
+    protected internal virtual void OnAfterRemove(Object sender, IndexerEventArgs e)
+    protected internal virtual void OnBeforeRemove(Object sender, IndexerEventArgs e)
+    protected internal virtual void OnValueChanged(Object sender, EventArgs e)
+    protected internal virtual void OnNameChanged(Object sender, EventArgs e)
+
+public class SiteObjectMap
+    public SiteObjectMap()
+    public void Add(String name, Int32 id)
+    public void Remove(String name)
+    public void Clear()
+    public Boolean TryGetValue(String name, Int32 id)
+    public IEnumerator<KeyValuePair<String, Int32>> GetEnumerator()
+    public void SaveToStg(IStgArray array)
+    public void LoadFromStg(IStgArray array)
+
+public static class SiteTools
+    public const Double EPS = 1E-06
+    public const Double EPSSQR = 1E-12
+    public static StructureLine GetStructureLine(Surface sfc, Int32 lineId)
+    public static Int32 GetStructureLineIndex(Surface sfc, Int32 lineId)
+    public static StructureLine GetStructureLine(Site site, Surface sfc, String name)
+    public static Int32 GetStructureLineIndex(Site site, Surface sfc, String name)
+    public static String GetStructureLineId(Site site, StructureLine sl)
+    public static Int32 GetPatchHandle(Site site, String name)
+    public static SurfacePatch GetPatch(Site site, Surface sfc, String name)
+    public static String GetPatchId(Site site, SurfacePatch patch)
+    public static void RebuildInside(Surface sfc, StructureLine sl)
+    public static void SelectInside(Surface sfc, StructureLine sl, List<Int32> indices)
+    public static void TrianglesToPatch(Surface sfc, List<Int32> indices, Int32 patchId)
+    public static void RemoveDuplicates(List<Int32> list)
+    public static void CheckIntersections(Surface sfc, StructureLine line1, StructureLine line2, UInt32 layer, List<Int32> indices1, List<Int32> indices2)
+    public static Int32 FindPoint(Surface sfc, Vector2D pos)
+    public static void MakeOffset(List<Vector3D> poly, List<Vector3D> result, Double offset, Double deltaElevation1, Double deltaElevation2)
+    public static void MakeOffset(List<Vector3D> poly, List<Vector3D> result, Double offset, Double deltaElevation)
+    public static void Trim(List<Vector3D> poly, Double sta1, Double sta2, List<Vector3D> result)
+    public static void SelectAdjacentTriangles(Surface sfc, StructureLine sl, List<Int32> indices)
+    public static void SelectSectTriangles(Surface sfc, StructureLine sl, List<Int32> indices)
+    public static void MakeContoursFromTriangles(Surface sfc, List<Int32> indices, List<List<Int32>> contours)
+    public static void InsertStructureLine(Surface sfc, StructureLine sl)
+    public static void MakeTrianglesInsideContours(Surface sfc, List<Int32> indices, List<Triangle> triangles)
+    public static Boolean ContainsName(SiteObjectCollection collection, String name)
+    public static Double IsCCW(StructureLine sl)
+    public static void PolylineOffsetEx(IList<Vector2D> polyline, Double offset1, Double offset2, IList<Vector2D> result, Boolean removeloops)
+    public static void PolylineOffsetEx(IList<Vector2D> polyline, List<Double> offsets, List<Double> stations, IList<Vector2D> result, Boolean removeloops)
+    public static void PolylineOffset(IList<Vector2D> polyline, IList<Double> offsets, IList<Vector2D> result)
+    public static Boolean PosInSegment(Vector3D a, Vector3D b, Vector3D pos)
+    public static Boolean PosOnBorder(Vector2D pos, IList<Vector2D> poly)
+    public static void RemoveDuplicated(List<Vector2D> list)
+    public static void RemoveDuplicated(List<Vector3D> list)
+    public static GeometryModel3D CreatePavement(Surface sfc, Int32 patch, Double delta, Double depth, Double width, Double grade, Double slope, CadColor color)
+    public static Shell CreateSolidPavement(Surface sfc, List<Int32> list, Double delta, Double depth, Double width, Double grade, Double slope)
+    public static Surface CreateSfcFromShell(Shell shell, Boolean top)
+    public static void CreateSolidFromTriangles(Shell solid, Surface sfc, List<Int32> list, Boolean byDepth, Double value)
+    public static Shell CreateSolidFromModel(GeometryModel3D model, Vector3D position)
+    public static Int32 IndexOf(StructureLine sl, Int32 pointIdx)
+    public static Double GetLength(Surface sfc, StructureLine sl, Int32 start, Int32 end)
+    public static void GetPosAndTan(Surface sfc, StructureLine sl, Int32 start, Int32 end, Vector2D pos, Vector2D tan)
+    public static Boolean TrySolveArc(Vector2D p1, Vector2D p2, Vector2D p3, Double radius, ArcInfo info)
+
+=== namespace Topomatic.Sites.Design ===
+
+public class SiteLineCurrentVertexIndexEditor : PropertyEditor
+    public SiteLineCurrentVertexIndexEditor()
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public class SiteStationConverter : PropertyTypeConverter
+    public SiteStationConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+=== namespace Topomatic.Sites.SiteObjects ===
+
+public enum ElevationMode
+    Interpolation = 0
+    Grade = 1
+    DeltaElevation = 2
+
+public struct SiteEntityPatch.ElevationPoint
+    public Double Station
+    public Double Elevation
+    public static SiteEntityPatch.ElevationPoint LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct SiteEntityPatch.EntitySegment
+    public UInt32 EntityUid
+    public UInt32 FromUid
+    public Boolean FromFirst
+    public UInt32 ToUid
+    public Boolean ToFirst
+    public static SiteEntityPatch.EntitySegment LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum OffsetElevationMode
+    Grade = 1
+    DeltaElevation = 2
+
+public class PavementLayer
+    public PavementLayer()
+    public Double Depth { get; set; }
+    public Double Offset { get; set; }
+    public Double Grade { get; set; }
+    public Double Slope { get; set; }
+    public CadColor Color { get; set; }
+    public Int32 Code { get; set; }
+    public SemanticDataSet Semantic { get; }
+    public SemanticDataHolder Holder { get; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class PavementLayers : UpdatableObject
+    public PavementLayers(Object owner)
+    public PavementLayer Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public void Add(PavementLayer layer)
+    public void Clear()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class SiteBerm : SiteSimpleObject
+    public static String TYPE_NAME
+    public SiteBerm()
+    public String TypeName { get; }
+    public String BaseLine { get; set; }
+    public String Line { get; }
+    public String Polygon { get; }
+    public SiteSlope Slope { get; }
+    public SitePavement SlopeStrengthening { get; }
+    public SitePavement Strengthening { get; }
+    public Vector2D Position { get; set; }
+    public Double Elevation { get; set; }
+    public Double Angle { get; set; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Double Length { get; set; }
+    public Double Length2 { get; set; }
+    public Double Width { get; set; }
+    public Double Grade { get; set; }
+    public Double LongGrade { get; set; }
+    public virtual String ToString()
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnClearTrianglesAndPatches()
+    protected virtual void OnClearPointsAndLines()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnCreateTrianglesAndPatches()
+    public virtual SiteObject Clone()
+    public virtual void Transform(Matrix m)
+    public IEnumerator<SiteObject> GetEnumerator()
+    public Shell[] CreateBrep()
+
+public class SiteBorder : SiteSimpleObject
+    public static String TYPE_NAME
+    public SiteBorder()
+    public Boolean WholeLine { get; set; }
+    public Double Start { get; set; }
+    public Double End { get; set; }
+    public Side Side { get; set; }
+    public Double Rise { get; set; }
+    public Double Width { get; set; }
+    public Double OutterRise { get; set; }
+    public SiteOffset BottomOffset { get; }
+    public SiteOffset TopOffset { get; }
+    public SiteOffset Outter { get; }
+    public String TypeName { get; }
+    public Boolean CanSplit { get; }
+    public virtual String ToString()
+    protected virtual void OnClearTrianglesAndPatches()
+    protected virtual void OnClearPointsAndLines()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnCreateTrianglesAndPatches()
+    public virtual SiteObject Clone()
+    public virtual SiteObject Split(Double sta)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public class SiteBuilding : SiteSimpleObject
+    public static String TYPE_NAME
+    public SiteBuilding()
+    public Double Elevation { get; set; }
+    public Double DeltaElevation { get; set; }
+    public SiteOffset BlindOffset { get; }
+    public String Line { get; }
+    public String TypeName { get; }
+    public virtual String ToString()
+    protected virtual void OnClearTrianglesAndPatches()
+    protected virtual void OnClearPointsAndLines()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnCreateTrianglesAndPatches()
+    public virtual SiteObject Clone()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public IEnumerator<SiteObject> GetEnumerator()
+
+public class SiteDitch : SiteObject
+    public static String TYPE_NAME
+    public SiteDitch()
+    public String TypeName { get; }
+    public String BaseLine { get; set; }
+    public Boolean WholeLine { get; set; }
+    public Double Start { get; set; }
+    public Double End { get; set; }
+    public String Line { get; }
+    public SiteOffset LeftBottom { get; }
+    public SiteOffset RightBottom { get; }
+    public SiteSlope LeftSlope { get; }
+    public SiteSlope RightSlope { get; }
+    public Boolean CanSplit { get; }
+    public virtual String ToString()
+    protected virtual void OnClearTrianglesAndPatches()
+    protected virtual void OnClearPointsAndLines()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnCreateTrianglesAndPatches()
+    public virtual SiteObject Clone()
+    public virtual SiteObject Split(Double sta)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public IEnumerator<SiteObject> GetEnumerator()
+
+public class SiteEntityPatch : SiteObject
+    public static String TYPE_NAME
+    public SiteEntityPatch()
+    public SiteEntityPatch(Object owner, IEnumerable<SiteEntityPatch.EntitySegment> segments, Boolean closed)
+    public IList<SiteEntityPatch.EntitySegment> Values { get; }
+    public IList<SiteEntityPatch.ElevationPoint> Elevations { get; }
+    public String TypeName { get; }
+    public String Polygon { get; }
+    public String Patch { get; }
+    public CadColor Color { get; set; }
+    public Boolean Valid { get; }
+    public Boolean Closed { get; set; }
+    public Int32 Code { get; set; }
+    public SemanticDataSet Semantic { get; }
+    public SemanticDataHolder Holder { get; }
+    protected virtual void OnClearPointsAndLines()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnCreateTrianglesAndPatches()
+    public virtual SiteObject Clone()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public virtual String ToString()
+    public Profile GetProfile()
+    public Polyline2DCurve GetPolyline()
+    nested: EntitySegment
+    nested: ElevationPoint
+
+public class SiteFill : SiteSimpleObject
+    public static String TYPE_NAME
+    public SiteFill()
+    public String TypeName { get; }
+    protected virtual void OnCreateTrianglesAndPatches()
+    public virtual String ToString()
+
+public class SiteGround : SiteSimpleObject
+    public static String TYPE_NAME
+    public SiteGround()
+    public Vector3D BasePoint { get; set; }
+    public Vector2D Direction { get; set; }
+    public Double Elevation1 { get; set; }
+    public Double Grade { get; set; }
+    public Double Elevation2 { get; set; }
+    public String TypeName { get; }
+    public virtual String ToString()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnCreateTrianglesAndPatches()
+    public Double GetElevation(Vector2D pos)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public class SiteInclination : SiteObject
+    public static String TYPE_NAME
+    public SiteInclination()
+    public String TypeName { get; }
+    public CadColor Color { get; set; }
+    public String BaseLine { get; set; }
+    public Int32 StartPoint { get; set; }
+    public Int32 EndPoint { get; set; }
+    public ElevationMode Mode { get; set; }
+    public Double Grade { get; set; }
+    public Double DeltaElevation { get; set; }
+    public Boolean ByGrade { get; }
+    public Boolean ByDeltaElevation { get; }
+    public virtual String ToString()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+
+public class SiteLine : SiteObject
+    public static String TYPE_NAME
+    public SiteLine()
+    public String TypeName { get; }
+    public String LineId { get; }
+    public SiteLineNode Item { get; set; }
+    public Int32 Count { get; }
+    public Int32 CurrentVertexIndex { get; set; }
+    public Vector2D CurrentVertex { get; set; }
+    public Double CurrentRadius { get; set; }
+    public Boolean Closed { get; set; }
+    Nullable<Vector3D> Topomatic.Sites.IVertexNumerator3D.CurrentVertex { }
+    public Profile Profile { get; }
+    public Boolean CanSplit { get; }
+    public virtual String ToString()
+    public void Add(SiteLineNode node)
+    public void Insert(Int32 index, SiteLineNode node)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public CompoundLine GetCompoundLine()
+    public IList<ArcInfo> GetArcsInfo()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnClearPointsAndLines()
+    public virtual SiteObject Clone()
+    public virtual void Transform(Matrix m)
+    public void Scale(Vector2D point, Double sx, Double sy)
+    public virtual SiteObject Split(Double sta)
+    public void Split(Double sta, SiteLine before, SiteLine after)
+    public virtual void Join(SiteObject obj)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    public static List<SiteLineNode> NodesFromCompoundLine(CompoundLine cl)
+    public static CompoundLine Reversed(CompoundLine cl)
+    public SiteLine Offset(Double offset)
+    public SiteLine ExtendLine(Double lenght)
+    public void SectWithOtherSiteLine(SiteLine line, List<Double> stations, List<Double> line_stations)
+
+public struct SiteLineNode
+    public Vector2D Vertex
+    public Double Radius
+    public SiteLineNode(Vector2D vertex, Double radius)
+    public SiteLineNode(Vector2D vertex)
+    public void SaveToStg(StgNode node)
+    public static SiteLineNode LoadFromStg(StgNode node)
+
+public abstract class SiteObject : UpdatableObject
+    public static String ModifiersLayerName
+    public static String StructureLineLayerName
+    public static String AdditionalStructureLineLayerName
+    public static String PatchLayerName
+    public static String SlopeLayerName
+    public static String VolumesLayerName
+    public SiteObject()
+    public String Name { get; set; }
+    public Boolean Enabled { get; set; }
+    public String TypeName { get; }
+    public Object Owner { get; set; }
+    public SiteObjectCollection Collection { get; }
+    public Site Site { get; }
+    public Surface Surface { get; }
+    public IEnumerable<Surface> EgSurfaces { get; }
+    public ILayer Layer { get; set; }
+    public Boolean CanSplit { get; }
+    public virtual SiteObject Clone()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void ClearTrianglesAndPatches()
+    public void ClearPointsAndLines()
+    public void CreatePointsAndLines()
+    public void CreateTrianglesAndPatches()
+    protected virtual void OnClearTrianglesAndPatches()
+    protected virtual void OnClearPointsAndLines()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnCreateTrianglesAndPatches()
+    public virtual SiteObject Split(Double sta)
+    public virtual void Join(SiteObject obj)
+    public virtual void Transform(Matrix m)
+    protected abstract void OnSaveToStg(StgNode node)
+    protected abstract void OnLoadFromStg(StgNode node)
+
+public class SiteObjectCollection : SiteObject
+    public static String TYPE_NAME
+    public SiteObjectCollection()
+    public SiteObject Item { get; }
+    public Int32 Count { get; }
+    public String TypeName { get; }
+    public virtual String ToString()
+    public virtual SiteObject Clone()
+    public void Add(SiteObject obj)
+    public void RemoveAt(Int32 index)
+    public void Insert(Int32 index, SiteObject obj)
+    public void Clear()
+    public Int32 IndexOf(SiteObject obj)
+    protected virtual void OnClearTrianglesAndPatches()
+    protected virtual void OnClearPointsAndLines()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnCreateTrianglesAndPatches()
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+
+public class SiteOffset : SiteSimpleObject
+    public static String TYPE_NAME
+    public SiteOffset()
+    public Int32 LinearCode { get; set; }
+    public SemanticDataSet LinearSemantic { get; }
+    public Boolean WholeLine { get; set; }
+    public Double Start { get; set; }
+    public Double End { get; set; }
+    public Side Side { get; set; }
+    public Double Width { get; set; }
+    public OffsetElevationMode Mode { get; set; }
+    public Double Grade { get; set; }
+    public Double Grade2 { get; set; }
+    public Double DeltaElevation { get; set; }
+    public Double DeltaElevation2 { get; set; }
+    public Boolean ByGrade { get; }
+    public Boolean ByDeltaElevation { get; }
+    public String OffsetLine { get; }
+    public String Polygon { get; }
+    public String TypeName { get; }
+    public Boolean CanSplit { get; }
+    public virtual String ToString()
+    protected virtual void OnClearPointsAndLines()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnCreateTrianglesAndPatches()
+    public virtual SiteObject Clone()
+    public virtual SiteObject Split(Double sta)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public class SitePavement : SiteObject
+    public static String TYPE_NAME
+    public SitePavement()
+    public String TypeName { get; }
+    public String BasePatch { get; set; }
+    public PavementLayers Layers { get; set; }
+    public virtual String ToString()
+    protected virtual void OnCreateTrianglesAndPatches()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class SiteProxy : SiteObject
+    public String TypeName { get; }
+    public virtual String ToString()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public class SiteRegion : SiteSimpleObject
+    public static String TYPE_NAME
+    public SiteRegion()
+    public Vector2D Position { get; set; }
+    public DwgLayer PatchLayer { get; set; }
+    public UInt32 LayerID { get; set; }
+    public String BaseLine { get; set; }
+    public String TypeName { get; }
+    public virtual String ToString()
+    public virtual void Transform(Matrix m)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnCreateTrianglesAndPatches()
+    protected virtual void OnClearTrianglesAndPatches()
+
+public abstract class SiteSimpleObject : SiteObject
+    public SiteSimpleObject()
+    public CadColor Color { get; set; }
+    public Int32 Code { get; set; }
+    public SemanticDataSet Semantic { get; }
+    public SemanticDataHolder Holder { get; }
+    public String BaseLine { get; set; }
+    public Boolean IsNoHorizontals { get; set; }
+    public Boolean IsNoRibs { get; set; }
+    public Boolean IsNoInclinations { get; set; }
+    public String Patch { get; }
+    protected DwgLayer GetPatchLayer { get; }
+    public void CopySemantic(SiteSimpleObject source)
+    public virtual SiteObject Clone()
+    protected virtual void OnClearTrianglesAndPatches()
+    protected void ApplyPatchProperties(SurfacePatch patch)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+
+public class SiteSlope : SiteSimpleObject
+    public static String TYPE_NAME
+    public const Int32 TOP = 0
+    public const Int32 VERTICAL = 1
+    public const Int32 BOTTOM = 2
+    public const Int32 ADJACENT = 3
+    public SiteSlope()
+    public String TypeName { get; }
+    public String BottomLine { get; }
+    public Boolean WholeLine { get; set; }
+    public Double Start { get; set; }
+    public Double End { get; set; }
+    public Side Side { get; set; }
+    public Double Value { get; set; }
+    public Double CutValue { get; set; }
+    public Double Height { get; set; }
+    public SlopeType Type { get; set; }
+    public Boolean ClipByEg { get; set; }
+    public Boolean ByProfile { get; set; }
+    public Profile Profile { get; set; }
+    public Boolean CanSplit { get; }
+    protected virtual void OnClearPointsAndLines()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnCreateTrianglesAndPatches()
+    public virtual String ToString()
+    public virtual SiteObject Clone()
+    public virtual SiteObject Split(Double sta)
+    public Shell CreateBrep()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public class SiteSlopeDitch : SiteObject
+    public static String TYPE_NAME
+    public SiteSlopeDitch()
+    public String TypeName { get; }
+    public SiteSlope FillSlope { get; }
+    public SiteOffset Bottom { get; }
+    public SiteSlope CutSlope { get; }
+    public virtual String ToString()
+    protected virtual void OnClearTrianglesAndPatches()
+    protected virtual void OnClearPointsAndLines()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnCreateTrianglesAndPatches()
+    public virtual SiteObject Clone()
+    public IEnumerator<SiteObject> GetEnumerator()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public class SiteTray : SiteSimpleObject
+    public static String TYPE_NAME
+    public SiteTray()
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public Double Thickness { get; set; }
+    public String TypeName { get; }
+    public virtual String ToString()
+    protected virtual void OnClearTrianglesAndPatches()
+    protected virtual void OnClearPointsAndLines()
+    protected virtual void OnCreatePointsAndLines()
+    protected virtual void OnCreateTrianglesAndPatches()
+    public virtual SiteObject Clone()
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+
+public enum SlopeType
+    Auto = 0
+    Fill = 1
+    Cut = 2
+
+=== namespace Topomatic.Sites.Style ===
+
+public class SiteStyle
+    public SiteStyle()
+    public String FontName { get; set; }
+    public Single TextHeight { get; set; }
+    public Single TextRatio { get; set; }
+    public Single TextOblique { get; set; }
+    public Boolean ScalableMode { get; set; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)

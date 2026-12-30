@@ -1,0 +1,793 @@
+﻿// Topomatic.Alg.Road.part003.txt (часть 3)
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    protected internal virtual IEnumerable<Strip> GetGradeStrip(Int32 category)
+    protected internal virtual void Refresh()
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public SideItem GetWidth(Double station)
+    public SideGradeItem GetGrade(Double station)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+=== namespace Topomatic.Alg.Road.Urb.HoleStrips ===
+
+public class HoleStrip : UrbObject
+    public HoleStrip(UrbParams urb)
+    public HoleStrip(UrbParams urb, Double startStation, Double endStation)
+    public HoleStrip(UrbParams urb, String name, Double startStation, Double startOffset, Double endStation, Double endOffset, HolePosition position, Boolean fromCrossing)
+    public HoleStrip(UrbParams urb, HoleStrip clone)
+    public Guid Id { get; set; }
+    public String Name { get; set; }
+    public Boolean FromCrossing { get; }
+    public IPolyline3D Border { get; }
+    public Vector2D Center { get; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public Double StartOffset { get; set; }
+    public Double EndOffset { get; set; }
+    public HolePosition Position { get; set; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual HoleSegments GetHoles(HolePosition side)
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected internal virtual void Refresh()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void GetPathList(IList<IPathItem> pathList)
+    public void GetPolyline(IPolyline3D polyline)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+=== namespace Topomatic.Alg.Road.Urb.Islands ===
+
+public class DirectionIsland : UrbObject
+    public DirectionIsland(UrbParams urb)
+    public DirectionIsland(UrbParams urb, Double station)
+    public DirectionIsland(UrbParams urb, String name, Double station, CadColor color, StripHatch hatch, IslandDirection direction, Double lengthForward, Double stopLength, Double stopWidth, Double middleWidth, Double lengthBeforeMiddle, Double lengthAfterMiddle, Double dividerWidth, Double dividerOtgon, Double dividerLength, Boolean fromCrossing)
+    public DirectionIsland(UrbParams urb, DirectionIsland clone)
+    public String Name { get; set; }
+    public Guid Id { get; set; }
+    public IslandDirection Direction { get; set; }
+    public StripHatch StripHatch { get; set; }
+    public CadColor Color { get; set; }
+    public Double LengthForward { get; set; }
+    public Boolean FromCrossing { get; }
+    public Double Station { get; set; }
+    public Double MiddleWidth { get; set; }
+    public Double LengthAfterMiddle { get; set; }
+    public Double LengthBeforeMiddle { get; set; }
+    public Double StopLength { get; set; }
+    public Double StopWidth { get; set; }
+    public Double DividerWidth { get; set; }
+    public Double DividerOtgon { get; set; }
+    public Double DividerLength { get; set; }
+    public IPolyline3D[] Lines { get; }
+    public BoundingBox2D[] LinesBounds { get; }
+    public IPolyline3D IslandBorder { get; }
+    public BoundingBox2D IslandBounds { get; }
+    public IPolyline3D IslandDividerBorder { get; }
+    public BoundingBox2D IslandDividerBounds { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recoder)
+    protected internal virtual void Refresh()
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+public enum DropShapedIslandRadiusPosition
+    MainRadius = 0
+    SecondRadius = 1
+
+public enum IslandDirection
+    Forward = 0
+    Backward = 1
+
+public class MajorDropShapedIsland : UrbObject
+    public MajorDropShapedIsland(UrbParams urb)
+    public MajorDropShapedIsland(UrbParams urb, Double station)
+    public MajorDropShapedIsland(UrbParams urb, String name, Double station, IslandDirection direction, Double width, Double backwardLength, Double forwardLength, Double radius, Boolean fromCrossing)
+    public MajorDropShapedIsland(UrbParams urb, String name, Double station, CadColor color, StripHatch hatch, IslandDirection direction, Double width, Double backwardLength, Double forwardLength, Double radius, Boolean fromCrossing)
+    public MajorDropShapedIsland(UrbParams urb, MajorDropShapedIsland clone)
+    public String Name { get; set; }
+    public Guid Id { get; set; }
+    public Double Station { get; set; }
+    public Double Radius { get; set; }
+    public Double BackwardLength { get; set; }
+    public Double ForwardLength { get; set; }
+    public Double Width { get; set; }
+    public IslandDirection Direction { get; set; }
+    public StripHatch StripHatch { get; set; }
+    public CadColor Color { get; set; }
+    public Boolean FromCrossing { get; }
+    public IPolyline3D Border { get; }
+    public Nullable<Vector2D> RoundingPosition { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected internal virtual void Refresh()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+public class MinorDropShapedIsland : UrbObject
+    public MinorDropShapedIsland(UrbParams urb)
+    public MinorDropShapedIsland(UrbParams urb, Double station)
+    public MinorDropShapedIsland(UrbParams urb, String name, Double station, IslandDirection direction, Double width, Double backwardLength, Double forwardLength, Double lineLength, Double mainRadius, Double secondRadius, DropShapedIslandRadiusPosition radiusPosition, Double broadeningLength, Double broadeningWidthLeft, Double broadeningWidthRight, Boolean fromCrossing)
+    public MinorDropShapedIsland(UrbParams urb, String name, Double station, CadColor color, StripHatch hatch, IslandDirection direction, Double width, Double backwardLength, Double forwardLength, Double lineLength, Double mainRadius, Double secondRadius, DropShapedIslandRadiusPosition radiusPosition, Double broadeningLength, Double broadeningWidthLeft, Double broadeningWidthRight, Boolean fromCrossing)
+    public MinorDropShapedIsland(UrbParams urb, MinorDropShapedIsland clone)
+    public String Name { get; set; }
+    public Guid Id { get; set; }
+    public Double Station { get; set; }
+    public Double MainRadius { get; set; }
+    public Double SecondRadius { get; set; }
+    public Double LineLength { get; set; }
+    public Double BackwardLength { get; set; }
+    public Double ForwardLength { get; set; }
+    public Double Width { get; set; }
+    public Double BroadeningWidthLeft { get; set; }
+    public Double BroadeningWidthRight { get; set; }
+    public Double BroadeningLength { get; set; }
+    public DropShapedIslandRadiusPosition RadiusPosition { get; set; }
+    public IslandDirection Direction { get; set; }
+    public StripHatch StripHatch { get; set; }
+    public CadColor Color { get; set; }
+    public Boolean FromCrossing { get; }
+    public IPolyline3D Border { get; }
+    public Nullable<Vector2D> RoundingPosition { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recoder)
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected internal virtual void Refresh()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+public class ReversalArea : UrbObject
+    public ReversalArea(UrbParams urb)
+    public ReversalArea(UrbParams urb, String name, String description, Double station, CadColor color, StripHatch hatch, ReversalAreaType reversalAreaType, Double leftBeforeRadius, Double leftCenterRadius, Double leftAfterRadius, Double rightBeforeRadius, Double rightCenterRadius, Double rightAfterRadius, Double axisOffset, Double radius, Double pspWidth, Double middleWidth, Double pspDividerWidth, Double radiusWidth, Double leftBeforePspLength, Double leftBeforePspOtgon, Double leftAfterPspLength, Double leftAfterPspOtgon, Double rightBeforePspLength, Double rightBeforePspOtgon, Double rightAfterPspLength, Double rightAfterPspOtgon, Double leftPspDividerLength, Double leftPspDividerOtgon, Double rightPspDividerLength, Double rightPspDividerOtgon)
+    public ReversalArea(UrbParams urb, ReversalArea clone)
+    public String Description { get; set; }
+    public IPolyline3D[] Lines { get; }
+    public BoundingBox2D[] LinesBounds { get; }
+    public IPolyline3D BeforeIslandBorder { get; }
+    public BoundingBox2D BeforeIslandBounds { get; }
+    public IPolyline3D AfterIslandBorder { get; }
+    public BoundingBox2D AfterIslandBounds { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    public StripHatch StripHatch { get; set; }
+    public CadColor Color { get; set; }
+    public String Name { get; set; }
+    public Guid Id { get; set; }
+    public ReversalAreaType ReversalAreaType { get; set; }
+    public Double LeftBeforeRadius { get; set; }
+    public Double LeftCenterRadius { get; set; }
+    public Double LeftAfterRadius { get; set; }
+    public Double RightBeforeRadius { get; set; }
+    public Double RightCenterRadius { get; set; }
+    public Double RightAfterRadius { get; set; }
+    public Double MiddleWidth { get; set; }
+    public Double Radius { get; set; }
+    public Double RadiusWidth { get; set; }
+    public Double PspWidth { get; set; }
+    public Double PspDividerWidth { get; set; }
+    public Double Station { get; set; }
+    public Double AxisOffset { get; set; }
+    public Double LeftBeforePspLength { get; set; }
+    public Double LeftBeforePspOtgon { get; set; }
+    public Double LeftAfterPspLength { get; set; }
+    public Double LeftAfterPspOtgon { get; set; }
+    public Double RightBeforePspLength { get; set; }
+    public Double RightBeforePspOtgon { get; set; }
+    public Double RightAfterPspLength { get; set; }
+    public Double RightAfterPspOtgon { get; set; }
+    public Double LeftPspDividerLength { get; set; }
+    public Double LeftPspDividerOtgon { get; set; }
+    public Double RightPspDividerLength { get; set; }
+    public Double RightPspDividerOtgon { get; set; }
+    protected internal virtual void Refresh()
+    protected internal virtual void RegisterObject(UrbObjectRecorder recoder)
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+public enum ReversalAreaType
+    DropShapedBefore = 0
+    DropShapedAfter = 1
+    DropShapedBoth = 2
+
+public class TriangleIsland : UrbObject
+    public TriangleIsland(UrbParams urb)
+    public TriangleIsland(UrbParams urb, String name, CadColor color, StripHatch hatch, TriangleIslandPosition position, Boolean fromCrossing)
+    public TriangleIsland(UrbParams urb, String name, CadColor color, StripHatch hatch, TriangleIslandPosition position, IEnumerable<Vector2D> points, Boolean fromCrossing)
+    public TriangleIsland(UrbParams urb, TriangleIsland clone)
+    public String Name { get; set; }
+    public Guid Id { get; set; }
+    public IList<Vector2D> Points { get; }
+    public TriangleIslandPosition Position { get; set; }
+    public StripHatch StripHatch { get; set; }
+    public CadColor Color { get; set; }
+    public IPolyline3D Border { get; }
+    public Boolean FromCrossing { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected internal virtual void Refresh()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+public enum TriangleIslandPosition
+    LeftFirst = 0
+    RightFirst = 1
+    LeftSecond = 2
+    RightSecond = 3
+
+=== namespace Topomatic.Alg.Road.Urb.RoadStops ===
+
+public class BusStop : UrbObject
+    public BusStop(UrbParams parent)
+    public BusStop(UrbParams parent, Double station)
+    public BusStop(UrbParams parent, String name, StopPosition position, Double station, Double waitingAreaWidth, Double waitingAreaForwardLength, Double waitingAreaBackwardLength, CadColor waitingAreaColor, StripHatch waitingAreaHatch, Double landingPlaceWidth, Double landingPlaceForwardLength, Double landingPlaceBackwardLength, CadColor landingAreaColor, StripHatch landingAreaHatch, Double pocketWidth, Double pocketForwardLength, Double pocketBackwardLength, CadColor pocketColor, StripHatch pocketHatch, Double pspWidth, Double pspForwardLength, Double pspForwardOtgon, Double pspBackwardLength, Double pspBackwardOtgon, CadColor pspColor, StripHatch pspHatch, Double dividerWidth, Double dividerForwardLength, Double dividerForwardOtgon, Double dividerBackwardLength, Double dividerBackwardOtgon, CadColor dividerColor, StripHatch dividerHatch, Double sidewalkForwardWidth, Double sidewalkForwardLength, Double sideForwardWidth, Double grassForwardWidth, Double sidewalkBackwardWidth, Double sidewalkBackwardLength, Double sideBackwardWidth, Double grassBackwardWidth, Double pspJumpBefore, Double pspJumpAfter, Double borderHeight, Boolean useUrbGrades, Boolean replaceSide1, Double pocketGrade, Double stopGrade, Double pspGrade, CadColor grassAreaColor, StripHatch grassAreaHatch, CadColor sidewalkAreaColor, StripHatch sidewalkAreaHatch, CadColor sideAreaColor, StripHatch sideAreaHatch)
+    public BusStop(UrbParams parent, BusStop clone)
+    public Guid Id { get; set; }
+    public String Name { get; set; }
+    public Double Station { get; set; }
+    public StopPosition Position { get; set; }
+    public Double WaitingAreaWidth { get; set; }
+    public Double WaitingAreaForwardLength { get; set; }
+    public Double WaitingAreaBackwardLength { get; set; }
+    public Double LandingPlaceWidth { get; set; }
+    public Double LandingPlaceForwardLength { get; set; }
+    public Double LandingPlaceBackwardLength { get; set; }
+    public Double PocketWidth { get; set; }
+    public Double PocketForwardLength { get; set; }
+    public Double PocketBackwardLength { get; set; }
+    public Double PspWidth { get; set; }
+    public Double PspForwardLength { get; set; }
+    public Double PspForwardOtgon { get; set; }
+    public Double PspBackwardLength { get; set; }
+    public Double PspBackwardOtgon { get; set; }
+    public Double DividerWidth { get; set; }
+    public Double DividerForwardLength { get; set; }
+    public Double DividerForwardOtgon { get; set; }
+    public Double DividerBackwardLength { get; set; }
+    public Double DividerBackwardOtgon { get; set; }
+    public Double SideWalkForwardLength { get; set; }
+    public Double SideWalkForwardWidth { get; set; }
+    public Double SideForwardWidth { get; set; }
+    public Double GrassForwardWidth { get; set; }
+    public Double SideWalkBackwardLength { get; set; }
+    public Double SideWalkBackwardWidth { get; set; }
+    public Double SideBackwardWidth { get; set; }
+    public Double GrassBackwardWidth { get; set; }
+    public Double PspJumpBackward { get; set; }
+    public Double PspJumpForward { get; set; }
+    public Double BorderHeight { get; set; }
+    public Double StopGrade { get; set; }
+    public Double PspGrade { get; set; }
+    public Double PocketGrade { get; set; }
+    public Boolean UseUrbGrades { get; set; }
+    public CadColor PspColor { get; set; }
+    public CadColor DividerColor { get; set; }
+    public CadColor PocketColor { get; set; }
+    public CadColor LandingAreaColor { get; set; }
+    public CadColor WaitingAreaColor { get; set; }
+    public CadColor SideWalkAreaColor { get; set; }
+    public CadColor SideAreaColor { get; set; }
+    public CadColor GrassAreaColor { get; set; }
+    public StripHatch PspHatch { get; set; }
+    public StripHatch DividerHatch { get; set; }
+    public StripHatch PocketHatch { get; set; }
+    public StripHatch LandingAreaHatch { get; set; }
+    public StripHatch WaitingAreaHatch { get; set; }
+    public StripHatch SideWalkAreaHatch { get; set; }
+    public StripHatch SideAreaHatch { get; set; }
+    public StripHatch GrassAreaHatch { get; set; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    public IPolyline3D[] Lines { get; }
+    public IPolyline3D PspBorder { get; }
+    public IPolyline3D DividerBorder { get; }
+    public IPolyline3D PocketBorder { get; }
+    public IPolyline3D WaitAreaBorder { get; }
+    public IPolyline3D LandingAreaBorder { get; }
+    public IPolyline3D BackwardGrassBorder { get; }
+    public IPolyline3D BackwardSideWalkBorder { get; }
+    public IPolyline3D BackwardSideBorder { get; }
+    public IPolyline3D ForwardGrassBorder { get; }
+    public IPolyline3D ForwardSideWalkBorder { get; }
+    public IPolyline3D ForwardSideBorder { get; }
+    public BoundingBox2D[] LinesBounds { get; }
+    public BoundingBox2D PspBounds { get; }
+    public BoundingBox2D DividerBounds { get; }
+    public BoundingBox2D PocketBounds { get; }
+    public BoundingBox2D WaitAreaBounds { get; }
+    public BoundingBox2D LandingAreaBounds { get; }
+    public BoundingBox2D BackwardGrassBounds { get; }
+    public BoundingBox2D BackwardSideWalkBounds { get; }
+    public BoundingBox2D BackwardSideBounds { get; }
+    public BoundingBox2D ForwardGrassBounds { get; }
+    public BoundingBox2D ForwardSideWalkBounds { get; }
+    public BoundingBox2D ForwardSideBounds { get; }
+    public Boolean ReplaceSide1 { get; set; }
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual void GetWidthOptions(Int32 category, WidthOptions options)
+    protected internal virtual void GetGradeOptions(Int32 category, Int32 priority, GradeOptions options)
+    protected internal virtual void GetParamOptions(Int32 category, ParamOptions options)
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    protected internal virtual IEnumerable<Strip> GetGradeStrip(Int32 category)
+    protected internal virtual IEnumerable<Strip> GetParamStrip(Int32 category)
+    protected internal virtual void Refresh()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+
+public enum StopPosition
+    Left = 0
+    Right = 1
+
+=== namespace Topomatic.Alg.Road.Urb.SectionExclude ===
+
+public class SectionExclude : UrbObject
+    public SectionExclude(UrbParams urb)
+    public SectionExclude(UrbParams urb, Double startStation, Double endStation)
+    public SectionExclude(UrbParams urb, String name, Double startStation, Double endStation, ExcludedPosition position, Boolean fromCrossing)
+    public SectionExclude(UrbParams urb, SectionExclude clone)
+    public Guid Id { get; set; }
+    public String Name { get; set; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public ExcludedPosition Position { get; set; }
+    public Boolean FromCrossing { get; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual ExcludedSegments GetSectionExcluded(ExcludedPosition position)
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected internal virtual void Refresh()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+=== namespace Topomatic.Alg.Road.Urb.UserStrips ===
+
+public class AxisStrip : UrbObject
+    public AxisStrip(UrbParams urb)
+    public AxisStrip(UrbParams urb, Double startStation, Double endStation)
+    public AxisStrip(UrbParams urb, String name, StripPosition position)
+    public AxisStrip(UrbParams urb, String name, StripPosition position, Double startStation, Double endStation, Double offset)
+    public AxisStrip(UrbParams urb, String name, StripPosition position, StripExtension extension, Double startStation, Double endStation, Double offset)
+    public AxisStrip(UrbParams urb, AxisStrip clone)
+    public Int32 UrbCategory { get; }
+    public Guid Id { get; set; }
+    public String Name { get; set; }
+    public CadColor Color { get; set; }
+    public StripPosition Position { get; set; }
+    public StripExtension Extension { get; set; }
+    public Double Offset { get; set; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public IPolyline3D Border { get; }
+    public Vector2D Center { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual void Refresh()
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    public Boolean Move(Double deltaStation, IPolyline3D border)
+    public void GetPathList(IList<IPathItem> pathList)
+    public void GetPolyline(IPolyline3D polyline)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+public class UserSimpleStrip : UserStrip
+    public UserSimpleStrip(UrbParams urb)
+    public UserSimpleStrip(UrbParams urb, Double startStation, Double endStation)
+    public UserSimpleStrip(UrbParams urb, String name, String description, UserStripPosition position, UserStripPriority priority, StripHatch hatch, UserStripAppointment appointment, Boolean draw, Double startOtgon, Double startStation, Double endOtgon, Double endStation, Double width, Boolean fromCrossing)
+    public UserSimpleStrip(UrbParams urb, UserSimpleStrip clone)
+    public IPolyline3D Border { get; }
+    public Vector2D Center { get; }
+    public Guid Id { get; set; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public Double StartOtgon { get; set; }
+    public Double EndOtgon { get; set; }
+    public Double Width { get; set; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    protected internal virtual void Refresh()
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected virtual void Position_Changed(Object sender, FieldChangedEventArgs<UserStripPosition> e)
+    protected virtual void Priority_Changed(Object sender, FieldChangedEventArgs<UserStripPriority> e)
+    public virtual Boolean Move(Double deltaStation, IPolyline3D border)
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+
+public abstract class UserStrip : UrbObject
+    public UserStrip(UrbParams urb)
+    public UserStrip(UrbParams urb, String name, String description, UserStripPosition position, UserStripPriority priority, StripHatch stripHatch, UserStripAppointment appointment, Boolean draw, Boolean fromCrossing)
+    public UserStrip(UrbParams urb, UserStrip clone)
+    public Int32 UrbCategory { get; }
+    public UserStripPriority Priority { get; set; }
+    public UserStripPosition Position { get; set; }
+    public StripHatch StripHatch { get; set; }
+    public UserStripAppointment Appointment { get; set; }
+    public CadColor Color { get; set; }
+    public String Description { get; set; }
+    public IPolyline3D Border { get; }
+    public Vector2D Center { get; }
+    public String Name { get; set; }
+    public Boolean Draw { get; set; }
+    public Boolean FromCrossing { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    protected abstract void Position_Changed(Object sender, FieldChangedEventArgs<UserStripPosition> e)
+    protected abstract void Priority_Changed(Object sender, FieldChangedEventArgs<UserStripPriority> e)
+    protected static Int32 PriorityAndPositionToCategory(UserStripPosition position, UserStripPriority priority)
+    public abstract Boolean Move(Double deltaStation, IPolyline3D border)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetPolyline(IPolyline3D polyline)
+    public virtual Boolean Equals(UrbObject other)
+
+public enum UserStripAppointment
+    DividingStrip = 0
+    TrafficStrip = 1
+
+public enum UserStripPosition
+    LeftCenter = 0
+    Left1 = 1
+    Left2 = 2
+    Left3 = 3
+    Left4 = 4
+    Left5 = 5
+    RightCenter = 6
+    Right1 = 7
+    Right2 = 8
+    Right3 = 9
+    Right4 = 10
+    Right5 = 11
+
+public enum UserStripPriority
+    Fisrt = 0
+    Second = 1
+    Third = 2
+    Fourth = 3
+
+=== namespace Topomatic.Alg.Road.Urb.Virage ===
+
+public enum GradeType
+    Div = 0
+    Heights = 1
+
+public struct Virage.Otgon
+    public Double StartGrade
+    public Double EndGrade
+    public OtgonType OtgonType
+    public OtgonFlags OtgonFlags
+    public OtgonMethod OtgonMethod
+    public GradeType KeepGrade
+    public Double LeftOffset
+    public Double RightOffset
+    public Double WidthStation
+    public static Virage.Otgon LoadFromStg(StgNode stgNode)
+    public static Virage.Otgon LoadFromStg(StgNode stgNode, Virage.Otgon defaultValue)
+    public static void SaveToStg(Virage.Otgon otgonItem, StgNode stgNode)
+    public static void SaveToStg(Virage.Otgon otgonItem, StgNode stgNode, Virage.Otgon defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, Virage.Otgon defaultValue)
+    public Boolean Equals(Virage.Otgon other)
+
+public enum OtgonFlags
+    None = 0
+    RotateGround = 1
+    UseDeltaDiv = 2
+    RotateGroundParallel = 4
+    DivRotateGroundParallel = 8
+    StandardStaX = 16
+    WithoutStaX = 32
+    ConsequentiallyStaX = 64
+
+public enum OtgonMethod
+    RotateInEdge = 0
+    RotateMiddle = 1
+    RotateOutEdge = 2
+    RotateManual = 3
+
+public enum OtgonType
+    RadiusLength = 0
+    OneSideTwoRadiusLength = 1
+    AnotherSideTwoRadius = 2
+    AnotherSideTwoRadiusLength = 3
+
+public class Virage : UrbObject
+    public Virage(UrbParams urb)
+    public Virage(UrbParams urb, Double station)
+    public Virage(UrbParams urb, Virage clone)
+    public Guid Id { get; set; }
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public Double Grade { get; set; }
+    public Double Umin { get; set; }
+    public Double Cmin { get; set; }
+    public Virage.Otgon StartOtgon { get; set; }
+    public Virage.Otgon EndOtgon { get; set; }
+    public VirageDirection Direction { get; set; }
+    public Boolean OnlyWidth { get; set; }
+    public IList<VirageWidthItem> WidthTable { get; }
+    public IList<VirageGradeItem> GradeTable { get; }
+    public IList<VirageConstructionItem> ConstructionTable { get; }
+    public Boolean Custom { get; set; }
+    public Boolean IgnorePsp { get; set; }
+    public Boolean UseCmin { get; set; }
+    public Boolean KeepOnAuto { get; set; }
+    protected internal virtual void RegisterObject(UrbObjectRecorder recorder)
+    protected internal virtual IEnumerable<Strip> GetWidthStrip(Int32 category)
+    protected internal virtual IEnumerable<Strip> GetGradeStrip(Int32 category)
+    protected internal virtual IEnumerable<Strip> GetParamStrip(Int32 category)
+    protected internal virtual void GetGradeOptions(Int32 category, Int32 priority, GradeOptions options)
+    protected internal virtual void Refresh()
+    public virtual String CanSplit(Double station)
+    public virtual void Split(Double station, UrbParams before, UrbParams after)
+    public virtual void JoinAsFirst(UrbParams urb, AlignmentJoinType joinType, Double length)
+    public virtual void JoinAsSecond(UrbParams urb, AlignmentJoinType joinType, Double length, Double second_length)
+    public virtual UrbMoveState Move(Double station, Double delta)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected internal virtual void FillSectionStations(MaskedStationsListWithDuplicated stations, Int32 flag)
+    public virtual UrbObject Clone(UrbParams parent)
+    public virtual Boolean Equals(UrbObject other)
+    public virtual Boolean ObjectInLimits(Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+    nested: Otgon
+
+public class VirageCalcer
+    public const Double SIDE_OFFSET = 10
+    public static void Calculate(RoadAlignment alignment)
+    public static void Calculate(IList<Virage> virages)
+
+public struct VirageConstructionItem
+    public Double Station
+    public Double LeftSandGrade
+    public Double RightSandGrade
+    public Double ClElevation
+    public static VirageConstructionItem LoadFromStg(StgNode stgNode)
+    public static VirageConstructionItem LoadFromStg(StgNode stgNode, VirageConstructionItem defaultValue)
+    public static void SaveToStg(VirageConstructionItem node, StgNode stgNode)
+    public static void SaveToStg(VirageConstructionItem node, StgNode stgNode, VirageConstructionItem defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, VirageConstructionItem defaultValue)
+    public Boolean Equals(VirageConstructionItem other)
+
+public enum VirageDirection
+    Left = 0
+    Right = 1
+
+public struct VirageGradeItem
+    public Double Station
+    public Double LeftSide3
+    public Double LeftSide
+    public Double LeftSide1
+    public Double LeftPsp
+    public Double LeftMain5
+    public Double LeftMain4
+    public Double LeftMain3
+    public Double LeftMain2
+    public Double LeftMain1
+    public Double LeftDivider
+    public Double RightDivider
+    public Double RightMain1
+    public Double RightMain2
+    public Double RightMain3
+    public Double RightMain4
+    public Double RightMain5
+    public Double RightPsp
+    public Double RightSide1
+    public Double RightSide
+    public Double RightSide3
+    public static VirageGradeItem LoadFromStg(StgNode stgNode)
+    public static VirageGradeItem LoadFromStg(StgNode stgNode, VirageGradeItem defaultValue)
+    public static void SaveToStg(VirageGradeItem node, StgNode stgNode)
+    public static void SaveToStg(VirageGradeItem node, StgNode stgNode, VirageGradeItem defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, VirageGradeItem defaultValue)
+    public Boolean Equals(VirageGradeItem other)
+
+public struct VirageWidthItem
+    public Double Station
+    public Double LeftSide
+    public Double LeftMain5
+    public Double LeftMain4
+    public Double LeftMain3
+    public Double LeftMain2
+    public Double LeftMain1
+    public Double LeftDivider
+    public Double LeftCl
+    public Double RightCl
+    public Double RightDivider
+    public Double RightMain1
+    public Double RightMain2
+    public Double RightMain3
+    public Double RightMain4
+    public Double RightMain5
+    public Double RightSide
+    public static VirageWidthItem LoadFromStg(StgNode stgNode)
+    public static VirageWidthItem LoadFromStg(StgNode stgNode, VirageWidthItem defaultValue)
+    public static void SaveToStg(VirageWidthItem node, StgNode stgNode)
+    public static void SaveToStg(VirageWidthItem node, StgNode stgNode, VirageWidthItem defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, VirageWidthItem defaultValue)
+    public Boolean Equals(VirageWidthItem other)
+
+=== namespace Topomatic.Alg.Road.Vcs ===
+
+public class RoadConflictResolver : AlgConflictResolver
+    public RoadConflictResolver()
+    protected virtual Boolean ResolveTransition(Transition origin, Transition local, Transition remote, Transition result, VcsContext context)
+    public virtual Boolean ResolveConflict(Alignment origin, Alignment local, Alignment remote, Alignment result, VcsContext context)
+
+=== namespace Topomatic.Alg.Road.Volumes ===
+
+public class RoadSurfaceVolume : UpdatableObject
+    public RoadSurfaceVolume(Object owner)
+    public RoadSurfaceVolume(Object owner, RoadSurfaceVolume volume)
+    public String LayerName { get; set; }
+    public URI TopSurfaceRelativeUri { get; set; }
+    public URI BottomSurfaceRelativeUri { get; set; }
+    public Int32 FillCode { get; set; }
+    public Int32 CutCode { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean Equals(RoadSurfaceVolume other)

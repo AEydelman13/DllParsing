@@ -1,0 +1,178 @@
+﻿// Topomatic.Dwg.part004.txt (часть 4)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public sealed class EntityCollection<T> : List<T>
+    public EntityCollection()
+    public EntityCollection(IEnumerable<T> collection)
+    public EntityCollection(Int32 capacity)
+    public BoundingBox2D Bounds { get; }
+    public Boolean HasUnlimitedObjects { get; }
+    public void UpdateBounds()
+
+public interface IAttrib
+    public String TagString { get; set; }
+    public String PromtString { get; set; }
+    public DwgStyle Style { get; set; }
+    public String Content { get; set; }
+    public AttributeFlags Flags { get; set; }
+    public Double Height { get; set; }
+    public Double Rotation { get; set; }
+    public Vector3D Position { get; set; }
+    public Boolean Annotative { get; set; }
+    public abstract void SetStyleWithoutPrametersAssignment(DwgStyle style)
+
+public interface IEntityDependent
+    public UInt32[] DependentIds { get; }
+
+public interface ILinearBreakable
+    public abstract List<DwgEntity> BreakEntity(Vector3D a, Vector3D b)
+
+public interface ILinearJoinable
+    public abstract void AssignPolyline(IPolyline3D polyline)
+
+public interface IPolylineConverter
+    public abstract DwgPolyline ToPolyline()
+
+public class DwgViewport.LayerStateInfo
+    public DwgViewport Owner { get; }
+    public CadColor Color { get; set; }
+    public Boolean Visible { get; set; }
+    public void Assign(DwgViewport.LayerStateInfo source)
+    public void SaveToStg(StgNode stgNode)
+    public void LoadFromStg(StgNode stgNode)
+
+public enum MLineJustification
+    Top = 0
+    Zero = 1
+    Bottom = 2
+
+=== namespace Topomatic.Dwg.Fields ===
+
+public class AcObjProp : DwgFieldEvaluator
+    public static String Id
+    public AcObjProp()
+    public String EvaluatorId { get; }
+    public virtual IEnumerable<FieldName> GetNames()
+    public virtual IEnumerable<FieldCategory> GetCategories()
+    public virtual void Initialize(DwgField field)
+    public virtual void Compile(DwgField field, Drawing dwg, EvalStatus status, Int32 error, String msg)
+    public virtual Object Evaluate(DwgField field, Drawing dwg, EvalStatus status, Int32 error, String msg)
+    public virtual String Format(DwgField field)
+
+public class AcVar : DwgFieldEvaluator
+    public static String Id
+    public AcVar()
+    public String EvaluatorId { get; }
+    public virtual IEnumerable<FieldName> GetNames()
+    public virtual IEnumerable<FieldCategory> GetCategories()
+    public virtual void Initialize(DwgField field)
+    public virtual void Compile(DwgField field, Drawing dwg, EvalStatus status, Int32 error, String msg)
+    public virtual Object Evaluate(DwgField field, Drawing dwg, EvalStatus status, Int32 error, String msg)
+    public virtual String Format(DwgField field)
+
+public class DwgField : DwgObject
+    public DwgField()
+    public DwgField(DwgEntity entity, String fieldCode, Boolean textField)
+    public DwgEntity Entity { get; }
+    public String FieldCode { get; set; }
+    public String EvaluatorId { get; }
+    public String Option { get; }
+    public String Format { get; }
+    public FieldState State { get; }
+    public EvalStatus EvaluationStatus { get; }
+    public Int32 EvalOptions { get; }
+    public Int32 ErrorCode { get; }
+    public String ErrorMessage { get; }
+    public Object Value { get; }
+    public String FormatValue { get; }
+    public Int32 Count { get; }
+    public DwgField Item { get; }
+    public IDwgDatabase Database { get; }
+    public void Evaluate(Int32 context, Drawing dwg)
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public static String DoFormatting(String format, Object value)
+
+public class DwgFieldEngine
+    public DwgFieldEngine Instance { get; }
+    public DwgFieldEvaluator GetEvaluator(String evaluatorId)
+    public IEnumerable<DwgFieldEvaluator> GetEvaluators()
+    public void Register(DwgFieldEvaluator evaluator)
+    public void Unregister(DwgFieldEvaluator evaluator)
+
+public abstract class DwgFieldEvaluator
+    protected DwgFieldEvaluator()
+    public String EvaluatorId { get; }
+    public abstract IEnumerable<FieldName> GetNames()
+    public abstract IEnumerable<FieldCategory> GetCategories()
+    public abstract void Initialize(DwgField field)
+    public abstract void Compile(DwgField field, Drawing dwg, EvalStatus status, Int32 error, String msg)
+    public abstract Object Evaluate(DwgField field, Drawing dwg, EvalStatus status, Int32 error, String msg)
+    public abstract String Format(DwgField field)
+
+public enum EvalStatus
+    NotYetEvaluated = 1
+    Success = 2
+    EvaluatorNotFound = 4
+    SyntaxError = 8
+    InvalidCode = 16
+    InvalidContext = 32
+    OtherError = 64
+
+public class FieldCategory
+    public FieldCategory(String name, String displayName)
+    public String Name { get; }
+    public String DisplayName { get; }
+    public virtual String ToString()
+
+public class FieldCodeReader
+    public FieldCodeReader(String fieldCode)
+    public FieldCodeReader.TokenType Token { get; }
+    public String Value { get; }
+    public void ReadNext()
+    nested: TokenType
+
+public class FieldName
+    public FieldName()
+    public String Option { get; set; }
+    public String DisplayName { get; set; }
+    public String Categories { get; set; }
+    public Object[] Attributes { get; set; }
+
+public enum FieldState
+    Initialized = 1
+    Compiled = 2
+    Modified = 4
+    Evaluated = 8
+    HasCache = 16
+    HasFormattedString = 32
+
+public class TextFieldReader
+    public TextFieldReader(String textField)
+    public TextFieldReader.TokenType Token { get; }
+    public String Value { get; }
+    public void ReadNext()
+    nested: TokenType
+
+public enum TextFieldReader.TokenType
+    Text = 0
+    Embedded = 1
+    EOF = 2
+
+public enum FieldCodeReader.TokenType
+    Text = 0
+    Option = 1
+    EOF = 2
+
+=== namespace Topomatic.Dwg.Vcs ===
+
+public class DwgConflictResolver
+    public const String DWG_REFERENCE_CONTEXT = DWG_REFERENCE_CONTEXT
+    protected DwgConflictResolver(Drawing origin, Drawing local, Drawing remote, Drawing result, VcsContext mergeContext)
+    protected VcsContext VcsContext { get; }
+    protected ReferencesContext ReferencesContext { get; }
+    protected virtual Boolean LockedCollection(String name)
+    protected Boolean MergeDwgCollection<...>(DwgCollection<T> origin, DwgCollection<T> local, DwgCollection<T> result, VcsContextCollecitonItemResolver<T> resolver)
+    protected Boolean MergeDwgNamedCollection<...>(DwgNamedCollection<T> origin, DwgNamedCollection<T> local, DwgNamedCollection<T> result, Action<T, T, T> conflict, String message)
+    protected Boolean MergeSerializableDwgObject<...>(T origin, T local, T result, String caption)
+    protected virtual Boolean Resolve()
+    public static Boolean ResolveConflict(Drawing origin, Drawing local, Drawing remote, Drawing result, VcsContext context)

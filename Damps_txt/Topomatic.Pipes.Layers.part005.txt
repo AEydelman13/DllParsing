@@ -1,0 +1,729 @@
+﻿// Topomatic.Pipes.Layers.part005.txt (часть 5)
+public static class BuildingDrawer
+    public static void Draw(CadPen pen, ProfileNodeCache cache, Double screenRatio)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class ControlDeviceUnderCoverDrawer
+    public static Boolean GetLimits(Double screenRatio, ProfileNodeCache cache, Boolean drawPole, BoundingBox2D limits)
+    public static void Draw(Double screenRatio, CadPen pen, ProfileNodeCache cache, Boolean drawPole, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, Boolean drawPole, List<DwgEntity> list)
+
+public static class ControlPipeUnderCoverDrawer
+    public static Boolean GetLimits(Double screenRatio, ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(CadPen pen, ProfileNodeCache cache, Double screenRatio, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class CoverDrawer
+    public static Boolean GetLimits(Double screenRatio, Double station, Double elevation, BoundingBox2D limits)
+    public static void Draw(Double screenRatio, CadPen pen, Double station, Double elevation)
+    public static void Layout(Double horizontalScale, Double verticalScale, Double station, Double elevation, List<DwgEntity> list)
+
+public static class DamperDrawer
+    public const Double Width = 1
+    public static Boolean GetLimits(Double screenRatio, ProfileNodeCache cache, ShaftType shaftType, BoundingBox2D limits)
+    public static void Draw(Double screenRatio, CadPen pen, ProfileNodeCache cache, ShaftType shaftType, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, ShaftType shaftType, List<DwgEntity> list)
+
+public static class DiameterChangerDrawer
+    public const Double Width = 1.1
+    public static Boolean GetLimits(ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(CadPen pen, ProfileNodeCache cache, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class DismantleNodeDrawer
+    public static void Draw(CadPen pen, ProfileNodeCache cache, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class EndCapDrawer
+    public static Boolean GetLimits(Double screenRatio, ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(Double screenRatio, CadPen pen, ProfileNodeCache cache, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class GroundExitDrawer
+    public static Boolean GetLimits(Double screenRatio, ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(Double screenRatio, CadPen pen, ProfileNodeCache cache, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class HalfShaftDrawer
+    public const Double DefaultHalfShaftHeight = 1
+    public const String HalfShaftHeightTag = HalfShaftHeight
+    public static Boolean GetLimits(ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(CadPen pen, ProfileNodeCache cache, Nullable<Double> topElevation, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class HydrantDrawer
+    public static Boolean GetLimits(ProfileNodeCache cache, BoundingBox2D limits, ShaftType shaftType, Double sr)
+    public static void Draw(CadPen pen, ProfileNodeCache cache, ShaftType shaftType, Double sr, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, ShaftType shaftType, List<DwgEntity> list)
+
+public static class IncutDrawer
+    public static Boolean GetLimits(CadView cadView, ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(CadPen pen, CadView cadView, DwgStyle style, ProfileNodeCache cache, Double horizontalOffset)
+    public static void Layout(Drawing drawing, TextStyle style, Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class MaterialChangerDrawer
+    public const Double Width = 1
+    public static Boolean GetLimits(ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(CadPen pen, ProfileNodeCache cache, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class NodeDepthHeaderDrawer
+    public static void GetTextGripPos(DwgStyle style, Double height, Double screenRatio, ProfileNodeCache cache, Vector2D offset, Vector2D baseGripPos, Vector2D realGripPos)
+    public static void Draw(DwgStyle style, Double height, CadPen pen, Double screenRatio, ProfileNodeCache cache, Double horizontalOffset, Nullable<Vector2D> offset)
+    public static void Layout(TextStyle tagStyle, Double horizontalScale, Double verticalScale, Boolean wipeout, ProfileNodeCache cache, List<DepthHeaderInfo> positions, List<DwgEntity> list)
+
+public static class NodeExtendedHeaderDrawer
+    public static void GetTextGripPos(DwgStyle style, Double height, Double screenRatio, ProfileNodeCache cache, Vector2D offset, Vector2D baseGripPos, Vector2D realGripPos)
+    public static Boolean GetLimits(DwgStyle style, Double height, CadView cadView, ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(DwgStyle style, Double height, CadPen pen, Double screenRatio, ProfileNodeCache cache, Double horizontalOffset, Nullable<Vector2D> offset)
+    public static void Layout(TextStyle tagStyle, Double horizontalScale, Double verticalScale, Boolean wipeout, ProfileNodeCache cache, NodeExtendedHeaderDrawer.Positions depthExtendedHeaderPositions, List<DwgEntity> list)
+    nested: Positions
+
+public static class NodeStraightLineDrawer
+    public static void Draw(CadPen pen, ProfileNodeCache cache, Double screenRatio, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class NodeTemplateMarkHeaderDrawer
+    public static void GetTextGripPos(DwgStyle style, Double height, Double screenRatio, ProfileNodeCache cache, Vector2D offset, Vector2D baseGripPos, Vector2D realGripPos)
+    public static void Draw(DwgStyle style, Double height, CadPen pen, Double screenRatio, ProfileNodeCache cache, Double horizontalOffset, Nullable<Vector2D> offset)
+    public static void Layout(TextStyle tagStyle, Double horizontalScale, Double verticalScale, Boolean wipeout, ProfileNodeCache cache, Nullable<Vector2D> position, List<DwgEntity> list)
+
+public static class PlanAngleDrawer
+    public const Double Width = 1.1
+    public static void Draw(CadPen pen, ProfileNodeCache cache, Double screenRatio, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class PlanAngleWithPipeDrawer
+    public const Double Width = 1.1
+    public static void Draw(CadPen pen, ProfileNodeCache cache, Double screenRatio, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class PoleFixedDrawer
+    public static Boolean GetLimits(Double screenRatio, ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(CadPen pen, ProfileNodeCache cache, Double screenRatio, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class PoleMovableDrawer
+    public static Boolean GetLimits(Double screenRatio, ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(CadPen pen, ProfileNodeCache cache, Double screenRatio, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public class NodeExtendedHeaderDrawer.Positions
+    public Nullable<Vector2D> LeftDepthPos
+    public Nullable<Vector2D> RightDepthPos
+    public Vector2D NameTextPos
+    public Boolean NameTextHidden
+    public Boolean NameTextFlipped
+    public Double NameTextRotation
+    public Vector2D NodeDiameterTextPos
+    public Boolean NodeDiameterTextHidden
+    public Boolean NodeDiameterTextFlipped
+    public Double NodeDiameterTextRotation
+    public Vector2D RealGripPos
+    public Vector2D BaseGripPos
+    public Vector2D LeaderLeftPos
+    public Vector2D LeaderRightPos
+    public NodeExtendedHeaderDrawer.Positions()
+
+public static class ShaftDrawer
+    public static Boolean GetLimits(Double station, ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(CadPen pen, ShaftNodeData shaftData, PnLine line, Int32 nodeIndex, Double botElevation, Double topElevation, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, IList<DwgEntity> list)
+
+public enum ShaftType
+    NoShaft = 0
+    HalfShaft = 1
+    Shaft = 2
+
+public static class SimpleElementNodeDrawer
+    public static Boolean GetLimits(ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(TextStandard textStandard, CadPen pen, CadView cadView, ProfileNodeCache cache)
+    public static void Layout(DwgStyle tagStyle, Double horizontalScale, Double verticalScale, Double min, Double verticalOffset, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class SimpleNodeDrawer
+    public static Boolean GetLimits(ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(CadPen pen, Double screenRatio, ProfileNodeCache cache, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, List<DwgEntity> list)
+
+public static class StreetlightPoleDrawer
+    public const Double Width = 1
+    public static Boolean GetLimits(ProfileNodeCache cache, BoundingBox2D limits)
+    public static void Draw(CadPen pen, Double screenRatio, ProfileNodeCache cache, Boolean drawAnchor, Double horizontalOffset)
+    public static void Layout(Double horizontalScale, Double verticalScale, ProfileNodeCache cache, Boolean drawAnchor, List<DwgEntity> list)
+
+=== namespace Topomatic.Pipes.Layers.Profile.Surfaces ===
+
+public class SurfaceProfileLayer : CadViewLayer
+    public static Guid EgGuid
+    public static Guid PgGuid
+    public static Guid CrGuid
+    public static Guid FdGuid
+    public SurfaceProfileLayer(Guid guid, ProfileNetworkCachesDictionary networkCachesDict)
+    public Guid LayerGuid { get; }
+    public ProfileSurfaceStyle Style { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public PipeNetwork PipeNetwork { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public static List<List<Vector2D>> GetEgThenPgDepthProfile(LineSurfacesCache lineSurfacesCache, Double depth)
+    public static List<List<Vector2D>> GetEgThenPgDepthProfile(LineSurfacesCache lineSurfacesCache, Double depth, Nullable<Double> startStation, Nullable<Double> endStation)
+    public List<List<Vector2D>> GetProfiles(BoundingBox2D bounds)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+=== namespace Topomatic.Pipes.Layers.Profile.TLCChunk ===
+
+public class TLCChunkProfileLayer : PipeNetworkProfileLayer
+    public static Guid Guid
+    public TLCChunkProfileLayer(SegmentProfileCacheDict segmentProfileCacheDict)
+    public Guid LayerGuid { get; }
+    protected CustomFrameLayerStyleItem Style { get; }
+    public virtual IList<PipeNetworkCustomFrameWrapper> GetWrappers()
+    protected virtual PipeNetworkCustomFrameWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual void PaintWrapper(CadView cadView, CadPen pen, PipeNetworkCustomFrameWrapper pnWrapper)
+    protected virtual SelectionSet CreateSelectionSet()
+    public virtual Boolean TryGetWrapperBounds(PipeNetworkCustomFrameWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public class TLCChunkProfileWrapper : PipeNetworkProfileWrapper
+    public TLCChunkProfileWrapper(CadView cadView, ConstructionChunkTLCElement tlc, TLCChunkProfileCache cache, PipeNetworkCustomFrameLayer layer)
+    public StationsExtendWrapper StationsWrapper { get; }
+    public ConstructionChunkTLCElement TLCElement { get; }
+    public ConstructionAxis Axis { get; }
+    public PnSegment Segment { get; }
+    public String Length { get; set; }
+    public String Length3D { get; }
+    public StationsExtendWrapper StationsExtendWrapper { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    Boolean IsPointObject { }
+    Boolean IsLinearObject { }
+    public Double StationStep { get; set; }
+    public Nullable<BoundingBox2D> PlanBounds { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(Object obj)
+    public virtual String ToString()
+
+=== namespace Topomatic.Pipes.Layers.Profile.UserEntities ===
+
+public class UserEntityProfileLayer : PipeNetworkProfileLayer
+    public static Guid Guid
+    public UserEntityProfileLayer()
+    protected CustomFrameLayerStyleItem Style { get; }
+    public Guid LayerGuid { get; }
+    protected virtual SelectionSet CreateSelectionSet()
+    public virtual IList<PipeNetworkCustomFrameWrapper> GetWrappers()
+    protected virtual PipeNetworkCustomFrameWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual void PaintWrapper(CadView cadView, CadPen pen, PipeNetworkCustomFrameWrapper pnWrapper)
+    public virtual Boolean TryGetWrapperBounds(PipeNetworkCustomFrameWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+=== namespace Topomatic.Pipes.Layers.Profile.UserEntities.Core ===
+
+public static class UserEntityLayouter
+    public static void AddEntitiesToDrawing(UserEntity entity, Double startSta, Double endSta, Vector2D mockupOffset, Vector2D scale, Func<Vector2D, Vector2D> transform, TextStyle tagStyle, PipeNetwork network, Drawing drawing, Boolean wipeout)
+
+public abstract class UserEntityWrapper : PipeNetworkProfileWrapper
+    public Object Tag
+    public UserEntityWrapper(IList<UserEntity> collection, UserEntity entity, PipeNetworkCustomFrameLayer layer)
+    public UserEntity WrappedEntity { get; }
+    public virtual void Erase()
+    public abstract void PaintWrapper(CadPen pen, CadView cadView)
+    public abstract Boolean TryGetWrapperBounds(CadView cadView, BoundingBox2D bounds)
+    public abstract IEnumerable<IGrip> GetWrapperGrips(CadView cadView, Vector2D offset)
+    public void AddInstanceToCollection(ITransformable item)
+    public ITransformable CloneWrappedObject()
+
+=== namespace Topomatic.Pipes.Layers.Profile.UserEntities.DimensionWrapper ===
+
+public class UserDimensionWrapper : UserEntityWrapper
+    public UserDimensionWrapper(IList<UserEntity> collection, DimensionUserEntity dimension, PipeNetworkCustomFrameLayer layer)
+    public Vector2D StartPosition { get; set; }
+    public Vector2D EndPosition { get; set; }
+    public Vector2D DefinitionPos { get; set; }
+    public DimensionUserEntity WrappedDimension { get; }
+    protected virtual Boolean ResolveEquals(Object obj)
+    public virtual String ToString()
+    public virtual void PaintWrapper(CadPen pen, CadView cadView)
+    public virtual Boolean TryGetWrapperBounds(CadView cadView, BoundingBox2D bounds)
+    public virtual IEnumerable<IGrip> GetWrapperGrips(CadView cadView, Vector2D offset)
+    public static void GetDimension(PipeNetwork pipeNetwork, Double screenRatio, Double annotationHeight, Vector2D p0, Vector2D p1, Vector2D def, Double notchSize, List<Vector2D> line, Vector2D textPos, String text, Double angle)
+
+=== namespace Topomatic.Pipes.Layers.Profile.WaterLevel ===
+
+public class WaterLevelProfileLayer : PipeNetworkProfileLayer
+    public static Guid Guid
+    public WaterLevelProfileLayer(SegmentProfileCacheDict profilePipeCacheDict)
+    public Guid LayerGuid { get; }
+    protected CustomFrameLayerStyleItem Style { get; }
+    public virtual IList<PipeNetworkCustomFrameWrapper> GetWrappers()
+    protected virtual PipeNetworkCustomFrameWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual void PaintWrapper(CadView cadView, CadPen pen, PipeNetworkCustomFrameWrapper pnWrapper)
+    protected virtual SelectionSet CreateSelectionSet()
+    public virtual Boolean TryGetWrapperBounds(PipeNetworkCustomFrameWrapper pnWrapper, BoundingBox2D bounds)
+
+public class WaterLevelProfileWrapper : PipeNetworkProfileWrapper
+    public WaterLevelProfileWrapper(PipeNetworkCustomFrameLayer layer, PnSegment segment)
+    public PnSegment Segment { get; }
+    public String LineName { get; }
+    public virtual String ToString()
+    protected virtual Boolean ResolveEquals(Object obj)
+
+=== namespace Topomatic.Pipes.Layers.SegmentCrs ===
+
+public abstract class PipeNetworkSegmentCrsLayer : PipeNetworkCustomFrameLayer
+    public PipeNetworkSegmentCrsLayer()
+    protected void OnPaint(CadPen pen)
+    protected void OnHilightObject(CadPen pen, Object obj)
+    protected void OnDynamicDraw(CadPen pen, Vector3D location)
+
+public abstract class PipeNetworkSegmentCrsWrapper : PipeNetworkCustomFrameWrapper
+    protected PipeNetworkSegmentCrsWrapper(PipeNetworkCustomFrameLayer layer, Object wrappedObject)
+
+public class SegmentCrsBorderLayer : PipeNetworkSegmentCrsLayer
+    public static Guid Guid
+    public SegmentCrsBorderLayer()
+    public Guid LayerGuid { get; }
+    protected CustomFrameLayerStyleItem Style { get; }
+    protected virtual SelectionSet CreateSelectionSet()
+    public virtual IList<PipeNetworkCustomFrameWrapper> GetWrappers()
+    protected virtual PipeNetworkCustomFrameWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual void PaintWrapper(CadView cadView, CadPen pen, PipeNetworkCustomFrameWrapper pnWrapper)
+    public static void DrawBorder(CadPen pen, PnCrsBorder border)
+    public virtual Boolean TryGetWrapperBounds(PipeNetworkCustomFrameWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public class SegmentCrsCenterLayer : PipeNetworkSegmentCrsLayer
+    public static Guid Guid
+    public const Double CenterRadius = 0.02
+    public SegmentCrsCenterLayer()
+    public Guid LayerGuid { get; }
+    protected CustomFrameLayerStyleItem Style { get; }
+    protected virtual SelectionSet CreateSelectionSet()
+    public virtual IList<PipeNetworkCustomFrameWrapper> GetWrappers()
+    protected virtual PipeNetworkCustomFrameWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual void PaintWrapper(CadView cadView, CadPen pen, PipeNetworkCustomFrameWrapper pnWrapper)
+    public virtual Boolean TryGetWrapperBounds(PipeNetworkCustomFrameWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public sealed class SegmentCrsCompoundLayer : CompoundLayer
+    public static Guid Guid
+    public SegmentCrsCompoundLayer()
+    public PipeNetwork PipeNetwork { get; set; }
+
+public class SegmentCrsContourLayer : PipeNetworkSegmentCrsLayer
+    public static Guid Guid
+    public SegmentCrsContourLayer()
+    public Guid LayerGuid { get; }
+    protected CustomFrameLayerStyleItem Style { get; }
+    protected virtual SelectionSet CreateSelectionSet()
+    public virtual IList<PipeNetworkCustomFrameWrapper> GetWrappers()
+    protected virtual PipeNetworkCustomFrameWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual void PaintWrapper(CadView cadView, CadPen pen, PipeNetworkCustomFrameWrapper pnWrapper)
+    public static void DrawContour(CadPen pen, PnCrsContour contour)
+    public virtual Boolean TryGetWrapperBounds(PipeNetworkCustomFrameWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public class SegmentCrsElevationProfileLayer : PipeNetworkSegmentCrsLayer
+    public static Guid Guid
+    public SegmentCrsElevationProfileLayer()
+    public Guid LayerGuid { get; }
+    protected CustomFrameLayerStyleItem Style { get; }
+    protected virtual SelectionSet CreateSelectionSet()
+    public virtual IList<PipeNetworkCustomFrameWrapper> GetWrappers()
+    protected virtual PipeNetworkCustomFrameWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual void PaintWrapper(CadView cadView, CadPen pen, PipeNetworkCustomFrameWrapper pnWrapper)
+    public static void DrawElevation(CadPen pen, PnCrsElevationProfile elevation)
+    public virtual Boolean TryGetWrapperBounds(PipeNetworkCustomFrameWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public class SegmentCrsEntityLayer : PipeNetworkSegmentCrsLayer
+    public static Guid Guid
+    public SegmentCrsEntityLayer()
+    protected CustomFrameLayerStyleItem Style { get; }
+    public Guid LayerGuid { get; }
+    protected virtual SelectionSet CreateSelectionSet()
+    public virtual IList<PipeNetworkCustomFrameWrapper> GetWrappers()
+    protected virtual PipeNetworkCustomFrameWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual void PaintWrapper(CadView cadView, CadPen pen, PipeNetworkCustomFrameWrapper pnWrapper)
+    public virtual Boolean TryGetWrapperBounds(PipeNetworkCustomFrameWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public class SegmentCrsFarmLayer : PipeNetworkSegmentCrsLayer
+    public static Guid Guid
+    public SegmentCrsFarmLayer()
+    public Guid LayerGuid { get; }
+    protected CustomFrameLayerStyleItem Style { get; }
+    protected virtual SelectionSet CreateSelectionSet()
+    public virtual IList<PipeNetworkCustomFrameWrapper> GetWrappers()
+    protected virtual PipeNetworkCustomFrameWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual void PaintWrapper(CadView cadView, CadPen pen, PipeNetworkCustomFrameWrapper pnWrapper)
+    public static void DrawFarm(CadPen pen, PnCrsFarm farm)
+    public virtual Boolean TryGetWrapperBounds(PipeNetworkCustomFrameWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public static class SegmentCrsLayouter
+    public static void AddEntitiesToDrawing(PnCrsMainSection section, Drawing drawing)
+
+public class SegmentCrsSelectionSet : SelectionSet
+    public SegmentCrsSelectionSet(PipeNetworkCustomFrameLayer layer)
+    public Int32 Count { get; }
+    public Boolean SupportTransform { get; }
+    public Boolean SupportCopyTransform { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual Object GetTransformData()
+    public virtual void PaintTransformData(Object data, CadPen pen)
+    public virtual void Transform(Object data, Matrix transform, Boolean copy)
+    public virtual Boolean SupportCopyProperties(Object obj)
+    public virtual Boolean SupportPasteProperties(Object obj, StgNode data)
+    public virtual void CopyProperties(Object obj, StgNode data)
+    public virtual void PasteProperties(Object obj, StgNode data)
+
+public class SegmentCrsSlotLayer : PipeNetworkSegmentCrsLayer
+    public static Guid Guid
+    public SegmentCrsSlotLayer()
+    public Guid LayerGuid { get; }
+    protected CustomFrameLayerStyleItem Style { get; }
+    protected virtual SelectionSet CreateSelectionSet()
+    public virtual IList<PipeNetworkCustomFrameWrapper> GetWrappers()
+    protected virtual PipeNetworkCustomFrameWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual void PaintWrapper(CadView cadView, CadPen pen, PipeNetworkCustomFrameWrapper pnWrapper)
+    public static void DrawSlot(CadPen pen, PnCrsSlot slot)
+    public virtual Boolean TryGetWrapperBounds(PipeNetworkCustomFrameWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public class SegmentCrsUnderlayLayer : PipeNetworkSegmentCrsLayer
+    public static Guid Guid
+    public SegmentCrsUnderlayLayer()
+    public Guid LayerGuid { get; }
+    protected CustomFrameLayerStyleItem Style { get; }
+    protected virtual SelectionSet CreateSelectionSet()
+    public virtual IList<PipeNetworkCustomFrameWrapper> GetWrappers()
+    protected virtual PipeNetworkCustomFrameWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual void PaintWrapper(CadView cadView, CadPen pen, PipeNetworkCustomFrameWrapper pnWrapper)
+    public static void DrawUnderlay(CadPen pen, PnCrsSectionUnderlay underlay)
+    public static void DrawUnderlay(CadPen pen, PnCrsSectionUnderlay underlay, Vector2D position, Double rotation, Double scale)
+    public virtual Boolean TryGetWrapperBounds(PipeNetworkCustomFrameWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+=== namespace Topomatic.Pipes.Layers.SegmentCrs.Grips ===
+
+public class CrossLeaderPositionGrip : LeaderPositionGrip
+    public CrossLeaderPositionGrip(CadView cadView, LeaderParams leaderParams, CadColor color, CrossAtPipePlanController controller, CrossAtSegmentPlanKey key, CrossAtSegmentPlanItem item)
+    public virtual void ResetPosition()
+    public virtual void SetPosition(Vector3D vertex)
+    public static void SetDefaultPos(LabelParams labelParams, Double cadViewScreenRotation)
+
+=== namespace Topomatic.Pipes.Layers.ServiceClasses ===
+
+public static class BasisTools
+    public static Boolean TryGetBasisElevation(Alignment alg, Vector2D pos, Double elevation)
+
+public class LayerPlanTools
+    public LayerPlanTools()
+    public static Boolean CreatePlanLine(List<PlanLineChecker> testers, PnSegment segment, Int32 vertexIndex, Boolean addSecondPoint, Boolean firstLayer)
+
+public class LayerProfileTools
+    public LayerProfileTools()
+    public static LightweightProfile CreateProfileLine(PnSegment segment, Int32 vertexIndex, Boolean addSecondPoint, Int32 newVertexIndex)
+
+public static class LayerTools
+    public static BasisPointInfo GetBasisInfo(CadView cadView, Object obj, Vector2D pos)
+    public static Alignment GetBasisAlignment(CadView cadView, PipeNetwork network)
+    public static Alignment GetAlignmentById(CadView cadView, PipeNetwork network, String id)
+    public static ImElement Select3dModel(ImElement selected, Func<ImElement, Boolean> filter)
+    public static ImElement Select3dModel(String parentSmdxType, ImElement selected)
+    public static ImElement Select3dModel(String parentSmdxType, TypedObject selected, ImPropertyFilter filter)
+    public static Boolean EqualsTextStandard(TextStandard a, TextStandard b)
+    public static void DrawTriangleStrip(Vector2F[] strip, Vector2D pivot, Int32 alpha, CadColor color, PaintEntityEventArgs args)
+    public static void InvalidateCadView(CadView cadView)
+    public static String GetModelName(CadView cadView, IOwned obj)
+    public static void ClearPlanSelectionSet(CadView cadView)
+    public static void ClearProfileSelectionSet(CadView cadView)
+    public static void ClearAllSelectionSets(CadView cadView)
+    public static Boolean TryGetSegmentChunkBounds3D(SegmentConstructionChunk chunk, BoundingBox3D bounds)
+    public static DwgMText CreateDwgMText(DwgStyle style, Vector3D textPosition, Vector2D textOffset, Double textRotation, String content, Boolean flipText, Boolean wipeout, Double annotationScale)
+    public static DwgMText CreateDwgMText(DwgEntity source, DwgStyle style, Vector3D textPosition, Vector2D textOffset, Double textRotation, String content, AttachmentPoint attachmentPoint, Boolean flipText, Boolean wipeout, Double annotationScale)
+
+public static class LeaderParamsExtensions
+    public static Boolean FillLeaderParamsTexts(LeaderParams lp, String textString)
+
+public static class MathTools
+    public static Int32 Clamp(Int32 value, Int32 min, Int32 max)
+    public static Double Clamp(Double value, Double min, Double max)
+
+public static class ParabolaTools
+    public static void CalculateParabolaBy3Points()
+
+public class PlanLineChecker
+    public LightweightPlan Plan
+    public Int32 CheckVertexIndex
+    public List<UInt32> SkippedNodes
+    public PlanLineChecker(List<PlanLineChecker> parent)
+    public List<PlanLineChecker> ParentList { get; }
+
+public class SimpleContourFill : BrepDelauney
+    public SimpleContourFill()
+    public void CalcSimpleContoursStrips(List<List<Vector2D>> contours, Vector2D pivot, List<Vector2F> strip)
+
+public static class SmdxTools
+    public static String[] NodeTagsToHide
+    public static String[] SegmentTagsToHide
+    public static String[] LineTagsToHide
+    public static String[] AllTagsToHide
+    public const String ElementStatusTag = status_type
+    public const String NodeDescriptor = SmdxNetworksNode
+    public const String NodeNameTag = node_name
+    public const String NodeTypeTag = node_type
+    public const String NodeMarkTag = node_mark
+    public const String NodeNetworkTypeTag = node_network_type
+    public const String NodeLinesNamesTag = node_lines_names
+    public const String NodeLinesStationsTag = node_lines_stations
+    public const String NodeBasisStationTag = node_basis_station
+    public const String NodePositionXTag = node_position_x
+    public const String NodePositionYTag = node_position_y
+    public const String NodePositionZTag = node_position_z
+    public const String NodeShaftDescriptor = SmdxNetworksNodeShaft
+    public const String NodeShaftProfileTag = shaft_profile
+    public const String NodeShaftTopElevationTag = shaft_top_elevation
+    public const String NodeShaftSurplusTag = shaft_surplus
+    public const String NodeShaftBottomElevationTag = shaft_bottom_elevation
+    public const String NodeShaftPipeSurplusTag = shaft_pipe_surplus
+    public const String NodeShaftDepthTag = shaft_depth
+    public const String NodeShaftRoundDescriptor = SmdxNetworksNodeShaftRound
+    public const String NodeShaftDiameterTag = shaft_diameter
+    public const String NodeShaftRectangularDescriptor = SmdxNetworksNodeShaftRectangular
+    public const String NodeShaftWidthTag = shaft_width
+    public const String NodeShaftLengthTag = shaft_length
+    public const String LineDescriptor = SmdxNetworksLine
+    public const String LineNameTag = line_name
+    public const String LineNetworkTypeTag = line_network_type
+    public const String LineNodesCountTag = line_nodes_count
+    public const String LineSegmentsCountTag = line_segments_count
+    public const String LineLength2dTag = line_length_2d
+    public const String LineLength3dTag = line_length_3d
+    public const String SegmentDescriptor = SmdxNetworksSegment
+    public const String SegmentLength2dTag = segment_length_2d
+    public const String SegmentLength3dTag = segment_length_3d
+    public const String SegmentGradeTag = segment_grade
+    public const String SegmentLayoutTypeTag = segment_layout_type
+    public const String SegmentCpTypeTag = segment_cp_type
+    public const String SegmentStartCpTag = segment_start_cp_params
+    public const String SegmentEndCpTag = segment_end_cp_params
+    public const String ShellDescriptor = SmdxNetworksShell
+    public const String ShellLength2dTag = shell_length_2d
+    public const String ShellLength3dTag = shell_length_3d
+    public const String ShellStartCpTag = shell_start_cp_params
+    public const String ShellEndCpTag = shell_end_cp_params
+    public const String SegmentCharacterPointParams = SmdxNetworksCharacterPointParams
+    public const String SegmentCpElevationTag = character_point_elevation
+    public const String SegmentEgDistanceTag = character_point_eg_dist
+    public const String SegmentPgDistanceTag = character_point_pg_dist
+    public const String SegmentOvergroundDistanceTag = character_point_overground_distance
+    public const String SegmentUndergroundDistanceTag = character_point_underground_distance
+    public const String SegmentPipeInnerDiameterTag = pipe_inner_diameter
+    public const String SegmentPipeOuterDiameterTag = pipe_outer_diameter
+    public const String SegmentPipeThicknessTag = pipe_thickness
+    public const String SegmentPipeHeightTag = pipe_height
+    public const String SegmentPipeWidthTag = pipe_width
+    public const String DitchWidthTag = ditch_width
+    public const String DitchLengthTag = ditch_length
+    public const String DitchLeftSlopeTag = ditch_left_slope
+    public const String DitchRightSlopeTag = ditch_right_slope
+    public const String DitchCutVolumeTag = ditch_cut_volume
+    public const String DitchLayerHeightTag = ditch_layer_height
+    public const String DitchLayerVolumeTag = ditch_layer_volume
+    public const String DitchLayerDiameterTag = ditch_layer_diameter
+    public const String DitchGeologyGroundSmdxType = SmdxNetworkDitchGeologyGround
+    public const String DitchGeology = ditch_geology
+    public const String DitchGeologyName = ditch_geology_name
+    public const String DitchGeologyDescription = ditch_geology_description
+    public const String DitchGeologyCipher = ditch_geology_cipher
+    public const String DitchGeologyCategory = ditch_geology_category
+    public const String DitchGeologyVolume = ditch_geology_volume
+    public static void AddDeterminationType(DeterminationType detType, ImProperties props)
+    public static Boolean SmdxTypeContainsId(ImTypeDescriptor smdxType, String id)
+
+public static class TLCTools
+    public static Boolean TryUpdateLinearTlC<...>(LightweightLine<T> line, ImElement element, Boolean slope, ConstructedModel3dElement instance)
+    public static Boolean TryUpdateLinearTlCProfile(LightweightProfile profile, ImElement element, Boolean slope, ConstructedModel3dElement instance)
+    public static Boolean TryUpdateLinearTlCPlan(LightweightPlan plan, ImElement element, Boolean slope, ConstructedModel3dElement instance)
+    public static GeometryModel3D CreateLinearObject(ConstructedModel3dElement element, List<Vector3D> real3dLine)
+    public static GeometryModel3D CreatePointObject(ConstructedModel3dElement element, List<Vector3D> real3dLine, Vector3D pivot, Double step, Boolean useProfileGrade, Double xRotation, Double yRotation, Double zRotation, Boolean fromStart)
+    public static Boolean TryUpdateNodeTLC(ImElement element, Vector3D direction_1, Vector3D direction_2, Double innerDiameter, Double outerDiameter, Double height, Double thickness, Double elevation, ConstructedModel3dElement instance)
+
+=== namespace Topomatic.Pipes.Layers.ServiceClasses.TagParsers ===
+
+public class CrossesTagParser
+    public CrossesTagParser(CrossAtBaseProfileKey key, CrossAtBaseProfileItem item)
+    public CrossesTagParser(PipeNetwork pipeNetwork, SegmentConstructionChunk crossChunk, CrossAtPipeCharacterPoint characterPoint, Double crossSegmentStation, Double crossElevetion, Double crossMidElevation, CrossDrawContour crossDrawContour, String crossStationString)
+    public void ClearDimensionString()
+    public String ParseLeaderString(String text)
+
+public interface ITagsParser
+    public abstract String ParseLeaderString(String leader)
+
+public class NodeSchemeTagParser
+    public NodeSchemeTagParser(PnNode node, NodeElevationsCache elevationsCache)
+    public String ParseTextString(String s)
+    public String GetElevationText()
+
+public class PipeSchemeTagParser
+    public PipeSchemeTagParser(PnSegment segment, PlanNodeCacheDict nodeCaches)
+    public String ParseTextStringAtStart(String content)
+    public String ParseTextStringAtEnd(String content)
+
+public class SegmentParser
+    public SegmentParser(SegmentParserArgs args)
+    public String ParseLeaderString(String leaderString)
+
+public struct SegmentParserArgs
+    public readonly PnSegment Segment
+    public readonly LineSurfacesCache LineSurfacesCache
+    public readonly SegmentConstructionChunk Chunk
+    public readonly ISegmentProfileContainer ProfileChunk
+    public readonly Double PlanLength
+    public readonly Double ProfileLength
+    public readonly String NetworkName
+    public readonly String ReserveLength
+    public SegmentParserArgs(PnSegment segment, LineSurfacesCache lineSurfacesCache, SegmentConstructionChunk chunk, ISegmentProfileContainer profileChunk, Double planLength, Double profileLength, String networkName, String reserveLength)
+
+=== namespace Topomatic.Pipes.Layers.Wrappers ===
+
+public interface IWrapper
+    public abstract void Draw(CadPen pen)
+    public abstract BoundingBox2D GetWrapperBounds()
+
+public interface IWrapperProvider
+    public abstract IEnumerable<IWrapper> GetWrappers()
+
+public interface IWrapper<TWrappedObject>
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public Vector2D 
+
+    public Vector2D 
+
+    public Vector2D 
+
+    public Vector2D 
+
+    public const Double 
+ = 1.6
+    public const Double 
+ = 0.8
+    public const Double 
+ = 0.2
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public IDeterminationContainer 
+
+    public LightweightPlan 
+
+    public LightweightProfile 
+
+    public Func<Double> 
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public PnSegment 
+
+    public Int32 
+
+    public Vector2D 
+
+    public Vector2D 
+
+    public Vector2D 
+
+    public LightweightProfile 
+
+    public Int32 
+
+    public PipeCharacterPoint 
+
+    public 
+.
+()

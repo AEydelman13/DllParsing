@@ -1,0 +1,16 @@
+﻿// Topomatic.Ifc.Core.txt (часть 1)
+// Topomatic.Ifc.Core, версия 16.0.67.40
+// частично: не загрузились 3 типов
+
+=== namespace Topomatic.Glg.Controller.Dialogs ===
+
+public class ReplaceExistingFileDlg : Form
+    public ReplaceExistingFileDlg()
+    public static Boolean Execute(String fileName, Boolean forAll)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Ifc.Core ===
+
+public class IfcCorePluginHost : PluginHostInitializator
+    public IfcCorePluginHost()
+    protected virtual Type[] GetTypes()

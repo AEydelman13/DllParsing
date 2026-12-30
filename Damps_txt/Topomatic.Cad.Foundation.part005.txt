@@ -1,0 +1,654 @@
+﻿// Topomatic.Cad.Foundation.part005.txt (часть 5)
+    public Boolean TryGetValue(ImPropertyKey[] keys, Object value)
+    public Boolean TryGetString(String tag, String value)
+    public Object GetValue(String tag)
+    public Object GetValue(ImPropertyKey[] keys)
+    public String GetString(String tag, String def)
+    public String GetString(String tag)
+    public Boolean TryGetInt(String tag, Int32 value)
+    public Int32 GetInt(String tag, Int32 def)
+    public Int32 GetInt(String tag)
+    public static Boolean TryGetDouble(Object obj, Double value)
+    public Boolean TryGetDouble(String tag, Double value)
+    public Double GetDouble(String tag, Double def)
+    public Double GetDouble(String tag)
+    public Boolean TryGetBoolean(String tag, Boolean value)
+    public Boolean GetBoolean(String tag, Boolean def)
+    public Boolean GetBoolean(String tag)
+    protected virtual String GetTypeAlias()
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public static TypedObject LoadFromStg(StgNode node, ISerializationContext context)
+    protected abstract void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected abstract void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnImPropertyFilterFillTags(HashSet<String> values)
+    protected virtual Boolean OnImPropertyTryGetProperty(String tag, ImProperty value)
+
+public class TypedPropertyInfo : ImPropertyInfo
+    public TypedPropertyInfo(ImTypeDescriptor type)
+    public ImTypeDescriptor Type { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual ImPropertyInfo Clone()
+
+public static class Units
+    public static MeasureUnit Undefined
+    public static MeasureUnit Millemitters
+    public static MeasureUnit Centimeters
+    public static MeasureUnit Metters
+    public static MeasureUnit Kilometers
+    public static MeasureUnit SquereMetters
+    public static MeasureUnit CubicMetters
+    public static MeasureUnit CubicMettersOld
+    public static MeasureUnit Promiles
+    public static MeasureUnit Percent
+    public static MeasureUnit Degres
+    public static MeasureUnit Radians
+    public static MeasureUnit Kilogram
+    public static MeasureUnit Kmh
+    public static MeasureUnit Celsius
+    public static MeasureUnit Count
+    public static MeasureUnit FlowSpeed
+    public static MeasureUnit SpecificGravity
+    public static MeasureUnit Density
+    public static MeasureUnit KgM3
+    public static MeasureUnit Pa
+    public static MeasureUnit MPa
+    public static MeasureUnit kPa
+    public static MeasureUnit kN
+    public static Dictionary<String, MeasureUnit> All
+
+=== namespace Topomatic.Visualization.Animation ===
+
+public abstract class AnimationKey
+    protected AnimationKey()
+    public Int32 Time { get; set; }
+    public Nullable<Single> Tension { get; set; }
+    public Nullable<Single> Continuity { get; set; }
+    public Nullable<Single> Bias { get; set; }
+    public Nullable<Single> EaseTo { get; set; }
+    public Nullable<Single> EaseFrom { get; set; }
+    public abstract Single GetKeyValue(Int32 index)
+
+public sealed class Animations
+    public Animations()
+    public UInt16 Revision { get; set; }
+    public String FileName { get; set; }
+    public Int32 Length { get; set; }
+    public List<MeshAnimation> MeshAnimation { get; }
+
+public abstract class AnimationTrack<T> : List<T>
+    public AnimationTrack()
+    public UInt16 Flags { get; set; }
+    public Int32 Nu1 { get; set; }
+    public Int32 Nu2 { get; set; }
+    protected Single GetKeyValue(Int32 time, Int32 key)
+
+public sealed class MeshAnimation : List<MeshAnimation>
+    public MeshAnimation()
+    public String Name { get; set; }
+    public Vector3F Pivot { get; set; }
+    public MeshPositionTrack Position { get; }
+    public MeshRotationTrack Rotation { get; }
+    public MeshScaleTrack Scale { get; }
+    public Boolean IsEmpty { get; }
+
+public class MeshPositionKey : AnimationKey
+    public MeshPositionKey()
+    public Vector3F Location { get; set; }
+    public virtual Single GetKeyValue(Int32 index)
+
+public class MeshPositionTrack : AnimationTrack<MeshPositionKey>
+    public MeshPositionTrack()
+    public Boolean GetPosition(Int32 time, Vector3F position)
+
+public class MeshRotationKey : AnimationKey
+    public MeshRotationKey()
+    public Vector3F Axis { get; set; }
+    public Single Angle { get; set; }
+    public virtual Single GetKeyValue(Int32 index)
+
+public class MeshRotationTrack : AnimationTrack<MeshRotationKey>
+    public MeshRotationTrack()
+    public Boolean GetRotation(Int32 time, Single angle, Vector3F axis)
+
+public class MeshScaleKey : AnimationKey
+    public MeshScaleKey()
+    public Vector3F Scale { get; set; }
+    public virtual Single GetKeyValue(Int32 index)
+
+public class MeshScaleTrack : AnimationTrack<MeshScaleKey>
+    public MeshScaleTrack()
+    public Boolean GetScale(Int32 time, Vector3F scale)
+
+=== namespace Topomatic.Visualization.Geometry ===
+
+public class AutoGeneratedTexture
+    public AutoGeneratedTexture()
+    public Int32 Width { get; set; }
+    public Int32 Height { get; set; }
+    public AutoGeneratedTexture.TargetFormat Format { get; set; }
+    public AutoGeneratedTexture.TargetFilter Filter { get; set; }
+    public Boolean GenerateMipmaps { get; set; }
+    public List<AutoGeneratedTexture.TextureSource> Sources { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public AutoGeneratedTexture Clone(String technique)
+    nested: TargetFormat
+    nested: TargetFilter
+    nested: RenderTarget
+    nested: TextureSource
+
+public sealed class BitmapTexture
+    public BitmapTexture()
+    public String Name { get; set; }
+    public Single Percent { get; set; }
+    public TileType Tiling { get; set; }
+    public FilterType Filter { get; set; }
+    public Boolean IgnoreAlpha { get; set; }
+    public Single Blur { get; set; }
+    public Boolean Mirror { get; set; }
+    public Boolean Negative { get; set; }
+    public Single UScale { get; set; }
+    public Single VScale { get; set; }
+    public Single UOffset { get; set; }
+    public Single VOffset { get; set; }
+    public Single Rotation { get; set; }
+    public Byte[] Bitmap { get; set; }
+
+public sealed class CompoundShell
+    public CompoundShell()
+    public CompoundShell(IEnumerable<ShellModel> models)
+    public ShellModel Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Add(ShellModel shellModel)
+    public void Insert(Int32 index, ShellModel shellModel)
+    public Boolean Remove(ShellModel shellModel)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public Boolean Contains(ShellModel shellModel)
+    public void CopyTo(ShellModel[] array, Int32 arrayIndex)
+    public Int32 IndexOf(ShellModel item)
+    public IEnumerator<ShellModel> GetEnumerator()
+    public Object Clone()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class DirectoryIncludeHandler : IncludeHandler
+    public DirectoryIncludeHandler(String directory)
+    protected String Directory { get; }
+    public virtual Stream Open(IncludeHandlerType includeType, String filename)
+
+public struct Face
+    public UInt16 A
+    public UInt16 B
+    public UInt16 C
+    public UInt16 Flags
+    public Face(UInt16 a, UInt16 b, UInt16 c, UInt16 flags)
+    public Face(Int32 a, Int32 b, Int32 c)
+    public virtual String ToString()
+    public Face Flip()
+
+public enum FilterType
+    Pyramidal = 0
+    SummedArea = 1
+
+public sealed class GeometryModel3D
+    public GeometryModel3D()
+    public IDictionary<String, MeshGeometry3D> Meshes { get; }
+    public IDictionary<String, IPhongMaterial> Materials { get; }
+    public IDictionary<String, Byte[]> Textures { get; }
+    public IDictionary<String, Byte[]> Shaders { get; }
+    public Animations Animation { get; }
+    public Int32 Version { get; }
+    public void LoadFrom3dsFile(String filename)
+    public void LoadFrom3dsStream(Stream stream)
+    public void Optimize()
+    public void MergeEqualsVerteces(Single eps)
+    public void FixNames()
+    public GeometryModel3D Clone()
+    public void SaveTo3dsFile(String filename)
+    public void SaveTo3dsStream(Stream stream)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void SaveJ3d(Stream stream)
+    public void LoadJ3d(Stream stream)
+    public static void SaveMaterialJmtl(IPhongMaterial material, Stream stream)
+    public static IPhongMaterial LoadMaterialJmtl(Stream stream)
+    public void LoadResources(IncludeHandler handler)
+    public BoundingBox3D GetBounds()
+    public BoundingSphere3D GetBoundingSphere()
+    public Boolean IsEmpty()
+    public void ApplayAnimation(Int32 time)
+    public String GenerateMeshName(String name)
+    public String GenerateMaterialName(String name)
+    public void Append(GeometryModel3D model, String name, Matrix matrix, Dictionary<String, String> materials)
+    public void Append(GeometryModel3D model, Matrix matrix)
+
+public abstract class IncludeHandler
+    protected IncludeHandler()
+    public abstract Stream Open(IncludeHandlerType includeType, String filename)
+    public virtual String Rename(IncludeHandlerType includeType, String filename, Byte[] data)
+
+public enum IncludeHandlerType
+    Texture = 0
+    Shader = 1
+
+public interface IPhongMaterial
+    public abstract PhongMaterial ToPhong()
+
+public enum MaterialFlags
+    None = 0
+    TwoSide = 1
+    UseWireAbs = 2
+    UseFall = 4
+    UseBlur = 8
+    UseIllumination = 16
+    Additive = 32
+    FaceMap = 64
+    Soften = 128
+
+public class MaterialGroup : IndexesCollection<UInt16>
+    public MaterialGroup()
+    public String Material { get; set; }
+    protected UInt16 One { get; }
+    protected virtual UInt16 Minus(UInt16 a, UInt16 b)
+    protected virtual UInt16 Plus(UInt16 a, UInt16 b)
+
+public class MaterialGroupsCollection : List<MaterialGroup>
+    public MaterialGroupsCollection()
+
+public sealed class MeshGeometry3D
+    public MeshGeometry3D()
+    public Vector3dCollection Positions { get; }
+    public PositionFlagsCollection PositionFlags { get; }
+    public WeightsCollection PositionWeights { get; }
+    public Vector2dCollection TextureCoordinates { get; }
+    public Vector2dCollection TextureCoordinates2 { get; }
+    public Vector3dCollection Normals { get; }
+    public Vector3dCollection Colors { get; }
+    public TrianglesCollection TriangleIndices { get; }
+    public MaterialGroupsCollection Groups { get; }
+    public SmoothingGroups Smoothing { get; }
+    public Matrix LocalMatrix { get; set; }
+    public Matrix Matrix { get; set; }
+    public BoundingBox3D GetBounds()
+    public BoundingSphere3D GetBoundingSphere()
+    public void CalculateDefaultNormals()
+    public MeshGeometry3D CalculateSmoothness(ManagedBuffer<Vector3F> normals)
+    public MeshGeometry3D CalculateSmoothness(ManagedBuffer<Vector3F> normals, Int32 version)
+
+public static class MeshGeometry3DExtentions
+    public static void AddCube(MeshGeometry3D mesh, Single size, String material)
+    public static void AddCube(MeshGeometry3D mesh, Matrix matrix, String material)
+    public static void AddSphere(MeshGeometry3D mesh, Single diameter, Int32 tessellation, String material)
+    public static UInt16 AddTexture(MeshGeometry3D mesh, Double x, Double y)
+    public static UInt16 AddVertex(MeshGeometry3D mesh, Vector3D position)
+    public static UInt16 AddIndex(MeshGeometry3D mesh, Int32 a, Int32 b, Int32 c)
+    public static void CreatePatchIndices(MeshGeometry3D mesh, Int32 tessellation, Boolean isMirrored)
+    public static void CreatePatchVertices(MeshGeometry3D mesh, Vector3D[] patch, Int32 tessellation, Boolean isMirrored)
+
+public static class MeshHelper
+    public static void OptimizeForCache(MeshGeometry3D mesh)
+    public static void AddFaceToJoiner3DSegments(Vector3D pos1, Vector3D pos2, Vector3D pos3, Vector2D a, Vector2D b, Line2D line, BoundingBox2D box, Joiner3DSegments contour)
+    public static void AddFaceToJoiner(Vector3D pos1, Vector3D pos2, Vector3D pos3, Vector2D a, Vector2D b, Line2D line, BoundingBox2D box, Action<Vector3D, Vector3D> append)
+
+public sealed class PhongMaterial
+    public PhongMaterial()
+    public Vector3F Ambient { get; set; }
+    public Vector3F Diffuse { get; set; }
+    public Vector3F Specular { get; set; }
+    public Single SpecularLevel { get; set; }
+    public Single Shininess { get; set; }
+    public Single Blur { get; set; }
+    public Single Transparency { get; set; }
+    public Single IlluminationPercentage { get; set; }
+    public ShadeType Shading { get; set; }
+    public MaterialFlags Flags { get; set; }
+    public Single WireSize { get; set; }
+    public BitmapTexture TextureMap { get; set; }
+    public BitmapTexture SecondTextureMap { get; set; }
+    public BitmapTexture EnvironmentMap { get; set; }
+    public BitmapTexture OpacMap { get; set; }
+    public BitmapTexture BumpMap { get; set; }
+    public BitmapTexture ShineMap { get; set; }
+    public BitmapTexture SpecularMap { get; set; }
+    public BitmapTexture SelfIlluminationMap { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Object Clone()
+    public Boolean Equals(IPhongMaterial other)
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+
+public class PositionFlagsCollection : ManagedBuffer<UInt16>
+    public PositionFlagsCollection()
+
+public class AutoGeneratedTexture.RenderTarget
+    public AutoGeneratedTexture.RenderTarget()
+    public Matrix World { get; set; }
+    public Matrix View { get; set; }
+    public Matrix Projection { get; set; }
+    public String Mesh { get; set; }
+    public String Technique { get; set; }
+
+public enum ShadeType
+    Wire = 0
+    Flat = 1
+    Gouraud = 2
+    Phong = 3
+    Metal = 4
+
+public sealed class ShellModel
+    public ShellModel()
+    public ShellModel(Shell shell)
+    public ShellModel(Shell shell, String materialName, IPhongMaterial material)
+    public Shell Shell { get; set; }
+    public String MaterialName { get; set; }
+    public IPhongMaterial Material { get; set; }
+    public Object Clone()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class ShellModelTools
+    public static Shell CloneShell(Shell shell)
+    public static Boolean ShellEquals(Shell s1, Shell s2)
+    public static Int32 ShellHashCode(Shell shell)
+    public static CompoundShell Union(CompoundShell first, CompoundShell second)
+    public static CompoundShell Difference(CompoundShell first, CompoundShell second)
+    public static CompoundShell Intersection(CompoundShell first, CompoundShell second)
+    public static CompoundShell Simplify(CompoundShell compoundShell)
+    public static List<CompoundShell> Separate(CompoundShell compoundShell)
+    public static CompoundShell Transform(CompoundShell compoundShell, Matrix transform)
+    public static CompoundShell Rotate(CompoundShell compoundShell, Vector3D ox, Vector3D oy)
+    public static CompoundShell Translate(CompoundShell compoundShell, Vector3D offset)
+    public static CompoundShell[] Slice(CompoundShell compoundShell, Plane plane)
+    public static CompoundShell[] Slice(CompoundShell compoundShell, Plane plane)
+    public static IPhongMaterial CreateMaterial(Color color)
+    public static GeometryModel3D CreateGeometryModel(CompoundShell compoundShell, Vector3D origin)
+    public static Double CalcVolume(CompoundShell compoundShell)
+    public static Boolean IsSolid(CompoundShell compoundShell)
+    public static Boolean IsEmpty(CompoundShell compoundShell)
+
+public sealed class SmoothingGroups : ManagedBuffer<UInt32>
+    public SmoothingGroups()
+
+public enum AutoGeneratedTexture.TargetFilter
+    SemiTransparent = 0
+    Normals = 1
+
+public enum AutoGeneratedTexture.TargetFormat
+    FractionAlpha = 0
+    Solid = 1
+    Grayscale = 2
+    Color = 3
+
+public class AutoGeneratedTexture.TextureSource
+    public AutoGeneratedTexture.TextureSource()
+    public Int32 Width { get; set; }
+    public Int32 Height { get; set; }
+    public Int32 X { get; set; }
+    public Int32 Y { get; set; }
+    public List<AutoGeneratedTexture.RenderTarget> Targets { get; }
+    public AutoGeneratedTexture.TextureSource Clone(String technique)
+
+public enum TileType
+    Tile = 0
+    Decal = 1
+    Both = 2
+
+public class TrianglesCollection : ManagedBuffer<Face>
+    public TrianglesCollection()
+
+public class Vector2dCollection : ManagedBuffer<Vector2F>
+    public Vector2dCollection()
+
+public class Vector3dCollection : ManagedBuffer<Vector3F>
+    public Vector3dCollection()
+
+public class WeightsCollection : ManagedBuffer<Single>
+    public WeightsCollection()
+
+=== namespace Topomatic.Visualization.Shaders ===
+
+public class BooleanShaderParameter : ShaderParameter
+    public Boolean Value { get; set; }
+    public ShaderParameterType ParameterType { get; }
+    public virtual Object GetValue()
+    protected virtual Boolean OnTryParseValue(String s)
+    public virtual String ToString()
+
+public class Integer2ShaderParameter : ShaderParameter
+    public Int32 X { get; set; }
+    public Int32 Y { get; set; }
+    public ShaderParameterType ParameterType { get; }
+    public virtual Object GetValue()
+    protected virtual Boolean OnTryParseValue(String s)
+    public virtual String ToString()
+
+public class Integer3ShaderParameter : ShaderParameter
+    public Int32 X { get; set; }
+    public Int32 Y { get; set; }
+    public Int32 Z { get; set; }
+    public ShaderParameterType ParameterType { get; }
+    public virtual Object GetValue()
+    protected virtual Boolean OnTryParseValue(String s)
+    public virtual String ToString()
+
+public class Integer4ShaderParameter : ShaderParameter
+    public Int32 X { get; set; }
+    public Int32 Y { get; set; }
+    public Int32 Z { get; set; }
+    public Int32 W { get; set; }
+    public ShaderParameterType ParameterType { get; }
+    public virtual Object GetValue()
+    protected virtual Boolean OnTryParseValue(String s)
+    public virtual String ToString()
+
+public class IntegerShaderParameter : ShaderParameter
+    public Int32 X { get; set; }
+    public Int32 UIMin { get; set; }
+    public Int32 UIMax { get; set; }
+    public Int32 UIStep { get; set; }
+    public ShaderParameterType ParameterType { get; }
+    public virtual Object GetValue()
+    protected virtual Boolean OnTryParseValue(String s)
+    public virtual String ToString()
+
+public sealed class MatrixShaderParameter : ShaderParameter
+    public ShaderParameterType ParameterType { get; }
+    public Matrix Matrix { get; set; }
+    protected virtual Boolean OnTryParseValue(String s)
+    public virtual Object GetValue()
+    public virtual String ToString()
+
+public enum PixelShaderVersion
+    PS_1_1 = 1
+    PS_1_2 = 2
+    PS_1_3 = 3
+    PS_1_4 = 4
+    PS_2_0 = 5
+    PS_2_A = 6
+    PS_2_B = 7
+    PS_2_SW = 8
+    PS_3_0 = 9
+    XPS_3_0 = 10
+
+public class ReferenceShaderParameter : ShaderParameter
+    public String Reference { get; set; }
+    public ShaderParameterType ParameterType { get; }
+    protected virtual Boolean OnTryParseValue(String s)
+    public virtual Object GetValue()
+    public virtual String ToString()
+
+public class Shader
+    public Shader()
+    public String Name { get; set; }
+    public String Technique { get; set; }
+    public ShaderVertexFormat VertexFormat { get; set; }
+    public PixelShaderVersion PS { get; set; }
+    public VertexShaderVersion VS { get; set; }
+    public String UIName { get; set; }
+    public String UIDescription { get; set; }
+    public Int32 Sortable { get; set; }
+    public String Conditions { get; set; }
+    public ShaderParameter Item { get; }
+    public IEnumerator<KeyValuePair<String, ShaderParameter>> GetEnumerator()
+    public Integer3ShaderParameter AddColor3i(String name, Color color)
+    public Integer4ShaderParameter AddColor4i(String name, Color color)
+    public Single3ShaderParameter AddColor3f(String name, Color color)
+    public Single4ShaderParameter AddColor4f(String name, Color color)
+    public BooleanShaderParameter AddBoolean(String name, Boolean value)
+    public SingleShaderParameter AddSingle(String name, Single x)
+    public Single2ShaderParameter AddSingle2(String name, Single x, Single y)
+    public Single3ShaderParameter AddSingle3(String name, Single x, Single y, Single z)
+    public Single4ShaderParameter AddSingle4(String name, Single x, Single y, Single z, Single w)
+    public IntegerShaderParameter AddInteger(String name, Int32 x)
+    public Integer2ShaderParameter AddInteger2(String name, Int32 x, Int32 y)
+    public Integer3ShaderParameter AddInteger3(String name, Int32 x, Int32 y, Int32 z)
+    public Integer4ShaderParameter AddInteger4(String name, Int32 x, Int32 y, Int32 z, Int32 w)
+    public TextureShaderParameter AddTexture1D(String name, String filename)
+    public TextureShaderParameter AddTexture2D(String name, String filename)
+    public TextureShaderParameter AddTexture3D(String name, String filename)
+    public TextureShaderParameter AddTextureCube(String name, String filename)
+    public ReferenceShaderParameter AddReference(String name, String reference)
+    public MatrixShaderParameter AddMatrix(String name, Matrix matrix)
+    public PhongMaterial ToPhong()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void LoadFromString(String s)
+    public Shader Clone()
+    public Boolean Equals(IPhongMaterial other)
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+
+public abstract class ShaderParameter
+    protected Shader Shader { get; }
+    public String UIName { get; set; }
+    public String UIDescription { get; set; }
+    public String UIWidget { get; set; }
+    public Boolean UIHidden { get; set; }
+    public ShaderParameterType ParameterType { get; }
+    public Boolean TryParseValue(String s)
+    protected abstract Boolean OnTryParseValue(String s)
+    public abstract Object GetValue()
+
+public enum ShaderParameterType
+    Unknown = 0
+    Integer = 1
+    Integer2 = 2
+    Integer3 = 3
+    Integer4 = 4
+    Single = 11
+    Single2 = 12
+    Single3 = 13
+    Single4 = 14
+    Texture1D = 40
+    Texture2D = 41
+    Texture3D = 42
+    TextureCube = 43
+    Boolean = 50
+    Matrix = 60
+    Custom = 254
+    Reference = 255
+
+public enum ShaderVertexFormat
+    Position = 0
+    Normal = 1
+    Texture = 2
+    Tangent = 4
+    Binormal = 8
+    Random = 16
+    Texture2 = 32
+    Color = 64
+    Weights = 512
+
+public class Single2ShaderParameter : ShaderParameter
+    public Single X { get; set; }
+    public Single Y { get; set; }
+    public ShaderParameterType ParameterType { get; }
+    protected virtual Boolean OnTryParseValue(String s)
+    public virtual Object GetValue()
+    public virtual String ToString()
+
+public class Single3ShaderParameter : ShaderParameter
+    public Single X { get; set; }
+    public Single Y { get; set; }
+    public Single Z { get; set; }
+    public ShaderParameterType ParameterType { get; }
+    protected virtual Boolean OnTryParseValue(String s)
+    public virtual Object GetValue()
+    public virtual String ToString()
+
+public class Single4ShaderParameter : ShaderParameter
+    public Single X { get; set; }
+    public Single Y { get; set; }
+    public Single Z { get; set; }
+    public Single W { get; set; }
+    public ShaderParameterType ParameterType { get; }
+    protected virtual Boolean OnTryParseValue(String s)
+    public virtual Object GetValue()
+    public virtual String ToString()
+
+public class SingleShaderParameter : ShaderParameter
+    public Single X { get; set; }
+    public Single UIMin { get; set; }
+    public Single UIMax { get; set; }
+    public Single UIStep { get; set; }
+    public ShaderParameterType ParameterType { get; }
+    public virtual Object GetValue()
+    protected virtual Boolean OnTryParseValue(String s)
+    public virtual String ToString()
+
+public class TextureShaderParameter : ShaderParameter
+    public String Resource { get; set; }
+    public Boolean Compress { get; set; }
+    public Boolean GenMipMaps { get; set; }
+    public Boolean NormalMap { get; set; }
+    public Boolean HeightMap { get; set; }
+    public ShaderParameterType ParameterType { get; }
+    public virtual Object GetValue()
+    protected virtual Boolean OnTryParseValue(String s)
+    public void SetParameterType(ShaderParameterType type)
+    public virtual String ToString()
+
+public static class Vector3FExtensions
+    public static Color ToColor(Vector3F vector)
+
+public enum VertexShaderVersion
+    VS_1_1 = 1
+    VS_2_0 = 2
+    VS_2_A = 3
+    VS_2_SW = 4
+    VS_3_0 = 5
+    XVS_3_0 = 6
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public Single 
+
+    public Single 
+
+    public Single 
+
+    public Single 
+
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+public enum 
+.
+

@@ -1,0 +1,866 @@
+﻿// Topomatic.Glg.part002.txt (часть 2)
+    public Double NMax { get; set; }
+    public Double NEst { get; set; }
+    public Double N0 { get; set; }
+    public Nullable<Double> MMax { get; }
+    public Nullable<Double> MEst { get; }
+    public Nullable<Double> M0 { get; }
+    public Object Owner { get; set; }
+    public Nullable<Double> TauUnDisturbed { get; }
+    public Nullable<Double> TauDisturbed { get; }
+    public Nullable<Double> TauUnDisturbedAlt { get; }
+    public Nullable<Double> TauDisturbedAlt { get; }
+    public Nullable<Double> StructuralStrengthIndicator { get; }
+    public void Assign(ImpellerTestCalculation source)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class ImpellerTestTable : UndoObject
+    public ImpellerTestTable(Object owner)
+    public Boolean Refresh { get; set; }
+    public ImpellerTest Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public ImpellerConstTable ImpellerConstTable { get; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public Boolean Contains(Guid id)
+    public Boolean TryGetImpellerTest(Guid id, ImpellerTest value)
+    public Boolean Remove(Guid id)
+    public Int32 IndexOf(ImpellerTest item)
+    public void Insert(Int32 index, ImpellerTest item)
+    public void RemoveAt(Int32 index)
+    public void Add(ImpellerTest item)
+    public void Clear()
+    public Boolean Contains(ImpellerTest item)
+    public void CopyTo(ImpellerTest[] array, Int32 arrayIndex)
+    public Boolean Remove(ImpellerTest item)
+    public IEnumerator<ImpellerTest> GetEnumerator()
+    public void LoadFromStg(StgNode node, ISerializationContext serializationContext)
+    public void SaveToStg(StgNode node, ISerializationContext serializationContext)
+
+public enum RefusingState
+    No = 0
+    Yes = 1
+    Razburka = 2
+
+public sealed class RefusingStateTypeConverter : BaseEnumConverter
+    public RefusingStateTypeConverter()
+
+=== namespace Topomatic.Glg.Laboratory ===
+
+public class AssayRecord
+    public AssayRecord()
+    public AssayRecord(IEnumerable<AssayValue> paramValues)
+    public Borehole Borehole { get; set; }
+    public Boolean IsEnabled { get; set; }
+    public Boolean IsHighlighted { get; set; }
+    public Boolean IsRemoved { get; set; }
+    public Int32 SortIndex { get; set; }
+    public AssayValue Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Int32 IndexOf(AssayValue item)
+    public void Insert(Int32 index, AssayValue item)
+    public void RemoveAt(Int32 index)
+    public void Add(AssayValue item)
+    public void Clear()
+    public Boolean Contains(AssayValue item)
+    public void CopyTo(AssayValue[] array, Int32 arrayIndex)
+    public Boolean Remove(AssayValue item)
+    public IEnumerator<AssayValue> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class AssayValue
+    public AssayValue()
+    public AssayValue(String value)
+    public String Value { get; set; }
+    public Boolean Highlighted { get; set; }
+    public String Format { get; set; }
+    public Boolean Excluded { get; set; }
+    public void Assign(AssayValue source)
+    public virtual String ToString()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class FooterRowsVisibility
+    public Boolean MiddleValue
+    public Boolean MiddleSquareDeviation
+    public Boolean VariationCoeff
+    public Boolean Count
+    public Boolean Minimal
+    public Boolean Maximal
+    public Boolean RootOfFreedomDegrees
+    public Boolean FreedomDegrees
+    public Boolean Koeff85
+    public Boolean Koeff90
+    public Boolean Koeff95
+    public Boolean Koeff975
+    public Boolean Koeff98
+    public Boolean Koeff99
+    public Boolean P85
+    public Boolean P90
+    public Boolean P95
+    public Boolean P975
+    public Boolean P98
+    public Boolean P99
+    public Boolean Solved85
+    public Boolean Solved90
+    public Boolean Solved95
+    public Boolean Solved975
+    public Boolean Solved98
+    public Boolean Solved99
+    public FooterRowsVisibility()
+    public void Assign(FooterRowsVisibility source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class GroundBasic
+    public GroundBasic()
+    public String Cipher { get; set; }
+    public String Name { get; set; }
+    public String Genesis { get; set; }
+    public String ExcavationCategory { get; set; }
+    public String Description { get; set; }
+    public void Assign(GroundBasic source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class GroundParameterColumn
+    public GroundParameterColumn(String id, String name, String group)
+    public GroundParameterColumn(String id)
+    public String Name { get; set; }
+    public String Group { get; set; }
+    public String IdStr { get; set; }
+    public Boolean IsVisible { get; set; }
+    public String Format { get; set; }
+    public String Formula { get; set; }
+    public String ColumnRef { get; set; }
+    public Boolean IsHidenAsEmpty { get; set; }
+    public String SummaryFormat { get; set; }
+    public String SummaryFormula { get; set; }
+    public Double Width { get; set; }
+    public void Assign(GroundParameterColumn source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class LabTable : UpdatableObject
+    public LabTable(Object owner, BoreholeTable boreholeTable)
+    public BoreholeTable BoreholeTable { get; }
+    public FooterRowsVisibility FooterRowsVisibility { get; }
+    public LabTableFormulaEngine FormulaEngine { get; }
+    public Int32 RowsCount { get; }
+    public Int32 ColumnsCount { get; }
+    public String Description { get; set; }
+    public Boolean ContainsHiddenAsEmptyColumns { get; }
+    public List<GroundBasic> GroundBasicsList { get; }
+    public Guid Id { get; set; }
+    public Object Owner { get; set; }
+    public void ResolveBoreholesReferences()
+    public void Assign(LabTable source)
+    public void AssignWeak(LabTable source)
+    public String GetValue(String idStr, Int32 index)
+    public String GetValue(Int32 columnIndex, Int32 index)
+    public Object Evaluate(Int32 rowIndex, Int32 colIndex)
+    public Object Evaluate(String expression, Object[] args)
+    public String GetRawValue(Int32 columnIndex, Int32 index)
+    public Boolean GetHighlighted(Int32 columnIndex, Int32 index)
+    public void SetHighlighted(Int32 columnIndex, Int32 index, Boolean value)
+    public void SetValue(Int32 columnIndex, Int32 index, String value)
+    public void SetCellFormat(Int32 columnIndex, Int32 index, String format)
+    public Boolean GetExcluded(Int32 columnIndex, Int32 index)
+    public void SetExcluded(Int32 columnIndex, Int32 index, Boolean excluded)
+    public GroundParameterColumn GetColumn(Int32 index)
+    public Int32 AddColumn(String columnIdStr, String columnName, String columnGroup)
+    public void InsertColumn(Int32 index, String columnIdStr, String columnName, String columnGroup)
+    public void InsertColumn(Int32 index, GroundParameterColumn column)
+    public void RemoveColumn(Int32 columnIndex)
+    public Int32 GetColumnIndexByIdStr(String idStr)
+    public Int32 ColumnIndexOf(GroundParameterColumn column)
+    public AssayRecord GetRow(Int32 index)
+    public void InsertRow(Int32 index)
+    public Int32 AddRow()
+    public void RemoveRow(Int32 index)
+    public GroundParameterColumn GetHeaderColumn(Int32 index)
+    public void SetRowIndex(Int32 oldIndex, Int32 newIndex)
+    public void ClearRows()
+    public List<AssayValue> GetColumnDataList(Int32 index)
+    public void SetColumnDataList(Int32 index, List<AssayValue> dataList)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public virtual void BeginUpdate(String caption)
+    public virtual void BeginUpdate()
+    public virtual void EndUpdate()
+    public IEnumerator<AssayRecord> GetEnumerator()
+
+public enum ParameterGroup
+    Common = 0
+    GarnuloMetric = 1
+    Physical = 2
+    Organic = 3
+    Mechanical = 4
+    Frozen = 5
+    Rock = 6
+    Test = 7
+    Chemical = 8
+    Ecology = 9
+
+=== namespace Topomatic.Glg.Laboratory.Formulae ===
+
+public class Expression
+    Token Token { }
+    public virtual Object Evaluate()
+    public static String op_Implicit(Expression x)
+    public static Double op_Implicit(Expression x)
+    public static Boolean op_Implicit(Expression x)
+    public Int32 CompareTo(Expression other)
+
+public class FormulaEngine
+    public FormulaEngine()
+    public Dictionary<String, FunctionDefinition> Functions { get; }
+    public CultureInfo CultureInfo { get; set; }
+    public Expression Parse(String expression, Object[] args)
+    public Object Evaluate(String expression, Object[] args)
+    public void RegisterFunction(String functionName, Int32 parmMin, Int32 parmMax, FormulaEngineFunction fn, FuncDefCategory category, String description, String syntax)
+    public void RegisterFunction(String functionName, Int32 parmCount, FormulaEngineFunction fn, FuncDefCategory category, String descrition, String syntax)
+    public virtual Object GetExternalObject(String identifier, Object[] args)
+
+public delegate FormulaEngineFunction
+    public virtual Object Invoke(List<Expression> parameters)
+
+public enum FuncDefCategory
+    None = 0
+    Logical = 1
+    Mathematical = 2
+    Textual = 3
+
+public sealed class FuncDefCategoryConverter : BaseEnumConverter
+    public FuncDefCategoryConverter()
+
+public class FunctionDefinition
+    public FunctionDefinition(Int32 parmMin, Int32 parmMax, FormulaEngineFunction function, FuncDefCategory category, String desc, String syntax)
+    public Int32 ParmMin { get; }
+    public Int32 ParmMax { get; }
+    public FormulaEngineFunction Function { get; }
+    public String Description { get; }
+    public String Syntax { get; }
+    public FuncDefCategory Category { get; }
+
+public interface IValueObject
+    public abstract Object GetValue()
+
+public class LabTableFormulaEngine : FormulaEngine
+    public LabTableFormulaEngine(LabTable parentLabTable)
+    public virtual Object GetExternalObject(String identifier, Object[] args)
+
+=== namespace Topomatic.Glg.Permafrost ===
+
+public sealed class FrostBorderTypeConverter : BaseEnumConverter
+    public FrostBorderTypeConverter()
+
+public class GeologyLine : UpdatableObject
+    public GeologyLine(Object parent)
+    public GlgSmtLine SmtLine { get; set; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public CadColor GroundColor { get; set; }
+    public Object Owner { get; set; }
+    public Vector2D Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Assign(GeologyLine geologyLine)
+    public Int32 IndexOf(Vector2D item)
+    public void Insert(Int32 index, Vector2D item)
+    public void RemoveAt(Int32 index)
+    public void Add(Vector2D item)
+    public void Clear()
+    public Boolean Contains(Vector2D item)
+    public void CopyTo(Vector2D[] array, Int32 arrayIndex)
+    public Boolean Remove(Vector2D item)
+    public IEnumerator<Vector2D> GetEnumerator()
+    public Boolean IntersectSnap(BoundingBox2D box)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual String ToString()
+
+public class GeologyLines : UndoObject
+    public GeologyLines(Object owner)
+    public GeologyLine Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public Int32 IndexOf(GeologyLine item)
+    public void Insert(Int32 index, GeologyLine item)
+    public void RemoveAt(Int32 index)
+    public void Add(GeologyLine item)
+    public void Clear()
+    public Boolean Contains(GeologyLine item)
+    public void CopyTo(GeologyLine[] array, Int32 arrayIndex)
+    public Boolean Remove(GeologyLine item)
+    public IEnumerator<GeologyLine> GetEnumerator()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual String ToString()
+
+public enum GlgFrostLineBorderType
+    Top = 0
+    Bottom = 1
+
+public class GlgSmtFrostLine : GlgSmtLine
+    public const Int32 SEMANTIC_CODE = 998
+    public GlgSmtFrostLine(Object parent)
+    public String PARENT_SMDX { get; }
+    public LinearSign LinearSign { get; }
+    public GlgSmtFrostLineLinetype LineType { get; set; }
+    public GlgFrostLineBorderType BorderType { get; set; }
+    protected virtual void AssignSemanticData(SemanticDataHolder semanticDataHolder)
+    protected virtual void OnSetInternalModified()
+    public virtual String ToString()
+
+public enum GlgSmtFrostLineLinetype
+    Frost = 4
+    SeasonFrost = 6
+    SeasonThawing = 9
+
+public abstract class GlgSmtLine : UndoObject
+    protected TypedObjectField m_Aggregates
+    public GlgSmtLine(Object owner, Int32 code)
+    public String PARENT_SMDX { get; }
+    public CadColor Color { get; set; }
+    public Object Owner { get; set; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public void Assign(GlgSmtLine glgSmtLine)
+    protected virtual void AssignSemanticData(SemanticDataHolder semanticDataHolder)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual String ToString()
+
+public class GlgSmtWaterLine : GlgSmtLine
+    public const Int32 SEMANTIC_CODE = 997
+    public GlgSmtWaterLine(Object parent)
+    public String PARENT_SMDX { get; }
+    public LinearSign LinearSign { get; }
+    protected virtual void AssignSemanticData(SemanticDataHolder semanticDataHolder)
+    public virtual String ToString()
+
+public enum GlgSmtWaterLineType
+    DashDotted = 7
+    Solid = 3
+    Supposed = 5
+
+public class SeasonFrostThawingLine : UndoObject
+    public const Int32 SEMANTIC_CODE = 996
+    public SeasonFrostThawingLine()
+    public SemanticDataHolder Holder { get; }
+    public SemanticDataSet Semantic { get; }
+    public CadColor Color { get; }
+    public LinearSign LinearSign { get; }
+    public Boolean Frost { get; set; }
+    public Boolean UpDirection { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public virtual String ToString()
+
+=== namespace Topomatic.Glg.References ===
+
+public class BoreholeCollection : StationedCollection<BoreholeReference>
+    public BoreholeCollection(IGeologyReference owner)
+    protected virtual BoreholeReference CreateReference()
+
+public class BoreholeReference : StationedReference
+    public BoreholeReference(BoreholeCollection collection, Guid id)
+    public BoreholeReference(BoreholeCollection collection, BoreholeReference reference)
+    public DummyType DummyType { get; set; }
+    public String ReferenceNumber { get; set; }
+    public Object WrappedObject { get; }
+    public Borehole Borehole { get; }
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public class ConePenetrationCollection : StationedCollection<ConePenetrationTestReference>
+    public ConePenetrationCollection(IGeologyReference owner)
+    protected virtual ConePenetrationTestReference CreateReference()
+
+public class ConePenetrationTestReference : StationedReference
+    public ConePenetrationTestReference(ConePenetrationCollection collection, Guid id)
+    public ConePenetrationTestReference(ConePenetrationCollection collection, ConePenetrationTestReference reference)
+    public String ReferenceNumber { get; set; }
+    public SondeType SondeType { get; set; }
+    public Object WrappedObject { get; }
+    public ConePenetrationTest ConePenetrationTest { get; }
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public static class GeologyReferenceExtentions
+    public static void Clear(IGeologyReference reference)
+    public static Boolean IsEmpty(IGeologyReference reference)
+
+public struct GeologyReferenceKey
+    public UInt32 CollectionUid
+    public UInt32 Uid
+    public Boolean IsEmpty
+    public Nullable<Guid> OldId
+    public static GeologyReferenceKey Empty
+    public GeologyReferenceKey(ReferenceValue value)
+    public GroundReference Find(AlignmentGeology geology)
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public static GeologyReferenceKey LoadFromStg(StgNode node)
+    public static GeologyReferenceKey LoadFromStg(StgNode node, String newNode, String oldNode)
+    public void SaveToStg(StgNode node)
+    public void SaveToStg(StgNode node, String oldNode)
+    public String ConvertToString()
+    public static GeologyReferenceKey ConvertFromString(String value)
+    public Boolean Equals(GeologyReferenceKey other)
+
+public static class GeologyReferencesExtentions
+    public static BoreholeReference FindPrefferedBoreholeReference(IGeologyReferences references, Predicate<BoreholeReference> match, UInt32 uid)
+    public static GroundReference FindPrefferedGroundReference(IGeologyReferences references, Predicate<GroundReference> match, UInt32 uid)
+    public static IEnumerable<BoreholeReference> GetBoreholes(IGeologyReferences references)
+    public static IEnumerable<BoreholeReference> GetBoreholes(IGeologyReferences references, Double station)
+    public static IEnumerable<ConePenetrationTestReference> GetConePenetrations(IGeologyReferences references)
+    public static IEnumerable<ConePenetrationTestReference> GetConePenetrations(IGeologyReferences references, Double station)
+    public static IEnumerable<ImpellerTestReference> GetImpellerTests(IGeologyReferences references)
+    public static IEnumerable<ImpellerTestReference> GetImpellerTests(IGeologyReferences references, Double station)
+    public static void ClearBoreholes(IGeologyReferences references)
+    public static void ClearGrounds(GroundCollection collection, Predicate<GroundReference> isUsed)
+    public static void ClearGrounds(IGeologyReferences references, Predicate<Guid> match)
+    public static void ClearGrounds(IGeologyReferences references)
+    public static void ClearConePenetrations(IGeologyReferences references)
+    public static void ClearImpellerTests(IGeologyReferences references)
+    public static IEnumerable<GroundReference> GetGrounds(IGeologyReferences references)
+    public static BoreholeReference FindBorehole(IGeologyReferences references, UInt32 collection, UInt32 uid)
+    public static ConePenetrationTestReference FindConePenetrationTest(IGeologyReferences references, UInt32 collection, UInt32 uid)
+    public static GroundReference FindGround(IGeologyReferences references, UInt32 collection, UInt32 uid)
+    public static ImpellerTestReference FindImpellerTest(IGeologyReferences references, UInt32 collection, UInt32 uid)
+
+public class GeologyRelativeReference : UndoObject
+    public GeologyRelativeReference(Object owner)
+    public UInt32 Uid { get; }
+    public Object Owner { get; set; }
+    public GroundCollection Grounds { get; }
+    public BoreholeCollection Boreholes { get; }
+    public ConePenetrationCollection ConePenetrations { get; }
+    public ImpellerTestCollection ImpellerTests { get; }
+    public String RelativePath { get; set; }
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public T FindContainer<...>()
+    public Object FindModel()
+
+public class GeologyRelativeReferences : UpdatableObject
+    public const UInt32 DEFAULT_UID = 0
+    public GeologyRelativeReferences(Object owner)
+    public GeologyRelativeReference Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public GeologyRelativeReference Add(String relativePath)
+    public GeologyRelativeReference Add(Object projectModel)
+    public virtual void Clear()
+    public void RemoveAt(Int32 index)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual IGeologyReference FindReference(UInt32 uid)
+    public virtual IGeologyReference[] GetReferences()
+
+public class GroundCollection : GuidCollection<GroundReference>
+    public GroundCollection(IGeologyReference owner)
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public virtual GroundReference[] FindReferences(Guid id)
+    public virtual Int32 IndexOf(GroundReference item)
+    protected virtual GroundReference CreateReference()
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+
+public class GroundReference : GuidReference
+    public GroundReference(GroundCollection owner, Guid id)
+    public GroundReference(GroundCollection owner, GroundReference reference)
+    public String ReferenceCipher { get; set; }
+    public Object WrappedObject { get; }
+    public Ground Ground { get; }
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public abstract class GuidCollection<T> : ReferenceCollection<T>
+    public GuidCollection(IGeologyReference owner)
+    public virtual T[] FindReferences(Guid id)
+
+public abstract class GuidReference : ReferenceValue
+    public GuidReference(Object owner, Guid id)
+    public Guid ReferenceId { get; set; }
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public interface IGeologyReference
+    public GroundCollection Grounds { get; }
+    public BoreholeCollection Boreholes { get; }
+    public ConePenetrationCollection ConePenetrations { get; }
+    public ImpellerTestCollection ImpellerTests { get; }
+    public UInt32 Uid { get; }
+    public abstract T FindContainer<...>()
+
+public interface IGeologyReferences
+    public abstract IGeologyReference FindReference(UInt32 uid)
+    public abstract IGeologyReference[] GetReferences()
+
+public class ImpellerTestCollection : StationedCollection<ImpellerTestReference>
+    public ImpellerTestCollection(IGeologyReference owner)
+    protected virtual ImpellerTestReference CreateReference()
+
+public class ImpellerTestReference : StationedReference
+    public ImpellerTestReference(ImpellerTestCollection collection, Guid id)
+    public ImpellerTestReference(ImpellerTestCollection collection, ImpellerTestReference reference)
+    public String ReferenceNumber { get; set; }
+    public Object WrappedObject { get; }
+    public ImpellerTest ImpellerTest { get; }
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public abstract class ReferenceCollection<T> : UndoObject
+    public ReferenceCollection(IGeologyReference owner)
+    public T Item { get; }
+    public Int32 Count { get; }
+    public IGeologyReference Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    protected virtual void DoRefreshCache()
+    protected void RefreshCache()
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    protected abstract T CreateReference()
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual void Clear()
+    public void ApplyRange(IEnumerable<T> values)
+    public virtual Boolean Add(T value)
+    public virtual T FindReference(UInt32 uid)
+    public virtual Int32 IndexOf(T item)
+    public virtual void Remove(T item)
+    public virtual void RemoveAt(Int32 index)
+    public virtual IEnumerator<T> GetEnumerator()
+
+public abstract class ReferenceValue : UpdatableObject
+    public ReferenceValue(Object owner)
+    public UInt32 CollectionUid { get; }
+    public UInt32 Uid { get; }
+    public Object Owner { get; set; }
+    public Boolean IsValid { get; }
+    public Object WrappedObject { get; }
+    public abstract void LoadFromStg(StgNode node, ISerializationContext context)
+    public abstract void SaveToStg(StgNode node, ISerializationContext context)
+
+public abstract class StationedCollection<T> : GuidCollection<T>
+    public StationedCollection(IGeologyReference owner)
+    protected virtual void DoRefreshCache()
+    public void FindReferences(IList<T> references, Double station)
+    public T[] FindReferences(Double station)
+
+public abstract class StationedReference : GuidReference
+    public StationedReference(Object collection, Guid id)
+    public StationedReference(Object collection, StationedReference reference)
+    public Double Station { get; set; }
+    public Double Offset { get; set; }
+    public Double Elevation { get; set; }
+    public Boolean DrawOnPrf { get; set; }
+    public Boolean DrawOnCrs { get; set; }
+    public Boolean DrawOnPln { get; set; }
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+=== namespace Topomatic.Glg.Style ===
+
+public class AlignmentGeologyStyle : GeologyStyle
+    protected GeologyProfileStyle m_ProfileStyle
+    public AlignmentGeologyStyle(Object owner)
+    public GeologyPlanStyleDummyDirection PlanStyleDummyDirection { get; }
+    public GeologyProfileStyle ProfileStyle { get; set; }
+    public GeologyCrossSectionStyle CrossSectionStyle { get; }
+    public Boolean IntImpellerElevs { get; set; }
+    public Double BoundContourDepth { get; set; }
+    public Boolean VerifyInputForParallelAndShortestPathClosedContours { get; set; }
+    public Boolean DoNotDynamicVerifyGripMove { get; set; }
+    public Boolean DoNotDynamicVerifyAddContourVertex { get; set; }
+    public Boolean ApplyInterpGround { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum AssayGrossDepthAlign
+    Center = 0
+    Borders = 1
+
+public sealed class AssayGrossDepthAlignConverter : BaseEnumConverter
+    public AssayGrossDepthAlignConverter()
+
+public class BoreholeAssayStyle
+    public BoreholeAssayStyle(BoreholeSectionStyle owner)
+    public Boolean ShowAssay { get; set; }
+    public Boolean ShowGroundCipherForAssay { get; set; }
+    public Boolean ShowProbeNumber { get; set; }
+    public Boolean ShowDepth { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class BoreholeCommonStyle : GeologyStyleItem
+    public BoreholeCommonStyle(GeologyStyle geologyStyle)
+    public String PrefixForType_Borehole { get; set; }
+    public String PrefixForType_SoundingHole { get; set; }
+    public String PrefixForType_DigHole { get; set; }
+    public String PrefixForType_ClearingHole { get; set; }
+    public String PrefixForType_Pit { get; set; }
+    public String PrefixForType_BorePit { get; set; }
+    public String PrefixForType_Pipe { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class BoreholeDrawStyle : GeologyStyleItem
+    public BoreholeDrawStyle(GeologyStyle owner)
+    public Double EmptyBoreholeHeight { get; set; }
+    public Double ImpellerTestWidth { get; set; }
+    public Double EmptyImpellerTestHeight { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class BoreholeSectionStyle : GeologySectionStyleItem
+    public BoreholeSectionStyle(GeologySectionStyle owner)
+    public BoreholeAssayStyle BoreholeAssayStyle { get; }
+    public Single Width { get; set; }
+    public Boolean FillBoreholes { get; set; }
+    public Boolean FillBoreholesColor { get; set; }
+    public Boolean FillBoreholesHatch { get; set; }
+    public Boolean ShowBoreholeLayerInfo { get; set; }
+    public Boolean ShowBoreholeGroundCipher { get; set; }
+    public Boolean ShowBoreholeGroundExcavationCategory { get; set; }
+    public Boolean ShowBoreholeGroundGenesis { get; set; }
+    public Boolean ShowBoreholeGroundPower { get; set; }
+    public Boolean ShowBoreholeAbsoluteElevations { get; set; }
+    public Boolean ShowBoreholeRelativeElevations { get; set; }
+    public Int32 BoreholeGroundDepthAlign { get; set; }
+    public Boolean ShowWaterLevels { get; set; }
+    public Boolean ShowWaterPressureLine { get; set; }
+    public Boolean ShowWaterLevelAbsoluteElevation { get; set; }
+    public Boolean ShowWaterLevelDepth { get; set; }
+    public Boolean ShowFrostLevels { get; set; }
+    public Boolean ShowFrostLevelAbsoluteElevation { get; set; }
+    public Boolean ShowFrostLevelDepth { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class ConePenetrationTestSectionStyle : GeologySectionStyleItem
+    public ConePenetrationTestSectionStyle(GeologySectionStyle owner)
+    public Boolean DisplayGraph { get; set; }
+    public Boolean DisplayQc { get; set; }
+    public Double QcWidth { get; set; }
+    public Double DepthStep { get; set; }
+    public Boolean DisplayDepth { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class ContourStyle
+    public ContourStyle(GeologySectionStyle owner)
+    public Boolean FillContours { get; set; }
+    public Boolean FillContoursHatch { get; set; }
+    public Double GeneralScale { get; set; }
+    public Single ContourGroundNotesTextSize { get; set; }
+    public Boolean ShowContourGroundNotes { get; set; }
+    public Boolean ShowContourGroundCipher { get; set; }
+    public Boolean ShowContourGroundExcavationCategory { get; set; }
+    public Boolean ShowContourGroundGenesis { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class Geology3DStyle : GeologyStyleItem
+    public Geology3DStyle(GeologyStyle owner)
+    public Double BoreholesRadius { get; set; }
+    public Int32 GroundTransparency { get; set; }
+    public GeologyWater3DAppearenceStyle WaterAppearenceStyle { get; }
+    public GeologyWater3DStyle PressureAndPumpingStyle { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GeologyCrossSectionStyle : GeologySectionStyle
+    public GeologyCrossSectionStyle(GeologyStyle owner)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GeologyGlobalSectonStyle : GeologySectionStyle
+    public GeologyGlobalSectonStyle(GeologyStyle owner)
+    public Double SectionScale { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public abstract class GeologyLayerStyleItem : GeologyStyleItem
+    public GeologyLayerStyleItem(GeologyStyle owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public Boolean DefaultVisible { get; }
+    public Boolean DefaultEnable { get; }
+
+public class GeologyPlanStyleDummyDirection : GeologyLayerStyleItem
+    public GeologyPlanStyleDummyDirection(GeologyStyle owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public Boolean DefaultVisible { get; }
+
+public class GeologyPlanStyleLines : GeologyLayerStyleItem
+    public GeologyPlanStyleLines(GeologyStyle owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public void CopyProperties(GeologyPlanStyleSections style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GeologyPlanStyleRibs : GeologyLayerStyleItem
+    public GeologyPlanStyleRibs(GeologyStyle owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public void CopyProperties(GeologyPlanStyleSections style)
+
+public class GeologyPlanStyleSections : GeologyLayerStyleItem
+    public GeologyPlanStyleSections(GeologyStyle owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public Double BoreholeFindingSize { get; set; }
+    public void CopyProperties(GeologyPlanStyleSections style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GeologyPrecisionStyle : GeologyStyleItem
+    public GeologyPrecisionStyle(GeologyStyle owner)
+    public Boolean ShowEndZeroFeet { get; set; }
+    public Int32 DepthDigits { get; set; }
+    public Int32 ElevDigits { get; set; }
+    public Int32 PowerDigits { get; set; }
+    public Int32 WaterDigits { get; set; }
+    public Int32 FrostDigits { get; set; }
+    public Int32 AssayDigits { get; set; }
+    public Int32 ImpellerTestDigits { get; set; }
+    public Int32 ConePenetrationTestDigits { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GeologyProfileStyle : GeologySectionStyle
+    public GeologyProfileStyle(GeologyStyle owner)
+
+public class GeologySectionStyle : GeologyStyleItem
+    public GeologySectionStyle(GeologyStyle owner)
+    public Boolean LayerPowersSpecifyContour { get; set; }
+    public BoreholeSectionStyle BoreholeStyle { get; }
+    public ConePenetrationTestSectionStyle ConePenetrationTestStyle { get; }
+    public GeologySectionStyleItem ImpellerTestStyle { get; }
+    public ContourStyle SectionContourStyle { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GeologySectionStyleItem
+    public GeologySectionStyleItem(GeologySectionStyle sectionStyle)
+    public Single TextSize { get; set; }
+    public String CaptionTemplate { get; set; }
+    public GeologySectionStyle Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public abstract class GeologyStyle
+    public GeologyStyle(Object owner)
+    public IEnumerable<GeologyLayerStyleItem> LayerStyles { get; }
+    public GeologyPrecisionStyle PrecisionStyle { get; }
+    public GeologyPlanStyleItem PlanStyleBoreholes { get; }
+    public GeologyPlanStyleItem PlanStyleImpeller { get; }
+    public GeologyPlanStyleItem PlanStyleConePenetration { get; }
+    public BoreholeDrawStyle BoreholeDrawStyle { get; }
+    public Object Owner { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public abstract class GeologyStyleItem
+    public GeologyStyleItem(GeologyStyle owner)
+    public GeologyStyle Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GeologyTestCommonStyle : GeologyStyleItem
+    public GeologyTestCommonStyle(GeologyStyle geologyStyle)
+    public String PrefixForType_ImpellerTest { get; set; }
+    public String PrefixForType_ConePenetrationTest { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GeologyWater3DAppearenceStyle : GeologyWater3DStyle
+    public GeologyWater3DAppearenceStyle()
+    public Boolean SectByWaterProofLayers { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GeologyWater3DStyle
+    public GeologyWater3DStyle()
+    public Int32 Transparency { get; set; }
+    public Boolean DrawOnlyEdges { get; set; }
+    public Double EdgesWidth { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GlobalGeologyStyle : GeologyStyle
+    public GlobalGeologyStyle(Object owner)
+    public IEnumerable<GeologyLayerStyleItem> LayerStyles { get; }
+    public Boolean AutoRefreshBoreholeGroundsParamsSuggestion { get; set; }
+    public GeologyGlobalSectonStyle SectionStyle { get; }
+    public GeologyPlanStyleFictionBoreholes PlanFictionBoreholes { get; }
+    public GeologyPlanStyleLines PlanStyleLines { get; }
+    public GeologyPlanStyleRibs PlanStyleRibs { get; }
+    public BoreholeCommonStyle BoreholeCommonStyle { get; }
+    public GeologyTestCommonStyle GeologyTestCommonStyle { get; }
+    public Geology3DStyle Geology3DStyle { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public interface IGlobalGeologyStyleContainer
+    public GlobalGeologyStyle Style { get; }
+    public abstract ILayer GetLayer(GeologyLayerStyleItem item)
+
+public enum Side
+    Left = 0
+    Right = 1
+
+public enum SignSize
+    Small = 0
+    Average = 1
+    Big = 2
+
+public sealed class SignSizeConverter : BaseEnumConverter
+    public SignSizeConverter()
+
+public enum VerticalAlign
+    Top = 0
+    Center = 1
+    Bottom = 2
+
+public sealed class VerticalAlignConverter : BaseEnumConverter
+    public VerticalAlignConverter()
+
+=== namespace Topomatic.Glg.Style.PlanStyle ===
+
+public class GeologyPlanStyleFictionBoreholes : GeologyPlanStyleItem
+    public GeologyPlanStyleFictionBoreholes(GlobalGeologyStyle owner, String standard, String textStandrad)
+    public Single SignSize { get; }
+    public String CaptionTemplate { get; }
+
+public class GeologyPlanStyleItem : GeologyLayerStyleItem
+    public GeologyPlanStyleItem(GeologyStyle owner, String standard, String textStandard)
+    public GeologyPlanStyleItem(GeologyStyle owner, String standard, String textStandard, String captionTemplate)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public Single SignSize { get; set; }
+    public String CaptionTemplate { get; set; }
+    public Boolean HideBackground { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)

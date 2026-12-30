@@ -1,0 +1,50 @@
+﻿// Topomatic.Scripting.IronPython.txt (часть 1)
+// Topomatic.Scripting.IronPython, версия 16.0.67.40
+
+=== namespace Topomatic.Scripting.IronPython ===
+
+public sealed class PythonPackage
+    public PythonPackage()
+    public CodeContext CodeContext { get; }
+    public LanguageContext Language { get; }
+    public ScriptEngine Engine { get; }
+    public ScriptIO IO { get; }
+    public ScriptCodeParseResult GetCodeProperties(String code)
+    public Object Execute(String code)
+    public TService GetService<...>(Object[] args)
+
+=== namespace Topomatic.Scripting.IronPython.Dlr ===
+
+public static class DlrModule
+    public static Object result(Object type)
+    public static Object params(Object[] types)
+    public static Object convertAs(CodeContext context, Object obj, Type type)
+
+public class ParamsChecker
+    public ParamsChecker(Object[] prms)
+    public Object Call(CodeContext context, Object func)
+
+public class ResultChecker
+    public Object retType
+    public ResultChecker(Object returnType)
+    public Object Call(CodeContext context, Object func)
+
+public class RuntimeParamsChecker : PythonProperty
+    public RuntimeParamsChecker(Object function, Object[] expectedArgs)
+    public RuntimeParamsChecker(Object instance, Object function, Object[] expectedArgs)
+    public Object Function { get; }
+    public Object[] Expected { get; }
+    public Object Instance { get; }
+    public virtual Object __get__(CodeContext context, Object instance, Object typeContext)
+    public Object Call(CodeContext context, Object[] args)
+    public Object Call(CodeContext context, IDictionary<Object, Object> dict, Object[] args)
+
+public class RuntimeResultChecker : PythonProperty
+    public RuntimeResultChecker(Object function, Object expectedReturn)
+    public RuntimeResultChecker(Object instance, Object function, Object expectedReturn)
+    public Object Function { get; }
+    public Object ReturnType { get; }
+    public Object Instance { get; }
+    public Object Call(CodeContext context, Object[] args)
+    public virtual Object __get__(CodeContext context, Object instance, Object owner)
+    public Object Call(CodeContext context, IDictionary<Object, Object> dict, Object[] args)

@@ -1,0 +1,1001 @@
+﻿// Topomatic.Pipes.part002.txt (часть 2)
+public enum CrossSectionElementType
+    Construction = 0
+    EgSurface = 10
+    PgSurface = 11
+    CrSurface = 12
+    DitchLayer = 20
+    CapturedNetworks = 30
+
+public class CrossSectionsContainer : UndoObject
+    public CrossSectionsContainer(Object owner)
+    public Int32 SelectedIndex { get; set; }
+    public Object Owner { get; set; }
+    public CrossSection Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public event Action OnSectionsInvalidatedEvent
+    public Boolean TryGetCrossSection(Int32 crossSectionIndex, CrossSection crossSection)
+    public Boolean TryGetSelectedCrossSection(CrossSection crossSection)
+    public void Add(CrossSection item)
+    public Boolean Remove(CrossSection item)
+    public void Clear()
+    public Boolean Contains(CrossSection item)
+    public void CopyTo(CrossSection[] array, Int32 arrayIndex)
+    public IEnumerator<CrossSection> GetEnumerator()
+    public Int32 IndexOf(CrossSection item)
+    public void Insert(Int32 index, CrossSection item)
+    public void RemoveAt(Int32 index)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public enum CrossSectionViewDirection
+    Direct = 0
+    Reverse = 1
+
+public class CrossSectionViewDirectionEnumConverter : BaseEnumConverter
+    public CrossSectionViewDirectionEnumConverter()
+
+public interface ICrossSectionsContainer
+    public Int32 SelectedIndex { get; set; }
+    public event Action OnSectionsInvalidatedEvent
+    public abstract Boolean TryGetCrossSection(Int32 crossSectionindex, CrossSection crossSection)
+    public abstract Boolean TryGetSelectedCrossSection(CrossSection crossSection)
+
+public interface ICrossSectionsProvider
+    public ICrossSectionsContainer Sections { get; }
+
+=== namespace Topomatic.Pipes.CrsSectionFolder ===
+
+public class PnCrsMainSection : PnCrsSectionBase
+    public PnCrsMainSection(Object owner, UInt32 id, Boolean isReference)
+    public Boolean IsReference { get; }
+    public Boolean ShowOnPlan { get; set; }
+    public Boolean ShowOnProfile { get; set; }
+    public IList<PnCrsSlot> Slots { get; }
+    public IList<PnCrsFarm> Farms { get; }
+    public IList<PnCrsBorder> Borders { get; }
+    public IList<PnCrsContour> Contours { get; }
+    public IList<PnCrsElevationProfile> ElevationProfiles { get; }
+    public IList<UserEntity> UserEntities { get; }
+    public PnCrsSectionUnderlay Underlay { get; }
+    public IEnumerable<PnCrsSectionItem> AllItems { get; }
+    protected virtual void OnClone(PnCrsSectionBase sourceItem)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public class PnCrsReferenceSection : PnCrsSectionBase
+    public PnCrsReferenceSection(PnCrsSections sections, UInt32 id)
+    public String ReferenceModelUid { get; set; }
+    public UInt32 SectionId { get; set; }
+    public IEnumerable<KeyValuePair<String, ImElement>> OverridedSlots { get; }
+    public PnCrsMainSection CachedSection { get; }
+    public void UpdateOverrideSlot(String id, ImElement segmentCrsSlot)
+    public Boolean HasOverrideSlot(String id)
+    public void RemoveOverrideSlot(String id)
+    public virtual String ToString()
+    public void UpdateCachedSection(PnCrsMainSection section)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public abstract class PnCrsSectionBase : PipeNetworkItem
+    public PnCrsSectionBase(Object owner, UInt32 id)
+    public UInt32 Id { get; }
+    public String NameId { get; set; }
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public static PnCrsSectionBase LoadSectionItem(PnCrsSections sections, StgNode node, ISerializationContext context)
+    public static void SaveSectionItem(PnCrsSectionBase item, StgNode node, ISerializationContext context)
+    public static PnCrsSectionType GetItemType(PnCrsSectionBase item)
+    protected virtual void OnClone(PnCrsSectionBase sourceItem)
+    public void CloneFrom(PnCrsSectionBase source)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public class PnCrsSections : PipeNetworkItem
+    public PnCrsSections(Object parent)
+    public PnCrsSectionBase Item { get; }
+    public PnCrsSectionBase SelectedSection { get; set; }
+    public Int32 Count { get; }
+    public UInt32 CurrentId { get; }
+    public PnCrsSectionBase Add(Nullable<UInt32> id, PnCrsSectionType itemType)
+    public void UpdateReference(String networkId, PnCrsMainSection section)
+    public void Remove(UInt32 id)
+    public Boolean Contains(UInt32 id)
+    public Boolean NameIsUnique(String nameId)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public IEnumerator<PnCrsSectionBase> GetEnumerator()
+
+public enum PnCrsSectionType
+    CrsSection = 0
+    CrsReference = 1
+
+public class PnCrsSectionUnderlay : PipeNetworkItem
+    public PnCrsSectionUnderlay(PnCrsMainSection section)
+    public PnCrsMainSection ParentSection { get; }
+    public Drawing Drawing { get; set; }
+    public Vector2D Position { get; set; }
+    public Double Rotation { get; set; }
+    public Double Scale { get; set; }
+    public Vector2D DrawingBasePosition { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Pipes.CrsSectionFolder.PnCrsSectionItemFolder ===
+
+public class PnCrsBorder : PnCrsSectionItem
+    public PnCrsBorder(PnCrsMainSection section)
+    public Vector2D Left { get; set; }
+    public Vector2D Right { get; set; }
+    public Double Opacity { get; set; }
+    public Boolean ShowOnPlan { get; set; }
+    public virtual void Transform(Matrix matrix)
+    public virtual IEnumerable<PnCrsSectionItem> GetCollection()
+    public virtual PnCrsSectionItem CreateNewItem()
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public class PnCrsContour : PnCrsSectionItem
+    public PnCrsContour(PnCrsMainSection section)
+    public IList<Vector2D> Line { get; }
+    public String PatternName { get; set; }
+    public Double PatternAngle { get; set; }
+    public Double PatternScale { get; set; }
+    public virtual void Transform(Matrix matrix)
+    public virtual IEnumerable<PnCrsSectionItem> GetCollection()
+    public virtual PnCrsSectionItem CreateNewItem()
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public class PnCrsElevationProfile : PnCrsSectionItem
+    public PnCrsElevationProfile(PnCrsMainSection section)
+    public virtual PnCrsSectionItem CreateNewItem()
+    public virtual IEnumerable<PnCrsSectionItem> GetCollection()
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public class PnCrsFarm : PnCrsSectionItem
+    public PnCrsFarm(PnCrsMainSection section)
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public Boolean ShowOnPlan { get; set; }
+    public Boolean ShowOnProfile { get; set; }
+    public virtual IEnumerable<PnCrsSectionItem> GetCollection()
+    public virtual PnCrsSectionItem CreateNewItem()
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public abstract class PnCrsSectionItem : PipeNetworkItem
+    public PnCrsSectionItem(PnCrsMainSection section)
+    public String NameId { get; set; }
+    public Vector2D Position { get; set; }
+    public CadColor Color { get; set; }
+    public PnCrsMainSection ParentSection { get; }
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public static Boolean NameIsUnique(String nameId, IEnumerable<PnCrsSectionItem> collection)
+    public static void GetUniqueName(String nameId, IEnumerable<PnCrsSectionItem> collection)
+    public virtual void Transform(Matrix matrix)
+    public ITransformable CreateNewInstance()
+    public abstract IEnumerable<PnCrsSectionItem> GetCollection()
+    public abstract PnCrsSectionItem CreateNewItem()
+    public void CloneFrom(PnCrsSectionItem source)
+
+public class PnCrsSlot : PnCrsSectionItem
+    public PnCrsSlot(PnCrsMainSection section)
+    public ImElement ConnectedElement { get; set; }
+    public Boolean ShowOnPlan { get; set; }
+    public Boolean ShowOnProfile { get; set; }
+    public virtual IEnumerable<PnCrsSectionItem> GetCollection()
+    public virtual PnCrsSectionItem CreateNewItem()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+=== namespace Topomatic.Pipes.DitchFolder ===
+
+public class ConnectedDitchPit : DitchPit
+    public const String NodeIdName = NodeId
+    public ConnectedDitchPit(Object parent, eDitchType ditchType, UInt32 id, UInt32 nodeId)
+    protected String DefaultName { get; }
+    public UInt32 NodeId { get; }
+    public PnNode ConnectedNode { get; }
+    public virtual void OnSaveToStg(StgNode node)
+    public virtual void OnLoadFromStg(StgNode node)
+
+public abstract class Ditch : PipeNetworkItem
+    protected List<Vector3D> m_CachedPositions
+    public Ditch(Object parent, eDitchType ditchType, UInt32 id)
+    public UInt32 Id { get; }
+    protected String DefaultName { get; }
+    public String Name { get; set; }
+    public eDitchType Type { get; set; }
+    public CadColor Color { get; set; }
+    public IList<Vector3D> Positions { get; }
+    public BoundingBox2D PlanBounds { get; }
+    public Boolean Closed { get; }
+    public String TemplateName { get; set; }
+    public Double LeftSlope { get; set; }
+    public Double RightSlope { get; set; }
+    public Double Width { get; set; }
+    public Double Length3D { get; }
+    public DitchVolumesContainer Volumes { get; }
+    public IList<ICreatableDitchLayer> Layers { get; }
+    public Surface Surface { get; }
+    public DitchSurfaceInfoContainer SurfaceInfoContainer { get; }
+    public Shell DitchSolid { get; set; }
+    public IList<GroundInfoContainer> GroundInfos { get; }
+    public String GeologyModelRelativePath { get; set; }
+    public Int32 CutPriority { get; set; }
+    public eDitchCutRule CutRule { get; set; }
+    public eDitchLayingMethod LayingMethod { get; set; }
+    public String ShoringType { get; set; }
+    public INestedItemsContainer Parent { get; }
+    public String ItemName { get; }
+    public Boolean HasWrapper { get; }
+    public String WrapperName { get; }
+    public String WrapperTag { get; }
+    public Boolean ResortAfterAdd { get; }
+    public IEnumerable<INestedItem> NestedItems { get; }
+    public void LoadFromStg(StgNode node)
+    public virtual void OnLoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public virtual void OnSaveToStg(StgNode node)
+    public Int32 CompareTo(Object obj)
+
+public class Ditches : PipeNetworkItem
+    public Ditches(Object parent)
+    public Ditch Item { get; }
+    public UInt32 CurrentId { get; }
+    event Action<ICreatableDitch> 
+
+    public Ditch Add(List<Vector3D> positions, Boolean closed)
+    public Ditch Add(PnNode node)
+    public void Remove(Ditch ditch)
+    public Boolean Contains(UInt32 index)
+    public IEnumerator<Ditch> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class DitchLayer : PipeNetworkItem
+    public DitchLayer(Ditch ditch, String name, Double height)
+    public String Id { get; }
+    public Int32 Index { get; }
+    public String Name { get; set; }
+    public ICreatableDitch Ditch { get; }
+    public PipeNetworkItem PnItem { get; }
+    public Double Height { get; set; }
+    public Boolean ShowDiameters { get; set; }
+    public IList<Double> Diameters { get; }
+    public IList<Int32> Points { get; }
+    public Int32 PatchHandle { get; set; }
+    public Double FillVolume3D { get; set; }
+    public CadColor Color { get; set; }
+    public Shell LayerSolid { get; set; }
+    public Boolean Has3DModel { get; }
+    public Boolean IsCutted { get; set; }
+    public Surface Surface { get; }
+    public INestedItemsContainer Parent { get; }
+    public String ItemName { get; }
+    public Boolean HasWrapper { get; }
+    public String WrapperName { get; }
+    public String WrapperTag { get; }
+    public Boolean ResortAfterAdd { get; }
+    public void AddPoint(Int32 index)
+    public void ResetSolidInfo()
+    public Int32 CompareTo(Object obj)
+    public void SaveToStg(StgNode node)
+    public static DitchLayer LoadFromStg(Ditch ditch, StgNode node)
+
+public class DitchPit : Ditch
+    public DitchPit(Object parent, eDitchType ditchType, UInt32 id)
+    public Boolean Closed { get; }
+    public Double Length { get; set; }
+    public Double Depth { get; set; }
+    public Double Angle { get; set; }
+    public virtual List<Vector2D> GetVertices(Double angle)
+    public virtual void OnLoadFromStg(StgNode node)
+    public virtual void OnSaveToStg(StgNode node)
+
+public class DitchSurfaceInfoContainer : PipeNetworkItem
+    public DitchSurfaceInfoContainer(ICreatableDitch ditch)
+    public Int32 PointsStartIndex { get; }
+    public Int32 PointsCount { get; }
+    public Int32 TrianglesStartIndex { get; }
+    public Int32 TrianglesCount { get; }
+    public Int32 StructureLinesStartIndex { get; }
+    public Int32 StructureLinesCount { get; }
+    public Int32 PatchesStartIndex { get; }
+    public Int32 PatchesCount { get; }
+    public DitchSurfaceState SurfaceState { get; set; }
+    public Boolean SurfaceIDsEdited { get; set; }
+    public IList<String> EgSurfacesIDs { get; }
+    public IList<String> PgSurfacesIDs { get; }
+    public void FillInfo(Int32 verticesStartIndex, Int32 verticesCount, Int32 trianglesStartIndex, Int32 trianglesCount, Int32 structureLinesStartIndex, Int32 structureLinesCount, Int32 patchesStartIndex, Int32 patchesCount)
+    public void Update(Int32 pointsStartIndex, Int32 trianglesStartIndex, Int32 structuteLinesStartIndex, Int32 patchesStartIndex)
+    public void ResetGeometryInfo()
+    public void ResetSurfacesIDsInfo()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class DitchVolumesContainer : PipeNetworkItem
+    public DitchVolumesContainer(Object owner)
+    public Double CutVolume2D { get; set; }
+    public Double DisplacedGroundVolume2D { get; set; }
+    public Double CutVolume3D { get; set; }
+    public Double DisplacedGroundVolume3D { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class GroundInfoContainer
+    public GroundInfoContainer()
+    public GroundInfoContainer(Int32 index, String name, String description, String cipher, String excavationCategory, Double volume)
+    public Int32 Index { get; }
+    public String Name { get; }
+    public String Description { get; }
+    public String Cipher { get; }
+    public String ExcavationCategory { get; }
+    public Double Volume { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public interface ICreatableDitch
+    public UInt32 Id { get; }
+    public String Name { get; }
+    public eDitchType Type { get; }
+    public String TemplateName { get; set; }
+    public Double Width { get; }
+    public Double LeftSlope { get; }
+    public Double RightSlope { get; }
+    public Boolean Closed { get; }
+    public IList<Vector3D> Positions { get; }
+    public Double Length3D { get; }
+    public IList<ICreatableDitchLayer> Layers { get; }
+    public String ShoringType { get; }
+    public Surface Surface { get; }
+    public DitchSurfaceInfoContainer SurfaceInfoContainer { get; }
+    public DitchVolumesContainer Volumes { get; }
+    public Int32 CutPriority { get; set; }
+    public eDitchCutRule CutRule { get; set; }
+    public Shell DitchSolid { get; set; }
+    public IList<GroundInfoContainer> GroundInfos { get; }
+    public String GeologyModelRelativePath { get; set; }
+    public eDitchLayingMethod LayingMethod { get; set; }
+
+public interface ICreatableDitchLayer
+    public Int32 Index { get; }
+    public String Name { get; set; }
+    public ICreatableDitch Ditch { get; }
+    public PipeNetworkItem PnItem { get; }
+    public Double Height { get; set; }
+    public IList<Double> Diameters { get; }
+    public Boolean ShowDiameters { get; set; }
+    public IList<Int32> Points { get; }
+    public Int32 PatchHandle { get; set; }
+    public Double FillVolume3D { get; set; }
+    public Surface Surface { get; }
+    public CadColor Color { get; set; }
+    public Shell LayerSolid { get; set; }
+    public Boolean Has3DModel { get; }
+    public Boolean IsCutted { get; set; }
+    public String Id { get; }
+    public abstract void AddPoint(Int32 index)
+    public abstract void ResetSolidInfo()
+
+public interface IDitchVerticalOffsetted
+    public Double Depth { get; set; }
+
+public class NodeConnectedDitch : ConnectedDitchPit
+    public NodeConnectedDitch(Object parent, UInt32 id)
+    public NodeConnectedDitch(Object parent, UInt32 id, UInt32 nodeId)
+    public virtual List<Vector2D> GetVertices(Double angle)
+
+public class ShaftConnectedDitch : ConnectedDitchPit
+    public ShaftConnectedDitch(Object parent, UInt32 id)
+    public ShaftConnectedDitch(Object parent, UInt32 id, UInt32 nodeId)
+    public virtual List<Vector2D> GetVertices(Double angle)
+
+public class UnboundedDitch : Ditch
+    public UnboundedDitch(Object parent, UInt32 id)
+    public UnboundedDitch(Object parent, UInt32 id, List<Vector3D> positions, Boolean closed)
+    public Boolean Closed { get; }
+    public virtual void OnSaveToStg(StgNode node)
+    public virtual void OnLoadFromStg(StgNode node)
+
+=== namespace Topomatic.Pipes.DitchFolder.Template ===
+
+public class DitchTemplate
+    public const String DEFAULT_DITCH_TEMPLATE_NAME = default
+    public DitchTemplate(Boolean readOnly)
+    public Boolean ReadOnly { get; }
+    public String TemplateName { get; set; }
+    public eDitchTemplateType TemplateType { get; set; }
+    public eDitchLayingMethod LayingMethod { get; set; }
+    public Double Length { get; set; }
+    public Double Width { get; set; }
+    public Double Depth { get; set; }
+    public Double LeftSlope { get; set; }
+    public Double RightSlope { get; set; }
+    public Double Slope { get; set; }
+    public Int32 CutPriority { get; set; }
+    public eDitchCutRule CutRule { get; set; }
+    public String ShoringType { get; set; }
+    public List<DitchTemplateLayer> Layers { get; }
+    public virtual String ToString()
+    public DitchTemplate Clone()
+    public DitchTemplate Clone(Boolean readOnly)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class DitchTemplateLayer
+    public DitchTemplateLayer(String name, Double height, CadColor color)
+    public String Name { get; set; }
+    public Double Height { get; set; }
+    public CadColor Color { get; set; }
+    public DitchTemplateLayer Clone()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum eDitchTemplateType
+    DitchLong = 0
+    DitchPit = 1
+
+=== namespace Topomatic.Pipes.DwgUtils ===
+
+public enum ClippingTargetSide
+    Left = 0
+    Right = 1
+
+public static class DwgClippingTools
+    public static EntityCollection<DwgEntity> ClipByLine(IEnumerable<DwgEntity> entities, Line2D line, ClippingTargetSide clippingTargetSide)
+    public static EntityCollection<DwgEntity> ClipEntitiesByLine(IEnumerable<DwgEntity> entities, Line2D line, ClippingTargetSide clippingTargetSide)
+
+=== namespace Topomatic.Pipes.EditableItems ===
+
+public class EiCrossChunkKeyData
+    public EiCrossChunkKeyData()
+    public EiCrossChunkKeyData(SegmentConstructionChunk chunk)
+    public String CrossNetworkUid { get; set; }
+    public UInt32 CrossLineId { get; set; }
+    public Int32 CrossSegmentIndex { get; set; }
+    public UInt32 CrossAxisId { get; set; }
+    public Boolean IsLong { get; set; }
+    public UInt32 CrossChunkId { get; set; }
+    public String CrossNetworkName { get; set; }
+    public SegmentConstructionChunk Chunk { get; set; }
+    public Boolean HideInProfile { get; }
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Pipes.EditableItems.Plan ===
+
+public class CrossAtSegmentPlanItem : EditableItem
+    public CrossAtSegmentPlanItem(Object parent)
+    public LabelParams LabelParams { get; }
+    public String CrossName { get; set; }
+    public String CrossAtPipeString { get; set; }
+    public Boolean HideOnPlan { get; set; }
+    public String PlanNumber { get; set; }
+    public CadColor Color { get; set; }
+    public PlanCrossSectionDrawing PlanCrossSectionDrawing { get; set; }
+    public Double SectionWidth { get; set; }
+    public PlanCrossProfileDrawing PlanCrossProfileDrawing { get; set; }
+    public Double ProfileWidth { get; set; }
+    public Boolean CheckCross { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class CrossAtSegmentPlanKey : EditableItemsKey
+    public CrossAtSegmentPlanKey()
+    public CrossAtSegmentPlanKey(PipesCrossing cross)
+    public String BaseModelUid { get; }
+    public UInt32 BaseLineId { get; }
+    public Int32 BaseSegmentIndex { get; }
+    public Double BaseStation { get; }
+    public String CrossModelUid { get; }
+    public UInt32 CrossLineId { get; }
+    public Int32 CrossSegmentIndex { get; }
+    public Double CrossStation { get; }
+    public PnSegment BaseSegment { get; }
+    public PnSegment CrossSegment { get; }
+    protected virtual Int32 ResolveHashCode()
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    public String GetStringKey()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Pipes.EditableItems.Profile ===
+
+public abstract class CrossAtBaseProfileItem : EditableItem
+    protected readonly PipeNetwork m_Network
+    public CrossAtBaseProfileItem(PipeNetwork network, Object parent)
+    public Vector2D LeaderOffset { get; set; }
+    public Boolean UseDefaultShowDiameters { get; set; }
+    public CrossDrawContour ShowDiameters { get; set; }
+    public DistanceInLightDisplayType DistanceInLightDisplayType { get; set; }
+    public CadColor ProfileColor { get; set; }
+    public OrdinateDisplayType OrdinateDisplayType { get; set; }
+    public LabelDisplayType LeaderLabelDisplayType { get; set; }
+    public LabelDisplayType OrdinateLabelDisplayType { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public String GetOrdinateString(PipeNetwork crossNetwork)
+    public void SetOrdinateString(PipeNetwork crossNetwork, String labelString)
+    public String GetLabelString(PipeNetwork crossNetwork)
+    public void SetLabelString(PipeNetwork crossNetwork, String labelString)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected abstract String GetStyleOrdinateString(PipeNetwork crossNetwork)
+    protected abstract String GetStyleLabelString(PipeNetwork crossNetwork)
+
+public class CrossAtBaseProfileKey : EditableItemsKey
+    public CrossAtBaseProfileKey(UInt32 lineId, EiCrossChunkKeyData data)
+    public PipeNetwork PipeNetwork { get; set; }
+    public UInt32 LineId { get; set; }
+    public EiCrossChunkKeyData CrossingChunkData { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+
+public class CrossAtNodeProfileItem : CrossAtBaseProfileItem
+    public CrossAtNodeProfileItem(PipeNetwork network, Object parent)
+    public Boolean UseDefaultCharacterPoint { get; set; }
+    public CrossAtNodeCharacterPoint CrossAtNodeCharacterPoint { get; set; }
+    public Boolean UseDefaultDrawType { get; set; }
+    public CrossDrawType DrawTypeAtNode { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual String GetStyleLabelString(PipeNetwork crossNetwork)
+    protected virtual String GetStyleOrdinateString(PipeNetwork crossNetwork)
+
+public class CrossAtNodeProfileKey : CrossAtBaseProfileKey
+    public CrossAtNodeProfileKey()
+    public CrossAtNodeProfileKey(UInt32 lineId, Int32 shaftIndex, String otherNetworkGuid, String otherLineNetworkName, PipeNetwork pipeNetwork, Boolean atStart, SegmentConstructionChunk crossChunk)
+    public Int32 NodeIndex { get; set; }
+    public Boolean AtStart { get; }
+    protected virtual Int32 ResolveHashCode()
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class CrossAtSegmentProfileItem : CrossAtBaseProfileItem
+    public CrossAtSegmentProfileItem(PipeNetwork network, Object parent)
+    public Vector2D ShellLeaderOffset { get; set; }
+    public Vector2D DistanceOffset { get; set; }
+    public Vector2D TextOffset { get; set; }
+    public Boolean UseDefaultCrossAtPipeCharacterPoint { get; set; }
+    public CrossAtPipeCharacterPoint CrossAtPipeCharacterPoint { get; set; }
+    public Boolean UseDefaultDrawTypeAtPipe { get; set; }
+    public CrossDrawType DrawTypeAtPipe { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual String GetStyleLabelString(PipeNetwork crossNetwork)
+    protected virtual String GetStyleOrdinateString(PipeNetwork crossNetwork)
+
+public class CrossAtSegmentProfileKey : CrossAtBaseProfileKey
+    public CrossAtSegmentProfileKey()
+    public CrossAtSegmentProfileKey(String otherNetworkGuid, String otherLineNetworkName, PnSegment segment, Double station, SegmentConstructionChunk crossChunk, Double crossStation)
+    public PnSegment Segment { get; set; }
+    public UInt32 SegmentId { get; set; }
+    public Double Station { get; set; }
+    public Double CrossStation { get; }
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    protected virtual Int32 ResolveHashCode()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum LabelDisplayType
+    Default = 0
+    Yes = 1
+    No = 2
+
+public sealed class LabelDisplayTypeConverter : BaseEnumConverter
+    public LabelDisplayTypeConverter()
+
+public enum OrdinateDisplayType
+    Default = 0
+    Yes = 1
+    No = 2
+
+public sealed class OrdinateDisplayTypeConverter : BaseEnumConverter
+    public OrdinateDisplayTypeConverter()
+
+=== namespace Topomatic.Pipes.Enums ===
+
+public enum CacheState
+    NeedRefresh = 0
+    Refreshing = 1
+    Calculated = 2
+
+public enum CharacterPointSource
+    Shell = 0
+    Ditch = 1
+    Intersections = 2
+    Surface = 3
+    SegmentVertices = 4
+    Nodes = 5
+    Long = 6
+
+public enum CrossAtNodeCharacterPoint
+    InnerBot = 0
+    InnerTop = 1
+    OuterBot = 2
+    OuterTop = 3
+    Middle = 4
+    No = 5
+
+public enum CrossAtPipeCharacterPoint
+    InnerAuto = 0
+    InnerBot = 1
+    InnerTop = 2
+    OuterAuto = 3
+    OuterTop = 4
+    OuterBot = 5
+    Middle = 6
+    No = 7
+
+public enum CrossDrawContour
+    DontShow = 0
+    Inner = 1
+    Outer = 2
+    OuterAndWall = 3
+
+public enum CrossDrawType
+    InnerAndOuter = 0
+    Inner = 1
+    Outer = 2
+
+public enum CrossSettingsSource
+    FromModel = 0
+    ByIntersectModel = 1
+
+public enum DeterminationType
+    Project = 0
+    Exist = 1
+    Dismantling = 2
+    Inactive = 3
+    Temporary = 4
+    Reconstruction = 5
+
+public enum DistanceInLightDisplayType
+    Defalut = 0
+    Yes = 1
+    No = 2
+
+public enum DitchSurfaceState
+    Uncreated = 0
+    Created = 1
+    Invalid = 2
+    NoSurfaceIntersection = 3
+
+public enum eDitchCutRule
+    OwnConstructions = 0
+    IncludeOthersConstructions = 1
+
+public enum eDitchLayingMethod
+    Underground = 0
+    Aboveground = 1
+
+public enum ExternalDrawingType
+    NetworkSettings = 0
+    CustomSettings = 1
+
+public enum FieldChangedType
+    Geometry = 0
+    Label = 1
+    RefreshCache = 2
+
+public enum FoundationType
+    PipeFoundationWithout = 0
+    PipeFoundationNatural = 1
+    PipeFoundationSand010 = 2
+
+public enum GnbPipeDirection
+    Forward = 0
+    Backward = 1
+
+public enum IncutProfileDrawType
+    Left = 0
+    CrossLeft = 1
+    CrossRight = 2
+    Right = 3
+
+public enum LinearInsertVertexType
+    Node = 0
+    NodeByStep = 1
+    Vertex = 2
+    NodeByStepByObject = 3
+    VertexByStep = 4
+    VertexByStepByObject = 5
+
+public enum MaterialType
+    Empty = -1
+    Concerete = 0
+    PP = 1
+    PE = 2
+    CastIron = 3
+    Steel = 4
+    PE32 = 5
+    PE63 = 6
+    PE80 = 7
+    PE100 = 8
+
+public enum ModelTreeViewItemEventType
+    Add = 0
+    Remove = 1
+    Rename = 2
+
+public enum NetworkCoreType
+    PipeNetwork = 0
+    WireNetwork = 1
+
+public enum NetworkCoreTypeObsolete
+    PipeNetwork = 0
+    WireNetwork = 1
+    TechDuctNetwork = 2
+    RailContactWireNetwork = 3
+
+public enum NetworkSchemePipeDirectionEnum
+    Grade = 0
+    Forward = 1
+    Backward = 2
+    HideOnPlan = 3
+
+public enum NodeBySegmentSelector
+    MostTop = 0
+    MostBot = 1
+
+public enum NodeCoupleSegmentConstructionEnum
+    False = -1
+    Library = 0
+    True = 1
+
+public enum NodeParamsThroughTypeEnum
+    No = -1
+    Library = 0
+    Yes = 1
+
+public enum NodePlanThroughTypeEnum
+    Default = -1
+    Library = 0
+    StraightLine = 1
+
+public enum NodeProfileDrawType
+    Default = 0
+    Shaft = 1
+    HalfShaft = 2
+    Hydrant = 3
+    HydrantInShaft = 4
+    HydrantInHalfShaft = 5
+    Damper = 6
+    DamperInShaft = 7
+    DamperInHalfShaft = 8
+    EndCap = 9
+    EndCapInShaft = 10
+    EndCapInHalfShaft = 11
+    AirOut = 12
+    AirOutInShaft = 13
+    AirOutInHalfShaft = 14
+    DiameterChanger = 15
+    MaterialChanger = 16
+    GroundExit = 17
+    ControlPipeUnderCover = 18
+    ControlDeviceUnderCover = 19
+    ControlDeviceOnPole = 20
+    PlanAngleNode = 21
+    PlanAngleWithControlPipeNode = 22
+    BuildingAdjoining = 23
+    PoleMovable = 24
+    PoleFixed = 25
+    StreetlightIntermediate = 26
+    StreetlightAnchored = 27
+    By3DSection = 28
+    ByReferenceSign = 29
+    NodeStraightLine = 30
+
+public enum NodeProfileSignType
+    Default = 0
+    By3DSection = 1
+    ByReferenceSign = 2
+    NodeStraightLine = 3
+    Length = 4
+    Width = 5
+
+public enum NodeProfileThroughTypeEnum
+    False = -1
+    Library = 0
+    StraightLine = 1
+    Joint = 2
+
+public enum ParamsThroughType
+    No = 0
+    Yes = 1
+
+public enum PipeCharacterPoint
+    TopOuter = 0
+    TopInner = 1
+    Middle = 2
+    BotInner = 3
+    BotOuter = 4
+    SegmentProfile_1 = 5
+    SegmentProfile_2 = 6
+    SegmentProfile_3 = 7
+    SegmentProfile_4 = 8
+    SegmentProfile_5 = 9
+    SegmentProfile_6 = 10
+    SegmentProfile_7 = 11
+    SegmentProfile_8 = 12
+    SegmentProfile_9 = 13
+    SegmentProfile_10 = 14
+
+public enum PipeEarthWorkType
+    Open = 0
+    Closed = 1
+
+public enum PipeIsolationType
+    NoIsolation = 0
+    PipeIsolationNormal = 1
+    PipeIsolationReinforced = 2
+
+public enum PipeRadiusForPlt
+    Inner = 0
+    Outer = 1
+    Middle = 2
+    InnerAndOuter = 3
+
+public enum PlanCrossProfileDrawing
+    CrossLine = 0
+    CrossLineWithShell = 1
+    No = 2
+
+public enum PlanCrossSectionDrawing
+    Line = 0
+    LineWithShell = 1
+    No = 2
+
+public enum PlanRealSizeDrawingType
+    No = 0
+    OneLine = 1
+    TwoLines = 2
+
+public enum PlanThroughType
+    Default = 0
+    StraightLine = 1
+
+public enum ProfileSegmentDrawType
+    TopOuter = 0
+    TopInner = 1
+    Middle = 2
+    BotInner = 3
+    BotOuter = 4
+
+public enum ProfileShellDrawingType
+    Standard = 0
+    Alternative = 1
+    AlternativeBorderless = 2
+
+public enum ProfileThroughType
+    Default = 0
+    StraightLine = 1
+    Joint = 2
+
+public enum RailContactWireSupportZigzagType
+    Backward = -1
+    NoZigzag = 0
+    Forward = 1
+
+public enum ReferenceLineStartPositionType
+    ByStation = 0
+    ByNode = 1
+
+public enum ReferenceNodeType
+    Node = 0
+    TLC = 10
+
+public enum SectionProfileType
+    Circle = 0
+    Rectangular = 1
+
+public enum SegmentConstructionChunkType
+    Axis = 10
+    Long = 11
+    Shell = 12
+    Point = 13
+    Profile = 14
+    Ditch = 15
+    TLC = 16
+
+public enum SegmentDepthCharacterPointType
+    TopOuter = 0
+    TopInner = 1
+    Middle = 2
+    BotInner = 3
+    BotOuter = 4
+    No = 5
+    SegmentProfile_1 = 6
+    SegmentProfile_2 = 7
+    SegmentProfile_3 = 8
+    SegmentProfile_4 = 9
+    SegmentProfile_5 = 10
+    SegmentProfile_6 = 11
+    SegmentProfile_7 = 12
+    SegmentProfile_8 = 13
+    SegmentProfile_9 = 14
+    SegmentProfile_10 = 15
+
+public enum SegmentHatchStyle
+    ProfileWindow = 0
+    PltField = 1
+
+public enum SegmentLayoutType
+    BySegmentCenter = 0
+    Underground = 1
+    Overground = 2
+
+public enum SegmentReserveRoundingType
+    DoNotRound = 0
+    RoundTo = 1
+
+public enum SegmentReserveType
+    Percent = 0
+    Meters = 1
+
+public enum SegmentStationType
+    FromStart = 0
+    FromEnd = 1
+    FromCenter = 2
+
+public enum SegmentVertexCharacterPointType
+    CharacterPoint = 0
+    EgDepth = 1
+    PgDepth = 2
+    TopOuter = 3
+    TopInner = 4
+    Middle = 5
+    BotInner = 6
+    BotOuter = 7
+    No = 8
+    SegmentProfile_1 = 9
+    SegmentProfile_2 = 10
+    SegmentProfile_3 = 11
+    SegmentProfile_4 = 12
+    SegmentProfile_5 = 13
+    SegmentProfile_6 = 14
+    SegmentProfile_7 = 15
+    SegmentProfile_8 = 16
+    SegmentProfile_9 = 17
+    SegmentProfile_10 = 18
+
+public enum ShaftBotElevationType
+    CalculatedSections = -1
+    FixedElevation = 0
+    FixedPipeSurplus = 1
+    FixedDepth = 2
+
+public enum ShellControlPipeCount
+    No = 0
+    Start = 1
+    End = 2
+    Both = 3
+    Top = 4
+
+public enum SimpleBaseElevationType
+    Dynamic = -1
+    FixedElevation = 0
+    FixedSurplus = 1
+    FixedDepth = 2
+    ByBasis = 3
+
+public enum SurfacePointVisibility
+    Auto = -1
+    Show = 0
+    Hide = 1
+
+public enum TLCInsertTypeEnum

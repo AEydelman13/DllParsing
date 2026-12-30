@@ -1,0 +1,386 @@
+﻿// Topomatic.Borderline.Controller.txt (часть 1)
+// Topomatic.Borderline.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Borderline.Controller ===
+
+public class ControllerModule : PluginInitializator
+    public ControllerModule()
+    protected virtual Boolean ValidateWindow(String cmd, IDocumentWindow window)
+    protected virtual Boolean BeforeExecute(String cmd, Object[] args)
+    public virtual void Initialize(PluginFactory factory)
+
+public class DwgBorderlineListComponentProvider : ListComponentProvider
+    public DwgBorderlineListComponentProvider()
+    protected ListComponentProvider.ComponentKey LinksKey { get; }
+    public virtual ViewButton[] GetButtons(IEnumerable items, ListComponentProvider.ComponentKey key, Boolean readOnly)
+    public virtual ListComponentProvider.ComponentKey[] GetKeys(Object instance)
+    public virtual IEnumerable GetItems(Object instance, ListComponentProvider.ComponentKey key, Boolean readOnly)
+    public virtual void OnClickButton(IEnumerable items, PropertyGrid propertyGrid, ViewButton button)
+    public virtual Boolean CanInsert(IEnumerable items, Object obj, Int32 index, PropertyGrid propertyGrid)
+
+public class ModulePluginHost : PluginHostInitializator
+    public ModulePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace Topomatic.Borderline.Controller.BoundaryResolvers ===
+
+public class AlignmentBoundaryResolver : BoundaryResolver
+    public AlignmentBoundaryResolver(ICurveBorderlineLink link)
+    public virtual Vector2D[][] GetBoundaries()
+
+public class CadastreBoundBoundaryResolver : BoundaryResolver
+    public CadastreBoundBoundaryResolver(ICurveBorderlineLink link)
+    public virtual Vector2D[][] GetBoundaries()
+
+public class CadastreLandPlotPartBoundaryResolver : BoundaryResolver
+    public CadastreLandPlotPartBoundaryResolver(ICurveBorderlineLink link)
+    public virtual Vector2D[][] GetBoundaries()
+
+public class CadastreObjectBoundaryResolver : BoundaryResolver
+    public CadastreObjectBoundaryResolver(ICurveBorderlineLink link)
+    public virtual Vector2D[][] GetBoundaries()
+
+public class CadastreQuarterBoundaryResolver : BoundaryResolver
+    public CadastreQuarterBoundaryResolver(ICurveBorderlineLink link)
+    public virtual Vector2D[][] GetBoundaries()
+
+public class PnLineBoundaryResolver : OffsetBoundaryResolver
+    public static Boolean DefaultUseDiameter
+    public PnLineBoundaryResolver(IOffsetCurveBorderlineLink link)
+    public virtual Vector2D[][] GetBoundaries()
+
+=== namespace Topomatic.Borderline.Controller.LinkEditorEventArgs ===
+
+public class AlgBorderlineLinkEditorEventArgs : EventArgs
+    public AlgBorderlineLinkEditorEventArgs()
+    public Boolean ByCrs { get; set; }
+    public Nullable<Double> FromSta { get; set; }
+    public Nullable<Double> ToSta { get; set; }
+    public Boolean WholeLength { get; set; }
+    public Alignment Alignment { get; set; }
+    public Nullable<Double> LOffset { get; set; }
+    public Nullable<Double> ROffset { get; set; }
+    public Double OsnCurveSegmentFactor { get; set; }
+    public Boolean OsnDesignMode { get; set; }
+    public Boolean OsnOptimize { get; set; }
+    public Double OsnOptimizeOffset { get; set; }
+    public Boolean EnableCrossections { get; set; }
+    public Boolean EnableOsn { get; set; }
+    public Boolean EnableLimits { get; set; }
+    public Boolean EnableMetro { get; set; }
+    public Boolean FromTunnelAxis { get; set; }
+    public Nullable<Double> VOffset { get; set; }
+
+public class PnLineLinkEditorEventArgs : OffsetBorderlineLinkEditorEventArgs
+    public PnLineLinkEditorEventArgs()
+    public Boolean UseDiameterEnabled { get; set; }
+    public Nullable<Boolean> UseDiameter { get; set; }
+
+=== namespace Topomatic.Borderline.Controller.Links ===
+
+public class AlignmentBorderlineLink : ObjectBorderlineLink
+    public static String LINK_ALIAS
+    public static Boolean DefaultByCrs
+    public static Boolean DefaultWholeLength
+    public static Double DefaultLOffset
+    public static Double DefaultROffset
+    public static Double DefaultVOffset
+    public static Boolean DefaultOsnDesignMode
+    public static Double DefaultOsnCurveSegmentFactor
+    public static Boolean DefaultOsnOptimize
+    public static Double DefaultOsnOptimizeOffset
+    public static Boolean DefaultFromTunnelAxis
+    public AlignmentBorderlineLink()
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected BorderlineLink.BorderlineLinkEditor LinkEditor { get; }
+    public Boolean IsEditable { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+    public Boolean WholeLength { get; set; }
+    public Double FromSta { get; set; }
+    public Double ToSta { get; set; }
+    public Boolean OsnDesignMode { get; set; }
+    public Double OsnCurveSegmentFactor { get; set; }
+    public Boolean OsnOptimize { get; set; }
+    public Double OsnOptimizeOffset { get; set; }
+    public Boolean ByCrs { get; set; }
+    public Boolean FromTunnelAxis { get; set; }
+    public Double LOffset { get; set; }
+    public Double ROffset { get; set; }
+    public Double VOffset { get; set; }
+    public Boolean IsMetro { get; }
+    protected virtual void OnSaveToStg(StgNode dataNode)
+    protected virtual void OnLoadFromStg(StgNode dataNode)
+    public virtual Polyline2DCurve GetPolyline()
+    public virtual Object GetLinkedObject()
+    protected virtual void OnAssign(BorderlineLink instance)
+    protected virtual void ApplyEvenArgs(EventArgs args)
+    public virtual EventArgs GetEventArgs()
+
+public class AlignmentBorderlineLinkLine : List<AlignmentBorderlineLinkNode>
+    public AlignmentBorderlineLinkLine(Alignment alignment, AlignmentBorderlineLinkLineSide side, Double offset)
+    public Alignment Alignment { get; }
+    public Double Offset { get; }
+    public AlignmentBorderlineLinkLineSide Side { get; }
+    public List<Double> GetOffsets(Double station)
+    public List<Vector2D> GetPolyline()
+
+public enum AlignmentBorderlineLinkLineSide
+    Left = 0
+    Right = 1
+
+public class AlignmentBorderlineLinkNode
+    public AlignmentBorderlineLinkNode(Double station, Double offset)
+    public Double Station { get; set; }
+    public Double Offset { get; set; }
+    public Boolean OsnExtra { get; set; }
+    public Boolean OsnCurveExtra { get; set; }
+    public Boolean CurveExtra { get; set; }
+    public Double OsnCurveSegmentFactor { get; set; }
+    public Boolean Equals(AlignmentBorderlineLinkNode other)
+    public Object Clone()
+
+public class AreaBorderlineLink : BorderlineLink
+    public static String LINK_ALIAS
+    public AreaBorderlineLink()
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected BorderlineLink.BorderlineLinkEditor LinkEditor { get; }
+    public Boolean IsEditable { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+    protected virtual Vector2D[][] GetBoundaries()
+    public void SetBoundaries(Vector2D[][] boundaries)
+    protected virtual void OnSaveToStg(StgNode dataNode)
+    protected virtual void OnLoadFromStg(StgNode dataNode)
+
+public static class BorderlineLinkEditorFactory
+    public static BorderlineLink.BorderlineLinkEditor Create(Object o)
+    public static Boolean OffsetLinkEditor(Object[] objects, EventArgs e)
+    public static Boolean AlignmentLinkEditor(Object[] objects, EventArgs e)
+    public static Boolean PnLineLinkEditor(Object[] objects, EventArgs e)
+
+public static class BorderlineLinkFactory
+    public static BorderlineLink Create(Object obj)
+
+public class CadastralObjectBorderlineLink : CadastreBorderlineLink
+    public static String LINK_ALIAS
+    public CadastralObjectBorderlineLink()
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+    public Int32 ObjectHash { get; set; }
+    public virtual Object GetLinkedObject()
+    protected virtual void OnSaveToStg(StgNode dataNode)
+    protected virtual void OnLoadFromStg(StgNode dataNode)
+
+public abstract class CadastreBorderlineLink : ObjectBorderlineLink
+    protected CadastreBorderlineLink()
+    public Boolean IsEditable { get; }
+    public String FileName { get; set; }
+    public Cadastre Cadastre { get; }
+    protected BorderlineLink.BorderlineLinkEditor LinkEditor { get; }
+    public virtual Polyline2DCurve GetPolyline()
+    protected virtual void OnSaveToStg(StgNode dataNode)
+    protected virtual void OnLoadFromStg(StgNode dataNode)
+
+public class CadastreBoundBorderlineLink : CadastreBorderlineLink
+    public static String LINK_ALIAS
+    public CadastreBoundBorderlineLink()
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+    public String ObjectId { get; set; }
+    public virtual Object GetLinkedObject()
+    protected virtual void OnSaveToStg(StgNode dataNode)
+    protected virtual void OnLoadFromStg(StgNode dataNode)
+
+public class CadastreLandPlotPartBorderlineLink : CadastreBorderlineLink
+    public static String LINK_ALIAS
+    public CadastreLandPlotPartBorderlineLink()
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+    public Int32 ObjectHash { get; set; }
+    public String Part { get; set; }
+    public virtual Object GetLinkedObject()
+    protected virtual void OnSaveToStg(StgNode dataNode)
+    protected virtual void OnLoadFromStg(StgNode dataNode)
+
+public class CadastreQuarterBorderlineLink : CadastreBorderlineLink
+    public static String LINK_ALIAS
+    public CadastreQuarterBorderlineLink()
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+    public Int32 ObjectHash { get; set; }
+    public virtual Object GetLinkedObject()
+    protected virtual void OnSaveToStg(StgNode dataNode)
+    protected virtual void OnLoadFromStg(StgNode dataNode)
+
+public class DwgBorderlineLink : DwgEntityBorderlineLink
+    public static String LINK_ALIAS
+    public DwgBorderlineLink()
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected BorderlineLink.BorderlineLinkEditor LinkEditor { get; }
+    public Boolean IsEditable { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+    protected virtual Vector2D[][] GetBoundaries()
+
+public class DwgEntityAreaBorderlineLink : DwgEntityBorderlineLink
+    public static String LINK_ALIAS
+    public DwgEntityAreaBorderlineLink()
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected BorderlineLink.BorderlineLinkEditor LinkEditor { get; }
+    public Boolean IsEditable { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+
+public abstract class DwgEntityBorderlineLink : ObjectBorderlineLink
+    protected DwgEntityBorderlineLink()
+    public UInt32 ObjectId { get; set; }
+    public virtual Polyline2DCurve GetPolyline()
+    public virtual Object GetLinkedObject()
+    protected virtual void OnAssign(BorderlineLink instance)
+    protected virtual void OnSaveToStg(StgNode dataNode)
+    protected virtual void OnLoadFromStg(StgNode dataNode)
+
+public class DwgEntityOffsetBorderlineLink : DwgEntityBorderlineLink
+    public static String LINK_ALIAS
+    public DwgEntityOffsetBorderlineLink()
+    public Double StartOffset { get; set; }
+    public Double EndOffset { get; set; }
+    public Double LeftOffset { get; set; }
+    public Double RightOffset { get; set; }
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected BorderlineLink.BorderlineLinkEditor LinkEditor { get; }
+    public Boolean IsEditable { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+    protected virtual void ApplyEvenArgs(EventArgs args)
+    public virtual EventArgs GetEventArgs()
+
+public class PnLineBorderlineLink : ObjectBorderlineLink
+    public static String LINK_ALIAS
+    public PnLineBorderlineLink()
+    public UInt32 ObjectId { get; set; }
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected BorderlineLink.BorderlineLinkEditor LinkEditor { get; }
+    public Boolean IsEditable { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+    public Double StartOffset { get; set; }
+    public Double EndOffset { get; set; }
+    public Double LeftOffset { get; set; }
+    public Double RightOffset { get; set; }
+    public Boolean UseDiameter { get; set; }
+    public virtual Polyline2DCurve GetPolyline()
+    protected virtual void OnAssign(BorderlineLink instance)
+    public virtual Object GetLinkedObject()
+    protected virtual void OnSaveToStg(StgNode dataNode)
+    protected virtual void OnLoadFromStg(StgNode dataNode)
+    protected virtual void ApplyEvenArgs(EventArgs args)
+    public virtual EventArgs GetEventArgs()
+
+public class StructureLineAreaBorderlineLink : StructureLineBorderlineLink
+    public static String LINK_ALIAS
+    public StructureLineAreaBorderlineLink()
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected BorderlineLink.BorderlineLinkEditor LinkEditor { get; }
+    public Boolean IsEditable { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+
+public abstract class StructureLineBorderlineLink : ObjectBorderlineLink
+    protected StructureLineBorderlineLink()
+    public Int32 ObjectId { get; set; }
+    protected virtual void OnSaveToStg(StgNode dataNode)
+    protected virtual void OnLoadFromStg(StgNode dataNode)
+    protected virtual void OnAssign(BorderlineLink instance)
+    public virtual Polyline2DCurve GetPolyline()
+    public virtual Object GetLinkedObject()
+
+public class StructureLineOffsetBorderlineLink : StructureLineBorderlineLink
+    public static String LINK_ALIAS
+    public StructureLineOffsetBorderlineLink()
+    public Double StartOffset { get; set; }
+    public Double EndOffset { get; set; }
+    public Double LeftOffset { get; set; }
+    public Double RightOffset { get; set; }
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected BorderlineLink.BorderlineLinkEditor LinkEditor { get; }
+    public Boolean IsEditable { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+    protected virtual void ApplyEvenArgs(EventArgs args)
+    public virtual EventArgs GetEventArgs()
+
+=== namespace Topomatic.Borderline.Controller.View.Dialogs ===
+
+public class AlgBorderlineEditorDlg : SimpleDlg
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(AlgBorderlineLinkEditorEventArgs args)
+    protected virtual void Dispose(Boolean disposing)
+
+public class CadastreBorderlineCuttingDlg : Form
+    public CadastreBorderlineCuttingDlg(Drawing drawing)
+    public ImElement Element { get; }
+    public Int32 CuttingMode { get; }
+    public String BorderlinesLayerName { get; }
+    public Object[] CuttingObjects { get; set; }
+    public Object[] CadastreObjects { get; set; }
+    public Boolean UseCadastreQuarter { get; }
+    public Boolean UseCadastreParcel { get; }
+    public ILinearObject NumerationAxis { get; set; }
+    protected virtual void OnLoad(EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class NumerateCadastreBorderlinePointsDlg : Form
+    public NumerateCadastreBorderlinePointsDlg()
+    public Boolean ByContour { get; }
+    public Object SearchContour { get; set; }
+    public ILinearObject NumerationAxis { get; set; }
+    protected virtual void OnLoad(EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class OffsetBorderlineLinkEditorDlg : SimpleDlg
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(OffsetBorderlineLinkEditorEventArgs args)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Borderline.Controller.Wrappers ===
+
+public class BorderlineLinksWrapper
+    public BorderlineLinksWrapper(DwgBorderline entity)
+    public DwgBorderline WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public Boolean CanCreateInstance { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsFixedSize { get; }
+    public Int32 Count { get; }
+    public Object SyncRoot { get; }
+    public Boolean IsSynchronized { get; }
+    public Object Item { get; set; }
+    public Boolean IsUpdating { get; }
+    public Int32 Add(Object value)
+    public Boolean Contains(Object value)
+    public void Clear()
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+    public IEnumerator GetEnumerator()
+    public void CopyTo(Array array, Int32 index)
+    public Object CreateInstance()
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public class BorderlineLinksWrapperItem
+    public BorderlineLinksWrapperItem(BorderlineLinksWrapper wrapper, BorderlineLink link)
+    public BorderlineLink Link { get; }
+    public String Type { get; }
+    public String Object { get; }
+    public Boolean Mode { get; set; }

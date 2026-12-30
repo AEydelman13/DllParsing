@@ -1,0 +1,1000 @@
+﻿// Topomatic.Acax26x64.Com.part010.txt (часть 10)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public abstract void UpdateMTextAttribute()
+
+public interface IAcadAttributeReference
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Double Height { get; set; }
+    public AcHorizontalAlignment HorizontalAlignment { get; set; }
+    public Object InsertionPoint { get; set; }
+    public Object Normal { get; set; }
+    public Double ObliqueAngle { get; set; }
+    public Double Rotation { get; set; }
+    public Double ScaleFactor { get; set; }
+    public String StyleName { get; set; }
+    public String TagString { get; set; }
+    public Object TextAlignmentPoint { get; set; }
+    public Int32 TextGenerationFlag { get; set; }
+    public String TextString { get; set; }
+    public Double Thickness { get; set; }
+    public AcVerticalAlignment VerticalAlignment { get; set; }
+    public Int32 FieldLength { get; set; }
+    public AcAlignment Alignment { get; set; }
+    public Boolean UpsideDown { get; set; }
+    public Boolean Backward { get; set; }
+    public Boolean Invisible { get; set; }
+    public Boolean Constant { get; }
+    public Boolean LockPosition { get; }
+    public Boolean MTextAttribute { get; set; }
+    public String MTextAttributeContent { get; set; }
+    public Double MTextBoundaryWidth { get; set; }
+    public AcDrawingDirection MTextDrawingDirection { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public abstract void UpdateMTextAttribute()
+
+public interface IAcadBlock
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public String Name { get; set; }
+    public Object Origin { get; set; }
+    public Boolean IsLayout { get; }
+    public AcadLayout Layout { get; }
+    public Boolean IsXRef { get; }
+    public AcadDatabase XRefDatabase { get; }
+    public String Path { get; set; }
+    public String Comments { get; set; }
+    public AcInsertUnits Units { get; set; }
+    public Boolean Explodable { get; set; }
+    public AcBlockScaling BlockScaling { get; set; }
+    public Boolean IsDynamicBlock { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract AcadEntity Item(Object Index)
+    public abstract IEnumerator GetEnumerator()
+    public abstract Object AddCustomObject(String ClassName)
+    public abstract Acad3DFace Add3DFace(Object Point1, Object Point2, Object point3, Object Point4)
+    public abstract AcadPolygonMesh Add3DMesh(Int32 M, Int32 N, Object PointsMatrix)
+    public abstract Acad3DPolyline Add3DPoly(Object PointsArray)
+    public abstract AcadArc AddArc(Object Center, Double Radius, Double StartAngle, Double EndAngle)
+    public abstract AcadAttribute AddAttribute(Double Height, AcAttributeMode Mode, String Prompt, Object InsertionPoint, String Tag, String Value)
+    public abstract Acad3DSolid AddBox(Object Origin, Double Length, Double Width, Double Height)
+    public abstract AcadCircle AddCircle(Object Center, Double Radius)
+    public abstract Acad3DSolid AddCone(Object Center, Double BaseRadius, Double Height)
+    public abstract Acad3DSolid AddCylinder(Object Center, Double Radius, Double Height)
+    public abstract AcadDimAligned AddDimAligned(Object ExtLine1Point, Object ExtLine2Point, Object TextPosition)
+    public abstract AcadDimAngular AddDimAngular(Object AngleVertex, Object FirstEndPoint, Object SecondEndPoint, Object TextPoint)
+    public abstract AcadDimDiametric AddDimDiametric(Object ChordPoint, Object FarChordPoint, Double LeaderLength)
+    public abstract AcadDimRotated AddDimRotated(Object ExtLine1Point, Object ExtLine2Point, Object DimLineLocation, Double RotationAngle)
+    public abstract AcadDimOrdinate AddDimOrdinate(Object DefinitionPoint, Object LeaderEndPoint, Int32 UseXAxis)
+    public abstract AcadDimRadial AddDimRadial(Object Center, Object ChordPoint, Double LeaderLength)
+    public abstract AcadEllipse AddEllipse(Object Center, Object MajorAxis, Double RadiusRatio)
+    public abstract Acad3DSolid AddEllipticalCone(Object Center, Double MajorRadius, Double MinorRadius, Double Height)
+    public abstract Acad3DSolid AddEllipticalCylinder(Object Center, Double MajorRadius, Double MinorRadius, Double Height)
+    public abstract Acad3DSolid AddExtrudedSolid(AcadRegion Profile, Double Height, Double TaperAngle)
+    public abstract Acad3DSolid AddExtrudedSolidAlongPath(AcadRegion Profile, Object Path)
+    public abstract AcadLeader AddLeader(Object PointsArray, AcadEntity Annotation, AcLeaderType Type)
+    public abstract AcadMText AddMText(Object InsertionPoint, Double Width, String Text)
+    public abstract AcadPoint AddPoint(Object Point)
+    public abstract AcadLWPolyline AddLightWeightPolyline(Object VerticesList)
+    public abstract AcadPolyline AddPolyline(Object VerticesList)
+    public abstract AcadRay AddRay(Object Point1, Object Point2)
+    public abstract Object AddRegion(Object ObjectList)
+    public abstract Acad3DSolid AddRevolvedSolid(AcadRegion Profile, Object AxisPoint, Object AxisDir, Double Angle)
+    public abstract AcadShape AddShape(String Name, Object InsertionPoint, Double ScaleFactor, Double RotationAngle)
+    public abstract AcadSolid AddSolid(Object Point1, Object Point2, Object point3, Object Point4)
+    public abstract Acad3DSolid AddSphere(Object Center, Double Radius)
+    public abstract AcadSpline AddSpline(Object PointsArray, Object StartTangent, Object EndTangent)
+    public abstract AcadText AddText(String TextString, Object InsertionPoint, Double Height)
+    public abstract AcadTolerance AddTolerance(String Text, Object InsertionPoint, Object Direction)
+    public abstract Acad3DSolid AddTorus(Object Center, Double TorusRadius, Double TubeRadius)
+    public abstract AcadTrace AddTrace(Object PointsArray)
+    public abstract Acad3DSolid AddWedge(Object Center, Double Length, Double Width, Double Height)
+    public abstract AcadXline AddXline(Object Point1, Object Point2)
+    public abstract AcadBlockReference InsertBlock(Object InsertionPoint, String Name, Double Xscale, Double Yscale, Double Zscale, Double Rotation, Object Password = ...)
+    public abstract AcadHatch AddHatch(Int32 PatternType, String PatternName, Boolean Associativity, Object HatchObjectType = ...)
+    public abstract AcadRasterImage AddRaster(String imageFileName, Object InsertionPoint, Double ScaleFactor, Double RotationAngle)
+    public abstract AcadLine AddLine(Object StartPoint, Object EndPoint)
+    public abstract AcadMInsertBlock AddMInsertBlock(Object InsertionPoint, String Name, Double Xscale, Double Yscale, Double Zscale, Double Rotation, Int32 NumRows, Int32 NumColumns, Int32 RowSpacing, Int32 ColumnSpacing, Object Password = ...)
+    public abstract AcadPolyfaceMesh AddPolyfaceMesh(Object VertexList, Object FaceList)
+    public abstract AcadMLine AddMLine(Object VertexList)
+    public abstract AcadDim3PointAngular AddDim3PointAngular(Object AngleVertex, Object FirstEndPoint, Object SecondEndPoint, Object TextPoint)
+    public abstract AcadExternalReference AttachExternalReference(String PathName, String Name, Object InsertionPoint, Double Xscale, Double Yscale, Double Zscale, Double Rotation, Boolean bOverlay, Object Password = ...)
+    public abstract void Unload()
+    public abstract void Reload()
+    public abstract void Bind(Boolean bPrefixName)
+    public abstract void Detach()
+    public abstract AcadTable AddTable(Object InsertionPoint, Int32 NumRows, Int32 NumColumns, Double RowHeight, Double ColWidth)
+    public abstract AcadDimArcLength AddDimArc(Object ArcCenter, Object FirstEndPoint, Object SecondEndPoint, Object ArcPoint)
+    public abstract AcadDimRadialLarge AddDimRadialLarge(Object Center, Object ChordPoint, Object OverrideCenter, Object JogPoint, Double JogAngle)
+    public abstract IAcadSection AddSection(Object FromPoint, Object ToPoint, Object planeVector)
+    public abstract AcadMLeader AddMLeader(Object PointsArray, Int32 leaderLineIndex)
+
+public interface IAcadBlockReference
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object InsertionPoint { get; set; }
+    public String Name { get; set; }
+    public Object Normal { get; set; }
+    public Double Rotation { get; set; }
+    public Double XScaleFactor { get; set; }
+    public Double YScaleFactor { get; set; }
+    public Double ZScaleFactor { get; set; }
+    public Boolean HasAttributes { get; }
+    public String EffectiveName { get; }
+    public Boolean IsDynamicBlock { get; }
+    public Double XEffectiveScaleFactor { get; set; }
+    public Double YEffectiveScaleFactor { get; set; }
+    public Double ZEffectiveScaleFactor { get; set; }
+    public String InsUnits { get; }
+    public Double InsUnitsFactor { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public abstract Object Explode()
+    public abstract Object GetAttributes()
+    public abstract Object GetConstantAttributes()
+    public abstract Object GetDynamicBlockProperties()
+    public abstract void ResetBlock()
+    public abstract void ConvertToAnonymousBlock()
+    public abstract void ConvertToStaticBlock(String newBlockName)
+
+public interface IAcadBlocks
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract AcadBlock Item(Object Index)
+    public abstract IEnumerator GetEnumerator()
+    public abstract AcadBlock Add(Object InsertionPoint, String Name)
+
+public interface IAcadCircle
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object Center { get; set; }
+    public Double Radius { get; set; }
+    public Double Diameter { get; set; }
+    public Double Circumference { get; set; }
+    public Double Area { get; set; }
+    public Object Normal { get; set; }
+    public Double Thickness { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public abstract Object Offset(Double Distance)
+
+public interface IAcadComparedReference
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object InsertionPoint { get; set; }
+    public String Name { get; set; }
+    public Object Normal { get; set; }
+    public Double Rotation { get; set; }
+    public Double XScaleFactor { get; set; }
+    public Double YScaleFactor { get; set; }
+    public Double ZScaleFactor { get; set; }
+    public Boolean HasAttributes { get; }
+    public String EffectiveName { get; }
+    public Boolean IsDynamicBlock { get; }
+    public Double XEffectiveScaleFactor { get; set; }
+    public Double YEffectiveScaleFactor { get; set; }
+    public Double ZEffectiveScaleFactor { get; set; }
+    public String InsUnits { get; }
+    public Double InsUnitsFactor { get; }
+    public String Path { get; set; }
+    public Boolean LayerPropertyOverrides { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public abstract Object Explode()
+    public abstract Object GetAttributes()
+    public abstract Object GetConstantAttributes()
+    public abstract Object GetDynamicBlockProperties()
+    public abstract void ResetBlock()
+    public abstract void ConvertToAnonymousBlock()
+    public abstract void ConvertToStaticBlock(String newBlockName)
+
+public interface IAcadDatabase
+    public AcadModelSpace ModelSpace { get; }
+    public AcadPaperSpace PaperSpace { get; }
+    public AcadBlocks Blocks { get; }
+    public AcadGroups Groups { get; }
+    public AcadDimStyles DimStyles { get; }
+    public AcadLayers Layers { get; }
+    public AcadLineTypes Linetypes { get; }
+    public AcadDictionaries Dictionaries { get; }
+    public AcadRegisteredApplications RegisteredApplications { get; }
+    public AcadTextStyles TextStyles { get; }
+    public AcadUCSs UserCoordinateSystems { get; }
+    public AcadViews Views { get; }
+    public AcadViewports Viewports { get; }
+    public Double ElevationModelSpace { get; set; }
+    public Double ElevationPaperSpace { get; set; }
+    public Object Limits { get; set; }
+    public AcadLayouts Layouts { get; }
+    public AcadPlotConfigurations PlotConfigurations { get; }
+    public AcadDatabasePreferences Preferences { get; }
+    public AcadSummaryInfo SummaryInfo { get; }
+    public AcadSectionManager SectionManager { get; }
+    public AcadMaterials Materials { get; }
+    public abstract Object CopyObjects(Object Objects, Object Owner = ..., Object IdPairs = ...)
+    public abstract Object HandleToObject(String Handle)
+    public abstract Object ObjectIdToObject(Int64 ObjectID)
+
+public interface IAcadDatabasePreferences
+    public Object Application { get; }
+    public Boolean SolidFill { get; set; }
+    public Boolean XRefEdit { get; set; }
+    public Boolean XRefLayerVisibility { get; set; }
+    public Boolean OLELaunch { get; set; }
+    public Boolean AllowLongSymbolNames { get; set; }
+    public Boolean ObjectSortBySelection { get; set; }
+    public Boolean ObjectSortBySnap { get; set; }
+    public Boolean ObjectSortByRedraws { get; set; }
+    public Boolean ObjectSortByRegens { get; set; }
+    public Boolean ObjectSortByPlotting { get; set; }
+    public Boolean ObjectSortByPSOutput { get; set; }
+    public Int32 ContourLinesPerSurface { get; set; }
+    public Boolean DisplaySilhouette { get; set; }
+    public Int32 MaxActiveViewports { get; set; }
+    public Double RenderSmoothness { get; set; }
+    public Int32 SegmentPerPolyline { get; set; }
+    public Boolean TextFrameDisplay { get; set; }
+    public AcLineWeight Lineweight { get; set; }
+    public Boolean LineWeightDisplay { get; set; }
+
+public interface IAcadDictionaries
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract AcadObject Item(Object Index)
+    public abstract IEnumerator GetEnumerator()
+    public abstract AcadDictionary Add(String Name)
+
+public interface IAcadDictionary
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public String Name { get; set; }
+    public Int32 Count { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract AcadObject AddObject(String Keyword, String ObjectName)
+    public abstract String GetName(AcadObject Object)
+    public abstract AcadObject GetObject(String Name)
+    public abstract AcadObject Remove(String Name)
+    public abstract void Rename(String OldName, String NewName)
+    public abstract void Replace(String OldName, AcadObject pObj)
+    public abstract AcadObject Item(Object Index)
+    public abstract IEnumerator GetEnumerator()
+    public abstract AcadXRecord AddXRecord(String Keyword)
+
+public interface IAcadDim3PointAngular
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object Normal { get; set; }
+    public Double Rotation { get; set; }
+    public Object TextPosition { get; set; }
+    public Double TextRotation { get; set; }
+    public String TextOverride { get; set; }
+    public String StyleName { get; set; }
+    public ACAD_COLOR TextColor { get; set; }
+    public String DecimalSeparator { get; set; }
+    public Double TextGap { get; set; }
+    public String TextPrefix { get; set; }
+    public String TextSuffix { get; set; }
+    public Double ScaleFactor { get; set; }
+    public AcDimVerticalJustification VerticalTextPosition { get; set; }
+    public AcDimPrecision TolerancePrecision { get; set; }
+    public Double ToleranceHeightScale { get; set; }
+    public Double ToleranceLowerLimit { get; set; }
+    public AcDimTextMovement TextMovement { get; set; }
+    public AcDimToleranceMethod ToleranceDisplay { get; set; }
+    public AcDimToleranceJustify ToleranceJustification { get; set; }
+    public Double ToleranceUpperLimit { get; set; }
+    public String TextStyle { get; set; }
+    public Double TextHeight { get; set; }
+    public Boolean SuppressLeadingZeros { get; set; }
+    public Boolean SuppressTrailingZeros { get; set; }
+    public Boolean ToleranceSuppressLeadingZeros { get; set; }
+    public Boolean ToleranceSuppressTrailingZeros { get; set; }
+    public Boolean TextFill { get; set; }
+    public ACAD_COLOR TextFillColor { get; set; }
+    public Boolean DimTxtDirection { get; set; }
+    public Object ExtLine1EndPoint { get; set; }
+    public Object ExtLine2EndPoint { get; set; }
+    public Object AngleVertex { get; set; }
+    public AcDimPrecision TextPrecision { get; set; }
+    public AcAngleUnits AngleFormat { get; set; }
+    public ACAD_COLOR DimensionLineColor { get; set; }
+    public ACAD_COLOR ExtensionLineColor { get; set; }
+    public Double ExtensionLineExtend { get; set; }
+    public AcDimFit Fit { get; set; }
+    public AcDimHorizontalJustification HorizontalTextPosition { get; set; }
+    public ACAD_LWEIGHT ExtensionLineWeight { get; set; }
+    public Boolean DimLine1Suppress { get; set; }
+    public Boolean DimLine2Suppress { get; set; }
+    public Boolean ExtLine1Suppress { get; set; }
+    public Boolean ExtLine2Suppress { get; set; }
+    public Boolean DimLineInside { get; set; }
+    public Boolean TextInsideAlign { get; set; }
+    public Boolean TextInside { get; set; }
+    public Boolean ForceLineInside { get; set; }
+    public Boolean TextOutsideAlign { get; set; }
+    public Double ExtensionLineOffset { get; set; }
+    public ACAD_LWEIGHT DimensionLineWeight { get; set; }
+    public Double ArrowheadSize { get; set; }
+    public AcDimArrowheadType Arrowhead1Type { get; set; }
+    public AcDimArrowheadType Arrowhead2Type { get; set; }
+    public Double Measurement { get; }
+    public String Arrowhead1Block { get; set; }
+    public String Arrowhead2Block { get; set; }
+    public String DimensionLinetype { get; set; }
+    public String ExtLine1Linetype { get; set; }
+    public String ExtLine2Linetype { get; set; }
+    public Boolean ExtLineFixedLenSuppress { get; set; }
+    public Double ExtLineFixedLen { get; set; }
+    public Boolean DimConstrForm { get; set; }
+    public Boolean DimConstrReference { get; set; }
+    public String DimConstrName { get; set; }
+    public String DimConstrExpression { get; set; }
+    public String DimConstrValue { get; set; }
+    public String DimConstrDesc { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface IAcadDimAligned
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object Normal { get; set; }
+    public Double Rotation { get; set; }
+    public Object TextPosition { get; set; }
+    public Double TextRotation { get; set; }
+    public String TextOverride { get; set; }
+    public String StyleName { get; set; }
+    public ACAD_COLOR TextColor { get; set; }
+    public String DecimalSeparator { get; set; }
+    public Double TextGap { get; set; }
+    public String TextPrefix { get; set; }
+    public String TextSuffix { get; set; }
+    public Double ScaleFactor { get; set; }
+    public AcDimVerticalJustification VerticalTextPosition { get; set; }
+    public AcDimPrecision TolerancePrecision { get; set; }
+    public Double ToleranceHeightScale { get; set; }
+    public Double ToleranceLowerLimit { get; set; }
+    public AcDimTextMovement TextMovement { get; set; }
+    public AcDimToleranceMethod ToleranceDisplay { get; set; }
+    public AcDimToleranceJustify ToleranceJustification { get; set; }
+    public Double ToleranceUpperLimit { get; set; }
+    public String TextStyle { get; set; }
+    public Double TextHeight { get; set; }
+    public Boolean SuppressLeadingZeros { get; set; }
+    public Boolean SuppressTrailingZeros { get; set; }
+    public Boolean ToleranceSuppressLeadingZeros { get; set; }
+    public Boolean ToleranceSuppressTrailingZeros { get; set; }
+    public Boolean TextFill { get; set; }
+    public ACAD_COLOR TextFillColor { get; set; }
+    public Boolean DimTxtDirection { get; set; }
+    public Object ExtLine1Point { get; set; }
+    public Object ExtLine2Point { get; set; }
+    public Boolean AltUnits { get; set; }
+    public AcDimPrecision AltUnitsPrecision { get; set; }
+    public Double AltUnitsScale { get; set; }
+    public Double AltRoundDistance { get; set; }
+    public AcDimPrecision AltTolerancePrecision { get; set; }
+    public AcDimUnits AltUnitsFormat { get; set; }
+    public String AltTextPrefix { get; set; }
+    public String AltTextSuffix { get; set; }
+    public ACAD_COLOR DimensionLineColor { get; set; }
+    public ACAD_COLOR ExtensionLineColor { get; set; }
+    public AcDimPrecision PrimaryUnitsPrecision { get; set; }
+    public Double DimensionLineExtend { get; set; }
+    public Double ExtensionLineExtend { get; set; }
+    public AcDimFit Fit { get; set; }
+    public AcDimFractionType FractionFormat { get; set; }
+    public AcDimHorizontalJustification HorizontalTextPosition { get; set; }
+    public Double LinearScaleFactor { get; set; }
+    public AcDimLUnits UnitsFormat { get; set; }
+    public ACAD_LWEIGHT ExtensionLineWeight { get; set; }
+    public Double RoundDistance { get; set; }
+    public Boolean DimLine1Suppress { get; set; }
+    public Boolean DimLine2Suppress { get; set; }
+    public Boolean ExtLine1Suppress { get; set; }
+    public Boolean ExtLine2Suppress { get; set; }
+    public Boolean DimLineInside { get; set; }
+    public Boolean TextInsideAlign { get; set; }
+    public Boolean TextInside { get; set; }
+    public Boolean ForceLineInside { get; set; }
+    public Boolean TextOutsideAlign { get; set; }
+    public Double ExtensionLineOffset { get; set; }
+    public Boolean AltSuppressLeadingZeros { get; set; }
+    public Boolean AltSuppressTrailingZeros { get; set; }
+    public Boolean AltSuppressZeroFeet { get; set; }
+    public Boolean AltSuppressZeroInches { get; set; }
+    public Boolean AltToleranceSuppressLeadingZeros { get; set; }
+    public Boolean AltToleranceSuppressTrailingZeros { get; set; }
+    public Boolean AltToleranceSuppressZeroFeet { get; set; }
+    public Boolean AltToleranceSuppressZeroInches { get; set; }
+    public Boolean SuppressZeroFeet { get; set; }
+    public Boolean SuppressZeroInches { get; set; }
+    public Boolean ToleranceSuppressZeroFeet { get; set; }
+    public Boolean ToleranceSuppressZeroInches { get; set; }
+    public ACAD_LWEIGHT DimensionLineWeight { get; set; }
+    public Double ArrowheadSize { get; set; }
+    public AcDimArrowheadType Arrowhead1Type { get; set; }
+    public AcDimArrowheadType Arrowhead2Type { get; set; }
+    public Double Measurement { get; }
+    public String Arrowhead1Block { get; set; }
+    public String Arrowhead2Block { get; set; }
+    public String DimensionLinetype { get; set; }
+    public String ExtLine1Linetype { get; set; }
+    public String ExtLine2Linetype { get; set; }
+    public Boolean ExtLineFixedLenSuppress { get; set; }
+    public Double ExtLineFixedLen { get; set; }
+    public Boolean DimConstrForm { get; set; }
+    public Boolean DimConstrReference { get; set; }
+    public String DimConstrName { get; set; }
+    public String DimConstrExpression { get; set; }
+    public String DimConstrValue { get; set; }
+    public String DimConstrDesc { get; set; }
+    public String SubUnitsSuffix { get; set; }
+    public Double SubUnitsFactor { get; set; }
+    public String AltSubUnitsSuffix { get; set; }
+    public Double AltSubUnitsFactor { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface IAcadDimAngular
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object Normal { get; set; }
+    public Double Rotation { get; set; }
+    public Object TextPosition { get; set; }
+    public Double TextRotation { get; set; }
+    public String TextOverride { get; set; }
+    public String StyleName { get; set; }
+    public ACAD_COLOR TextColor { get; set; }
+    public String DecimalSeparator { get; set; }
+    public Double TextGap { get; set; }
+    public String TextPrefix { get; set; }
+    public String TextSuffix { get; set; }
+    public Double ScaleFactor { get; set; }
+    public AcDimVerticalJustification VerticalTextPosition { get; set; }
+    public AcDimPrecision TolerancePrecision { get; set; }
+    public Double ToleranceHeightScale { get; set; }
+    public Double ToleranceLowerLimit { get; set; }
+    public AcDimTextMovement TextMovement { get; set; }
+    public AcDimToleranceMethod ToleranceDisplay { get; set; }
+    public AcDimToleranceJustify ToleranceJustification { get; set; }
+    public Double ToleranceUpperLimit { get; set; }
+    public String TextStyle { get; set; }
+    public Double TextHeight { get; set; }
+    public Boolean SuppressLeadingZeros { get; set; }
+    public Boolean SuppressTrailingZeros { get; set; }
+    public Boolean ToleranceSuppressLeadingZeros { get; set; }
+    public Boolean ToleranceSuppressTrailingZeros { get; set; }
+    public Boolean TextFill { get; set; }
+    public ACAD_COLOR TextFillColor { get; set; }
+    public Boolean DimTxtDirection { get; set; }
+    public Object ExtLine1StartPoint { get; set; }
+    public Object ExtLine1EndPoint { get; set; }
+    public Object ExtLine2StartPoint { get; set; }
+    public Object ExtLine2EndPoint { get; set; }
+    public AcAngleUnits AngleFormat { get; set; }
+    public ACAD_COLOR DimensionLineColor { get; set; }
+    public ACAD_COLOR ExtensionLineColor { get; set; }
+    public Double ExtensionLineExtend { get; set; }
+    public AcDimFit Fit { get; set; }
+    public AcDimHorizontalJustification HorizontalTextPosition { get; set; }
+    public ACAD_LWEIGHT ExtensionLineWeight { get; set; }
+    public Boolean DimLine1Suppress { get; set; }
+    public Boolean DimLine2Suppress { get; set; }
+    public Boolean ExtLine1Suppress { get; set; }
+    public Boolean ExtLine2Suppress { get; set; }
+    public Boolean DimLineInside { get; set; }
+    public Boolean TextInsideAlign { get; set; }
+    public Boolean TextInside { get; set; }
+    public Boolean ForceLineInside { get; set; }
+    public Boolean TextOutsideAlign { get; set; }
+    public AcDimPrecision TextPrecision { get; set; }
+    public Double ExtensionLineOffset { get; set; }
+    public ACAD_LWEIGHT DimensionLineWeight { get; set; }
+    public Double ArrowheadSize { get; set; }
+    public AcDimArrowheadType Arrowhead1Type { get; set; }
+    public AcDimArrowheadType Arrowhead2Type { get; set; }
+    public Double Measurement { get; }
+    public String Arrowhead1Block { get; set; }
+    public String Arrowhead2Block { get; set; }
+    public String DimensionLinetype { get; set; }
+    public String ExtLine1Linetype { get; set; }
+    public String ExtLine2Linetype { get; set; }
+    public Boolean ExtLineFixedLenSuppress { get; set; }
+    public Double ExtLineFixedLen { get; set; }
+    public Boolean DimConstrForm { get; set; }
+    public Boolean DimConstrReference { get; set; }
+    public String DimConstrName { get; set; }
+    public String DimConstrExpression { get; set; }
+    public String DimConstrValue { get; set; }
+    public String DimConstrDesc { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface IAcadDimArcLength
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object Normal { get; set; }
+    public Double Rotation { get; set; }
+    public Object TextPosition { get; set; }
+    public Double TextRotation { get; set; }
+    public String TextOverride { get; set; }
+    public String StyleName { get; set; }
+    public ACAD_COLOR TextColor { get; set; }
+    public String DecimalSeparator { get; set; }
+    public Double TextGap { get; set; }
+    public String TextPrefix { get; set; }
+    public String TextSuffix { get; set; }
+    public Double ScaleFactor { get; set; }
+    public AcDimVerticalJustification VerticalTextPosition { get; set; }
+    public AcDimPrecision TolerancePrecision { get; set; }
+    public Double ToleranceHeightScale { get; set; }
+    public Double ToleranceLowerLimit { get; set; }
+    public AcDimTextMovement TextMovement { get; set; }
+    public AcDimToleranceMethod ToleranceDisplay { get; set; }
+    public AcDimToleranceJustify ToleranceJustification { get; set; }
+    public Double ToleranceUpperLimit { get; set; }
+    public String TextStyle { get; set; }
+    public Double TextHeight { get; set; }
+    public Boolean SuppressLeadingZeros { get; set; }
+    public Boolean SuppressTrailingZeros { get; set; }
+    public Boolean ToleranceSuppressLeadingZeros { get; set; }
+    public Boolean ToleranceSuppressTrailingZeros { get; set; }
+    public Boolean TextFill { get; set; }
+    public ACAD_COLOR TextFillColor { get; set; }
+    public Boolean DimTxtDirection { get; set; }
+    public Boolean AltUnits { get; set; }
+    public AcDimPrecision AltUnitsPrecision { get; set; }
+    public Double AltUnitsScale { get; set; }
+    public Double AltRoundDistance { get; set; }
+    public AcDimPrecision AltTolerancePrecision { get; set; }
+    public AcDimUnits AltUnitsFormat { get; set; }
+    public String AltTextPrefix { get; set; }
+    public String AltTextSuffix { get; set; }
+    public ACAD_COLOR DimensionLineColor { get; set; }
+    public ACAD_COLOR ExtensionLineColor { get; set; }
+    public AcDimPrecision PrimaryUnitsPrecision { get; set; }
+    public Double DimensionLineExtend { get; set; }
+    public Double ExtensionLineExtend { get; set; }
+    public AcDimFit Fit { get; set; }
+    public AcDimFractionType FractionFormat { get; set; }
+    public AcDimHorizontalJustification HorizontalTextPosition { get; set; }
+    public Double LinearScaleFactor { get; set; }
+    public AcDimLUnits UnitsFormat { get; set; }
+    public ACAD_LWEIGHT ExtensionLineWeight { get; set; }
+    public Double RoundDistance { get; set; }
+    public Boolean DimLine1Suppress { get; set; }
+    public Boolean DimLine2Suppress { get; set; }
+    public Boolean ExtLine1Suppress { get; set; }
+    public Boolean ExtLine2Suppress { get; set; }
+    public Boolean DimLineInside { get; set; }
+    public Boolean TextInsideAlign { get; set; }
+    public Boolean TextInside { get; set; }
+    public Boolean ForceLineInside { get; set; }
+    public Boolean TextOutsideAlign { get; set; }
+    public Double ExtensionLineOffset { get; set; }
+    public Boolean AltSuppressLeadingZeros { get; set; }
+    public Boolean AltSuppressTrailingZeros { get; set; }
+    public Boolean AltSuppressZeroFeet { get; set; }
+    public Boolean AltSuppressZeroInches { get; set; }
+    public Boolean AltToleranceSuppressLeadingZeros { get; set; }
+    public Boolean AltToleranceSuppressTrailingZeros { get; set; }
+    public Boolean AltToleranceSuppressZeroFeet { get; set; }
+    public Boolean AltToleranceSuppressZeroInches { get; set; }
+    public Boolean SuppressZeroFeet { get; set; }
+    public Boolean SuppressZeroInches { get; set; }
+    public Boolean ToleranceSuppressZeroFeet { get; set; }
+    public Boolean ToleranceSuppressZeroInches { get; set; }
+    public ACAD_LWEIGHT DimensionLineWeight { get; set; }
+    public Double ArrowheadSize { get; set; }
+    public AcDimArrowheadType Arrowhead1Type { get; set; }
+    public AcDimArrowheadType Arrowhead2Type { get; set; }
+    public Double Measurement { get; }
+    public String Arrowhead1Block { get; set; }
+    public String Arrowhead2Block { get; set; }
+    public Object ArcPoint { get; set; }
+    public Object ExtLine1Point { get; set; }
+    public Object ExtLine2Point { get; set; }
+    public Object CenterPoint { get; set; }
+    public Object Leader1Point { get; set; }
+    public Object Leader2Point { get; set; }
+    public Boolean IsPartial { get; set; }
+    public Double ArcStartParam { get; set; }
+    public Double ArcEndParam { get; set; }
+    public Boolean HasLeader { get; set; }
+    public AcDimArcLengthSymbol SymbolPosition { get; set; }
+    public String DimensionLinetype { get; set; }
+    public String ExtLine1Linetype { get; set; }
+    public String ExtLine2Linetype { get; set; }
+    public Boolean ExtLineFixedLenSuppress { get; set; }
+    public Double ExtLineFixedLen { get; set; }
+    public String SubUnitsSuffix { get; set; }
+    public Double SubUnitsFactor { get; set; }
+    public String AltSubUnitsSuffix { get; set; }
+    public Double AltSubUnitsFactor { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface IAcadDimDiametric
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object Normal { get; set; }
+    public Double Rotation { get; set; }
+    public Object TextPosition { get; set; }
+    public Double TextRotation { get; set; }
+    public String TextOverride { get; set; }
+    public String StyleName { get; set; }
+    public ACAD_COLOR TextColor { get; set; }
+    public String DecimalSeparator { get; set; }
+    public Double TextGap { get; set; }
+    public String TextPrefix { get; set; }
+    public String TextSuffix { get; set; }
+    public Double ScaleFactor { get; set; }
+    public AcDimVerticalJustification VerticalTextPosition { get; set; }
+    public AcDimPrecision TolerancePrecision { get; set; }
+    public Double ToleranceHeightScale { get; set; }
+    public Double ToleranceLowerLimit { get; set; }
+    public AcDimTextMovement TextMovement { get; set; }
+    public AcDimToleranceMethod ToleranceDisplay { get; set; }
+    public AcDimToleranceJustify ToleranceJustification { get; set; }
+    public Double ToleranceUpperLimit { get; set; }
+    public String TextStyle { get; set; }

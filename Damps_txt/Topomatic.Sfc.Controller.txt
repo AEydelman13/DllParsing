@@ -1,0 +1,311 @@
+﻿// Topomatic.Sfc.Controller.txt (часть 1)
+// Topomatic.Sfc.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Cad.View.Hints ===
+
+public class StructureLineArcCursor : MessageCursor
+    public StructureLineArcCursor(CadView cadView, Double maxHordeIndent, String message, String[] args)
+    public DoubleHint RadiusHint { get; }
+    public DoubleHint LengthHint { get; }
+    protected virtual void OnKeyPress(Object sender, KeyPressEventArgs e)
+    protected virtual void CreateCadControls()
+    public GetPointResult GetArc(Vector2D startPoint, Vector2D prevPoint, Vector3D[] arcPoints)
+    public virtual void OnDraw(DeviceContext dc, Vector3D position)
+    protected GetPointResult OnGetArcPrms(Vector2D center, Double radius, Double startAngle, Double endAngle)
+    public virtual String ToString()
+
+public class StructureLineLinearCursor : CustomLinearCursor
+    public StructureLineLinearCursor(CadView cadView, Double prevAngle, Boolean lockAngle, String message, String[] args)
+    public AngleHint AngleHint { get; }
+    public DoubleHint LengthHint { get; }
+    protected virtual void OnKeyPress(Object sender, KeyPressEventArgs e)
+    protected virtual void CreateCadControls()
+    public virtual void OnDraw(DeviceContext dc, Vector3D position)
+    protected virtual GetPointResult OnGetPoint(Vector3D point)
+    public virtual String ToString()
+
+=== namespace Topomatic.Sfc.Controller ===
+
+public static class CadViewExtentions
+    public static Boolean CreatePolyline(CadView cadView, Double maxHordeIndent, DrawCursorEvent draw, Action<Vector3D[]> initialize, List<Vector3D> pline)
+
+public class CoupleHint : DoubleHint
+    public CoupleHint(CadView cadView, Double minRadius, Double maxRadius)
+    protected virtual Boolean OnValidate()
+
+public sealed class SfcControllerPluginHost : PluginHostInitializator
+    public SfcControllerPluginHost()
+    protected virtual Type[] GetTypes()
+
+public class SurfacePlanchet : PluginInitializator
+    public SurfacePlanchet()
+
+=== namespace Topomatic.Sfc.Controller.Dbf ===
+
+public struct Field
+    public String Name
+    public FieldType Type
+    public Int32 Length
+    public Int32 Number
+    public Boolean Index
+    public Int32 AutoIncrement
+    public Int32 GetLength()
+
+public class FieldCollection
+    public FieldCollection()
+    public Field Item { get; }
+    public Int32 Count { get; }
+    public void Add(Field field)
+    public void Clear()
+
+public enum FieldType
+    Binary = 66
+    Char = 67
+    Date = 68
+    Float = 70
+    Global = 71
+    Integer = 73
+    Logical = 76
+    Memo = 77
+    Numeric = 78
+    Double7 = 79
+    Picture = 80
+    Varbinary = 81
+    DateTime = 84
+    Varchar = 86
+    Blob = 87
+    Currency = 89
+    Timestamp = 64
+    Autoincrement = 43
+
+public class Row
+    public Row(Table table)
+    public Byte[] ReadAsBytes(Int32 i)
+    public String ReadAsString(Int32 i)
+    public Int64 ReadAsLong(Int32 i)
+    public Double ReadAsDouble(Int32 i)
+    public DateTime ReadAsDate(Int32 i)
+    public Boolean ReadAsBool(Int32 i)
+    public void Write(Int32 i, Byte[] bytes)
+    public void Write(Int32 i, String str)
+    public void Write(Int32 i, Int64 number)
+    public void Write(Int32 i, Double number)
+    public void Write(Int32 i, DateTime dateTime)
+    public void Write(Int32 i, Boolean boolean)
+
+public class Table
+    public static Dictionary<Byte, Int32> CODE_PAGES
+    public static Dictionary<Int32, Byte> CODE_PAGE_IDS
+    public Table(String path)
+    public FieldCollection Fields { get; }
+    public Int32 Count { get; }
+    public Encoding Encoding { get; set; }
+    public void Close()
+    public void ReadHeader()
+    public Row Read(Int32 i)
+    public void Write(Int32 i, Row row)
+    public void WriteHeader()
+    public void Dispose()
+
+=== namespace Topomatic.Sfc.Controller.Dialogs ===
+
+public class StructureLinesMergeDlg : SimpleDlg
+    public StructureLinesMergeDlg()
+    public static Boolean Execute(Boolean rememberChoice)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SurfacesIntersectionLinesDlg : StoredDlg
+    public static Boolean Execute(CadView cadview, IProjectModel upper, IProjectModel bottom, Int32 flags)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Sfc.Controller.Import ===
+
+public class SurfaceFormatException : FormatException
+    public SurfaceFormatException()
+    public SurfaceFormatException(String message)
+    public SurfaceFormatException(String message, Exception inner)
+    protected SurfaceFormatException(SerializationInfo info, StreamingContext context)
+
+=== namespace Topomatic.Sfc.Controller.Shape ===
+
+public struct MultiPatch
+    public Double[] Box
+    public Int32[] Parts
+    public PartType[] PartTypes
+    public Point[] Points
+    public Double[] ZRange
+    public Double[] ZArray
+    public Double[] MRange
+    public Double[] MArray
+
+public struct MultiPoint
+    public Double[] Box
+    public Point[] Points
+
+public struct MultiPointM
+    public Double[] Box
+    public Point[] Points
+    public Double[] MRange
+    public Double[] MArray
+
+public struct MultiPointZ
+    public Double[] Box
+    public Point[] Points
+    public Double[] ZRange
+    public Double[] ZArray
+    public Double[] MRange
+    public Double[] MArray
+
+public enum PartType
+    TriangleStrip = 0
+    TriangleFan = 1
+    OuterRing = 2
+    InnerRing = 3
+    FirstRing = 4
+    Ring = 5
+
+public struct Point
+    public Double X
+    public Double Y
+
+public struct PointM
+    public Double X
+    public Double Y
+    public Double M
+
+public struct PointZ
+    public Double X
+    public Double Y
+    public Double Z
+    public Double M
+
+public struct Polygon
+    public Double[] Box
+    public Int32[] Parts
+    public Point[] Points
+
+public struct PolygonM
+    public Double[] Box
+    public Int32[] Parts
+    public Point[] Points
+    public Double[] MRange
+    public Double[] MArray
+
+public struct PolygonZ
+    public Double[] Box
+    public Int32[] Parts
+    public Point[] Points
+    public Double[] ZRange
+    public Double[] ZArray
+    public Double[] MRange
+    public Double[] MArray
+
+public struct PolyLine
+    public Double[] Box
+    public Int32[] Parts
+    public Point[] Points
+
+public struct PolyLineM
+    public Double[] Box
+    public Int32[] Parts
+    public Point[] Points
+    public Double[] MRange
+    public Double[] MArray
+
+public struct PolyLineZ
+    public Double[] Box
+    public Int32[] Parts
+    public Point[] Points
+    public Double[] ZRange
+    public Double[] ZArray
+    public Double[] MRange
+    public Double[] MArray
+
+public class Shape
+    public Shape(String path)
+    public Shape(String path, Boolean useIndex)
+    public Shape(String path, Boolean useIndex, Boolean writeM)
+    public ShapeType ShapeType { get; }
+    public Double MinX { get; }
+    public Double MinY { get; }
+    public Double MaxX { get; }
+    public Double MaxY { get; }
+    public Double MinZ { get; }
+    public Double MaxZ { get; }
+    public Double MinM { get; }
+    public Double MaxM { get; }
+    public void Close()
+    public void Dispose()
+    public void ReadHeader()
+    public Boolean Read(Point point)
+    public Boolean Read(PointM point)
+    public Boolean Read(PointZ point)
+    public Boolean Read(PolyLine polyline)
+    public Boolean Read(PolyLineM polyline)
+    public Boolean Read(PolyLineZ polyline)
+    public Boolean Read(Polygon polygon)
+    public Boolean Read(PolygonM polygon)
+    public Boolean Read(PolygonZ polygon)
+    public Boolean Read(MultiPoint multiPoint)
+    public Boolean Read(MultiPointM multiPoint)
+    public Boolean Read(MultiPointZ multiPoint)
+    public Boolean Read(MultiPatch multiPatch)
+    public Boolean CanRead()
+    public void WriteHeader(ShapeType shapeType)
+    public void Write()
+    public void Write(Point point)
+    public void Write(PointM point)
+    public void Write(PointZ point)
+    public void Write(PolyLine polyline)
+    public void Write(PolyLineM polyline)
+    public void Write(PolyLineZ polyline)
+    public void Write(Polygon polygon)
+    public void Write(PolygonM polygon)
+    public void Write(PolygonZ polygon)
+    public void Write(MultiPoint multiPoint)
+    public void Write(MultiPointM multiPoint)
+    public void Write(MultiPointZ multiPoint)
+    public void Write(MultiPatch multiPatch)
+
+public enum ShapeType
+    NullShape = 0
+    Point = 1
+    PolyLine = 3
+    Polygon = 5
+    MultiPoint = 8
+    PointZ = 11
+    PolyLineZ = 13
+    PolygonZ = 15
+    MultiPointZ = 18
+    PointM = 21
+    PolyLineM = 23
+    PolygonM = 25
+    MultiPointM = 28
+    MultiPatch = 31
+
+=== namespace Topomatic.Sfc.Controller.Wrappers ===
+
+public class StructureLineElevationsWrapper : SimpleChangeTrackingWrapper
+    public StructureLineElevationsWrapper(StructureLine structureLine)
+    public Boolean IsReadOnly { get; }
+    public virtual void AcceptChanges()
+
+=== namespace 
+ ===
+
+public class 
+.
+.
+
+    public String[] 
+
+    public Int32 
+
+    public String[] 
+
+    public 
+.
+.
+()

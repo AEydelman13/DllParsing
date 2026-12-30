@@ -1,0 +1,8 @@
+﻿// Topomatic.Cds.Core.txt (часть 1)
+// Topomatic.Cds.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Cds.Core ===
+
+public sealed class CdsCorePluginHost : PluginHostInitializator
+    public CdsCorePluginHost()
+    protected virtual Type[] GetTypes()

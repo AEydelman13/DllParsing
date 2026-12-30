@@ -1,0 +1,46 @@
+﻿// Topomatic.Stg.Thumbnail.txt (часть 1)
+// Topomatic.Stg.Thumbnail, версия 16.0.67.40
+
+=== namespace Topomatic.Stg.Thumbnail ===
+
+public enum IEIFLAG
+    IEIFLAG_ASYNC = 1
+    IEIFLAG_CACHE = 2
+    IEIFLAG_ASPECT = 4
+    IEIFLAG_OFFLINE = 8
+    IEIFLAG_GLEAM = 16
+    IEIFLAG_SCREEN = 32
+    IEIFLAG_ORIGSIZE = 64
+    IEIFLAG_NOSTAMP = 128
+    IEIFLAG_NOBORDER = 256
+    IEIFLAG_QUALITY = 512
+    IEIFLAG_REFRESH = 1024
+
+public interface IExtractImage
+    public abstract void GetLocation(String pszPathBuffer, UInt32 cch, UInt32 pdwPriority, SIZE prgSize, UInt32 dwRecClrDepth, IEIFLAG pdwFlags)
+    public abstract void Extract(IntPtr phBmpThumbnail)
+
+public interface IThumbnailExtractor
+    public abstract Boolean GetBinaryHBITMAP(String filename, Int32 size, IntPtr phBmpThumbnail)
+    public abstract Boolean GetXmlHBITMAP(String filename, Int32 size, IntPtr phBmpThumbnail)
+
+public struct SIZE
+    public Int32 cx
+    public Int32 cy
+
+public class StgThrumbnail
+    public StgThrumbnail()
+    public void GetClassID(Guid pClassID)
+    public void GetCurFile(String ppszFileName)
+    public Int32 IsDirty()
+    public void Load(String pszFileName, Int32 dwMode)
+    public void Save(String pszFileName, Boolean fRemember)
+    public void SaveCompleted(String pszFileName)
+    public void GetLocation(String pszPathBuffer, UInt32 cch, UInt32 pdwPriority, SIZE prgSize, UInt32 dwRecClrDepth, IEIFLAG pdwFlags)
+    public void Extract(IntPtr phBmpThumbnail)
+    public void GetDateStamp(IntPtr pDateStamp)
+
+public sealed class ThumbnailExtractor
+    public ThumbnailExtractor()
+    public Boolean GetBinaryHBITMAP(String filename, Int32 size, IntPtr phBmpThumbnail)
+    public Boolean GetXmlHBITMAP(String filename, Int32 size, IntPtr phBmpThumbnail)

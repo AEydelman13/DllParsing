@@ -1,0 +1,195 @@
+﻿// Topomatic.Glg.Model.txt (часть 1)
+// Topomatic.Glg.Model, версия 16.0.67.40
+
+=== namespace Topomatic.Glg.Model ===
+
+public class GeologyModel : StateControllerObject
+    public GeologyModel()
+    public GlobalGeologyActivityManager ActivityManager { get; }
+    public Boolean UseDtmSurface { get; set; }
+    public String DtmRelativePath { get; set; }
+    public GeologyBulkSurface BulkSurface { get; }
+    public BoreholeTable BoreholeTable { get; }
+    public GroundTable GroundTable { get; }
+    public LabTable LabTable { get; }
+    public SimpleEditedItemsTable BoreholeEditableItems { get; }
+    public SimpleEditedItemsTable ImpellerTestEditableItems { get; }
+    public SimpleEditedItemsTable ConePenetrationTestEditableItems { get; }
+    public IList<LabTableModel> LabTableModels { get; }
+    public Guid Id { get; set; }
+    public Drawing Drawing { get; }
+    IEnumerable<Object> Topomatic.Glg.ILabTableModelCollectionContainer.LabTableModels { }
+    public LayerLinks LayerLinks { get; }
+    public ImpellerTestTable ImpellerTestTable { get; }
+    public ConePenetrationTestTable ConePenetrationTestTable { get; }
+    public ImpellerConstTable ImpellerConstTable { get; }
+    Double Topomatic.Cad.Foundation.ICurve.Length { }
+    IStationing Topomatic.Cad.Foundation.Stationing.IStationingRepository.Stationing { }
+    IKilometers Topomatic.Cad.Foundation.Stationing.IKilometersRepository.Kilometers { }
+    public Boolean HasBasisCurve { get; set; }
+    public String BasisCurveRelativePath { get; set; }
+    public IStationingCurve BasisCurve { get; }
+    public GlobalGeologyStyle Style { get; }
+    public event EventHandler SettingsChanged
+    public LabTableModel AddLabTableModel(String name)
+    public void RemoveLabTableModel(LabTableModel labTableModel)
+    public void SwapLabTableModels(Int32 indexI, Int32 indexJ)
+    public virtual void Dispose()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public ILayer GetLayer(GeologyLayerStyleItem item)
+
+public class LabTableModel
+    public LabTableModel(ITransactable owner, String name)
+    public Guid Id { get; set; }
+    public LabTable LabTable { get; }
+    public Object Owner { get; set; }
+    public String Name { get; set; }
+    public void GenerateNewId()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Glg.Model.Bulk ===
+
+public struct GeologyBulkSurface.BulkWater
+    public GeologyBulkSurface.BulkWater(GeologyBulkSurface.WaterType type, Int32 horizontNumber)
+    public GeologyBulkSurface.WaterType Type { get; }
+    public Int32 HorizontNumber { get; }
+
+public class GeologyBulkSurface : UndoObject
+    public static IEqualityComparer<BulkGround> CurrentComparer
+    public static Boolean SplinesExtendedView
+    public static Func<Vector2D, GeologyModel, BulkLevel<BulkGround>[]> GetLayersFromPos
+    public GeologyBulkSurface(GeologyModel owner)
+    public Boolean SplinesMode { get; set; }
+    public GeologyBulkSurface.SmoothingFactor Smoothing { get; set; }
+    public IEnumerable<Vector3D[]> Triangles { get; }
+    public IEnumerable<Borehole> Boreholes { get; }
+    public Surface Triangulation { get; }
+    public IList<BulkLevel<BulkGround>[]> Layers { get; }
+    public GeologyBulkSurface.WaterLayer[][] WaterLayers { get; }
+    public IDictionary<BulkGround, Boolean> LayersVisibility { get; }
+    public IDictionary<GeologyBulkSurface.WaterType, Boolean> WatersVisibility { get; }
+    public Object Owner { get; set; }
+    public SplineBorders GetSplineBorders(Borehole borehole1, Borehole borehole2)
+    public void ResetSplineBorders()
+    public Dictionary<Guid, Borehole[]> GetBoreholeLinks()
+    public Borehole[] GetLinkedBoreholes(Borehole borehole)
+    public void RefreshCache(Boolean forced)
+    protected static Boolean TryCalculateNextLayer(BulkLevel<BulkGround>[][] columns, Int32[] from, Int32 startColumnIndex, IEqualityComparer<BulkGround> comparer, Int32[] result, Int32 missedLayers)
+    protected static void Calculate(BulkLevel<BulkGround>[][] columns, IEqualityComparer<BulkGround> comparer, Action<BulkGround, Double[]> apply)
+    public Boolean InterpolatedInPos(Vector2D pos)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    nested: SmoothingFactor
+    nested: WaterType
+    nested: BulkWater
+    nested: WaterLayer
+
+public enum GeologyBulkSurface.SmoothingFactor
+    None = 1
+    Weak = 2
+    Medium = 3
+    Strong = 4
+    Max = 6
+
+public struct GeologyBulkSurface.WaterLayer
+    public Double Roof
+    public Double Depth
+    public GeologyBulkSurface.WaterType Type
+    public GeologyBulkSurface.WaterLayer(Double roof, Double depth, GeologyBulkSurface.WaterType type)
+    public Double Thick { get; }
+
+public enum GeologyBulkSurface.WaterType
+    Water = 0
+    Pressure = 1
+    Pumping = 2
+
+=== namespace Topomatic.Glg.Model.Bulk.BulkTools ===
+
+public class BulkGrounds
+    public Vector3D Pos
+    public List<BulkLevel<BulkGround>> Levels
+    public BulkGrounds()
+
+public class Utils
+    public Utils()
+    public static BulkLevel<Guid>[] PrepareLevels(BulkLevel<Guid>[] a, BulkLevel<Guid>[] b, Dictionary<Guid, Int32> beddingGroups)
+    public static void UpdateBoreholeByLayers(Borehole borehole, BulkLevel<Guid>[] levels)
+    public static void RemoveZeroGrounds(BulkGrounds[] bulkGrounds)
+
+=== namespace Topomatic.Glg.Model.Bulk.Splines ===
+
+public class SplineBorders.Key
+    public SplineBorders.Key(Guid guid1, Guid guid2)
+    public Guid Guid1 { get; }
+    public Guid Guid2 { get; }
+    public void SaveToStg(StgNode node)
+    public static SplineBorders.Key CreateFromStg(StgNode node)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class SplineBorder : UndoObject
+    public SplineBorder(SplineBorder splineBorder)
+    public SplineNode Item { get; set; }
+    public Int32 Count { get; }
+    public Int32 Index { get; }
+    public Double ElevationStart { get; }
+    public Double ElevationEnd { get; }
+    public SplineBorder[] MembraneGroup { get; }
+    public Object Owner { get; set; }
+    public Boolean IsSame(SplineBorder border)
+    public void CopyFrom(SplineBorder border)
+    public SplineBorder GetUpperSpline()
+    public SplineBorder GetBottomSpline()
+    public Boolean GetYG(Double station, Double value, Double grade)
+    public Double GetY(Double station)
+    public Boolean Search(Double station, Int32 index)
+    public static void Generate(SplineBorders splineBorders, Double elevation, Double deltaElev, Double dist)
+    public void Reset()
+    public static void SolveCoeff(Double x1, Double x2, Double y1, Double y2, Double g1, Double g2, Double a, Double b, Double c, Double d)
+    public static Boolean CalcSplineNode(SplineNode nextNode, SplineNode node)
+    public Boolean TrySafeChangeNode(Int32 index, SplineNode node)
+    public void SaveToStg(StgNode node)
+    public static SplineBorder CreateFromStg(SplineBorders splineBorders, StgNode node)
+
+public class SplineBorders : UndoObject
+    public static Int32 Discretisation
+    public static Int32 Discretisation3D
+    public SplineBorders(GeologyBulkSurface owner, SplineBorders.Key key)
+    public SplineBorders.Key RangeKey { get; }
+    public Borehole Borehole1 { get; }
+    public Borehole Borehole2 { get; }
+    public Double Length { get; }
+    public Int32 Count { get; }
+    public BulkGround[] Grounds { get; }
+    public SplineBorder[] Splines { get; }
+    public Object Owner { get; set; }
+    public BulkLevel<BulkGround>[] GetLevels(Int32 nodeIndex)
+    public Vector3D GetInterpolatedPos(Int32 nodeIndex)
+    public Double GetInterpolatedBottomLevel(Int32 nodeIndex)
+    public void Add(SplineBorder splineBorder)
+    public void ClearLevelsCache()
+    public void Refresh()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    nested: Key
+
+public struct SplineNode
+    public Double Station
+    public Double Grade
+    public Double Elevation
+    public Double Radius
+    public Double Curvature
+    public Double A { get; }
+    public Double B { get; }
+    public Double C { get; }
+    public Double D { get; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+=== namespace Topomatic.Glg.Model.BulkTools ===
+
+public static class BoreholeWaterPlaneLevelExtensions
+    public static Double GetWaterProofLevel(BoreholeWaterPlaneLevel waterPlaneLevel)
+    public static IEnumerable<GeologyBulkSurface.WaterLayer> GetWaterLayers(BoreholeWaterPlaneLevelsTable waterTable)

@@ -1,0 +1,93 @@
+﻿// Topomatic.RoadSigns.Controller.txt (часть 1)
+// Topomatic.RoadSigns.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.RoadSigns.Controller ===
+
+public sealed class RoadSignsControllerPluginHost : PluginHostInitializator
+    public RoadSignsControllerPluginHost()
+    public virtual void Initialize(PluginFactory factory)
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.RoadSigns.Controller.DbfMarksImp ===
+
+public class AsbestosCementDbfProvider : ExchangeDbfProvider<MarkAsbestosCementTable, AsbestosCementDbfRec>
+    public AsbestosCementDbfProvider()
+    protected virtual List<AsbestosCementDbfRec> PrepareFields(MarkAsbestosCementTable exchangeObject)
+    protected virtual void PrepareObject(MarkAsbestosCementTable exchangeObject, List<AsbestosCementDbfRec> fields)
+
+public class AsbestosCementDbfRec
+    public AsbestosCementDbfRec()
+    public String Mark { get; set; }
+    public Double D { get; set; }
+    public Double S { get; set; }
+    public Double L { get; set; }
+    public Double M { get; set; }
+    public String Fundament { get; set; }
+
+public class ConcreteSteelDbfProvider : ExchangeDbfProvider<MarkConcreteSteelTable, ConcreteSteelDbfRec>
+    public ConcreteSteelDbfProvider()
+    protected virtual List<ConcreteSteelDbfRec> PrepareFields(MarkConcreteSteelTable exchangeObject)
+    protected virtual void PrepareObject(MarkConcreteSteelTable exchangeObject, List<ConcreteSteelDbfRec> fields)
+
+public class ConcreteSteelDbfRec
+    public ConcreteSteelDbfRec()
+    public String Mark { get; set; }
+    public String Armature { get; set; }
+    public Double B { get; set; }
+    public Double L { get; set; }
+    public Double L1 { get; set; }
+    public Double M { get; set; }
+    public Double ConcreteExpense { get; set; }
+    public Double SteelExpense { get; set; }
+    public String Fundament { get; set; }
+
+public class MetallDbfProvider : ExchangeDbfProvider<MarkMetallTable, MetallDbfRec>
+    public MetallDbfProvider()
+    protected virtual List<MetallDbfRec> PrepareFields(MarkMetallTable exchangeObject)
+    protected virtual void PrepareObject(MarkMetallTable exchangeObject, List<MetallDbfRec> fields)
+
+public class MetallDbfRec
+    public MetallDbfRec()
+    public String Mark { get; set; }
+    public Double D { get; set; }
+    public Double S { get; set; }
+    public Double L { get; set; }
+    public Double M { get; set; }
+    public String Fundament { get; set; }
+
+public class RoundWoodDbfProvider : ExchangeDbfProvider<MarkRoundWoodTable, RoundWoodDbfRec>
+    public RoundWoodDbfProvider()
+    protected virtual List<RoundWoodDbfRec> PrepareFields(MarkRoundWoodTable exchangeObject)
+    protected virtual void PrepareObject(MarkRoundWoodTable exchangeObject, List<RoundWoodDbfRec> fields)
+
+public class RoundWoodDbfRec
+    public RoundWoodDbfRec()
+    public String Mark { get; set; }
+    public Double D { get; set; }
+    public Double H { get; set; }
+    public Double L { get; set; }
+    public Double M { get; set; }
+    public Double WoodExpense { get; set; }
+    public String Fundament { get; set; }
+
+public class SquareWoodDbfProvider : ExchangeDbfProvider<MarkSquareWoodTable, SquareWoodDbfRec>
+    public SquareWoodDbfProvider()
+    protected virtual List<SquareWoodDbfRec> PrepareFields(MarkSquareWoodTable exchangeObject)
+    protected virtual void PrepareObject(MarkSquareWoodTable exchangeObject, List<SquareWoodDbfRec> fields)
+
+public class SquareWoodDbfRec
+    public SquareWoodDbfRec()
+    public String Mark { get; set; }
+    public Double A { get; set; }
+    public Double B { get; set; }
+    public Double L { get; set; }
+    public Double M { get; set; }
+    public Double WoodExpense { get; set; }
+    public String Fundament { get; set; }
+
+=== namespace Topomatic.RoadSigns.Controller.Design ===
+
+public class SignInsPropertyProvider : PropertyProvider
+    public SignInsPropertyProvider()
+    public Boolean InstanceDependence { get; }
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)

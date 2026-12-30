@@ -1,0 +1,69 @@
+﻿// Topomatic.Cadastre.Controller.txt (часть 1)
+// Topomatic.Cadastre.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Cadastre.Controller ===
+
+public class CadastrePluginHost : PluginHostInitializator
+    public CadastrePluginHost()
+    public virtual void Initialize(PluginFactory factory)
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.Cadastre.Controller.Settings ===
+
+public class CadastreSettingsFrame : UserSettingsPanel
+    public CadastreSettingsFrame()
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Cadastre.Controller.Sheets ===
+
+public class CadastralObjectsSheetFrame : UserSheetWizardFrame
+    public CadastralObjectsSheetFrame()
+    public virtual void OnInitialize(UserSheet sheet)
+    public virtual Boolean OnFinallize(UserSheet sheet)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public class 
+.
+ : SelectionSet
+    public 
+.
+(
+ )
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D , Predicate<Object> match, Int32 )
+    public virtual void GetObjectsByFrame(FrameSelectType , RectangleD , Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType , List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public void 
+(CadastralObject )
+    public void 
+(LandPlotPart )
+    public void 
+(String )
+    public void 
+(String )
+    public virtual IEnumerable GetSelectable()
+    public IEnumerable 
+()
+    public virtual Boolean IsEnable(Object )
+    public virtual Boolean IsOwned(Object )
+    public virtual Boolean IsSelected(Object )
+    public virtual void Select(Object , Boolean )

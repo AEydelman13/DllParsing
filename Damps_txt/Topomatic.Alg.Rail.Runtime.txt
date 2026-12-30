@@ -1,0 +1,22 @@
+﻿// Topomatic.Alg.Rail.Runtime.txt (часть 1)
+// Topomatic.Alg.Rail.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Rail.Runtime ===
+
+public sealed class RailOldBinarySerializer : AlgOldBinarySerializer
+    public RailOldBinarySerializer()
+    public virtual void LoadFromStream(Stream stream, Alignment alg)
+    public virtual void SaveToStream(Stream stream, Alignment alg, AlgOldBinarySerializer.ProgramType type, Int32 version)
+
+public class RailTemplateBuilder : TemplateBuilder
+    public RailTemplateBuilder(RailAlignment alignment)
+    protected virtual void BuildAlignmentCrossing(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual void BuildRedLine(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+
+=== namespace Topomatic.Alg.Rail.Runtime.Tools ===
+
+public class RailDynamicSurfaceBuilder : DynamicSurfaceBuilder
+    public RailDynamicSurfaceBuilder()
+    protected virtual void CreateAdditionalStations(List<Double> stations)
+    protected virtual void GetCarriagewaySize(Double station, Double lsize, Double rsize)
+    public static Boolean BuildCrsSurface(RailAlignment alignment, Surface surface)

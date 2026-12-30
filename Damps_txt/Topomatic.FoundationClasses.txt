@@ -1,0 +1,1000 @@
+﻿// Topomatic.FoundationClasses.txt (часть 1)
+// Topomatic.FoundationClasses, версия 16.0.67.40
+
+=== namespace  ===
+
+public static class UpdateLoop
+    public static IDisposable BeginUpdateLoop(IUpdatable obj)
+    public static IDisposable BeginUpdateLoop(INamedTransactable obj, String caption)
+    public static void BeginTransaction(ITransactable obj)
+    public static void BeginTransaction(INamedTransactable obj, String caption)
+    public static void Commit(ITransactable obj)
+    public static void Rollback(ITransactable obj)
+    public static void InsertCommand(ITransactionManager obj, ICommand command)
+
+=== namespace Topomatic.ComponentModel ===
+
+public interface ISupportClipboard
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public String AliasName { get; }
+    public abstract void Save(Object obj, StgNode node)
+    public abstract void Load(Object obj, StgNode node)
+
+=== namespace Topomatic.FoundationClasses ===
+
+public class DynamicDictionary
+    public DynamicDictionary()
+    public DynamicDictionary(String json)
+    public Object Item { get; set; }
+    public IDictionary<String, Object> Items { get; }
+    public Boolean HasName(String name)
+    public void Remove(String name)
+    public void Clear()
+    public Boolean GetBoolean(String name)
+    public Boolean TryGetBoolen(String name, Boolean value)
+    public Byte GetByte(String name)
+    public Char GetChar(String name)
+    public Int16 GetShort(String name)
+    public Int32 GetInt(String name)
+    public Boolean TryGetInt(String name, Int32 value)
+    public Boolean TryGetObject(String name, Object value)
+    public Int64 GetLong(String name)
+    public Single GetFloat(String name)
+    public Boolean TryGetFloat(String name, Single value)
+    public Double GetDouble(String name)
+    public Boolean TryGetDouble(String name, Double value)
+    public String GetString(String name)
+    public Boolean TryGetString(String name, String value)
+    public DynamicDictionary GetDictionary(String name)
+    public DynamicList GetList(String name)
+    public DynamicDictionary SetBoolean(String name, Boolean value)
+    public DynamicDictionary SetByte(String name, Byte value)
+    public DynamicDictionary SetChar(String name, Char value)
+    public DynamicDictionary SetShort(String name, Int16 value)
+    public DynamicDictionary SetInt(String name, Int32 value)
+    public DynamicDictionary SetLong(String name, Int64 value)
+    public DynamicDictionary SetFloat(String name, Single value)
+    public DynamicDictionary SetDouble(String name, Double value)
+    public DynamicDictionary SetString(String name, String value)
+    public DynamicDictionary AddDictionary(String name)
+    public DynamicList AddList(String name)
+    public void SetDictionary(String name, DynamicDictionary value)
+    public void SetList(String name, DynamicList value)
+    public void Assign(DynamicDictionary source)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public IEnumerator<KeyValuePair<String, Object>> GetEnumerator()
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public static void Jsonify(JsonWriter writer, DynamicDictionary dictionary)
+    public static void Parse(JsonReader reader, DynamicDictionary dictionary)
+
+public class DynamicList
+    public DynamicList()
+    public DynamicList(String json)
+    public Object Item { get; }
+    public Int32 Count { get; }
+    public StgType ElementType { get; }
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public Boolean GetBoolean(Int32 index)
+    public Byte GetByte(Int32 index)
+    public Char GetChar(Int32 index)
+    public Int16 GetShort(Int32 index)
+    public Int32 GetInt(Int32 index)
+    public Int64 GetLong(Int32 index)
+    public Single GetFloat(Int32 index)
+    public Double GetDouble(Int32 index)
+    public String GetString(Int32 index)
+    public DynamicDictionary GetDictionary(Int32 index)
+    public DynamicDictionary FindDictionary(Predicate<DynamicDictionary> match)
+    public DynamicList GetList(Int32 index)
+    public DynamicList AddBoolean(Boolean value)
+    public DynamicList AddByte(Byte value)
+    public DynamicList AddChar(Char value)
+    public DynamicList AddShort(Int16 value)
+    public DynamicList AddInt(Int32 value)
+    public DynamicList AddLong(Int32 value)
+    public DynamicList AddFloat(Single value)
+    public DynamicList AddDouble(Double value)
+    public DynamicList AddString(String value)
+    public DynamicDictionary AddDictinary()
+    public DynamicList AddList()
+    public void Assign(DynamicList source)
+    public void SaveToStg(IStgArray array)
+    public void LoadFromStg(IStgArray array)
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public IEnumerator<Object> GetEnumerator()
+    public static void Jsonify(JsonWriter writer, DynamicList list)
+    public static void Parse(JsonReader reader, DynamicList list)
+
+public interface ICheckable
+    public Nullable<Boolean> Checked { get; set; }
+
+public interface ICustomDocumentsContainer
+    public IDocumentContainer[] Documents { get; }
+    public Boolean ReadOnly { get; }
+    public abstract void Add()
+    public abstract void Remove(IDocumentContainer doc)
+    public abstract void Execute(IDocumentContainer doc)
+
+public interface IDocumentContainer
+    public String Name { get; }
+
+public interface IExplodable
+    public Boolean IsExplodable { get; }
+    public abstract Boolean Explode(Boolean erase)
+
+public interface IHandledObject
+    public Guid Id { get; set; }
+
+public interface IIconHolder
+    public Bitmap Icon { get; }
+
+public interface ILayer
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public String Name { get; }
+    public abstract IEnumerable<ILayer> GetSubLayers()
+
+public interface ILayerActivityController
+    public ILayer ActiveLayer { get; set; }
+    public abstract Boolean RemoveLayer(ILayer layer)
+
+public interface ILayeredObject
+    public ILayer Layer { get; set; }
+
+public interface IModelFinder
+    public abstract String FindModelUid(Object model)
+    public abstract String FindRelativePath(Object model)
+    public abstract String FindModelType(Object model)
+    public abstract Object FindModelFromPath(String relativePath)
+    public abstract Object FindModelFromUid(String modelUid)
+    public abstract T ReadModelFromPath<...>(String relativePath)
+    public abstract T ReadModelFromUid<...>(String modelUid)
+    public abstract IEnumerable<Object> FindHardReferences(Object model)
+
+public interface INamedObject
+    public String Name { get; set; }
+
+public abstract class IndexesCollection<T>
+    public IndexesCollection()
+    protected T One { get; }
+    public Boolean IsEmpty { get; }
+    protected abstract T Plus(T a, T b)
+    protected abstract T Minus(T a, T b)
+    protected T PlusOne(T index)
+    protected T MinusOne(T index)
+    public void AddIndex(T index)
+    public Boolean RemoveIndex(T index)
+    public void RemoveRange(T index, Int32 count)
+    public Boolean ContainsIndex(T index)
+    public T GetCount()
+    public T[] GetIntervals()
+    public void SetIntervals(T[] intervals)
+    public Boolean GetLast(T from, T to)
+    public void TrimExcess()
+    public IEnumerator<T> GetEnumerator()
+    public virtual String ToString()
+
+public interface INode
+
+public interface INode<TParentItem, TChildItem>
+
+public class IntegerIndexesCollection : IndexesCollection<Int32>
+    public IntegerIndexesCollection()
+    protected Int32 One { get; }
+    protected virtual Int32 Plus(Int32 a, Int32 b)
+    protected virtual Int32 Minus(Int32 a, Int32 b)
+    public String IntervalsToString()
+    public Boolean StringToIntervals(String s)
+
+public interface IOwned
+    public Object Owner { get; set; }
+
+public interface IOwned<TOwner>
+    public TOwner Owner { get; set; }
+
+public interface IReferenceHolder
+    public abstract IEnumerable<String> GetReferences()
+
+public interface ISimpleDocumentContainer
+    public String Documents { get; set; }
+    public Boolean HasDocuments { get; }
+
+public interface IStateController
+    public Boolean Modified { get; set; }
+    public Boolean ReadOnly { get; set; }
+
+public interface IUpdatable
+    public Boolean IsUpdating { get; }
+    public abstract void BeginUpdate()
+    public abstract void EndUpdate()
+
+public interface IWrapped
+    public Object WrappedObject { get; }
+
+public interface IWrapped<TItem>
+    public TItem WrappedObject { get; }
+
+public static class ObjectId
+    public static String sMONIKER_FORMAT
+    public static String sEMPTY_MONIKER
+    public const Char sMONIKER_PATH_DELIMETER = ;
+    public const Char sMONIKER_GUID_DELIMETER = #
+
+public static class OwnedExtensions
+    public static T FindOwner<...>(Object obj)
+
+public abstract class StateControllerObject : UndoObject
+    public StateControllerObject()
+    public IModelFinder ModelFinder { get; set; }
+    public Boolean Modified { get; set; }
+    public Boolean ReadOnly { get; set; }
+    public ITransactionManager TransactionManager { get; }
+    protected virtual void OnSetInternalModified()
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void SetTransactionManager(ITransactionManager value)
+
+public abstract class UndoObject : UpdatableObject
+    protected UndoObject()
+    protected Int32 UpdateCount { get; }
+    public Boolean IsUpdating { get; }
+    public event EventHandler Changed
+    public event EventHandler Undo
+    protected virtual void OnSetInternalModified()
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public virtual void BeginUpdate(String caption)
+    public virtual void BeginUpdate()
+    public virtual void EndUpdate()
+
+public abstract class UpdatableObject
+    protected UpdatableObject()
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public virtual void BeginUpdate(String caption)
+    public virtual void BeginUpdate()
+    public virtual void EndUpdate()
+
+public class URI
+    public URI(String uri)
+    public URI(String baseUri, String relative)
+    public URI(URI baseUri, String relative)
+    public String AsFilePath { get; }
+    public String AsAbsoluteUri { get; }
+    public String Extension { get; }
+    public String LastPathComponent { get; }
+    public URI DirectoryUri { get; }
+    public Boolean IsAbsoluteUri { get; }
+    public String Scheme { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+    public URI GetRelativeUri(URI baseUri)
+
+=== namespace Topomatic.FoundationClasses.Csv ===
+
+public class CsvReader : StreamReader
+    public CsvReader(String path)
+    public CsvReader(Stream stream)
+    public CsvReader(String path, Boolean detectEncodingFromByteOrderMarks)
+    public CsvReader(String path, Encoding encoding)
+    public CsvReader(Stream stream, Encoding encoding)
+    public CsvReader(Stream stream, Boolean detectEncodingFromByteOrderMarks)
+    public CsvReader(String path, Encoding encoding, Boolean detectEncodingFromByteOrderMarks)
+    public CsvReader(Stream stream, Encoding encoding, Boolean detectEncodingFromByteOrderMarks)
+    public CsvReader(String path, Encoding encoding, Boolean detectEncodingFromByteOrderMarks, Int32 bufferSize)
+    public CsvReader(Stream stream, Encoding encoding, Boolean detectEncodingFromByteOrderMarks, Int32 bufferSize)
+    public Char Comment { get; set; }
+    public Char Delimiter { get; set; }
+    public IList<String> ReadFields()
+
+public class CsvWriter : StreamWriter
+    public CsvWriter(String path)
+    public CsvWriter(Stream stream)
+    public CsvWriter(String path, Boolean append)
+    public CsvWriter(Stream stream, Encoding encoding)
+    public CsvWriter(String path, Boolean append, Encoding encoding)
+    public CsvWriter(Stream stream, Encoding encoding, Int32 bufferSize)
+    public CsvWriter(String path, Boolean append, Encoding encoding, Int32 bufferSize)
+    public Char Delimiter { get; set; }
+    public Char Comment { get; set; }
+    public void WriteFields(String[] fields)
+    public void WriteComment(String comment)
+    public void WriteField(String field, Boolean lastField)
+
+=== namespace Topomatic.FoundationClasses.Diagnostics ===
+
+public class DelegateHelpProvider
+    public DelegateHelpProvider(Delegate handler, Object[] args)
+    public DelegateHelpProvider(Action handler)
+    public void ProvideHelp(TaskRecord record)
+
+public interface IHelpProvider
+    public abstract void ProvideHelp(TaskRecord record)
+
+public interface ILoggerListener
+    public abstract void Clear(TaskIdentity identity)
+    public abstract void Write(TaskRecord[] records)
+
+public sealed class Logger
+    public Logger Current { get; }
+    public void Clear(TaskIdentity identity)
+    public void Write(TaskRecord[] records)
+    public LogWriter CreateWriter(TaskIdentity identity)
+    public void Register(ILoggerListener listner)
+    public Boolean Unregister(ILoggerListener listner)
+    public IEnumerator<ILoggerListener> GetEnumerator()
+
+public class LogWriter
+    public LogWriter(TaskIdentity identity, ILoggerListener listner)
+    public TaskIdentity Identity { get; }
+    public ILoggerListener Listner { get; }
+    public void Write(String message)
+    public void Write(String message, TaskLevel level)
+    public void Write(String message, TaskLevel level, IHelpProvider help)
+    public void Write(String message, TaskLevel level, Action help)
+    public void Write(TaskRecord[] records)
+    public void Clear()
+
+public class TaskIdentity
+    public TaskIdentity(String displayName, Object[] args)
+    public String DisplayName { get; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+
+public enum TaskLevel
+    Error = 0
+    Warning = 1
+    Information = 2
+
+public class TaskRecord
+    public TaskRecord(TaskIdentity identity, String message, TaskLevel level)
+    public IHelpProvider HelpProvider { get; set; }
+    public TaskIdentity Identity { get; }
+    public String Message { get; }
+    public TaskLevel Level { get; }
+
+=== namespace Topomatic.FoundationClasses.Diesel ===
+
+public sealed class DieselConstant : DieselFunction
+    public DieselConstant(String value)
+    public virtual DieselResult Evaluate(DieselEngine engine, String s, Int32 position)
+
+public class DieselEngine
+    public static Int32 RecursionLimmit
+    public static DieselScope DefaultScope
+    public DieselEngine()
+    public DieselScope Scope { get; }
+    public DieselResult Evaluate(DieselScope scope, String macros, String[] registers)
+    public void Write(Char chr)
+    public void Write(String s)
+    public void Write(String s, Int32 length)
+    public DieselResult Read(String s, Int32 position, String arg)
+    public DieselResult Skeep(String s, Int32 position)
+    public DieselResult Apply(String s, Int32 position, Boolean inside)
+
+public abstract class DieselFunction
+    protected DieselFunction()
+    public abstract DieselResult Evaluate(DieselEngine engine, String s, Int32 position)
+
+public sealed class DieselMacros : DieselFunction
+    public DieselMacros(String macros)
+    public virtual DieselResult Evaluate(DieselEngine engine, String s, Int32 position)
+
+public enum DieselResult
+    Ok = 0
+    SyntaxError = 1
+    ArgumentError = 2
+    Overflow = 3
+
+public class DieselScope
+    public DieselScope(DieselScope parent)
+    public virtual DieselFunction GetFunction(String name)
+
+public abstract class DieselSimpleFunction : DieselFunction
+    protected DieselSimpleFunction()
+    public DieselResult Evaluate(DieselEngine engine, String s, Int32 position)
+    protected abstract DieselResult Evaluate(DieselEngine engine, String[] args)
+
+public class DieselUserScope : DieselScope
+    public DieselUserScope(DieselScope parent)
+    public virtual DieselFunction GetFunction(String name)
+    public void RegisterFunction(String name, DieselFunction function)
+    public Boolean IsRegistered(String name)
+
+=== namespace Topomatic.FoundationClasses.EditableItems ===
+
+public abstract class BasicEditedItemsTable : UndoObject
+    protected EditableItem m_DefaultItem
+    public BasicEditedItemsTable(ITransactable transactableOwner)
+    public Object Owner { get; set; }
+    public EditableItem DefaultItem { get; }
+    public abstract EditableItem CreateItem()
+    public abstract EditableItemsKey CreateKey()
+    public Boolean TryGetValue(EditableItemsKey key, EditableItem item)
+    public void SetValue(EditableItemsKey key, EditableItem item)
+    public void Remove(EditableItemsKey key)
+    public void Clear()
+    public void ClearUnused(Predicate<EditableItemsKey> keyUsed)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerator<KeyValuePair<EditableItemsKey, EditableItem>> GetEnumerator()
+
+public sealed class BlankEditableItem : EditableItem
+    public BlankEditableItem(Object itemsTable)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+
+public sealed class BlankEditableItemsKey : EditableItemsKey
+    public BlankEditableItemsKey()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+
+public sealed class BlankEditedItemsTable : BasicEditedItemsTable
+    public BlankEditedItemsTable(ITransactable transactableParent)
+    public virtual EditableItemsKey CreateKey()
+    public virtual EditableItem CreateItem()
+
+public abstract class EditableItem : UpdatableObject
+    public EditableItem(Object itemsTable)
+    public Object Owner { get; set; }
+    public Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    protected abstract Boolean ResolveEquals(EditableItem otherItem)
+    public abstract void LoadFromStg(StgNode node)
+    public abstract void SaveToStg(StgNode node)
+
+public abstract class EditableItemsKey
+    public EditableItemsKey()
+    public Int32 GetHashCode()
+    protected virtual Int32 ResolveHashCode()
+    public Boolean Equals(Object obj)
+    protected abstract Boolean ResolveEquals(EditableItemsKey otherKey)
+    public abstract void LoadFromStg(StgNode node)
+    public abstract void SaveToStg(StgNode node)
+
+public sealed class SimpleEditedItemsTable : BasicEditedItemsTable
+    public SimpleEditedItemsTable(ITransactable transactableParent, Func<EditableItemsKey> createKey, Func<EditableItem> createItem)
+    public virtual EditableItemsKey CreateKey()
+    public virtual EditableItem CreateItem()
+
+=== namespace Topomatic.FoundationClasses.Json ===
+
+public class JsonReader
+    public JsonReader(Stream stream)
+    public Int32 Line { get; }
+    public Int32 Row { get; }
+    public JsonToken ReadValue(Object value)
+    public Boolean ReadName(String name)
+    public JsonToken SkeepValue()
+
+public enum JsonToken
+    Error = 0
+    String = 1
+    Integer = 2
+    Double = 3
+    Boolean = 4
+    Null = 5
+    ObjectBegin = 6
+    ObjectEnd = 7
+    ArrayBegin = 8
+    ArrayEnd = 9
+
+public class JsonWriter
+    public JsonWriter(String fullname)
+    public JsonWriter(TextWriter writer)
+    public void Dispose()
+    public void BeginObject(String name, Boolean newLine)
+    public void BeginObject(String name)
+    public void BeginObject(Boolean newLine)
+    public void BeginObject()
+    public void EndObject(Boolean newLine)
+    public void EndObject()
+    public void BeginArray(String name, Boolean newLine)
+    public void BeginArray(String name)
+    public void BeginArray(Boolean newLine)
+    public void BeginArray()
+    public void EndArray(Boolean newLine)
+    public void EndArray()
+    public void AddString(String name, String value, Boolean newLine)
+    public void AddString(String name, String value)
+    public void AddString(String value, Boolean newLine)
+    public void AddString(String value)
+    public void AddInteger(String name, Int32 value, Boolean newLine)
+    public void AddInteger(String name, Int32 value)
+    public void AddInteger(Int32 value, Boolean newLine)
+    public void AddInteger(Int32 value)
+    public void AddDouble(String name, Double value, Boolean newLine)
+    public void AddDouble(String name, Double value)
+    public void AddDouble(Double value, Boolean newLine)
+    public void AddDouble(Double value)
+    public void AddFloat(String name, Single value, Boolean newLine)
+    public void AddFloat(String name, Single value)
+    public void AddFloat(Single value, Boolean newLine)
+    public void AddFloat(Single value)
+    public void AddBoolean(String name, Boolean value, Boolean newLine)
+    public void AddBoolean(String name, Boolean value)
+    public void AddBoolean(Boolean value, Boolean newLine)
+    public void AddBoolean(Boolean value)
+    public void AddNull(String name, Boolean newLine)
+    public void AddNull(String name)
+    public void AddNull(Boolean newLine)
+    public void AddNull()
+
+=== namespace Topomatic.FoundationClasses.Lisp ===
+
+public abstract class BuiltInFuncBase : LispFunc
+    public BuiltInFuncBase(String name, Int32 carity)
+    public String Name { get; }
+    public virtual String ToString()
+    public Object EvalWith(Engine engine, Cell arg, Cell interpEnv)
+    public abstract Object EvalWithEngine(Engine engine, Object[] args)
+
+public delegate BuiltInFuncBody
+    public virtual Object Invoke(Object[] frame)
+
+public delegate BuiltInFuncBodyEngine
+    public virtual Object Invoke(Engine engine, Object[] frame)
+
+public sealed class BuiltInFuncEngine : BuiltInFuncBase
+    public BuiltInFuncEngine(String name, Int32 carity, BuiltInFuncBodyEngine body)
+    public BuiltInFuncBodyEngine Body { get; }
+    public virtual Object EvalWithEngine(Engine engine, Object[] args)
+
+public sealed class BuiltInFuncS : BuiltInFuncBase
+    public BuiltInFuncS(String name, Int32 carity, BuiltInFuncBody body)
+    public BuiltInFuncBody Body { get; }
+    public virtual Object EvalWithEngine(Engine engine, Object[] args)
+
+public sealed class Cell
+    public Object Car
+    public Object Cdr
+    public Cell(Object car, Object cdr)
+    public Int32 Length { get; }
+    public virtual String ToString()
+    public IEnumerator GetEnumerator()
+
+public class Engine
+    public Scope Scope
+    public Engine(Scope scope)
+    protected virtual void COut(String s)
+    protected virtual TextReader Import(String path)
+    public Object Run(TextReader script)
+    public Object Eval(Object x, Cell env)
+    public Object EvalFunc(LispFunc func, Object[] args)
+    public Func<Object[], Object> WrapFunction(LispFunc func)
+    public static Object QqExpand(Object x)
+    public static Object QqQuote(Object x)
+
+public class EvalException : LispException
+    public EvalException(String msg, Object x, Boolean quoteString)
+    public EvalException(String msg, Object x)
+    public virtual String ToString()
+
+public class LispException : Exception
+    public List<String> m_Trace
+    public LispException(String message)
+    public LispException(String message, Exception innerException)
+    public List<String> Trace { get; }
+
+public abstract class LispFunc
+    protected LispFunc(Int32 carity)
+    public Int32 Carity { get; }
+    public Object[] MakeFrame(Cell arg)
+    public void EvalFrame(Object[] frame, Engine interp, Cell env)
+
+public static class LMath
+    public static Double GetDouble(Object x)
+    public static Boolean IsNumber(Object x)
+    public static Object Add(Object x, Object y)
+    public static Object Subtract(Object x, Object y)
+    public static Object Multiply(Object x, Object y)
+    public static Object RoundedQuotient(Object x, Object y)
+    public static Object Quotient(Object x, Object y)
+    public static Object Remainder(Object x, Object y)
+    public static Int32 Compare(Object x, Object y)
+    public static Boolean TryParse(String s, Object result)
+    nested: NumberType
+    nested: Number
+
+public static class LUtils
+    public static Symbol CondSym
+    public static Symbol LambdaSym
+    public static Symbol MacroSym
+    public static Symbol PrognSym
+    public static Symbol QuasiquoteSym
+    public static Symbol QuoteSym
+    public static Symbol SetqSym
+    public static Symbol BackQuoteSym
+    public static Symbol CommaAtSym
+    public static Symbol CommaSym
+    public static Symbol DotSym
+    public static Symbol LeftParenSym
+    public static Symbol RightParenSym
+    public static Symbol SingleQuoteSym
+    public static Symbol AppendSym
+    public static Symbol ConsSym
+    public static Symbol ListSym
+    public static Symbol RestSym
+    public static Symbol UnquoteSym
+    public static Symbol UnquoteSplicingSym
+    public static Symbol TSym
+    public static Symbol FSym
+    public static Cell MapCar(Cell list, Func<Object, Object> fn)
+    public static T LFold<...>(T x, Cell j, Func<T, Object, T> fn)
+    public static Cell CdrCell(Cell x)
+    public static String Str(Object x)
+    public static String Str(Object x, Boolean quoteString)
+
+public struct LMath.Number
+    public Object Value
+    public LMath.Number(Object value)
+    public LMath.NumberType Type { get; }
+    public Int32 AsInteger { get; }
+    public Int64 AsLong { get; }
+    public Double AsDouble { get; }
+    public static Object Normalize(Int64 value)
+    public static Object Add(LMath.Number x, LMath.Number y)
+    public static Object Subtract(LMath.Number x, LMath.Number y)
+    public static Object Multiply(LMath.Number x, LMath.Number y)
+    public static Object RoundedQuotient(LMath.Number x, LMath.Number y)
+    public static Object Quotient(LMath.Number x, LMath.Number y)
+    public static Object Remainder(LMath.Number x, LMath.Number y)
+    public static Int32 Compare(LMath.Number x, LMath.Number y)
+
+public enum LMath.NumberType
+    Int32 = 0
+    Int64 = 1
+    Double = 2
+
+public class Reader
+    public static Object EOF
+    public Reader(TextReader tr)
+    public Object Read()
+
+public class Scope
+    public static Scope Global
+    public Scope(Scope scope)
+    public Object Item { get; }
+    public IEnumerable<Symbol> Keys { get; }
+    public Boolean Remove(Symbol key)
+    public Boolean Contains(Symbol key)
+    public Boolean TryGetValue(Symbol key, Object value)
+    public Object Def(Symbol key, Object value)
+    public void Def(String name, Int32 carity, BuiltInFuncBody body)
+    public void DefEngine(String name, Int32 carity, BuiltInFuncBodyEngine body)
+
+public class Symbol
+    protected static Dictionary<String, Symbol> Table
+    public Symbol(String name)
+    public String Name { get; }
+    public Boolean IsInterned { get; }
+    public virtual String ToString()
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    protected static Symbol New(String name, Func<String, Symbol> make)
+    public static Symbol New(String name)
+
+=== namespace Topomatic.FoundationClasses.Parallel ===
+
+public class Core
+    public Core(Core.Factory factory)
+    public void Invoke(Action action)
+    public void Dispose()
+    nested: Factory
+
+public class Core.Factory
+    public Stack<Core> m_Cores
+    public Int32 m_FreeCores
+    public Int32 m_MaxCores
+    public ManualResetEvent m_Event
+    public Core.Factory()
+    public Core.Factory(Int32 cores)
+    public Core CreateCore()
+    public void WaitAll()
+    public void Dispose()
+
+public static class Parallel
+    public static void ForEach<...>(IEnumerable<T> items, Action<T> action)
+
+=== namespace Topomatic.FoundationClasses.Undo ===
+
+public class BaseTransactableField<T>
+    public BaseTransactableField(ITransactable owner, T initialize)
+    public BaseTransactableField(ITransactable owner)
+    protected ITransactable Owner { get; }
+    public T Value { get; set; }
+    public T InnerValue { get; set; }
+    protected virtual void OnChanged(FieldChangedEventArgs<T> e)
+    public virtual String ToString()
+
+public class BaseTransactableList<T>
+    public BaseTransactableList(ITransactable owner)
+    public BaseTransactableList(ITransactable owner, IEnumerable<T> collection)
+    public BaseTransactableList(ITransactable owner, Int32 capacity)
+    protected ITransactable Owner { get; }
+    public List<T> InnerList { get; }
+    public T Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsFixedSize { get; }
+    Object System.Collections.IList.Item { }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public void Sort()
+    public void Sort(Comparison<T> comparison)
+    public Int32 IndexOf(T item)
+    public void Insert(Int32 index, T item)
+    public void RemoveAt(Int32 index)
+    public void Add(T item)
+    public void Clear()
+    public Boolean Contains(T item)
+    public void CopyTo(T[] array, Int32 arrayIndex)
+    public Boolean Remove(T item)
+    public IEnumerator<T> GetEnumerator()
+    protected virtual void OnBeforeInsert(IndexerEventArgs e)
+    protected virtual void OnAfterInsert(IndexerEventArgs e)
+    protected virtual void OnBeforeRemove(IndexerEventArgs e)
+    protected virtual void OnAfterRemove(IndexerEventArgs e)
+    protected virtual void OnBeforeModify(IndexerEventArgs e)
+    protected virtual void OnAfterModify(IndexerEventArgs e)
+    protected virtual void OnModify(EventArgs e)
+    public Int32 Add(Object value)
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void CopyTo(Array array, Int32 index)
+
+public class CreateTransactionEventArgs : EventArgs
+    public CreateTransactionEventArgs(Transaction transaction)
+    public Transaction Transaction { get; }
+
+public delegate CreateTransactionEventHandler
+    public virtual void Invoke(Object sender, CreateTransactionEventArgs e)
+
+public class FieldChangedEventArgs<T> : EventArgs
+    public FieldChangedEventArgs(T oldValue)
+    public T OldValue { get; }
+
+public interface ICommand
+    public abstract ICommand Undo()
+
+public interface INamedTransactable
+    public abstract void BeginUpdate(String caption)
+
+public class IndexerEventArgs : EventArgs
+    public IndexerEventArgs(Int32 index)
+    public Int32 Index { get; }
+
+public delegate IndexerEventHandler
+    public virtual void Invoke(Object sender, IndexerEventArgs e)
+
+public interface IOwnedCommand
+
+public sealed class IrreversibleCommand
+    public IrreversibleCommand()
+    public Boolean CanUndo { get; }
+    public IrreversibleCommand Empty { get; }
+    public ICommand Undo()
+    public void Dispose()
+
+public interface IStateCommand
+    public Boolean CanUndo { get; }
+
+public interface ITransactable
+    public ITransactionManager TransactionManager { get; }
+
+public interface ITransaction
+    public ITransaction Parent { get; }
+    public ICommand Item { get; }
+    public String Caption { get; }
+    public abstract void Insert(ICommand item)
+    public abstract IEnumerable<ICommand> GetAllCommands()
+
+public interface ITransactionManager
+    public Boolean CanRedo { get; }
+    public Boolean CanUndo { get; }
+    public ITransaction CurrentTransaction { get; }
+    public Boolean ActionIsExecuting { get; }
+    public Int32 UpdateCount { get; }
+    public abstract void Clear()
+    public abstract void Redo()
+    public abstract void Undo()
+    public abstract void PushCommand(ICommand command)
+    public abstract IEnumerable<ITransaction> GetUndoHistory()
+    public abstract IEnumerable<ITransaction> GetRedoHistory()
+
+public class TransactableDictionary<TKey, TValue>
+    public TransactableDictionary(ITransactable owner)
+    public TransactableDictionary(ITransactable owner, IDictionary<TKey, TValue> dictionary)
+    public TransactableDictionary(ITransactable owner, IEqualityComparer<TKey> comparer)
+    public TransactableDictionary(ITransactable owner, Int32 capacity)
+    public TransactableDictionary(ITransactable owner, IDictionary<TKey, TValue> dictionary, IEqualityComparer<TKey> comparer)
+    public TransactableDictionary(ITransactable owner, Int32 capacity, IEqualityComparer<TKey> comparer)
+    public Dictionary<TKey, TValue> InnerDictionary { get; }
+    public ICollection<TKey> Keys { get; }
+    public ICollection<TValue> Values { get; }
+    public TValue Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public event EventHandler Modify
+    public void Add(TKey key, TValue value)
+    public Boolean ContainsKey(TKey key)
+    public Boolean Remove(TKey key)
+    public Boolean TryGetValue(TKey key, TValue value)
+    public void Add(KeyValuePair<TKey, TValue> item)
+    public void Clear()
+    public Boolean Contains(KeyValuePair<TKey, TValue> item)
+    public void CopyTo(KeyValuePair<TKey, TValue>[] array, Int32 arrayIndex)
+    public Boolean Remove(KeyValuePair<TKey, TValue> item)
+    public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator()
+    protected virtual void OnModify(EventArgs e)
+
+public class TransactableField<T> : BaseTransactableField<T>
+    public TransactableField(ITransactable owner, T initialize, EventHandler<FieldChangedEventArgs<T>> change)
+    public TransactableField(ITransactable owner, T initialize)
+    public TransactableField(ITransactable owner)
+    public event EventHandler<FieldChangedEventArgs<T>> Changed
+    public static TransactableField<...> CreateField(ITransactable owner, T initialize, Action<FieldChangedEventArgs<T>> change)
+    protected virtual void OnChanged(FieldChangedEventArgs<T> e)
+
+public class TransactableList<T> : BaseTransactableList<T>
+    public TransactableList(ITransactable owner)
+    public TransactableList(ITransactable owner, IEnumerable<T> collection)
+    public TransactableList(ITransactable owner, Int32 capacity)
+    public event IndexerEventHandler BeforeInsert
+    public event IndexerEventHandler AfterInsert
+    public event IndexerEventHandler BeforeRemove
+    public event IndexerEventHandler AfterRemove
+    public event IndexerEventHandler BeforeModify
+    public event IndexerEventHandler AfterModify
+    public event EventHandler Modify
+    protected virtual void OnBeforeInsert(IndexerEventArgs e)
+    protected virtual void OnAfterInsert(IndexerEventArgs e)
+    protected virtual void OnBeforeRemove(IndexerEventArgs e)
+    protected virtual void OnAfterRemove(IndexerEventArgs e)
+    protected virtual void OnBeforeModify(IndexerEventArgs e)
+    protected virtual void OnAfterModify(IndexerEventArgs e)
+    protected virtual void OnModify(EventArgs e)
+
+public class Transaction
+    public Transaction()
+    public Transaction(String caption)
+    public Transaction(String caption, ITransaction parent)
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean CanUndo { get; }
+    public Object Tag { get; set; }
+    public ITransaction Parent { get; }
+    public ICommand Item { get; }
+    public String Caption { get; set; }
+    public void Add(ICommand item)
+    public void Clear()
+    public Boolean Contains(ICommand item)
+    public void CopyTo(ICommand[] array, Int32 arrayIndex)
+    public Boolean Remove(ICommand item)
+    public IEnumerator<ICommand> GetEnumerator()
+    public ICommand Undo()
+    public void Dispose()
+    public virtual String ToString()
+    public void Insert(ICommand item)
+    public IEnumerable<ICommand> GetAllCommands()
+
+public class TransactionManager
+    public TransactionManager()
+    public TransactionManager(Int32 history)
+    public ICommand CurrentAction { get; }
+    public Int32 HistoryLimit { get; }
+    public Boolean IsUpdating { get; }
+    public Boolean CanUndo { get; }
+    public Boolean CanRedo { get; }
+    public ITransaction CurrentTransaction { get; }
+    public Boolean ActionIsExecuting { get; }
+    public Int32 UpdateCount { get; }
+    ITransactionManager Topomatic.FoundationClasses.Undo.ITransactable.TransactionManager { }
+    public event EventHandler RefreshState
+    public event EventHandler HistoryChanged
+    public event CreateTransactionEventHandler CreateTransaction
+    protected virtual void OnRefreshState(EventArgs e)
+    protected virtual void OnHistoryChanged(EventArgs e)
+    protected virtual void OnCreateTransaction(CreateTransactionEventArgs e)
+    public void BeginUpdate()
+    public void EndUpdate()
+    public void PushCommand(ICommand command)
+    public void Undo()
+    public void Redo()
+    public void Clear()
+    public void ClearUndo()
+    public void ClearRedo()
+    public IEnumerable<ITransaction> GetUndoHistory()
+    public IEnumerable<ITransaction> GetRedoHistory()
+    public void Dispose()
+    public void BeginUpdate(String caption)
+
+=== namespace Topomatic.FoundationClasses.Utils ===
+
+public static class FileUtils
+    public static String GetPathRoot(String filename)
+    public static String ExtractFilePathNoDrive(String fileName)
+    public static String ExtractRelativeFilePath(String baseName, String destName)
+    public static String ExtractRelativeUriPath(String baseName, String destName)
+    public static String FindFullPath(String baseDirectory, String relativePath)
+    public static String ObjectIdToRelativePath(String basePath, String moniker)
+    public static String FindFileExtensionByObjectId(String moniker)
+    public static Boolean IsValidFileName(String fileName)
+    public static Boolean IsValidPath(String location)
+    public static Boolean CanMakeRelativePath(String baseName, String destName)
+
+public static class NumberUtils
+    public static Int32 CombineHash(Int32 a, Int32 b)
+
+public static class StringUtils
+    public static String ReplaceParameters(String s, IDictionary<String, String> parameters)
+    public static String StringToSafeString(String s)
+    public static String SafeStringToString(String s)
+    public static Int32 CompareStringsLogical(String x, String y)
+
+=== namespace Topomatic.FoundationClasses.Vcs ===
+
+public abstract class VcsContext.CollectionWrapper<T>
+    protected VcsContext.CollectionWrapper()
+    public Int32 Count { get; }
+    public T Item { get; }
+
+public enum ConflictState
+    Our = 0
+    Their = 1
+    Both = 2
+    Conflict = 3
+
+public struct ConflictValue
+    public ConflictState State
+    public List<KeyValuePair<Int32, Int32>> Conflicts
+
+public abstract class VcsContext.DictionaryWrapper<T, U>
+    protected VcsContext.DictionaryWrapper()
+    public abstract IEnumerator<KeyValuePair<T, U>> GetEnumerator()
+    public abstract Boolean TryGetValue(T key, U value)
+    public abstract Boolean Contains(T key)
+
+public delegate EqualityValue<T>
+    public virtual Boolean Invoke(T a, T b, Boolean isRemote)
+
+public class VcsContext.MergedDictionary<T, U>
+    public VcsContext.MergedDictionary()
+    public U Item { get; set; }
+    public void Add(MergeResult merge, T key, U value)
+    public Boolean TryGetValue(MergeResult merge, T key, U value)
+
+public enum MergeResult
+    None = 0
+    HasOrigin = 16
+    HasLocal = 32
+    HasRemote = 64
+    Conflict = 128
+
+public class MergeValue
+    public Int32 Index
+    public List<OperationValue> OurOps
+    public List<OperationValue> TheirOps
+    public MergeValue()
+
+public class NeedlemanWunschAlgorithm
+    public NeedlemanWunschAlgorithm()
+    public List<OperationValue> PrepareOperations(Int32 mstart, Int32 nstart, Int32 mlength, Int32 nlength, Func<Int32, Int32, Boolean> equals)
+    public List<OperationValue> ConvertOperations<...>(IList<T> a, IList<T> b, Func<T, T, Boolean> equality)
+    public List<OperationValue> ConvertOperations<...>(IList<T> a, IList<T> b)
+    public List<MergeValue> ThreeWayCompare<...>(IList<T> baseValue, IList<T> ourValue, IList<T> theirValue, EqualityValue<T> equality)
+    public List<MergeValue> ThreeWayCompare<...>(IList<T> baseValue, IList<T> ourValue, IList<T> theirValue)
+    public static ConflictValue CompareOperations(List<OperationValue> ourOperations, List<OperationValue> theirOperations)

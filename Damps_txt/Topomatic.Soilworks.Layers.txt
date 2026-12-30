@@ -1,0 +1,463 @@
+﻿// Topomatic.Soilworks.Layers.txt (часть 1)
+// Topomatic.Soilworks.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Soilworks ===
+
+public interface IApplicabilitiyStateWrapperContainer
+    public ApplicabilityStateWrapper[] ApplicabilityStateWrappers { get; set; }
+
+=== namespace Topomatic.Soilworks.Layers ===
+
+public abstract class BaseSoilworksLayer : CadViewLayer
+    protected BaseSoilworksLayer.BaseSoliworksSelectionSet m_SelectionSet
+    protected Soilworks m_Soilworks
+    protected BaseSoilworksLayer()
+    public Soilworks Soilworks { get; set; }
+    public abstract void ClearWrappers()
+    nested: BaseSoliworksSelectionSet
+
+public abstract class BaseSoilworksLayer.BaseSoliworksSelectionSet : SelectionSet
+    protected Soilworks m_Soilworks
+    public BaseSoilworksLayer.BaseSoliworksSelectionSet(BaseSoilworksLayer layer)
+    public Soilworks Soilworks { get; set; }
+
+public class ConnectionLinkLayer : BaseSoilworksLayer
+    public ConnectionLinkLayer()
+    public ConnectionLinkDrawWrapper[] ConnectionLinkDrawWrappers { get; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public virtual void ClearWrappers()
+    nested: ConnectionLinkSelectionSet
+
+public class ConnectionLinkLayer.ConnectionLinkSelectionSet : BaseSoilworksLayer.BaseSoliworksSelectionSet
+    public ConnectionLinkLayer.ConnectionLinkSelectionSet(ConnectionLinkLayer layer)
+    public ConnectionLinkLayer ConnectionLinkLayer { get; }
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+public class ContainerSoilworksObjectLayer : BaseSoilworksLayer
+    public ContainerSoilworksObjectLayer()
+    public ContainerSoilworksObjectDrawWrapper[] ContainerSoilworksObjectDrawWrappers { get; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public virtual void ClearWrappers()
+    nested: ContainerSoilworksObjectSelectionSet
+
+public class ContainerSoilworksObjectLayer.ContainerSoilworksObjectSelectionSet : BaseSoilworksLayer.BaseSoliworksSelectionSet
+    public ContainerSoilworksObjectLayer.ContainerSoilworksObjectSelectionSet(ContainerSoilworksObjectLayer layer)
+    public ContainerSoilworksObjectLayer ContainerSoilworksObjectLayer { get; }
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+public class HaulageLayer : BaseSoilworksLayer
+    public HaulageLayer()
+    public HaulageDrawWrapper[] HaulageDrawWrappers { get; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public virtual void ClearWrappers()
+    nested: HaulageSelectionSet
+
+public class HaulageLayer.HaulageSelectionSet : BaseSoilworksLayer.BaseSoliworksSelectionSet
+    public HaulageLayer.HaulageSelectionSet(HaulageLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+public abstract class MassContainerLayer : BaseSoilworksLayer
+    public Predicate<IMassContainer> IsApplicability
+    protected MassContainerLayer()
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+
+public class PointSoilworksObjectLayer : MassContainerLayer
+    public PointSoilworksObjectLayer()
+    public PointSoilworksObjectDrawWrapper[] PointSoilworksObjectDrawWrappers { get; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public virtual void ClearWrappers()
+    nested: PointSoilworksObjectSelectionSet
+
+public class PointSoilworksObjectLayer.PointSoilworksObjectSelectionSet : BaseSoilworksLayer.BaseSoliworksSelectionSet
+    public PointSoilworksObjectLayer.PointSoilworksObjectSelectionSet(PointSoilworksObjectLayer layer)
+    public PointSoilworksObjectLayer PointSoilworksObjectLayer { get; }
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+public class SectorLayer : MassContainerLayer
+    public SectorLayer()
+    public SectorDrawWrapper[] SectorDrawWrappers { get; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    public void ResetWrappers()
+    protected virtual void OnPaint(CadPen pen)
+    public virtual void ClearWrappers()
+    nested: SectorSelectionSet
+
+public class SectorLayer.SectorSelectionSet : BaseSoilworksLayer.BaseSoliworksSelectionSet
+    public SectorLayer.SectorSelectionSet(SectorLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+public class SoilworksCompoundLayer : CompoundLayer
+    public static Guid Id
+    public SoilworksCompoundLayer(String name)
+    public Soilworks Soilworks { get; set; }
+    public void ModelChanged(Object sender, EventArgs e)
+
+public static class SoilworksLayersConsts
+    public const UInt32 LINEAR_SOILWORKS_OBJECT_WIDTH = 4
+    public const UInt32 SECTOR_TEXT_HEIGHT = 4
+    public const UInt32 HAULAGE_VALUE_TEXT_HEIGHT = 3
+    public const UInt32 HAULAGE_VALUE_TEXT_Y_OFFSET = 5
+    public const Double SECTOR_MATERIAL_POLYGON_OFFSET = 0.0500000007450581
+    public const Double HAULAGE_DEFAULT_ARC_RADIUS = 15
+    public const Double HAULAGE_ARROW_HEIGHT = 5
+    public const Double HAULAGE_ARROW_WIDTH = 5
+    public const UInt32 CONNECTION_LINK_DISTANCE_TEXT_HEIGHT = 3
+    public const UInt32 CONNECTION_LINK_DISTANCE_Y_OFFSET = 5
+    public const Double CONNECTION_LINK_DEFAULT_ARC_RADIUS = 25
+    public const Double CONNECTION_LINK_ARROW_HEIGHT = 5
+    public const Double CONNECTION_LINK_ARROW_WIDTH = 5
+    public const Double POINT_SOILWORKS_OBJECT_DEFAULT_ARC_RADIUS = 25
+    public const Double LINEAR_SECTOR_DEFAULT_ARC_RADIUS = 5
+    public const Double LINEAR_SOILWORKS_OBJECT_PK_SCALE_WIDTH = 5
+    public const Double POINT_SOILWORKS_OBJECT_MIN_SIZE = 10
+    public const UInt32 LINEAR_SOILWORKS_OBJECT_PK_TEXT_HEIGHT = 4
+    public const UInt32 VOLUME_MAX_WIDTH = 20
+    public const Double VOLUME_FILL_INDICATOR_COLOR_COEFF = 0.75
+
+=== namespace Topomatic.Soilworks.Layers.Design ===
+
+public class ApplicabilityListEditor : PropertyEditor
+    public ApplicabilityListEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public class ApplicabilityStateWrappersListConverter : PropertyTypeConverter
+    public ApplicabilityStateWrappersListConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class MaterialDatasConverter : PropertyTypeConverter
+    public MaterialDatasConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class MaterialDataWrapper : SimpleChangeTrackingWrapper
+    public MaterialDataWrapper(List<MaterialContainer.MaterialData> materialDatas, Soilworks soilworks, Boolean readOnly)
+    public Boolean CanCreateInstance { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual void AcceptChanges()
+    public Object CreateInstance()
+
+public class MaterialEditor : StandardValueEditor
+    public MaterialEditor()
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+
+public class MaterialsValuesEditor : PropertyEditor
+    public MaterialsValuesEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public class SoilworksObjectValueConverter : PropertyTypeConverter
+    public SoilworksObjectValueConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+=== namespace Topomatic.Soilworks.Layers.Dialogs ===
+
+public class SelectApplicabilitiesDlg : SimpleDlg
+    public SelectApplicabilitiesDlg(ApplicabilityStateWrapper[] applicabilityStateWrappers)
+    public ApplicabilityStateWrapper[] ApplicabilityStateWrappers { get; }
+    protected virtual void DoInit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class SelectSoilworksObjectDlg : SimpleDlg
+    public SelectSoilworksObjectDlg(SoilworksObject[] soilworksObjects)
+    public SoilworksObject SelectedSoilworksObject { get; set; }
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Soilworks.Layers.DrawWrappers ===
+
+public class BaseLinearSectorDrawWrapper : SectorDrawWrapper
+    public BaseLinearSectorDrawWrapper(BaseLinearSector sector)
+    public LinearSoilworksObject LinearSoilworksObject { get; }
+    public String Start { get; set; }
+    public String End { get; set; }
+    public Double Length { get; }
+    public Double Height { get; }
+    public Double YOffset { get; set; }
+    public virtual String ToString()
+    protected virtual void RefreshSoilworksObject()
+    public virtual BoundingBox2D GetLimits()
+    public virtual IEnumerable<IGrip> GetGrips(CadView cadView)
+    public virtual void Draw(DeviceContext deviceContext, Boolean enabled)
+
+public class ConnectionLinkDrawWrapper
+    public ConnectionLinkDrawWrapper(ConnectionLink connectionLink)
+    public CadColor LineColor { get; set; }
+    public String Layer { get; }
+    public Double Distance { get; set; }
+    public SoilworksObject ObjectConnected1 { get; set; }
+    public String Object1ConnectionPoint { get; set; }
+    public SoilworksObject ObjectConnected2 { get; set; }
+    public String Object2ConnectionPoint { get; set; }
+    public Double YPosition { get; set; }
+    protected Boolean ShowConnectionPoint1 { get; }
+    protected Boolean ShowConnectionPoint2 { get; }
+    public ConnectionLink ConnectionLink { get; }
+    public Object WrappedObject { get; }
+    public virtual String ToString()
+    public void Draw(DeviceContext deviceContext, Boolean enabled)
+    public IEnumerable<IGrip> GetGrips(CadView cadView)
+    public BoundingBox2D GetLimits()
+
+public abstract class ContainerSoilworksObjectDrawWrapper : SoilworksObjectDrawWrapper
+    protected ContainerSoilworksObjectDrawWrapper(ContainerSoilworksObject containerSoilworksObject)
+    public String Layer { get; }
+    public ContainerSoilworksObject ContainerSoilworksObject { get; }
+    public static ContainerSoilworksObjectDrawWrapper Create(ContainerSoilworksObject containerSoilworksObject)
+    public abstract void Draw(DeviceContext deviceContext, Boolean enabled)
+    public abstract IEnumerable<IGrip> GetGrips(CadView cadView)
+    public abstract BoundingBox2D GetLimits()
+
+public class HaulageDrawWrapper
+    public HaulageDrawWrapper(Haulage haulage)
+    public CadColor LineColor { get; }
+    public String Layer { get; }
+    public HaulageType Type { get; set; }
+    public Boolean Handled { get; set; }
+    public Material Material { get; }
+    public Double TotalCompaction { get; }
+    public Double LossCoeff { get; }
+    public Double FillQuantityCompacted { get; set; }
+    public Double CutQuantity { get; }
+    public Double Distance { get; set; }
+    public String SupplierName { get; }
+    public String RecipientName { get; }
+    public Haulage Haulage { get; }
+    public Object WrappedObject { get; }
+    public virtual String ToString()
+    public void Draw(DeviceContext deviceContext, Boolean enabled)
+    public IEnumerable<IGrip> GetGrips(CadView cadView)
+    public BoundingBox2D GetLimits()
+
+public class LinearSectorDrawWrapper : BaseLinearSectorDrawWrapper
+    public LinearSectorDrawWrapper(LinearSector sector)
+    public SectorType Type { get; }
+    public Vector2D Position { get; }
+    protected Boolean ChangingDistributionModeAllowed { get; }
+    public virtual String ToString()
+    protected virtual void RefreshSoilworksObject()
+    public virtual void Draw(DeviceContext deviceContext, Boolean enabled)
+    public virtual BoundingBox2D GetLimits()
+    public virtual IEnumerable<IGrip> GetGrips(CadView cadView)
+
+public class LinearSoilworksObjectDrawWrapper : ContainerSoilworksObjectDrawWrapper
+    public LinearSoilworksObjectDrawWrapper(LinearSoilworksObject linearSoilworksObject)
+    public Double Length { get; }
+    public String Start { get; }
+    public String End { get; }
+    public virtual String ToString()
+    public virtual void Draw(DeviceContext deviceContext, Boolean enabled)
+    public virtual BoundingBox2D GetLimits()
+    public virtual IEnumerable<IGrip> GetGrips(CadView cadView)
+
+public class MassContainerDrawCache
+    public MassContainerDrawCache(Double arcRadius, Vector2D[] points, Vector2D[] volumeBorderPoints, CadColor color, Color volumeBorderColor)
+    public Double ArcRadius { get; }
+    public Vector2D[] Points { get; }
+    public Vector2D[] VolumeBorderPoints { get; }
+    public CadColor Color { get; }
+    public Color BorderColor { get; }
+    public MassContainerDrawCache.VolumeDrawCache[] VolumeDrawCaches { get; }
+    public void AddVolumeDrawCache(MassContainerDrawCache.VolumeDrawCache volumeDrawCache)
+    nested: VolumeDrawCache
+
+public class ParallelSectorDrawWrapper : BaseLinearSectorDrawWrapper
+    public ParallelSectorDrawWrapper(ParallelSector sector)
+    public Double Distance { get; set; }
+    public Vector2D Position { get; }
+    protected Boolean HandledBrowsable { get; }
+    public virtual String ToString()
+    public virtual void Draw(DeviceContext deviceContext, Boolean enabled)
+    public virtual BoundingBox2D GetLimits()
+    public virtual IEnumerable<IGrip> GetGrips(CadView cadView)
+
+public class PointSoilworksObjectDrawWrapper : SoilworksObjectDrawWrapper
+    public PointSoilworksObjectDrawWrapper(PointSoilworksObject pointSoilworksObject)
+    public PointSoilworksObject PointSoilworksObject { get; }
+    public String Layer { get; }
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public ApplicabilityStateWrapper[] ApplicabilityStateWrappers { get; set; }
+    public MaterialContainer.MaterialData[] Materials { get; set; }
+    public Double Volume { get; set; }
+    public Double RemainingHaulQuantity { get; }
+    public Double HauledVolume { get; }
+    public Boolean IsRecipient { get; set; }
+    public Boolean IsSupplier { get; set; }
+    Boolean IsNotRecipient { }
+    public IMassContainer MassContainer { get; }
+    public Vector2D[] Points { get; }
+    public Soilworks Soilworks { get; }
+    public virtual String ToString()
+    public void Draw(DeviceContext deviceContext, Boolean enabled)
+    public BoundingBox2D GetLimits()
+    public IEnumerable<IGrip> GetGrips(CadView cadView)
+
+public abstract class SectorDrawWrapper
+    protected Sector m_Sector
+    protected MassContainerDrawCache m_DrawCache
+    protected SectorDrawWrapper(Sector sector)
+    public CadColor Color { get; set; }
+    public String Layer { get; }
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public Boolean Handled { get; set; }
+    public ApplicabilityStateWrapper[] ApplicabilityStateWrappers { get; set; }
+    public MaterialContainer.MaterialData[] Materials { get; set; }
+    public Double Volume { get; set; }
+    public Double RemainingHaulVolume { get; }
+    public Double HauledVolume { get; }
+    public Boolean IsRecipient { get; set; }
+    public Boolean IsSupplier { get; set; }
+    protected Boolean IsNotRecipient { get; }
+    protected Boolean ChangingDistributionModeAllowed { get; }
+    protected Boolean HandledBrowsable { get; }
+    public Sector Sector { get; }
+    public IMassContainer MassContainer { get; }
+    public Vector2D[] Points { get; }
+    public Soilworks Soilworks { get; }
+    public Object WrappedObject { get; }
+    public static SectorDrawWrapper Create(Sector sector)
+    protected virtual void RefreshSoilworksObject()
+    public abstract void Draw(DeviceContext deviceContext, Boolean enabled)
+    public abstract BoundingBox2D GetLimits()
+    public abstract IEnumerable<IGrip> GetGrips(CadView cadView)
+
+public abstract class SoilworksObjectDrawWrapper
+    protected SoilworksObject m_SoilworksObject
+    public SoilworksObjectDrawWrapper(SoilworksObject soilworksObject)
+    public CadColor Color { get; set; }
+    public String Name { get; set; }
+    public Boolean Transit { get; set; }
+    public Vector2D Position { get; set; }
+    public SoilworksObject SoilworksObject { get; }
+    public Object WrappedObject { get; }
+
+public struct MassContainerDrawCache.VolumeDrawCache
+    public MassContainerDrawCache.VolumeDrawCache(Color color, Vector2D[] points)
+    public Vector2D[] Points { get; }
+    public Color Color { get; }
+
+=== namespace Topomatic.Soilworks.Layers.Wrappers ===
+
+public class ApplicabilityStateWrapper
+    public ApplicabilityStateWrapper(Applicability applicability, CheckState state)
+    public Applicability Applicability { get; set; }
+    public CheckState State { get; set; }
+    public Boolean Equals(ApplicabilityStateWrapper other)
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(Object )
+    public virtual String ToString()
+    public CadColor 
+()
+    public Boolean 
+()

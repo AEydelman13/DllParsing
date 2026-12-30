@@ -1,0 +1,185 @@
+﻿// Topomatic.Its.txt (часть 1)
+// Topomatic.Its, версия 16.0.67.40
+
+=== namespace Topomatic.Its ===
+
+public class AlignmentIts : UndoObject
+    public AlignmentIts(Object owner)
+    public AlignmentItsStyle Style { get; }
+    public Double Step { get; set; }
+    public Boolean ApplyTemporary { get; set; }
+    public ItsTable ItsTable { get; set; }
+    public ItsExStationsTable ExStations { get; set; }
+    public Boolean ApplyExtraOnly { get; set; }
+    public Boolean ApplyShifts { get; set; }
+    public ItsEditedItemsTable EditedItems { get; }
+    public ItsCache Cache { get; }
+    public Object Owner { get; set; }
+    AlignmentIts Topomatic.Its.IAlignmentItsContainer.Its { }
+    public Alignment Alignment { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public interface IAlignmentItsContainer
+    public AlignmentIts Its { get; }
+
+public interface IItsContainer
+    public AlignmentIts Its { get; }
+
+public interface IItsTableContainer
+    public ItsTable ItsTable { get; }
+
+public class InterTrackSpace
+    public ItPos Ex
+    public ItPos Des
+    public ItPos ExNext
+    public ItPos DesNext
+    public Nullable<Double> DesValue
+    public Nullable<Double> ExValue
+    public Nullable<Double> Temp1Value
+    public Nullable<Double> Temp2Value
+    public InterTrackSpace(ItPos ex, ItPos des, ItPos exNext, ItPos desNext, Nullable<Double> desV, Nullable<Double> exV, Nullable<Double> temp1V, Nullable<Double> temp2V)
+    public Double Station { get; set; }
+    public Nullable<Double> MinOffset { get; }
+    public Nullable<Double> MaxOffset { get; }
+    public Nullable<Vector2D> MinOffsetPos { get; }
+    public Nullable<Vector2D> MaxOffsetPos { get; }
+    public ItPos MinOffsItPos { get; }
+    public ItPos MaxOffsItPos { get; }
+    public Boolean Valid { get; }
+    public Vector2D BasicNotePos { get; }
+    public Vector2D NoteNormal { get; }
+    public String GetNote(Boolean applyTemporary, Int32 digits)
+
+public class ItPos
+    public Vector2D Pos
+    public String AlgRelativePath
+    public Double Offset
+    public ItPos(Vector2D pos, String relativePath, Double offs)
+
+public class ItsBuilder
+    public ItsBuilder(Alignment main, ItsTable itsTable)
+    public static Boolean StaToSlaveAlignment(CompoundLine master, CompoundLine slave, Double sta, Vector2D pos, Double beta, Vector2D masterPos)
+    public List<InterTrackSpace> Build(Double sta)
+
+public class ItsCache
+    public ItsCache(AlignmentIts its)
+    public List<Double> Stations { get; }
+    public Vector2D BasePos { get; }
+    public ManagedBuffer<Vector2F> LinesManagedBuffer { get; }
+    public List<InterTrackSpace> ItsList { get; }
+    public void Invalidate()
+
+public static class ItsConsts
+    public const String PluginUID = Its
+    public const String DWL_MODEL_TYPE = application/its-dwl
+
+public class ItsEditableItem : EditableItem
+    public ItsEditableItem(Object parent)
+    public Vector2D TextOffset { get; set; }
+    public Boolean TextOverrideRotation { get; set; }
+    public Double TextRotation { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ItsEditableItemsKey : EditableItemsKey
+    public ItsEditableItemsKey(Int32 itsIndex, InterTrackSpace its, Double station)
+    public Int32 ItsIndex { get; }
+    public Double Station { get; }
+    public String ItsHash { get; }
+    protected virtual Int32 ResolveHashCode()
+    public static String GenerateItsHash(InterTrackSpace its)
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ItsEditedItemsTable : BasicEditedItemsTable
+    public ItsEditedItemsTable(AlignmentIts algIts)
+    public virtual EditableItemsKey CreateKey()
+    public virtual EditableItem CreateItem()
+
+public class ItsExStationsTable : UndoObject
+    public ItsExStationsTable(Object owner)
+    public Double Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public Guid Id { get; set; }
+    public AlignmentIts Its { get; }
+    public Int32 IndexOf(Double item)
+    public void Insert(Int32 index, Double item)
+    public void RemoveAt(Int32 index)
+    public void Add(Double item)
+    public void Clear()
+    public Boolean Contains(Double item)
+    public void CopyTo(Double[] array, Int32 arrayIndex)
+    public Boolean Remove(Double item)
+    public IEnumerator<Double> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class Itspace : UpdatableObject
+    public Itspace(Object owner)
+    public String ExAlignmentRelativePath { get; set; }
+    public String DesAlignmentRelativePath { get; set; }
+    public Object Owner { get; set; }
+    public ItsTable ItsTable { get; }
+    public AlignmentIts Its { get; }
+    public void Assign(Itspace source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public virtual String ToString()
+
+public class ItsTable : UndoObject
+    public ItsTable(Object owner)
+    public Itspace Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public Guid Id { get; set; }
+    public AlignmentIts Its { get; }
+    public Int32 IndexOf(Itspace item)
+    public void Insert(Int32 index, Itspace item)
+    public void RemoveAt(Int32 index)
+    public void Add(Itspace item)
+    public void Clear()
+    public Boolean Contains(Itspace item)
+    public void CopyTo(Itspace[] array, Int32 arrayIndex)
+    public Boolean Remove(Itspace item)
+    public IEnumerator<Itspace> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public virtual String ToString()
+
+=== namespace Topomatic.Its.Style ===
+
+public class AlignmentItsStyle
+    public AlignmentItsStyle(Object owner)
+    public Double LimitValue { get; set; }
+    public ItsPlanStyle PlanStyle { get; }
+    public ItsCrsStyle CrsStyle { get; }
+    public IEnumerable<AlignmentLayerStyleItem> LayerStyles { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class ItsCrsStyle : AlignmentLayerStyleItem
+    public ItsCrsStyle(AlignmentItsStyle owner)
+    public String StandardName { get; }
+    public Single TextHeight { get; set; }
+    public CadColor Color { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ItsPlanStyle : AlignmentLayerStyleItem
+    public ItsPlanStyle(AlignmentItsStyle owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public Double TextVerticalOffset { get; set; }
+    public Double TextHorizontalOffset { get; set; }
+    public Double TextAngle { get; set; }
+    public Boolean MaskText { get; set; }
+    public Boolean DrawLines { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)

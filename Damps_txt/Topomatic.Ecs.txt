@@ -1,0 +1,179 @@
+﻿// Topomatic.Ecs.txt (часть 1)
+// Topomatic.Ecs, версия 16.0.67.40
+
+=== namespace Topomatic.Ecs ===
+
+public class Ecs : EcsItemWithId
+    public Ecs(Object owner)
+    public EcsStyle Style { get; }
+    public EcsMasts Masts { get; }
+    public Alignment Alignment { get; }
+    protected EcsStyle CreateStyle()
+    public void Clear()
+    public virtual Boolean Equals(EcsItem other)
+
+public static class EcsConsts
+    public const String EcsWindow = ID_ECS
+    public const String PluginID = Ecs
+
+public class EcsMast : EcsItemWithId
+    public EcsMast(EcsMasts masts)
+    public EcsMasts Masts { get; }
+    public Double Station { get; set; }
+    public Double Offset { get; set; }
+    public Double ZigzagOffset { get; set; }
+    public Double BasementCutoffElev { get; set; }
+    public Boolean InvertText { get; set; }
+    public Boolean InvertSpanText { get; set; }
+    public Vector3D Coords { get; set; }
+    public Double Width { get; set; }
+    public Double Clearance { get; set; }
+    public String Number { get; set; }
+    public EcsMastMaterial Material { get; set; }
+    public EcsMastType MastType { get; set; }
+    public EcsZigzagDirection ZigzagDirection { get; set; }
+    public EcsMastDesignStatus DesignStatus { get; set; }
+    public Boolean SetZigZag { get; set; }
+    public Boolean FixedSta { get; set; }
+    public Double OffsetCaptionX { get; set; }
+    public Double OffsetCaptionY { get; set; }
+    public Double ClearanceCaptionX { get; set; }
+    public Double ClearanceCaptionY { get; set; }
+    public Double NumberCaptionX { get; set; }
+    public Double NumberCaptionY { get; set; }
+    public Double PercentSpan { get; set; }
+    public void Remove()
+    public virtual Boolean Equals(EcsItem other)
+
+public enum EcsMastDesignStatus
+    Existent = 0
+    Design = 1
+
+public enum EcsMastMaterial
+    Concrete = 0
+    Metal = 1
+
+public class EcsMasts : EcsItemWithIdCollection<EcsMast>
+    public EcsMasts(Ecs ecs)
+    public Ecs Ecs { get; }
+    public EcsMastsStyle Style { get; }
+    public void Sort()
+
+public enum EcsMastShape
+    Round = 0
+    Rect = 1
+
+public enum EcsMastType
+    Single = 0
+    Double = 1
+    Intermediate = 2
+    Transition = 3
+
+public enum EcsZigzagDirection
+    Direct = 0
+    Reverse = 1
+
+public interface IEcsContainer
+    public Ecs Ecs { get; }
+
+=== namespace Topomatic.Ecs.Style ===
+
+public class EcsClearenceStyle : EcsLayerStyleItem
+    public EcsClearenceStyle(EcsStyle owner)
+    public IEnumerable<EcsLayerStyleItem> LayerStyles { get; }
+    public String StandardName { get; }
+    public String StyleText { get; }
+    public CadColor Color { get; }
+    public IEnumerator<EcsStyleItem> GetEnumerator()
+
+public abstract class EcsLayerStyleItem : EcsStyleItem
+    protected String m_StyleText
+    protected Int32 m_Precision
+    public EcsLayerStyleItem(EcsStyleItem parent, String styleText)
+    public String StandardName { get; }
+    public String StyleText { get; }
+    public Int32 Precision { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class EcsMastsStyle : EcsLayerStyleItem
+    public EcsMastsStyle(EcsStyle owner)
+    public IEnumerable<EcsLayerStyleItem> LayerStyles { get; }
+    public String StandardName { get; }
+    public String StyleText { get; }
+    public IEnumerator<EcsStyleItem> GetEnumerator()
+    public CadColor GetColor(EcsMastDesignStatus designStatus)
+    public Guid GetSignGuid(EcsMastMaterial material)
+
+public class EcsOffsetsStyle : EcsLayerStyleItem
+    public EcsOffsetsStyle(EcsStyle owner)
+    public String StyleText { get; }
+    public IEnumerable<EcsLayerStyleItem> LayerStyles { get; }
+    public String StandardName { get; }
+    public CadColor Color { get; }
+    public IEnumerator<EcsStyleItem> GetEnumerator()
+
+public class EcsSpansStyle : EcsLayerStyleItem
+    public EcsSpansStyle(EcsStyle owner)
+    public String StyleText { get; }
+    public IEnumerable<EcsLayerStyleItem> LayerStyles { get; }
+    public String StandardName { get; }
+    public CadColor Color { get; }
+    public IEnumerator<EcsStyleItem> GetEnumerator()
+
+public class EcsStyle : EcsStyleItem
+    public EcsStyle(Ecs ecs)
+    public Ecs Ecs { get; }
+    public EcsMastsStyle MastsStyle { get; }
+    public EcsSpansStyle SpansStyle { get; }
+    public EcsOffsetsStyle OffsetsStyle { get; }
+    public EcsClearenceStyle ClearenceStyle { get; }
+    public Boolean Background { get; set; }
+    public Boolean DrawSpanLine { get; set; }
+    public Boolean TextInvert { get; set; }
+    public IEnumerable<EcsLayerStyleItem> LayerStyles { get; }
+    public Double MaxStraightSpan { get; set; }
+    public Double MaxCurveSpan { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public IEnumerator<EcsStyleItem> GetEnumerator()
+
+public abstract class EcsStyleItem : UndoObject
+    public EcsStyleItem(EcsStyleItem parent)
+    public EcsStyleItem Parent { get; set; }
+    public abstract void LoadFromStg(StgNode node)
+    public abstract void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Ecs.SystemClasses ===
+
+public abstract class EcsItem : UndoObject
+    public Object Owner { get; set; }
+    public Ecs Ecs { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public abstract Boolean Equals(EcsItem other)
+
+public class EcsItemCollection<T> : EcsItem
+    TransactableList<T> Items { }
+    public T Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    protected internal virtual T CreateItemInstance(Type itemType)
+    public IEnumerator<T> GetEnumerator()
+    public Int32 IndexOf(T item)
+    public void Insert(Int32 index, T item)
+    public void RemoveAt(Int32 index)
+    public void Add(T item)
+    public void Clear()
+    public Boolean Contains(T item)
+    public void CopyTo(T[] array, Int32 arrayIndex)
+    public Boolean Remove(T item)
+    public virtual Boolean Equals(EcsItem other)
+
+public abstract class EcsItemWithId : EcsItem
+    public Guid Id { get; set; }
+    public void Assign(EcsItemWithId source)
+
+public class EcsItemWithIdCollection<T> : EcsItemCollection<T>
+    public virtual T LoadItemByIdFormStg(StgNode node, String itemNodeName)
+    public virtual void SaveItemIdToStg(StgNode node, T item, String itemNodeName)

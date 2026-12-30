@@ -1,0 +1,320 @@
+﻿// Topomatic.Turnouts.Layers.txt (часть 1)
+// Topomatic.Turnouts.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Turnouts.Layers ===
+
+public abstract class BaseRailwaysPlanLayer : CadViewLayer
+    protected BaseRailwaysPlanLayer()
+    protected internal abstract void BeforeModelChange()
+    protected internal abstract void AfterModelChange(RailwaysModel model)
+
+public enum LayersExtensions.Centralized
+    None = 0
+    Standart = 1
+    Full = 2
+
+public class GridironLayer : AlgLayer
+    public static Guid Guid
+    public GridironLayer()
+    public Gridiron Gridiron { get; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    nested: GridironSelectionSet
+
+public class GridironLayer.GridironSelectionSet : SelectionSet
+    public GridironLayer.GridironSelectionSet(GridironLayer layer)
+    public Int32 Count { get; }
+    public Alignment Alignment { get; set; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+public abstract class GridironSubLayer
+    public GridironSubLayer(CadViewLayer owner)
+    protected GridironLayerStyleItem Style { get; }
+    public String Name { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public CadViewLayer Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public Alignment Alignment { get; }
+    public virtual IEnumerable<ILayer> GetSubLayers()
+
+public static class LayersExtensions
+    public static String ParseAttribute(SemanticDataSet semantic, String attrValue)
+    public static LayersExtensions.Centralized CentralizeFromTurnout(Turnout turnout)
+    public static LayersExtensions.Centralized CentralizeFromTurnout(Turnout turnout, TurnoutPlanStyle style)
+    public static Gridiron GetGridiron(Alignment alignment)
+    public static Boolean HasGridiron(Alignment alignment)
+    public static void DrawSimpleTurnout(CadView cadView, DeviceContext context, Vector2D start_pos, Vector2D center_pos, Vector2D end_pos, Vector2D second_pos, Vector2D rotation_mech_pos, Double m, LayersExtensions.Centralized centralized)
+    public static void DrawSymmetricTurnout(CadView cadView, DeviceContext context, Vector2D start_pos, Vector2D center_pos, Vector2D first_pos, Vector2D second_pos, Vector2D rotation_mech_pos, Double m, LayersExtensions.Centralized centralized)
+    public static void DrawAsymmetricTurnout(CadView cadView, DeviceContext context, Vector2D start_pos, Vector2D center_pos, Vector2D add_center_pos, Vector2D first_pos, Vector2D second_pos, Vector2D rotation_mech_pos, Double m, LayersExtensions.Centralized centralized)
+    public static void DrawDeafCrossTurnout(CadView cadView, DeviceContext context, Vector2D start_pos, Vector2D end_pos, Vector2D center_pos, Vector2D second_start, Vector2D second_end)
+    public static void DrawDoubleCrossTurnout(CadView cadView, DeviceContext context, Vector2D start_pos, Vector2D end_pos, Vector2D center_pos, Vector2D second_start, Vector2D second_end, LayersExtensions.Centralized centralized)
+    public static String TurnoutCrossMarkToString(TurnoutCrossMark crossMark, String crossMarkDescription)
+    public static void DrawSimpleTurnoutText(CadView cadView, DeviceContext context, TextStandard standard, SimpleTurnout turnout)
+    public static void DrawAsymmetricTurnoutText(CadView cadView, DeviceContext context, TextStandard standard, AsymmetricTurnout turnout)
+    public static void DrawSymmetricTurnoutText(CadView cadView, DeviceContext context, TextStandard standard, SymmetricTurnout turnout)
+    public static void DrawDeafCrossTurnoutText(CadView cadView, DeviceContext context, TextStandard standard, DeafCrossTurnout turnout)
+    public static void DrawDoubleCrossTurnoutText(CadView cadView, DeviceContext context, TextStandard standard, DoubleCrossTurnout turnout)
+    public static void DrawDropArrowText(CadView cadView, DeviceContext context, TextStandard standard, DropArrow turnout)
+    public static Vector2D CalculateFlipPosition(Vector2D pos, Double textWidth, Double textHeight, Double angle, TextJustify justify)
+    public static void DrawTurnoutFoulingPoint(DeviceContext context, Vector2D position)
+    public static void DrawJoint(CadView cadView, DeviceContext dc, Vector2D position, Double rotation)
+    public static void GenerateJoint(DwgBlock block)
+    public static void DrawJointlessJoint(CadView cadView, DeviceContext dc, Vector2D position, Double rotation)
+    public static void GenerateJointlessJoint(DwgBlock block)
+    public static void DrawBalancer(DeviceContext dc, Vector2D position, TurnoutDirection direction, Double length1, Double length2, Double rotation, Double scale)
+    public static void GenerateBalancerJoint(DwgBlock block, TurnoutDirection direction, Double length1, Double length2)
+    public static void DrawDropArrow(DeviceContext dc, Vector2D position, TurnoutDirection direction, TurnoutSideType side, Double length1, Double length2, Boolean manual, Double rotation, Double scale)
+    public static void GenerateDropArrow(DwgBlock block, TurnoutDirection direction, TurnoutSideType side, Double length1, Double length2, Boolean manual)
+    public static void GenerateSignalBlock(DwgBlock block)
+    public static void DrawBufferStop(DeviceContext dc, Vector2D position, Double rotation, Double scale)
+    public static void GenerateBufferStopBlock(DwgBlock block)
+    public static void DrawTurnoutControlPoints(Turnout turnout, CadView cadView, GridironStyle style, DeviceContext context, TextStandard standard)
+    public static void DrawTurnoutCommonBeam(CadView cadView, GridironStyle style, DeviceContext context, IEnumerable<KeyValuePair<Vector2D, Vector2D>> points)
+    public static void DrawSimpleTurnoutConvention(CadView cadView, DeviceContext context, Vector2D start_pos, Vector2D center_pos, Vector2D end_pos, Vector2D second_pos, Vector2D rotation_mech_pos, Double m, LayersExtensions.Centralized centralized)
+    nested: Centralized
+
+public class ProfileZoneLayer : AlgBaseProfileLayer
+    public static Guid Guid
+    public ProfileZoneLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+public class RailwaysBuilder.RailWayLinkObject
+    public GridironObject Object
+    public Alignment NextAlignment
+    public RailwaysBuilder.RailWayLinkObject()
+
+public sealed class RailwaysBuilder
+    public RailwaysBuilder(IModelFinder finder)
+    public static Double FindStation(Alignment alignment, GridironObject obj)
+    public RailwaysBuilder.RailWayLinkObject FindObject(RailWayLink l)
+    public static CompoundLine SplitAlignment(CompoundLine line, Double from, Double to)
+    public static CompoundLine PrepareLine(Alignment direction, GridironObject fromObj, GridironObject toObj)
+    public List<CompoundLine> BuildRailway(RailWay way)
+    nested: RailWayLinkObject
+
+public class RailwaysCompoundLayer : CompoundLayer
+    public static Guid Id
+    public RailwaysCompoundLayer(String name)
+    public RailwaysModel Model { get; set; }
+    public RailWays RailWays { get; }
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    public virtual void Dispose()
+
+public class RailwaysPlanCompoundLayer : RailwaysCompoundLayer
+    public RailwaysPlanCompoundLayer(String name)
+    public ILayer ActiveLayer { get; set; }
+    public Boolean RemoveLayer(ILayer layer)
+
+public class RailwaysPlanLayer : BaseRailwaysPlanLayer
+    public static Guid Guid
+    public RailwaysPlanLayer()
+    protected IList<RailWayWrapper> Wrappers { get; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public void Invalidate()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected internal virtual void AfterModelChange(RailwaysModel model)
+    protected internal virtual void BeforeModelChange()
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+
+=== namespace Topomatic.Turnouts.Layers.Design ===
+
+public sealed class BlockJointTypeEnumConverter : BaseEnumConverter
+    public BlockJointTypeEnumConverter()
+
+public sealed class JointlessJointTypeEnumConverter : BaseEnumConverter
+    public JointlessJointTypeEnumConverter()
+
+public sealed class LinkTypeEnumConverter : BaseEnumConverter
+    public LinkTypeEnumConverter()
+
+public sealed class RailWayTypeEnumConverter : BaseEnumConverter
+    public RailWayTypeEnumConverter()
+
+public sealed class SleeperMaterialTypeConverter : BaseEnumConverter
+    public SleeperMaterialTypeConverter()
+
+public sealed class TurnoutCrossMarkEnumConverter : BaseEnumConverter
+    public TurnoutCrossMarkEnumConverter()
+
+public sealed class TurnoutDirectionEnumConverter : BaseEnumConverter
+    public TurnoutDirectionEnumConverter()
+
+public sealed class TurnoutRotationEnumConverter : BaseEnumConverter
+    public TurnoutRotationEnumConverter()
+
+public sealed class TurnoutSideTypeEnumConverter : BaseEnumConverter
+    public TurnoutSideTypeEnumConverter()
+
+public sealed class TurnoutTypeEnumConverter : BaseEnumConverter
+    public TurnoutTypeEnumConverter()
+
+=== namespace Topomatic.Turnouts.Layers.Wrappers ===
+
+public abstract class GridironObjectWrapper
+    
+ 
+ { }
+    public GridironObject WrappedObject { get; }
+    protected Alignment Alignment { get; }
+    protected GridironLayerStyleItem Style { get; }
+    public ILayer Layer { get; set; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+
+public class RailWayWrapper
+    public RailWayWrapper(IList<CompoundLine> lines, RailWay railway)
+    public String Number { get; }
+    public CadColor Color { get; set; }
+    public RailwayType RailwayType { get; }
+    public TypedObject RailType { get; set; }
+    public IEnumerable<CompoundLine> Lines { get; }
+    public RailWay WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public virtual String ToString()
+
+=== namespace 
+ ===
+
+public class 
+.
+ : Grip
+    public 
+.
+(CadView , TurnoutControlPoint )
+    public virtual void OnMove(Vector3D )
+    public virtual void OnDynamicRender(DeviceContext , Vector3D )
+
+public abstract class 
+.
+<T> : Grip
+    public 
+.
+(CadView , T obj)
+    protected T 
+()
+    protected abstract void DrawObject(DeviceContext , Vector2D , Vector2D )
+    public virtual void OnMove(Vector3D )
+    public virtual void OnDynamicRender(DeviceContext , Vector3D )
+
+public abstract class 
+.
+<T> : Grip
+    public 
+.
+(CadView , T obj)
+    protected abstract void DrawObject(DeviceContext , Vector2D , Vector2D )
+    protected T 
+()
+    public virtual void OnMove(Vector3D )
+    public virtual void OnDynamicRender(DeviceContext , Vector3D )
+
+public abstract class 
+.
+<T> : Grip
+    public 
+.
+(CadView , T turnout, TextStandard )
+    protected T 
+()
+    protected abstract TextJustify GetJustify()
+    protected abstract String GetText()
+    public virtual void OnDynamicRender(DeviceContext , Vector3D )
+
+=== namespace 
+ ===
+
+public class 
+.
+ : Grip
+    public 
+.
+(CadView , 
+ , Balancer )
+    public virtual void OnMove(Vector3D )
+    public virtual void OnDynamicRender(DeviceContext , Vector3D )
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , UInt32 )
+    public virtual String ToString()
+
+public class 
+.
+
+    public 
+.
+(
+ , Int32 )
+    public virtual String ToString()
+
+=== namespace 
+ ===
+
+public class 
+.
+ : Grip
+    public 
+.
+(CadView , 
+ , Joint )
+    public virtual void OnMove(Vector3D )
+    public virtual void OnDynamicRender(DeviceContext , Vector3D )
+
+=== namespace 
+ ===
+
+public class 
+.
+ : Grip
+    public 
+.
+(CadView , BufferStop )
+    public virtual void OnMove(Vector3D )
+    public virtual void OnDynamicRender(DeviceContext , Vector3D )
+
+=== namespace 
+ ===
+
+public class 
+.
+ : Grip
+    public 
+.
+(GridironLayer , GridironElement )
+    public virtual void OnMove(Vector3D )
+    public virtual void OnDynamicRender(DeviceContext , Vector3D )

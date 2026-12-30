@@ -1,0 +1,308 @@
+﻿// Topomatic.Borderline.txt (часть 1)
+// Topomatic.Borderline, версия 16.0.67.40
+
+=== namespace Topomatic.Borderline ===
+
+public static class BorderlineExtensions
+    public static Int32 SortBorderLinesByPartialName(DwgBorderline bl1, DwgBorderline bl2)
+    public static Boolean TryGetStation(DwgBorderline borderline, Polyline3D polyline, Double station)
+    public static void SortByStation(List<DwgBorderline> borderlines, Polyline3D polyline)
+    public static void ToNorthEastClockwise(List<Vector2D> vertices)
+
+public class BorderlineTriangulation : BrepDelauney
+    public BorderlineTriangulation()
+    public void Calculate(Vector2D[][] boundaries, List<Vector2D> vertices, List<Triangle> triangles)
+    public void CalculateWithFill(Vector2D[][] boundaries, List<Vector2D> vertices, List<Triangle> triangles, List<IList<Int32>> marked)
+
+public static class CentroidCalculator
+    public static Vector2D Centroid(Vector2D[] pts, Double area)
+    public static Vector2D GetCentroid(Vector2D[][] polygons)
+
+public class DwgBorderlineCommunication
+    public DwgBorderlineCommunication(Double station, Double elevation, DwgBorderline borderline)
+    public Double Station { get; }
+    public Double Elevation { get; }
+    public Boolean IsEditable { get; }
+    public DwgBorderline Borderline { get; }
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+
+public class ElementWrapper : UpdatableTypedObjectWrapper
+    public ElementWrapper(DwgBorderline owner)
+    protected virtual TypedObject GetTypedObject()
+    protected virtual void OnBeginUpdate()
+    protected virtual void OnEndUpdate()
+
+=== namespace Topomatic.Borderline.BoundaryResolvers ===
+
+public class AreaBoundaryResolver : BoundaryResolver
+    public AreaBoundaryResolver(ICurveBorderlineLink link)
+    public virtual Vector2D[][] GetBoundaries()
+
+public abstract class BoundaryResolver
+    protected BoundaryResolver(ICurveBorderlineLink link)
+    public ICurveBorderlineLink Link { get; }
+    public Double ApproximationPrecision { get; }
+    public abstract Vector2D[][] GetBoundaries()
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+    public Polyline2DCurve GetPolyline()
+
+public class OffsetBoundaryResolver : BoundaryResolver
+    public static Double DefaultStartOffset
+    public static Double DefaultEndOffset
+    public static Double DefaultLeftOffset
+    public static Double DefaultRightOffset
+    public OffsetBoundaryResolver(IOffsetCurveBorderlineLink link)
+    public virtual Vector2D[][] GetBoundaries()
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+=== namespace Topomatic.Borderline.Entities ===
+
+public class BorderlineGeometryData
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public DwgBorderline Owner { get; set; }
+    public Vector2D Pivot { get; }
+    public List<Vector2D[]> VisibleBoundaries { get; }
+    public Vector2F[] VisibleTrianglesVertices { get; }
+    public Boolean IsEditable { get; set; }
+    public Boolean IsInvalid { get; set; }
+    public Dictionary<Int32, Int32> Numeration { get; }
+    public Double Area { get; }
+    public BorderlineNodeOffsets NodeOffsets { get; }
+    public void AddVertex(Int32 boundaryIndex, Int32 insertIndex, Vector2D vertex)
+    public void MoveVertex(Int32 boundaryIndex, Vector2D oldVertex, Vector2D newVertex)
+    public void MoveVertex(Int32 boundaryIndex, Int32 vertexIndex, Vector2D position)
+    public void RemoveVertex(Int32 boundaryIndex, Int32 vertexIndex)
+    public void RemoveVertex(Int32 boundaryIndex, Vector2D vertex)
+    public void Invalidate()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void BeginUpdate()
+    public void EndUpdate()
+    public void Assign(BorderlineGeometryData source)
+
+public struct BorderlineNodeOffset
+    public BorderlineNodeOffset(Int32 boundaryIndex, Int32 nodeIndex, Vector2D offset, Double rotation)
+    public Int32 BoundaryIndex { get; set; }
+    public Int32 NodeIndex { get; set; }
+    public Vector2D Offset { get; set; }
+    public Double Rotation { get; set; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class BorderlineNodeOffsets
+    public BorderlineNodeOffsets(BorderlineGeometryData owner)
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public BorderlineGeometryData Owner { get; set; }
+    public Int32 Count { get; }
+    public BorderlineNodeOffset Item { get; set; }
+    public IEnumerator<BorderlineNodeOffset> GetEnumerator()
+    public void Add(BorderlineNodeOffset item)
+    public void Clear()
+    public void Remove(Int32 boundaryIndex, Int32 nodeIndex)
+    public Int32 IndexOf(Int32 boundaryIndex, Int32 nodeIndex)
+    public Int32 IndexOf(BorderlineNodeOffset item)
+    public void RemoveAt(Int32 index)
+    public Boolean Find(Int32 boundaryIndex, Int32 nodeIndex, BorderlineNodeOffset offset)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void Assign(BorderlineNodeOffsets source)
+    public void Invalidate()
+    public void BeginUpdate()
+    public void EndUpdate()
+    public void ChangeIndicesAfter(Int32 boundaryIndex, Int32 nodeIndex, Boolean increase)
+
+public struct BorderlineNodeSignInfo
+    public static String DefaultCircleSignBlockName
+    public static String DefaultTriangleSignBlockName
+    public BorderlineNodeSignType BorderlineNodeSignType { get; set; }
+    public String UserBlockName { get; set; }
+    public virtual String ToString()
+
+public class BorderlineNodeSignInfoEditor : StandardValueEditor
+    public BorderlineNodeSignInfoEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public enum BorderlineNodeSignType
+    None = 0
+    Circle = 1
+    Block = 2
+    BlockWithCaption = 4
+
+public class BorderlineNodeSignTypeConverter : BaseEnumConverter
+    public BorderlineNodeSignTypeConverter()
+
+public class DwgBorderline : DwgEntity
+    public static Vector2D DefaultNodeCaptionOffset
+    public const String PARENT_SMDX = SmdxBorderline
+    public const String ENTITY_NAME = Topomatic.Dwg.Entities.DwgBorderline
+    public DwgBorderline()
+    DwgBlocks 
+ { }
+    public Vector3D BasePoint { get; }
+    public ImElement BorderlineElement { get; set; }
+    public UpdatableTypedObjectWrapper BorderlineElementProperties { get; }
+    public ImElement Element { get; }
+    public String EntityName { get; }
+    public Boolean IsReadOnly { get; }
+    public BorderlineLinks Links { get; }
+    public BorderlineGeometryData GeometryData { get; }
+    public Double Area { get; }
+    public String Caption { get; set; }
+    public String NodesContent { get; set; }
+    public Boolean IsEditable { get; }
+    public Double ApproximationPrecision { get; set; }
+    public Boolean ShowOnCrs { get; set; }
+    public Boolean ShowFilling { get; set; }
+    BorderlineNodeSignType 
+ { }
+    String 
+ { }
+    public BorderlineNodeSignInfo BorderlineNodeSignInfo { get; set; }
+    public DwgStyle Style { get; set; }
+    public Boolean Annotative { get; set; }
+    public Double Height { get; set; }
+    public BackgroundFillType BackgroundFillType { get; set; }
+    public CadColor BackgroundColor { get; set; }
+    public Boolean ToRotateCaptions { get; set; }
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual Boolean OnIsUseReference(Object item)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    public virtual String ToString()
+    public DwgEntityLeaderArrowInfo Create(Vector2D offset)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public Boolean GetNearestBoundary(Vector2D pos, Vector2D[] boundary, Vector3D axisPos, Int32 boundaryIndex, Double sta, Double off)
+    public DwgBlock GetPlanView()
+
+public class DwgBorderlineController : DwgEntityController
+    public DwgBorderlineController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public class DwgBorderlineLeaderArrowInfo : DwgEntityLeaderArrowInfo
+    public DwgBorderlineLeaderArrowInfo(Vector2D position, Polyline2DCurve curve, DwgBorderline entity)
+    protected virtual String OnParseTag(String tag)
+
+=== namespace Topomatic.Borderline.Extensions ===
+
+public static class AttachmentPointExtensions
+    public static Vector2D GetDefaultOffset(AttachmentPoint point)
+    public static TextAlignment ToTextAlignment(AttachmentPoint point)
+
+public static class DwgEntityExtensions
+    public static IModelFinder GetModelFinder(DwgEntity entity)
+    public static Boolean IsClosedLinearObject(DwgEntity entity)
+
+public static class ImElementExtensions
+    public static void Assign(ImElement e, Object o)
+    public static void CopyProperties(ImElement e, Object o, String[] exclude)
+
+public static class Polyline2DCurveExtensions
+    public static void ConvertToPosArray(Polyline2DCurve curve, IList<Vector2D> list, Double eps)
+
+public static class StructureLineExtensions
+    public static Polyline2DCurve GetPolyline(StructureLine structureLine)
+
+=== namespace Topomatic.Borderline.LinkEditorEventArgs ===
+
+public class OffsetBorderlineLinkEditorEventArgs : EventArgs
+    public OffsetBorderlineLinkEditorEventArgs()
+    public Nullable<Double> LeftOffset { get; set; }
+    public Nullable<Double> RightOffset { get; set; }
+    public Nullable<Double> StartOffset { get; set; }
+    public Nullable<Double> EndOffset { get; set; }
+
+=== namespace Topomatic.Borderline.Links ===
+
+public abstract class BorderlineLink
+    protected BorderlineLink()
+    protected BorderlineLink(BorderlineLinks owner)
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public BorderlineLinks Owner { get; set; }
+    protected BoundaryResolver BoundaryResolver { get; }
+    protected BorderlineLink.BorderlineLinkEditor LinkEditor { get; }
+    public Boolean IsEditable { get; }
+    protected String LinkAlias { get; }
+    public String Caption { get; }
+    public Boolean Extend { get; set; }
+    public Vector2D[][] Boundaries { get; }
+    protected virtual Vector2D[][] GetBoundaries()
+    public void SaveToStg(StgNode node)
+    protected abstract void OnSaveToStg(StgNode dataNode)
+    public void LoadFromStg(StgNode node)
+    protected abstract void OnLoadFromStg(StgNode dataNode)
+    public virtual void Invalidate()
+    public virtual Object Clone()
+    protected virtual void OnAssign(BorderlineLink source)
+    protected void BeginUpdate()
+    protected void EndUpdate()
+    public void Edit()
+    public void Edit(EventArgs args)
+    protected virtual void ApplyEvenArgs(EventArgs args)
+    public virtual EventArgs GetEventArgs()
+    nested: BorderlineLinkEditor
+
+public delegate BorderlineLink.BorderlineLinkEditor
+    public virtual Boolean Invoke(Object[] objects, EventArgs e)
+
+public class BorderlineLinks
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public DwgBorderline Owner { get; set; }
+    public BorderlineLink Item { get; set; }
+    public BorderlineLink Item { get; }
+    public void Invalidate()
+    public IEnumerator<BorderlineLink> GetEnumerator()
+    public void Add(BorderlineLink item)
+    public void Clear()
+    public Boolean Contains(BorderlineLink item)
+    public Boolean Contains(Object obj)
+    public void CopyTo(BorderlineLink[] array, Int32 arrayIndex)
+    public Boolean Remove(BorderlineLink item)
+    public Boolean Remove(Object obj)
+    public Int32 IndexOf(BorderlineLink item)
+    public void Insert(Int32 index, BorderlineLink item)
+    public void RemoveAt(Int32 index)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void BeginUpdate()
+    public void EndUpdate()
+    public void Assign(BorderlineLinks source)
+
+public interface ICurveBorderlineLink
+
+public interface IOffsetCurveBorderlineLink
+    public Double StartOffset { get; set; }
+    public Double EndOffset { get; set; }
+    public Double LeftOffset { get; set; }
+    public Double RightOffset { get; set; }
+
+public abstract class ObjectBorderlineLink : BorderlineLink
+    protected ObjectBorderlineLink()
+    public Object CachedLinkedObject { get; }
+    public String ModelUid { get; set; }
+    protected virtual void OnSaveToStg(StgNode dataNode)
+    protected virtual void OnLoadFromStg(StgNode dataNode)
+    public virtual void Invalidate()
+    public abstract Object GetLinkedObject()
+    protected virtual void OnAssign(BorderlineLink instance)
+    public abstract Polyline2DCurve GetPolyline()

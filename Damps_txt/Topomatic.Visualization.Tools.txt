@@ -1,0 +1,79 @@
+﻿// Topomatic.Visualization.Tools.txt (часть 1)
+// Topomatic.Visualization.Tools, версия 16.0.67.40
+
+=== namespace Topomatic.Visualization.Tools ===
+
+public class IfcExportContext
+    public IfcExportContext(DatabaseIfc db)
+    public IfcColourRgb CreateColourRgb(Color clr)
+    public IfcSurfaceStyle CreateSurfaceStyle(Color diffuse, Color specular, Single transparency)
+    public IfcDirection CreateDirection(Vector3D dir)
+    public IfcPropertyEnumeration CreateEnumerator(EnumerationPropertyInfo info)
+    public IfcLabel CreateLabel(String value)
+    public IfcText CreateText(String value)
+    public IfcPropertySingleValue CreateSingleValue(String name, IfcValue value, String description)
+    public IfcComplexProperty CreateComplexValue(String name, String usage, IEnumerable<IfcProperty> properties, String description)
+    public IfcPropertyEnumeratedValue CreateEnumeratedValue(String name, IfcValue value, String description, IfcPropertyEnumeration enumeration)
+    public IfcPropertySet CreatePropertySet(String name, IEnumerable<IfcProperty> properties)
+    public Guid GetGroupId(VisualizationGroup group)
+    public Guid GetTypeId(ImTypeDescriptor type)
+    public Guid GetStringId(String id)
+    public static Guid GetProjectId(String id)
+
+public class IfcImportContext
+    public IfcImportContext(DatabaseIfc db)
+    public IfcImportContext(DatabaseIfc db, Boolean cutOpenings)
+    public Double Scale { get; }
+    public Double ScaleAngle { get; }
+    public Boolean CutOpenings { get; }
+    public Shell LoadShell(IfcRepresentationItem repItem)
+    public KeyValuePair<GeometryModel3D, Nullable<Vector3D>> LoadModel(IfcRepresentationItem repItem, IfcStyledItem styledItem)
+    public ImTypeDescriptor LoadTypeDescriptor(IfcObjectDefinition definition)
+
+public class IfcTools.IfcProfile
+    public IfcTools.IfcSegmentList Outter
+    public List<IfcTools.IfcSegmentList> Inners
+    public IfcTools.IfcProfile()
+    public void FixOrientation()
+    public void Transform(Matrix m)
+    public BoundingBox2D GetBounds()
+
+public class IfcTools.IfcSegment
+    public List<Vector3D> Positions
+    public List<Vector3D> Normals
+    public IfcTools.IfcSegment()
+    public void Transform(Matrix m)
+
+public class IfcTools.IfcSegmentList
+    public List<IfcTools.IfcSegment> Segments
+    public IfcTools.IfcSegmentList()
+    public void FixOrientation()
+    public Boolean IsCCW()
+    public void Reverse()
+
+public class IfcTools.IfcSurfaceTextureHolder
+    public IfcSurfaceTexture texture
+    public Vector4D accent
+    public IfcTools.IfcSurfaceTextureHolder()
+
+public static class IfcTools
+    public const String LIST_PROPERTY_USAGE = list
+    public const String TYPE_PROPERTY_USAGE = type
+    public const String SMDX_TYPE_PROPERTY_NAME = smdx_typedescriptor
+    public static void LoadProductDefinitionShape(IfcProductDefinitionShape productShape, Matrix transform, IfcStyledItem styledItem, IList<IfcProductDefinitionShape> openingShapes, IList<Matrix> openingTransformations, List<Static3DElement> elements, List<Matrix> transforms, IfcImportContext ctx)
+    public static void LoadProductDefinitionShape(IfcProductDefinitionShape productShape, Matrix transform, IfcStyledItem styledItem, IList<IfcProductDefinitionShape> openingShapes, IList<Matrix> openingTransformations, List<StaticSolidElement> elements, IfcImportContext ctx)
+    public static void LoadProductDefinitionShape(IfcProductDefinitionShape productShape, Matrix transform, IfcStyledItem styledItem, List<Static3DElement> elements, List<Matrix> transforms, IfcImportContext ctx)
+    public static void LoadProductDefinitionShape(IfcProductDefinitionShape productShape, Matrix transform, IfcStyledItem styledItem, List<Shell> shells, List<Matrix> transforms, List<IfcStyledItem> styles, IfcImportContext ctx)
+    public static Matrix LoadProductPlacement(IfcObjectPlacement placement)
+    public static Matrix LoadProductPlacement(IfcObjectPlacement placement, Double scale)
+    public static List<IfcPropertySet> CreatePropertySet(DatabaseIfc db, IEnumerable<ModelPropertyItem> properties)
+    public static List<IfcPropertySet> CreatePropertySet(DatabaseIfc db, ImProperties properties, Boolean exportGroups, IfcExportContext ic)
+    public static ImTypeDescriptor CreateIfcType(Type type, Dictionary<String, ImTypeDescriptor> types)
+    public static ImTypeDescriptor CreateIfcType(IfcObjectDefinition definition, Dictionary<String, ImTypeDescriptor> types)
+    public static void CreateIfcProperties(IfcObjectDefinition definition, ImProperties properties)
+    public static IfcShapeRepresentation CreateManifoldSolidBrepRepresentation(DatabaseIfc db, Dictionary<String, IfcTools.IfcSurfaceTextureHolder> textures, GeometryModel3D mesh, Matrix transform, IfcGeometricRepresentationContext ctx, IfcExportContext ic)
+    public static IfcShapeRepresentation CreateGeometryRepresentation(DatabaseIfc db, Dictionary<String, IfcTools.IfcSurfaceTextureHolder> textures, GeometryModel3D mesh, Matrix transform, IfcGeometricRepresentationContext ctx, IfcExportContext ic)
+    nested: IfcSurfaceTextureHolder
+    nested: IfcSegment
+    nested: IfcSegmentList
+    nested: IfcProfile

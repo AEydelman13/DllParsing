@@ -1,0 +1,1011 @@
+﻿// Topomatic.Srv.Controller.txt (часть 1)
+// Topomatic.Srv.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Srv.Controller ===
+
+public class ConfirmationDlg : SimpleDlg
+    public ConfirmationDlg()
+    public Boolean SuppressConfirmations { get; set; }
+    public static Boolean Execute(String message, Boolean suppressConfirmations)
+    protected virtual void Dispose(Boolean disposing)
+
+public class LevelingPropertyGridToolstrip : PropertyGridToolstrip
+    public LevelingPropertyGridToolstrip()
+    protected virtual void OnUpdateActions()
+    protected virtual Object CreateItemInstance(Object sender, EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class PropertyGridToolstrip : ToolStrip
+    public PropertyGridToolstrip()
+    public Object PropertyGridDataSource { get; set; }
+    public PropertyGrid PropertyGrid { get; set; }
+    public String ModifyTransactionName { get; set; }
+    public String AddTransactionName { get; set; }
+    public String RemoveTransactionName { get; set; }
+    public event EventHandler UpdateActions
+    protected internal void DataSourceEndUpdate()
+    protected internal void DataSourceBeginUpdate(String transactionName)
+    protected virtual void OnUpdateActions()
+    protected virtual Object CreateItemInstance(Object sender, EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public sealed class SrvControllerPluginHost : PluginHostInitializator
+    public SrvControllerPluginHost()
+    protected virtual Type[] GetTypes()
+
+public class SurveyPropsDlg : SimpleDlg
+    public SurveyPropsDlg()
+    public Survey Survey { get; set; }
+    protected virtual void Dispose(Boolean disposing)
+
+public class SurveyPropsFrame : UserControl
+    public SurveyPropsFrame()
+    public Survey Survey { get; set; }
+    protected virtual void Dispose(Boolean disposing)
+
+public class SurveyTableView : UserControl
+    public SurveyTableView()
+    public SurveyWrapper Survey { get; set; }
+    event EventHandler<
+> PointsSelected
+    event EventHandler<
+> PointsHighlighted
+    event EventHandler<
+> SurveyTraversesHighlighted
+    event EventHandler<
+> TachStationsHighlighted
+    event EventHandler<
+> StationsHighlighted
+    event EventHandler VisualDataChanged
+    protected virtual void Dispose(Boolean disposing)
+
+public class SurveyTasksPropertyGridToolstrip : PropertyGridToolstrip
+    public SurveyTasksPropertyGridToolstrip()
+    protected virtual void OnUpdateActions()
+    protected virtual Object CreateItemInstance(Object sender, EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class TacheometryViewFrame : UserControl
+    public TacheometryViewFrame()
+    public TacheometricStationsWrapper Stations { get; set; }
+    protected TacheometricStationWrapper SelectedStation { get; }
+    protected SolvedTacheometricObservationWrapper SelectedSolvedObservation { get; }
+    protected SourceTacheometricObservationWrapper SelectedObservation { get; }
+    event EventHandler<
+> PointsSelected
+    event EventHandler<
+> PointsHighlighted
+    event EventHandler<
+> TachStationsHighlighted
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Srv.Controller.CompilationSurvey ===
+
+public class CompilationSurveyViewFrame : UserControl
+    public CompilationSurveyViewFrame()
+    public StationsWrapper Stations { get; set; }
+    protected StationWrapper SelectedStation { get; }
+    protected ObservationWrapper SelectedObservation { get; }
+    event EventHandler<
+> PointsSelected
+    event EventHandler<
+> PointsHighlighted
+    event EventHandler<
+> StationsHighlighted
+    protected virtual void Dispose(Boolean disposing)
+
+public class PrimaryCoordinatesSolver
+    public PrimaryCoordinatesSolver()
+    public CompilationSurvey Survey { get; set; }
+    public DirectionAngles DirectionAngles { get; set; }
+    public IEnumerable<Point> SkipModificationPoints { get; set; }
+    public Boolean UseCalculatedPlanCoordinatesAsSource { get; set; }
+    public void Execute()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import ===
+
+public class Focus8FormatLoader : FormatLoader
+    public Focus8FormatLoader()
+    public virtual void Execute()
+
+public abstract class FormatLoader
+    protected FormatLoader()
+    public Stream Source { get; set; }
+    public Survey Survey { get; set; }
+    public String SurveyName { get; set; }
+    public Boolean ClearSurvey { get; set; }
+    public abstract void Execute()
+
+public class GSIFormatLoader : FormatLoader
+    public GSIFormatLoader()
+    public virtual void Execute()
+
+public class IDXFormatLoader : FormatLoader
+    public IDXFormatLoader()
+    public virtual void Execute()
+
+public class JobFormatLoader : FormatLoader
+    public JobFormatLoader()
+    public virtual void Execute()
+
+public class PentaxFormatLoader : FormatLoader
+    public PentaxFormatLoader()
+    public virtual void Execute()
+
+public class RDFFormatLoader : FormatLoader
+    public RDFFormatLoader()
+    public virtual void Execute()
+
+public class SDRFormatLoader : FormatLoader
+    public SDRFormatLoader()
+    public virtual void Execute()
+
+public class SOBFormatLoader : FormatLoader
+    public SOBFormatLoader()
+    public virtual void Execute()
+
+public class TopconFormatLoader : FormatLoader
+    public TopconFormatLoader()
+    public virtual void Execute()
+
+public class _3TA5FormatLoader : FormatLoader
+    public _3TA5FormatLoader()
+    public virtual void Execute()
+
+public class _4TA5FormatLoader : FormatLoader
+    public _4TA5FormatLoader()
+    public virtual void Execute()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatBinders ===
+
+public abstract class FormatBinder
+    protected FormatBinder()
+    public Boolean ClearSurvey { get; set; }
+    public Survey Survey { get; set; }
+    public String SurveyName { get; set; }
+    public IEnumerable<FormatField> Fields { get; set; }
+    protected internal virtual void SetSurvey(Survey value)
+    public void Execute()
+    protected abstract void BindFields()
+    protected static void UpdateMeasuringData(ObservationMeasuring measuring)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatBinders.DC1 ===
+
+public class PentaxFormatBinder : FormatBinder
+    public PentaxFormatBinder()
+    protected internal virtual void SetSurvey(Survey value)
+    protected virtual void BindFields()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatBinders.Focus8 ===
+
+public class Focus8FormatBinder : FormatBinder
+    public Focus8FormatBinder()
+    protected internal virtual void SetSurvey(Survey value)
+    protected virtual void BindFields()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatBinders.GSI ===
+
+public class GSIFormatBinder : FormatBinder
+    public GSIFormatBinder()
+    protected virtual void BindFields()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatBinders.IDX ===
+
+public class IDXFormatBinder : FormatBinder
+    public IDXFormatBinder()
+    public Boolean SuppressConfirmations { get; set; }
+    public Boolean OverwriteCoords { get; set; }
+    protected virtual void BindFields()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatBinders.JOB ===
+
+public class JobFormatBinder : FormatBinder
+    public JobFormatBinder()
+    protected internal virtual void SetSurvey(Survey value)
+    protected virtual void BindFields()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatBinders.RDF ===
+
+public class RDFFormatBinder : FormatBinder
+    public RDFFormatBinder()
+    protected virtual void BindFields()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatBinders.SDR ===
+
+public class SDRFormatBinder : FormatBinder
+    public SDRFormatBinder()
+    protected SDRFormatBinder.Job CurrentJob { get; }
+    DeviceCharacteristicsField CurrentDevice { }
+    HeaderField CurrentHeader { }
+    protected internal virtual void SetSurvey(Survey value)
+    protected virtual void BindFields()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatBinders.Topcon ===
+
+public class TopconFormatBinder : FormatBinder
+    public TopconFormatBinder()
+    protected TopconFormatBinder.Job CurrentJob { get; }
+    protected internal virtual void SetSurvey(Survey value)
+    protected virtual void BindFields()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatBinders.Trimble ===
+
+public class Trimble3600FormatBinder : FormatBinder
+    public Trimble3600FormatBinder()
+    protected internal virtual void SetSurvey(Survey value)
+    protected virtual void BindFields()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatBinders._3TA5 ===
+
+public class _3TA5FormatBinder : FormatBinder
+    public _3TA5FormatBinder()
+    protected virtual void BindFields()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatBinders._4TA5 ===
+
+public class _4TA5FormatBinder : FormatBinder
+    public _4TA5FormatBinder()
+    protected virtual void BindFields()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders ===
+
+public class FormatField
+    public FormatField()
+
+public abstract class FormatReader
+    protected FormatReader()
+    public Stream Source { get; set; }
+    List<FormatField> FieldList { }
+    public IEnumerable<FormatField> Fields { get; }
+    public abstract void Execute()
+
+public abstract class TextFormatField : FormatField
+    public TextFormatField(String line)
+    protected abstract void ParseLine(String line)
+    protected static Nullable<Int32> ParseInt(String line, Int32 startIndex, Int32 length)
+    protected static Nullable<Int32> ParseInt(String line, Int32 startIndex, Int32 length, Nullable<Int32> defaultValue)
+    protected static Int32 ParseInt(String line, Int32 startIndex, Int32 length, Int32 defaultValue)
+    protected static Nullable<Double> ParseDouble(String line, Int32 startIndex, Int32 length)
+    protected static Nullable<Double> ParseDouble(String line, Int32 startIndex, Int32 length, Nullable<Double> defaultValue)
+    protected static Double ParseDouble(String line, Int32 startIndex, Int32 length, Double defaultValue)
+    protected static String ParseString(String line, Int32 startIndex, Int32 length)
+    protected static String ParseString(String line, Int32 startIndex, Int32 length, String defaultValue, Boolean defaultOnEmpty)
+
+public abstract class TextFormatReader : FormatReader
+    protected TextFormatReader()
+    protected internal abstract FormatField ReadField(String line)
+    public virtual void Execute()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.DC1 ===
+
+public class PentaxFormatReader : TextFormatReader
+    public PentaxFormatReader()
+    protected internal virtual FormatField ReadField(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.DC1.Fields ===
+
+public class DATField : PentaxFormatField
+    public DATField(String line)
+
+public class DoublePentaxFormatField : PentaxFormatField
+    public DoublePentaxFormatField(String line)
+    Double Value { }
+    protected virtual void ParseLine(String line)
+
+public class ENQField : PentaxFormatField
+    public ENQField(String line)
+
+public class INHField : DoublePentaxFormatField
+    public INHField(String line)
+
+public class PentaxFieldKeyAttribute : Attribute
+    public PentaxFieldKeyAttribute(String key)
+    public String Key { get; }
+
+public class PentaxFormatField : TextFormatField
+    public PentaxFormatField(String line)
+    String ValueLine { }
+    public String Key { get; }
+    protected virtual void ParseLine(String line)
+
+public class PFHField : DoublePentaxFormatField
+    public PFHField(String line)
+
+public class PPCField : PentaxFormatField
+    public PPCField(String line)
+
+public class PPDField : PentaxFormatField
+    public PPDField(String line)
+
+public class PPHField : DoublePentaxFormatField
+    public PPHField(String line)
+
+public class PPMField : PentaxFormatField
+    public PPMField(String line)
+
+public class PPTField : PentaxFormatField
+    public PPTField(String line)
+
+public class PRSField : PentaxFormatField
+    public PRSField(String line)
+
+public class RTDField : DoublePentaxFormatField
+    public RTDField(String line)
+
+public class RTHField : DoublePentaxFormatField
+    public RTHField(String line)
+
+public class RTVField : DoublePentaxFormatField
+    public RTVField(String line)
+
+public class STAField : PentaxFormatField
+    public STAField(String line)
+
+public class STCField : PentaxFormatField
+    public STCField(String line)
+
+public class STLField : PentaxFormatField
+    public STLField(String line)
+
+public class STSField : PentaxFormatField
+    public STSField(String line)
+
+public class TIMField : PentaxFormatField
+    public TIMField(String line)
+
+public class TMPField : PentaxFormatField
+    public TMPField(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.Focus8 ===
+
+public class Focus8FormatReader : TextFormatReader
+    public Focus8FormatReader()
+    protected internal virtual FormatField ReadField(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.Focus8.Fields ===
+
+public class AAField : Focus8FormatField
+    public AAField(String line)
+
+public class BBField : Focus8FormatField
+    public BBField(String line)
+
+public class BKField : Focus8FormatField
+    public BKField(String line)
+
+public class BPField : Focus8FormatField
+    public BPField(String line)
+
+public class BSField : Focus8FormatField
+    public BSField(String line)
+
+public class BTField : Focus8FormatField
+    public BTField(String line)
+
+public class CFField : Focus8FormatField
+    public CFField(String line)
+
+public class CommentsField : Focus8FormatField
+    public CommentsField(String line)
+
+public class CVField : Focus8FormatField
+    public CVField(String line)
+
+public class EPField : Focus8FormatField
+    public EPField(String line)
+
+public class Focus8FieldKeyAttribute : Attribute
+    public Focus8FieldKeyAttribute(String key)
+    public String Key { get; }
+
+public class Focus8FormatField : TextFormatField
+    public Focus8FormatField(String line)
+    public Dictionary<String, String> Params { get; }
+    public String Description { get; }
+    protected virtual void ParseLine(String line)
+    public Nullable<Double> ParseDouble(String name)
+
+public class GSField : Focus8FormatField
+    public GSField(String line, GSIPrecision precision)
+
+public class HCField : Focus8FormatField
+    public HCField(String line)
+
+public class JBField : Focus8FormatField
+    public JBField(String line)
+
+public class LHField : Focus8FormatField
+    public LHField(String line)
+
+public class LSField : Focus8FormatField
+    public LSField(String line)
+    public Nullable<Double> DeviceHeight { get; }
+    public Nullable<Double> RodHeight { get; }
+
+public class LVField : Focus8FormatField
+    public LVField(String line)
+
+public class MDField : Focus8FormatField
+    public MDField(String line)
+
+public class MOField : Focus8FormatField
+    public MOField(String line)
+
+public class OCField : StationField
+    public OCField(String line)
+    public String Name { get; }
+
+public class OFField : Focus8FormatField
+    public OFField(String line)
+
+public class RBField : Focus8FormatField
+    public RBField(String line)
+
+public class RDField : Focus8FormatField
+    public RDField(String line)
+
+public class REField : Focus8FormatField
+    public REField(String line)
+    public String OccupiedPointName { get; }
+    public Nullable<Double> ForesightElevation { get; }
+    public Nullable<Double> ZenithAngle { get; }
+    public Nullable<Double> SlopeDistance { get; }
+
+public class RFField : Focus8FormatField
+    public RFField(String line)
+
+public class RSField : Focus8FormatField
+    public RSField(String line)
+
+public class ShotField : Focus8FormatField
+    public ShotField(String line)
+    public String OccupyPointName { get; }
+    public String ForesightPointName { get; }
+    public Nullable<Double> Azimuth { get; }
+    public Nullable<Double> Bearing { get; }
+    public Nullable<Double> AngleRight { get; }
+    public Nullable<Double> AngleLeft { get; }
+    public Nullable<Double> DeflectionRight { get; }
+    public Nullable<Double> DeflectionLeft { get; }
+    public Nullable<Double> Zenith { get; }
+    public Nullable<Double> VerticalAngle { get; }
+    public Nullable<Double> ChangeElevation { get; }
+    public Nullable<Double> SlopeDistance { get; }
+    public Nullable<Double> HorizontalDistance { get; }
+
+public class SKField : Focus8FormatField
+    public SKField(String line)
+
+public class SLField : Focus8FormatField
+    public SLField(String line)
+
+public class SPField : StationField
+    public SPField(String line)
+    public String Name { get; }
+
+public class SRField : Focus8FormatField
+    public SRField(String line)
+
+public class SSField : ShotField
+    public SSField(String line)
+
+public abstract class StationField : Focus8FormatField
+    public StationField(String line)
+    public String Name { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Elevation { get; }
+
+public class SUField : Focus8FormatField
+    public SUField(String line)
+
+public class TRField : ShotField
+    public TRField(String line)
+
+public class VCField : Focus8FormatField
+    public VCField(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.GSI ===
+
+public abstract class GSIBaseFormatReader : FormatReader
+    public GSIBaseFormatReader(GSIPrecision precision)
+    public GSIPrecision Precision { get; }
+    protected internal abstract FormatField ReadField(String line)
+    public virtual void Execute()
+
+public class GSIFormatReader : GSIBaseFormatReader
+    public GSIFormatReader(GSIPrecision precision)
+    protected internal virtual FormatField ReadField(String line)
+
+public enum GSIPrecision
+    Order8 = 0
+    Order16 = 1
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.GSI.Fields ===
+
+public class GSIAngleField : GSIFormatField
+    public GSIAngleField(String line, GSIPrecision precision)
+    public Double Value { get; }
+
+public class GSICode41Field : GSICodeField
+    public GSICode41Field(String line, GSIPrecision precision)
+
+public class GSICode42Field : GSICodeField
+    public GSICode42Field(String line, GSIPrecision precision)
+
+public class GSICode43Field : GSICodeField
+    public GSICode43Field(String line, GSIPrecision precision)
+
+public class GSICodeField : GSIFormatField
+    public GSICodeField(String line, GSIPrecision precision)
+    public String Value { get; }
+
+public class GSICoordinateField : GSIDistanceField
+    public GSICoordinateField(String line, GSIPrecision precision)
+    public Boolean ManualInput { get; }
+
+public class GSIDeviceElevation : GSIDistanceField
+    public GSIDeviceElevation(String line, GSIPrecision precision)
+
+public class GSIDistanceField : GSIFormatField
+    public GSIDistanceField(String line, GSIPrecision precision)
+    public Double Value { get; }
+    public static Double GetValue(GSIFormatField field)
+
+public class GSIFieldKeyAttribute : Attribute
+    public GSIFieldKeyAttribute(String[] keywords)
+    public String[] Keywords { get; }
+
+public class GSIFormatField : FormatField
+    public GSIFormatField(String line, GSIPrecision precision)
+    String Data { }
+    String DataInfo { }
+    Int32 Sign { }
+    protected virtual void ParseLine(String line)
+
+public class GSIHorizontalAngleField : GSIAngleField
+    public GSIHorizontalAngleField(String line, GSIPrecision precision)
+
+public class GSIHorizontalDistanceField : GSIDistanceField
+    public GSIHorizontalDistanceField(String line, GSIPrecision precision)
+
+public class GSIOverElevationField : GSIDistanceField
+    public GSIOverElevationField(String line, GSIPrecision precision)
+
+public class GSIPointEastingField : GSICoordinateField
+    public GSIPointEastingField(String line, GSIPrecision precision)
+
+public class GSIPointElevationField : GSICoordinateField
+    public GSIPointElevationField(String line, GSIPrecision precision)
+
+public class GSIPointField : GSICodeField
+    public GSIPointField(String line, GSIPrecision precision)
+    public String BlockNumber { get; }
+    public String PointNumber { get; }
+
+public class GSIPointNorthingField : GSICoordinateField
+    public GSIPointNorthingField(String line, GSIPrecision precision)
+
+public class GSIReflectorHeight : GSIDistanceField
+    public GSIReflectorHeight(String line, GSIPrecision precision)
+
+public class GSISlantDistanceField : GSIDistanceField
+    public GSISlantDistanceField(String line, GSIPrecision precision)
+
+public class GSIStationEastingField : GSICoordinateField
+    public GSIStationEastingField(String line, GSIPrecision precision)
+
+public class GSIStationElevationField : GSICoordinateField
+    public GSIStationElevationField(String line, GSIPrecision precision)
+
+public class GSIStationNorthingField : GSICoordinateField
+    public GSIStationNorthingField(String line, GSIPrecision precision)
+
+public class GSIVerticalAngleField : GSIAngleField
+    public GSIVerticalAngleField(String line, GSIPrecision precision)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.IDX.Fields ===
+
+public class IDXFormatField : FormatField
+    public IDXFormatField(String line)
+    public String KeyWord { get; }
+    public String Item { get; }
+    public Int32 Count { get; }
+    protected virtual void ParseLine(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.JOB ===
+
+public class JobFormatReader : TextFormatReader
+    public JobFormatReader()
+    protected internal virtual FormatField ReadField(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.JOB.Fields ===
+
+public class AngleJobFormatField : DoubleJobFormatField
+    public AngleJobFormatField(String line)
+    Double Angle { }
+    protected virtual void ParseLine(String line)
+
+public class DHTField : DoubleJobFormatField
+    public DHTField(String line)
+
+public class DoubleJobFormatField : JobFormatField
+    public DoubleJobFormatField(String line)
+    Double Value { }
+    protected virtual void ParseLine(String line)
+
+public class EField : DoubleJobFormatField
+    public EField(String line)
+
+public class ELEField : DoubleJobFormatField
+    public ELEField(String line)
+
+public class HAField : AngleJobFormatField
+    public HAField(String line)
+
+public class HDField : DoubleJobFormatField
+    public HDField(String line)
+
+public class IHField : DoubleJobFormatField
+    public IHField(String line)
+
+public class JobFieldKeyAttribute : Attribute
+    public JobFieldKeyAttribute(Int32 key)
+    public Int32 Key { get; }
+
+public class JobFormatField : TextFormatField
+    public JobFormatField(String line)
+    String ValueLine { }
+    public Int32 Key { get; }
+    protected virtual void ParseLine(String line)
+
+public class NField : DoubleJobFormatField
+    public NField(String line)
+
+public class PCodeField : JobFormatField
+    public PCodeField(String line)
+
+public class PNoField : JobFormatField
+    public PNoField(String line)
+
+public class SDField : DoubleJobFormatField
+    public SDField(String line)
+
+public class SHField : DoubleJobFormatField
+    public SHField(String line)
+
+public class StnField : JobFormatField
+    public StnField(String line)
+    public String Name { get; }
+
+public class VAField : AngleJobFormatField
+    public VAField(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.RDF ===
+
+public static class RDFFormatConsts
+    public const String sSTKey = ST
+    public const String sMPKey = MP
+    public const String sMCKey = MC
+    public const String sCCKey = CC
+    public const String sREKey = RE
+    public const String sUPKey = UP
+    public const String sSSKey = SS
+
+public class RDFFormatReader : TextFormatReader
+    public RDFFormatReader()
+    protected internal virtual FormatField ReadField(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.RDF.Fields ===
+
+public enum RDFFField.LimbDirection
+    Left = 0
+    Right = 1
+
+public class PointCoordinates : TextFormatField
+    public String PointCoodinatesType { get; }
+    public String Name { get; }
+    public String Id { get; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+    public String Description { get; }
+    protected internal void Set_Name(String value)
+    protected internal void Set_Northing(Nullable<Double> value)
+    protected internal void Set_Easting(Nullable<Double> value)
+    protected internal void Set_Elevation(Nullable<Double> value)
+    protected internal void Set_Description(String value)
+    protected virtual void ParseLine(String line)
+
+public class RDFCommentField : RDFFormatField
+    public RDFCommentField(String line)
+    public String Comment { get; }
+
+public class RDFControlPointField : RDFFormatField
+    public RDFControlPointField(String line)
+    public String PointNumber { get; }
+    public String PointID { get; }
+    public Nullable<Double> ReflectionHeight { get; }
+    public Nullable<Double> Distance { get; }
+    public Nullable<Double> HorizontalAngle { get; }
+    public Nullable<Double> VerticalAngle { get; }
+    public String Time { get; }
+    public String Code { get; }
+
+public class RDFCoordinatesField : RDFFormatField
+    public RDFCoordinatesField(String line)
+    public String PointNumber { get; }
+    public String PointID { get; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+    public String Code { get; }
+
+public class RDFFField : RDFFormatField
+    public RDFFField(String line)
+    public String PointNumber { get; }
+    public Nullable<Double> ReflectionHeight { get; }
+    public Nullable<Double> Distance { get; }
+    public Nullable<Double> HorizontalAngle { get; }
+    public Nullable<Double> VerticalAngle { get; }
+    public String Time { get; }
+    public RDFFField.LimbDirection Direction { get; }
+    nested: LimbDirection
+
+public class RDFFieldKeyAttribute : Attribute
+    public RDFFieldKeyAttribute(String[] keywords)
+    public String[] Keywords { get; }
+
+public class RDFFormatField : TextFormatField
+    public RDFFormatField(String line)
+    protected IList<String> Parameters { get; }
+    public String Key { get; }
+    protected virtual void ParseLine(String line)
+    protected String GetString(Int32 index)
+    protected Nullable<Double> GetDouble(Int32 index)
+    protected Double ParseAngle(String value)
+    protected Nullable<Double> GetAngle(Int32 index)
+
+public class RDFSSField : RDFFormatField
+    public RDFSSField(String line)
+    public String PointNumber { get; }
+    public Nullable<Double> ReflectionHeight { get; }
+    public Nullable<Double> Distance { get; }
+    public Nullable<Double> HorizontalAngle { get; }
+    public Nullable<Double> VerticalAngle { get; }
+    public String Time { get; }
+    public String Code { get; }
+
+public class RDFStationField : RDFFormatField
+    public RDFStationField(String line)
+    public String StationNumber { get; }
+    public String StationID { get; }
+    public String ReferencePointNumber { get; }
+    public String ReferencePointId { get; }
+    public Nullable<Double> DeviceHeight { get; }
+    public Nullable<Double> ReferencePointAzimuth { get; }
+    public Nullable<Double> ReferencePointHorizontalLimb { get; }
+
+public class StationField : TextFormatField
+    public String Name { get; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+    public Double DeviceElevation { get; }
+    public String StationDescription { get; }
+    protected internal void Set_Name(String value)
+    protected internal void Set_Northing(Nullable<Double> value)
+    protected internal void Set_Easting(Nullable<Double> value)
+    protected internal void Set_Elevation(Nullable<Double> value)
+    protected internal void Set_DeviceElevation(Double value)
+    protected internal void Set_StationDescription(String value)
+    protected virtual void ParseLine(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.SDR ===
+
+public static class SDRFormatConsts
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.SDR.Fields ===
+
+public class AtmosphereCharacteristicsField : SDRFormatField
+    public Double Pressure { get; }
+    public Double Temperature { get; }
+    protected internal void Set_Pressure(Double value)
+    protected internal void Set_Temperature(Double value)
+    protected virtual void ParseLine(String line)
+    protected internal void SetDefaults()
+
+public class DeviceCharacteristicsField : SDRFormatField
+    public String EDMType { get; }
+    public String EDMDescription { get; }
+    public Nullable<Int32> EDMSerialNumber { get; }
+    public String TeodoliteDescription { get; }
+    public Nullable<Int32> TeodoliteSerialNumber { get; }
+    public String MountingType { get; }
+    public String VerticalAngleOption { get; }
+    public Double EDMOffset { get; }
+    public Double ReflectorOffset { get; }
+    public Double PrismConstant { get; }
+    protected internal void Set_EDMType(String value)
+    protected internal void Set_EDMDescription(String value)
+    protected internal void Set_EDMSerialNumber(Nullable<Int32> value)
+    protected internal void Set_TeodoliteDescription(String value)
+    protected internal void Set_TeodoliteSerialNumber(Nullable<Int32> value)
+    protected internal void Set_MountingType(String value)
+    protected internal void Set_VerticalAngleOption(String value)
+    protected internal void Set_EDMOffset(Double value)
+    protected internal void Set_ReflectorOffset(Double value)
+    protected internal void Set_PrismConstant(Double value)
+    protected virtual void ParseLine(String line)
+    protected internal void SetDefaults()
+
+public class DirectionAngleField : SDRFormatField
+    public String SourcePointID { get; }
+    public String TargetPointID { get; }
+    public Nullable<Double> Azimuth { get; }
+    public Nullable<Double> HorizontalLimbValue { get; }
+    protected internal void Set_SourcePointID(String value)
+    protected internal void Set_TargetPointID(String value)
+    protected internal void Set_Azimuth(Nullable<Double> value)
+    protected internal void Set_HorizontalLimbValue(Nullable<Double> value)
+
+public class HeaderField : SDRFormatField
+    public String VersionNumber { get; }
+    public String SerialNumber { get; }
+    public DateTime Date { get; }
+    public String AngleUnit { get; }
+    public String DistanceUnit { get; }
+    public String PressureUnit { get; }
+    public String TemperatureUnit { get; }
+    public String CoordinatePromptOption { get; }
+    public String AnglesOption { get; }
+    protected virtual void ParseLine(String line)
+
+public class JobField : SDRFormatField
+    public String Name { get; }
+    protected virtual void ParseLine(String line)
+
+public class ObservationField : SDRFormatField
+    public String StationName { get; }
+    public String ObservationName { get; }
+    public Nullable<Double> SlopeDistance { get; }
+    public Nullable<Double> VerticalLimbValue { get; }
+    public Nullable<Double> VerticalAngle { get; }
+    public Nullable<Double> HorizontalLimbValue { get; }
+    public Nullable<Double> HorizontalAzimuth { get; }
+    public String Description { get; }
+    protected internal void Set_StationName(String value)
+    protected internal void Set_ObservationName(String value)
+    protected internal void Set_SlopeDistance(Nullable<Double> value)
+    protected internal void Set_VerticalLimbValue(Nullable<Double> value)
+    protected internal void Set_VerticalAngle(Nullable<Double> value)
+    protected internal void Set_HorizontalLimbValue(Nullable<Double> value)
+    protected internal void Set_HorizontalAzimuth(Nullable<Double> value)
+    protected internal void Set_Description(String value)
+
+public class PointCoordinates : SDRFormatField
+    public String Name { get; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+    public String Description { get; }
+    protected internal void Set_Name(String value)
+    protected internal void Set_Northing(Nullable<Double> value)
+    protected internal void Set_Easting(Nullable<Double> value)
+    protected internal void Set_Elevation(Nullable<Double> value)
+    protected internal void Set_Description(String value)
+
+public class PointingHeightField : SDRFormatField
+    public Double Value { get; }
+    public void Set_Value(Double value)
+    protected virtual void ParseLine(String line)
+
+public class SDRFormatField : TextFormatField
+    public String TypeCode { get; }
+    public String DerivationCode { get; }
+    protected virtual void ParseLine(String line)
+
+public class StationField : SDRFormatField
+    public String Name { get; }
+    public Nullable<Double> Northing { get; }
+    public Nullable<Double> Easting { get; }
+    public Nullable<Double> Elevation { get; }
+    public Double DeviceElevation { get; }
+    public String StationDescription { get; }
+    protected internal void Set_Name(String value)
+    protected internal void Set_Northing(Nullable<Double> value)
+    protected internal void Set_Easting(Nullable<Double> value)
+    protected internal void Set_Elevation(Nullable<Double> value)
+    protected internal void Set_DeviceElevation(Double value)
+    protected internal void Set_StationDescription(String value)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.SDR.SDR2X.Fields ===
+
+public class AtmosphereCharacteristicsField : AtmosphereCharacteristicsField
+    protected virtual void ParseLine(String line)
+
+public class DeviceCharacteristicsField : DeviceCharacteristicsField
+    protected virtual void ParseLine(String line)
+
+public class DirectionAngleField : DirectionAngleField
+    protected virtual void ParseLine(String line)
+
+public class LevelElevationField : SDRFormatField
+    public String Name { get; }
+    public String Description { get; }
+    public Nullable<Double> Elevation { get; }
+    protected virtual void ParseLine(String line)
+
+public class LevelInstField : SDRFormatField
+    public String LevelType { get; }
+    public String Description { get; }
+    public Nullable<Int32> SerialNumber { get; }
+    public Nullable<Double> Stadia { get; }
+    protected virtual void ParseLine(String line)
+
+public class LevelObservation1WireField : LevelObservationField
+
+public class LevelObservation3WireField : LevelObservationField
+    public Nullable<Double> TopWireReading { get; }
+    public Nullable<Double> LowWireReading { get; }
+    protected virtual void ParseLine(String line)
+
+public class LevelObservationField : SDRFormatField
+    public String Name { get; }
+    public Nullable<Double> Distance { get; }
+    public Nullable<Double> MiddleWireReading { get; }
+    public String Description { get; }
+    public String StationName { get; }
+    public Nullable<Int32> IsABs { get; }
+    public Nullable<Int32> IsATP { get; }
+    public Nullable<Double> Offset { get; }
+    protected virtual void ParseLine(String line)
+
+public class LevelOffsetField : SDRFormatField
+    public Nullable<Double> Offset { get; }
+    protected virtual void ParseLine(String line)
+
+public class LevelStationField : SDRFormatField
+    public String Name { get; }
+    public String BSPointName { get; }
+    public Nullable<Int32> TurningPointCount { get; }
+    protected virtual void ParseLine(String line)
+
+public class ObservationField : ObservationField
+    protected virtual void ParseLine(String line)
+
+public class PointCoordinates : PointCoordinates
+    protected virtual void ParseLine(String line)
+
+public class PointingHeightField : PointingHeightField
+    protected virtual void ParseLine(String line)
+
+public class StationField : StationField
+    protected virtual void ParseLine(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.SDR.SDR33 ===
+
+public class SDR2XFormatReader : TextFormatReader
+    public SDR2XFormatReader()
+    protected internal virtual FormatField ReadField(String line)
+
+public class SDR33FormatReader : TextFormatReader
+    public SDR33FormatReader()
+    protected internal virtual FormatField ReadField(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.SDR.SDR33.Fields ===
+
+public class AtmosphereCharacteristicsField : AtmosphereCharacteristicsField
+    protected virtual void ParseLine(String line)
+
+public class DeviceCharacteristicsField : DeviceCharacteristicsField
+    protected virtual void ParseLine(String line)
+
+public class DirectionAngleField : DirectionAngleField
+    protected virtual void ParseLine(String line)
+
+public class ObservationField : ObservationField
+    protected virtual void ParseLine(String line)
+
+public class PointCoordinates : PointCoordinates
+    protected virtual void ParseLine(String line)

@@ -1,0 +1,8 @@
+﻿// Topomatic.Arrangements.Core.txt (часть 1)
+// Topomatic.Arrangements.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Arrangements.Core ===
+
+public class ArrangementsCorePluginHost : PluginHostInitializator
+    public ArrangementsCorePluginHost()
+    protected virtual Type[] GetTypes()

@@ -1,0 +1,1002 @@
+﻿// Topomatic.Cad.Foundation.part003.txt (часть 3)
+    public static Int32 CompValues(Double Value1, Double Value2, Double Epsilon)
+    public static Int32 CompSquaredValues(Double Value1, Double Value2, Double Epsilon)
+    public static Int32 CompSquaredValues(Double value1, Double value2)
+    public static Int32 CompValues(Double value1, Double value2)
+    public static Boolean ValuesEquals(Double value1, Double value2)
+    public static Boolean EqualsZero(Double value1)
+    public static Boolean CompAngles(Double angle1, Double angle2, Double epsilon)
+    public static Boolean CompAngles(Double angle1, Double angle2)
+    public static Double StrToFloat(String value)
+    public static Boolean TryStrToFloat(String value, Double result)
+    public static String FloatToStr(Double value)
+    public static String FloatToStr(Double value, Int32 digits)
+    public static String FloatToStr(Double value, Int32 digits, Boolean showZeroFeet)
+    public static String CoordinateToStr(Double value)
+    public static String ElevationToStr(Double value)
+    public static String LengthToStr(Double value)
+    public static String GradeToStr(Double value)
+    public static String RadiusToStr(Double value)
+    public static String AreaToStr(Double value)
+    public static Double StrToAngle(String value)
+    public static Boolean TryStrToAngle(String value, Double result)
+    public static String AngleToStr(Double value)
+    public static String AngleToStr(Double value, Int32 digits)
+    public static String AngleToStr(Double value, Int32 digits, AngleUnits units, Boolean showZeroFeet, String format)
+    nested: BaseFloatConverter
+    nested: FloatConverter
+    nested: AngleConverter
+
+public abstract class VariationBentleyOttmanAlgorithm<T>
+    protected Int32 m_Segment1
+    protected Int32 m_Segment2
+    public VariationBentleyOttmanAlgorithm(Int32 segmentsCount)
+    protected Int32 Segment1 { get; }
+    protected Int32 Segment2 { get; }
+    protected Boolean CancellationPending { get; set; }
+    protected IList<T> Segments { get; }
+    protected abstract void CrossPointFinded(Vector2D point, T segment, T crossSegment)
+    protected abstract T CreateSegment(Vector2D start, Vector2D end)
+    protected void DoExecute()
+    public Int32 AddSegment(Vector2D start, Vector2D end)
+    public void Invalidate()
+
+public struct Vector2D
+    public Double X
+    public Double Y
+    public Vector2D(Double x, Double y)
+    public Vector2D(Double value)
+    public Vector2D(Point point)
+    public Vector2D(PointF point)
+    public Double Item { get; set; }
+    public Vector2D Empty { get; }
+    public Vector2D One { get; }
+    public Vector2D UnitX { get; }
+    public Vector2D UnitY { get; }
+    public Vector2D MinInfinity { get; }
+    public Vector2D MaxInfinity { get; }
+    public Double Length { get; set; }
+    public Double LengthSquared { get; }
+    public Double Angle { get; set; }
+    public Point Point { get; }
+    public PointF PointF { get; }
+    public Boolean IsInfinity { get; }
+    public Boolean IsNaN { get; }
+    public Boolean Equals(Vector2D other)
+    public Boolean EqualsEps(Vector2D other, Double squaredEps)
+    public Boolean EqualsEps(Vector2D other)
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public Int32 GetHashCode(Double eps)
+    public void Round(Int32 digits)
+    public static Vector2D Rotate(Vector2D v, Double sinA, Double cosA)
+    public void Rotate(Double radians)
+    public void Rotate(Double sinA, Double cosA)
+    public void RotateAt(Double radians, Vector2D point)
+    public void RotateAt(Double sinA, Double cosA, Vector2D point)
+    public static Double Distance(Vector2D value1, Vector2D value2)
+    public static void Distance(Vector2D value1, Vector2D value2, Double result)
+    public static Double DistanceSquared(Vector2D value1, Vector2D value2)
+    public static void DistanceSquared(Vector2D value1, Vector2D value2, Double result)
+    public static Double Dot(Vector2D value1, Vector2D value2)
+    public static void Dot(Vector2D value1, Vector2D value2, Double result)
+    public void Normalize()
+    public static Vector2D Normalize(Vector2D value)
+    public static Double Cross(Vector2D vector1, Vector2D vector2)
+    public static void Normalize(Vector2D value, Vector2D result)
+    public static Vector2D Min(Vector2D value1, Vector2D value2)
+    public static void Min(Vector2D value1, Vector2D value2, Vector2D result)
+    public static Vector2D Max(Vector2D value1, Vector2D value2)
+    public static void Max(Vector2D value1, Vector2D value2, Vector2D result)
+    public static Vector2D Clamp(Vector2D value1, Vector2D min, Vector2D max)
+    public static void Clamp(Vector2D value1, Vector2D min, Vector2D max, Vector2D result)
+    public static Vector2D Lerp(Vector2D value1, Vector2D value2, Double amount)
+    public static void Lerp(Vector2D value1, Vector2D value2, Double amount, Vector2D result)
+    public static Vector2D Barycentric(Vector2D value1, Vector2D value2, Vector2D value3, Double amount1, Double amount2)
+    public static void Barycentric(Vector2D value1, Vector2D value2, Vector2D value3, Double amount1, Double amount2, Vector2D result)
+    public static Vector2D SmoothStep(Vector2D value1, Vector2D value2, Double amount)
+    public static void SmoothStep(Vector2D value1, Vector2D value2, Double amount, Vector2D result)
+    public static Vector2D CatmullRom(Vector2D value1, Vector2D value2, Vector2D value3, Vector2D value4, Double amount)
+    public static void CatmullRom(Vector2D value1, Vector2D value2, Vector2D value3, Vector2D value4, Double amount, Vector2D result)
+    public static Vector2D Hermite(Vector2D value1, Vector2D tangent1, Vector2D value2, Vector2D tangent2, Double amount)
+    public static void Hermite(Vector2D value1, Vector2D tangent1, Vector2D value2, Vector2D tangent2, Double amount, Vector2D result)
+    public static Vector2D Transform(Vector2D position, Matrix matrix)
+    public static void Transform(Vector2D position, Matrix matrix, Vector2D result)
+    public void Transform(Matrix matrix)
+    public static Vector2D TransformNormal(Vector2D normal, Matrix matrix)
+    public static void TransformNormal(Vector2D normal, Matrix matrix, Vector2D result)
+    public static void Transform(Vector2D[] sourceArray, Matrix matrix, Vector2D[] destinationArray)
+    public static void Transform(Vector2D[] sourceArray, Int32 sourceIndex, Matrix matrix, Vector2D[] destinationArray, Int32 destinationIndex, Int32 length)
+    public static void TransformNormal(Vector2D[] sourceArray, Matrix matrix, Vector2D[] destinationArray)
+    public static void TransformNormal(Vector2D[] sourceArray, Int32 sourceIndex, Matrix matrix, Vector2D[] destinationArray, Int32 destinationIndex, Int32 length)
+    public static Vector2D op_UnaryNegation(Vector2D value)
+    public static Boolean op_Equality(Vector2D value1, Vector2D value2)
+    public static Boolean op_Inequality(Vector2D value1, Vector2D value2)
+    public static Vector2D op_Addition(Vector2D value1, Vector2D value2)
+    public static Vector2D op_Subtraction(Vector2D value1, Vector2D value2)
+    public static Vector2D op_Multiply(Vector2D value1, Vector2D value2)
+    public static Vector2D op_Multiply(Vector2D value, Double scaleFactor)
+    public static Vector2D op_Multiply(Double scaleFactor, Vector2D value)
+    public static Vector2D op_Multiply(Vector2D value, Matrix matrix)
+    public static Vector2D op_Division(Vector2D value1, Vector2D value2)
+    public static Vector2D op_Division(Vector2D value1, Double divider)
+    public static Vector2D op_Explicit(Vector3D value)
+    public static Vector2D op_Explicit(Point value)
+    public static Vector2D op_Explicit(PointF value)
+    public static Point op_Explicit(Vector2D value)
+    public static PointF op_Implicit(Vector2D value)
+    public static Vector2D LoadFromStream(BinaryReader reader)
+    public static Vector2D LoadFromStg(StgNode node)
+    public static Vector2D LoadFromStg(StgNode node, Vector2D defaultValue)
+    public static void SaveToStream(Vector2D vector, BinaryWriter writer)
+    public static void SaveToStg(Vector2D vector, StgNode node)
+    public static void SaveToStg(Vector2D vector, StgNode node, Vector2D defaultValue)
+    public void SaveToStream(BinaryWriter writer)
+    public void SaveToStg(StgNode node)
+    public void SaveToStg(StgNode node, Vector2D defaultValue)
+
+public class Vector2DCoordsHash : CoordsHash<Vector2D>
+    public Vector2DCoordsHash()
+    public Vector2DCoordsHash(Double eps)
+    public Vector2DCoordsHash(Int32 capacity, Double eps)
+    protected virtual Vector2D JoinVector(Double[] buffer)
+    protected virtual void SplitVector(Double[] buffer, Vector2D vector)
+
+public class Vector2DCoordsJoiner : CoordsJoiner<Vector2D>
+    public Vector2DCoordsJoiner()
+    public Vector2DCoordsJoiner(Double eps)
+    public Vector2DCoordsJoiner(Int32 capacity, Double eps)
+    protected virtual Vector2D JoinVector(Double[] buffer)
+    protected virtual void SplitVector(Double[] buffer, Vector2D vector)
+
+public class Vector2DJoiner : Joiner<Vector2D>
+    public Vector2DJoiner(Double eps)
+    public Vector2DJoiner()
+
+public struct Vector2F
+    public Single X
+    public Single Y
+    public Vector2F(Single x, Single y)
+    public Vector2F(Double x, Double y)
+    public Vector2F(Vector2D v)
+    public Single Length { get; set; }
+    public Single LengthSquared { get; }
+    public static void Min(Vector2F value1, Vector2F value2, Vector2F result)
+    public static void Max(Vector2F value1, Vector2F value2, Vector2F result)
+    public void Normalize()
+    public static Vector2F op_Subtraction(Vector2F value1, Vector2F value2)
+    public static Vector2F op_Addition(Vector2F value1, Vector2F value2)
+    public static Vector2F op_Division(Vector2F value, Single divider)
+    public static Vector2F op_Multiply(Vector2F value, Single scaleFactor)
+    public static Vector2F op_Multiply(Single scaleFactor, Vector2F value)
+
+public struct Vector3D
+    public Double X
+    public Double Y
+    public Double Z
+    public Vector3D(Double x, Double y, Double z)
+    public Vector3D(Double value)
+    public Vector3D(Vector2D value, Double z)
+    public Double Item { get; set; }
+    public Vector3D Empty { get; }
+    public Vector3D One { get; }
+    public Vector3D UnitX { get; }
+    public Vector3D UnitY { get; }
+    public Vector3D UnitZ { get; }
+    public Vector3D Up { get; }
+    public Vector3D Down { get; }
+    public Vector3D Right { get; }
+    public Vector3D Left { get; }
+    public Vector3D Forward { get; }
+    public Vector3D Backward { get; }
+    public Vector2D Pos { get; set; }
+    public Double Elevation { get; set; }
+    public Double Length { get; set; }
+    public Double LengthSquared { get; }
+    public virtual String ToString()
+    public Boolean Equals(Vector3D other)
+    public Boolean EqualsEps(Vector3D other, Double squaredEps)
+    public Boolean EqualsEps(Vector3D other)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public Int32 GetHashCode(Double eps)
+    public void RotateOZ(Double radians)
+    public void RotateOZ(Double sinA, Double cosA)
+    public void RotateOZAt(Double radians, Vector2D point)
+    public void RotateOZAt(Double sinA, Double cosA, Vector2D point)
+    public static Double Distance(Vector3D value1, Vector3D value2)
+    public static void Distance(Vector3D value1, Vector3D value2, Double result)
+    public static Double DistanceSquared(Vector3D value1, Vector3D value2)
+    public static void DistanceSquared(Vector3D value1, Vector3D value2, Double result)
+    public static Double Dot(Vector3D vector1, Vector3D vector2)
+    public static void Dot(Vector3D vector1, Vector3D vector2, Double result)
+    public void Normalize()
+    public static Vector3D Normalize(Vector3D value)
+    public static void Normalize(Vector3D value, Vector3D result)
+    public static Vector3D Cross(Vector3D vector1, Vector3D vector2)
+    public static void Cross(Vector3D vector1, Vector3D vector2, Vector3D result)
+    public static Vector3D Reflect(Vector3D vector, Vector3D normal)
+    public static void Reflect(Vector3D vector, Vector3D normal, Vector3D result)
+    public static Vector3D Min(Vector3D value1, Vector3D value2)
+    public static void Min(Vector3D value1, Vector3D value2, Vector3D result)
+    public static Vector3D Max(Vector3D value1, Vector3D value2)
+    public static void Max(Vector3D value1, Vector3D value2, Vector3D result)
+    public static Vector3D Clamp(Vector3D value1, Vector3D min, Vector3D max)
+    public static void Clamp(Vector3D value1, Vector3D min, Vector3D max, Vector3D result)
+    public static Vector3D Lerp(Vector3D value1, Vector3D value2, Double amount)
+    public static void Lerp(Vector3D value1, Vector3D value2, Double amount, Vector3D result)
+    public static Vector3D Barycentric(Vector3D value1, Vector3D value2, Vector3D value3, Double amount1, Double amount2)
+    public static void Barycentric(Vector3D value1, Vector3D value2, Vector3D value3, Double amount1, Double amount2, Vector3D result)
+    public static Vector3D SmoothStep(Vector3D value1, Vector3D value2, Double amount)
+    public static void SmoothStep(Vector3D value1, Vector3D value2, Double amount, Vector3D result)
+    public static Vector3D CatmullRom(Vector3D value1, Vector3D value2, Vector3D value3, Vector3D value4, Double amount)
+    public static void CatmullRom(Vector3D value1, Vector3D value2, Vector3D value3, Vector3D value4, Double amount, Vector3D result)
+    public static Vector3D Hermite(Vector3D value1, Vector3D tangent1, Vector3D value2, Vector3D tangent2, Double amount)
+    public static void Hermite(Vector3D value1, Vector3D tangent1, Vector3D value2, Vector3D tangent2, Double amount, Vector3D result)
+    public static Vector3D Transform(Vector3D position, Matrix matrix)
+    public static void Transform(Vector3D position, Matrix matrix, Vector3D result)
+    public static Vector3D TransformNormal(Vector3D normal, Matrix matrix)
+    public static void TransformNormal(Vector3D normal, Matrix matrix, Vector3D result)
+    public static void Transform(Vector3D[] sourceArray, Matrix matrix, Vector3D[] destinationArray)
+    public static void Transform(Vector3D[] sourceArray, Int32 sourceIndex, Matrix matrix, Vector3D[] destinationArray, Int32 destinationIndex, Int32 length)
+    public static void TransformNormal(Vector3D[] sourceArray, Matrix matrix, Vector3D[] destinationArray)
+    public static void TransformNormal(Vector3D[] sourceArray, Int32 sourceIndex, Matrix matrix, Vector3D[] destinationArray, Int32 destinationIndex, Int32 length)
+    public static void Subtract(Vector3D value1, Vector3D value2, Vector3D result)
+    public Double AngleWithRef(Vector3D other, Vector3D vref)
+    public static Vector3D op_UnaryNegation(Vector3D value)
+    public static Boolean op_Equality(Vector3D value1, Vector3D value2)
+    public static Boolean op_Inequality(Vector3D value1, Vector3D value2)
+    public static Vector3D op_Addition(Vector3D value1, Vector3D value2)
+    public static Vector3D op_Subtraction(Vector3D value1, Vector3D value2)
+    public static Vector3D op_Multiply(Vector3D value1, Vector3D value2)
+    public static Vector3D op_Multiply(Vector3D value, Double scaleFactor)
+    public static Vector3D op_Multiply(Double scaleFactor, Vector3D value)
+    public static Vector3D op_Multiply(Vector3D value, Matrix matrix)
+    public static Vector3D op_Division(Vector3D value1, Vector3D value2)
+    public static Vector3D op_Division(Vector3D value, Double divider)
+    public static Vector3D op_Implicit(Vector2D value)
+    public static Vector3D LoadFromStream(BinaryReader reader)
+    public static Vector3D LoadFromStg(StgNode node)
+    public static Vector3D LoadFromStg(StgNode node, Vector3D defaultValue)
+    public static void SaveToStream(Vector3D vector, BinaryWriter writer)
+    public static void SaveToStg(Vector3D vector, StgNode node)
+    public static void SaveToStg(Vector3D vector, StgNode node, Vector3D defaultValue)
+    public void SaveToStream(BinaryWriter writer)
+    public void SaveToStg(StgNode node)
+    public void SaveToStg(StgNode node, Vector3D defaultValue)
+
+public class Vector3DCoordsHash : CoordsHash<Vector3D>
+    public Vector3DCoordsHash()
+    public Vector3DCoordsHash(Double eps)
+    public Vector3DCoordsHash(Int32 capacity, Double eps)
+    protected virtual Vector3D JoinVector(Double[] buffer)
+    protected virtual void SplitVector(Double[] buffer, Vector3D vector)
+
+public class Vector3DCoordsJoiner : CoordsJoiner<Vector3D>
+    public Vector3DCoordsJoiner()
+    public Vector3DCoordsJoiner(Double eps)
+    public Vector3DCoordsJoiner(Int32 capacity, Double eps)
+    protected virtual Vector3D JoinVector(Double[] buffer)
+    protected virtual void SplitVector(Double[] buffer, Vector3D vector)
+
+public struct Vector3F
+    public Single X
+    public Single Y
+    public Single Z
+    public static Vector3F Empty
+    public Vector3F(Vector2F value, Single z)
+    public Vector3F(Single x, Single y, Single z)
+    public Vector3F(Double x, Double y, Double z)
+    public Vector3F(Vector3D v)
+    public Vector2F Pos { get; set; }
+    public Single Length { get; set; }
+    public Single LengthSquared { get; }
+    public Vector3D Vector { get; }
+    public static Double Dot(Vector3F vector1, Vector3F vector2)
+    public static Single DotF(Vector3F vector1, Vector3F vector2)
+    public static void Dot(Vector3F vector1, Vector3F vector2, Double result)
+    public void Normalize()
+    public static Vector3F Cross(Vector3F vector1, Vector3F vector2)
+    public static void Cross(Vector3F vector1, Vector3F vector2, Vector3F result)
+    public static Vector3F LoadFromStg(StgNode node)
+    public static Vector3F LoadFromStg(StgNode node, Vector3F defaultValue)
+    public static void SaveToStg(Vector3F vector, StgNode node)
+    public static void SaveToStg(Vector3F vector, StgNode node, Vector3F defaultValue)
+    public void SaveToStg(StgNode node)
+    public void SaveToStg(StgNode node, Vector3F defaultValue)
+    public Boolean Equals(Vector3F other)
+    public Boolean Equals(Vector3F other, Single eps)
+    public static Vector3F op_Multiply(Single scaleFactor, Vector3F value)
+    public static Vector3F op_Multiply(Vector3F value, Single scaleFactor)
+    public static Vector3F op_Division(Vector3F value, Single divider)
+    public static Vector3F op_Addition(Vector3F value1, Vector3F value2)
+    public static Vector3F op_Subtraction(Vector3F value1, Vector3F value2)
+    public static Vector3F op_UnaryNegation(Vector3F value)
+    public Boolean EqualsEps(Vector3F other)
+    public static void Min(Vector3F value1, Vector3F value2, Vector3F result)
+    public static void Max(Vector3F value1, Vector3F value2, Vector3F result)
+    public virtual String ToString()
+
+public struct Vector4D
+    public Double X
+    public Double Y
+    public Double Z
+    public Double W
+    public Vector4D(Double x, Double y, Double z, Double w)
+    public Vector4D(Vector2D value, Double z, Double w)
+    public Vector4D(Vector3D value, Double w)
+    public Vector4D(Double value)
+    public Vector4D Zero { get; }
+    public Vector4D One { get; }
+    public Vector4D UnitX { get; }
+    public Vector4D UnitY { get; }
+    public Vector4D UnitZ { get; }
+    public Vector4D UnitW { get; }
+    public virtual String ToString()
+    public Boolean Equals(Vector4D other)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public Double Length()
+    public Double LengthSquared()
+    public static Double Distance(Vector4D value1, Vector4D value2)
+    public static void Distance(Vector4D value1, Vector4D value2, Double result)
+    public static Double DistanceSquared(Vector4D value1, Vector4D value2)
+    public static void DistanceSquared(Vector4D value1, Vector4D value2, Double result)
+    public static Double Dot(Vector4D vector1, Vector4D vector2)
+    public static void Dot(Vector4D vector1, Vector4D vector2, Double result)
+    public void Normalize()
+    public static Vector4D Normalize(Vector4D vector)
+    public static void Normalize(Vector4D vector, Vector4D result)
+    public static Vector4D Min(Vector4D value1, Vector4D value2)
+    public static void Min(Vector4D value1, Vector4D value2, Vector4D result)
+    public static Vector4D Max(Vector4D value1, Vector4D value2)
+    public static void Max(Vector4D value1, Vector4D value2, Vector4D result)
+    public static Vector4D Clamp(Vector4D value1, Vector4D min, Vector4D max)
+    public static void Clamp(Vector4D value1, Vector4D min, Vector4D max, Vector4D result)
+    public static Vector4D Lerp(Vector4D value1, Vector4D value2, Double amount)
+    public static void Lerp(Vector4D value1, Vector4D value2, Double amount, Vector4D result)
+    public static Vector4D Barycentric(Vector4D value1, Vector4D value2, Vector4D value3, Double amount1, Double amount2)
+    public static void Barycentric(Vector4D value1, Vector4D value2, Vector4D value3, Double amount1, Double amount2, Vector4D result)
+    public static Vector4D SmoothStep(Vector4D value1, Vector4D value2, Double amount)
+    public static void SmoothStep(Vector4D value1, Vector4D value2, Double amount, Vector4D result)
+    public static Vector4D CatmullRom(Vector4D value1, Vector4D value2, Vector4D value3, Vector4D value4, Double amount)
+    public static void CatmullRom(Vector4D value1, Vector4D value2, Vector4D value3, Vector4D value4, Double amount, Vector4D result)
+    public static Vector4D Hermite(Vector4D value1, Vector4D tangent1, Vector4D value2, Vector4D tangent2, Double amount)
+    public static void Hermite(Vector4D value1, Vector4D tangent1, Vector4D value2, Vector4D tangent2, Double amount, Vector4D result)
+    public static Vector4D Transform(Vector2D position, Matrix matrix)
+    public static void Transform(Vector2D position, Matrix matrix, Vector4D result)
+    public static Vector4D Transform(Vector3D position, Matrix matrix)
+    public static void Transform(Vector3D position, Matrix matrix, Vector4D result)
+    public static Vector4D Transform(Vector4D vector, Matrix matrix)
+    public static void Transform(Vector4D vector, Matrix matrix, Vector4D result)
+    public static void Transform(Vector4D[] sourceArray, Matrix matrix, Vector4D[] destinationArray)
+    public static void Transform(Vector4D[] sourceArray, Int32 sourceIndex, Matrix matrix, Vector4D[] destinationArray, Int32 destinationIndex, Int32 length)
+    public static Vector4D Negate(Vector4D value)
+    public static void Negate(Vector4D value, Vector4D result)
+    public static Vector4D Add(Vector4D value1, Vector4D value2)
+    public static void Add(Vector4D value1, Vector4D value2, Vector4D result)
+    public static Vector4D Subtract(Vector4D value1, Vector4D value2)
+    public static void Subtract(Vector4D value1, Vector4D value2, Vector4D result)
+    public static Vector4D Multiply(Vector4D value1, Vector4D value2)
+    public static void Multiply(Vector4D value1, Vector4D value2, Vector4D result)
+    public static Vector4D Multiply(Vector4D value1, Double scaleFactor)
+    public static void Multiply(Vector4D value1, Double scaleFactor, Vector4D result)
+    public static Vector4D Divide(Vector4D value1, Vector4D value2)
+    public static void Divide(Vector4D value1, Vector4D value2, Vector4D result)
+    public static Vector4D Divide(Vector4D value1, Double divider)
+    public static void Divide(Vector4D value1, Double divider, Vector4D result)
+    public static Vector4D op_UnaryNegation(Vector4D value)
+    public static Boolean op_Equality(Vector4D value1, Vector4D value2)
+    public static Boolean op_Inequality(Vector4D value1, Vector4D value2)
+    public static Vector4D op_Addition(Vector4D value1, Vector4D value2)
+    public static Vector4D op_Subtraction(Vector4D value1, Vector4D value2)
+    public static Vector4D op_Multiply(Vector4D value1, Vector4D value2)
+    public static Vector4D op_Multiply(Vector4D value1, Double scaleFactor)
+    public static Vector4D op_Multiply(Double scaleFactor, Vector4D value1)
+    public static Vector4D op_Division(Vector4D value1, Vector4D value2)
+    public static Vector4D op_Division(Vector4D value1, Double divider)
+
+public delegate CompoundLine.OptLib.VectorFunction2
+    public virtual Boolean Invoke(Double y1, Double y2, Double x1, Double x2)
+
+public class VertexBuffer : GraphicResource
+    public VertexBuffer()
+    public Vector3F[] Positions { get; set; }
+    public Vector3F[] Colors { get; set; }
+    public Vector3F[] Normals { get; set; }
+    public Vector2F[] TexCoords1 { get; set; }
+    public Int32 VertexCount { get; set; }
+    public Int32[] Indices { get; set; }
+    public Int32 IndexCount { get; set; }
+    public Int32 PositionsSize { get; }
+    public Int32 ColorsSize { get; }
+    public Int32 NormalsSize { get; }
+    public Int32 TexCoords1Size { get; }
+    public Int32 IndicesSize { get; }
+    protected virtual Object OnCreate(DeviceContext dc)
+    protected virtual void OnDelete(DeviceContext dc)
+
+public class VolumeOperation : OverlayOperation
+    public VolumeOperation()
+    public void CutFillArea(IList<Vector2D> earthLine, IList<Vector2D> redLine, Double fill, Double cut)
+    public void CutFillArea(IList<Vector2D> earthLine, IList<Vector2D> redLine, List<List<Vector2D>> fillContours, List<List<Vector2D>> cutContours, Double fill, Double cut)
+    public Double IntersecionArea(IList<Vector2D> A, IList<Vector2D> B)
+
+public delegate PolygonsClipper.
+.
+<T>
+    public virtual Int32 Invoke(T item1, T item2)
+
+=== namespace Topomatic.Cad.Foundation.Brep ===
+
+public class Bvh<T>
+    public Bvh()
+    public void Add(T obj, BoundingBox3D bounds)
+    public void Remove(T obj, BoundingBox3D bounds)
+    public void Clear()
+    public void Find(BoundingBox3D bounds, List<T> list)
+    public void Find(Ray3D ray, List<T> list)
+    public Double GetWeight()
+
+public enum ClassifyPointResult
+    PointInside = 0
+    PointOnVertex = 1
+    PointOnEdge = 2
+    PointOnFace = 3
+    PointOutSide = 4
+    PointNotOnPlane = 5
+
+public class Edge
+    public Edge()
+    public Vertex Start { get; }
+    public Vertex End { get; }
+    public IEnumerable<Face> Faces { get; }
+    public Int32 Flags { get; set; }
+    public Int32 Curve { get; set; }
+    public BoundingBox3D Bounds { get; }
+    public Int32 FacesCount { get; }
+    public ClassifyPointResult ClassifyPoint(Vector3D pos)
+    public Vector3D GetPosition(Double t)
+
+public static class EdgeFlags
+    public const Int32 FIRST = 1
+    public const Int32 SECOND = 2
+    public const Int32 REVERSED = 4
+    public const Int32 HIDDEN = 8
+    public const Int32 SMOOTH = 16
+
+public class Edges
+    public Edge Add(Vertex v1, Vertex v2)
+    public void Remove(Edge edge)
+    public void Clear()
+    public void Find(BoundingBox3D bounds, List<Edge> list)
+    public IEnumerator<Edge> GetEnumerator()
+
+public class Face
+    public Face()
+    public Loops Loops { get; }
+    public Plane Plane { get; set; }
+    public BoundingBox3D Bounds { get; }
+    public Int32 Flags { get; set; }
+    public ClassifyPointResult ClassifyPoint(Vector3D pos)
+    public void Flip()
+
+public static class FaceFlags
+    public const Int32 FIRST = 1
+    public const Int32 SECOND = 2
+    public const Int32 REVERSED = 4
+
+public class Faces
+    public void Add(Face face)
+    public void Remove(Face face)
+    public void Clear()
+    public void Find(BoundingBox3D bounds, List<Face> list)
+    public void Find(Ray3D ray, List<Face> list)
+    public IEnumerator<Face> GetEnumerator()
+
+public class Loop
+    public Face Parent { get; }
+    public LoopEdge Add(Edge e, Boolean reverse)
+    public LoopEdge AddAfter(LoopEdge iterator, Edge e, Boolean reverse)
+    public LoopEdge AddBefore(LoopEdge iterator, Edge e, Boolean reverse)
+    public void Remove(LoopEdge ledge)
+    public void Clear()
+    public void Reverse()
+    public IEnumerator<LoopEdge> GetEnumerator()
+    public Boolean IsValid()
+    public List<Vector2D> GetPolygon2d()
+    public List<Vector3D> GetPolygon3d()
+    public List<Int32> GetFlags()
+    public void GetVertices(List<Vertex> vertices)
+    public void GetEdges(List<Edge> edges)
+
+public class LoopEdge
+    public LoopEdge(Loop parent, Edge edge, Boolean reverse)
+    public Loop Parent { get; }
+    public Edge Edge { get; }
+    public Boolean Reverse { get; set; }
+    public Vertex Start { get; }
+    public Vertex End { get; }
+
+public class Loops
+    public Face Parent { get; }
+    public Loop Add()
+    public Boolean Remove(Loop loop)
+    public void Clear()
+    public IEnumerator<Loop> GetEnumerator()
+
+public class Plane
+    public Vector3D Position
+    public Vector3D Ox
+    public Vector3D Oy
+    public Vector3D Oz
+    public Plane(Vector3D pos, Vector3D ox, Vector3D oy)
+    public Vector3D GetPosition(Vector2D pos)
+    public Vector3D GetNormal(Vector2D pos)
+    public Double GetDistance(Vector3D pos)
+    public Vector2D Project(Vector3D pos)
+
+public class Shell
+    public Shell()
+    public Vertices Vertices { get; }
+    public Edges Edges { get; }
+    public Faces Faces { get; }
+
+public static class Tools
+    public const Double EPS = 1E-05
+    public const Double SQREPS = 1E-10
+    public static void AddEdge(Shell shell, Vector3D startPos, Vector3D endPos)
+    public static void AddEdge(Shell shell, Vector3D startPos, Vector3D endPos, Int32 flags)
+    public static void AddEdge(Shell shell, Vector3D startPos, Vector3D endPos, Int32 flags, Int32 curve)
+    public static void RemoveEdge(Shell shell, Edge edge)
+    public static void AddFace(Shell shell, List<Vector3D> positions)
+    public static void AddFace(Shell shell, List<Vector3D> positions, Int32 flags)
+    public static void AddFace(Shell shell, List<Vector3D> positions, Int32 edgeFlags, Int32 flags)
+    public static void AddFace(Shell shell, List<Vector3D> positions, List<Int32> edgeFlags, Int32 flags)
+    public static void RemoveFace(Shell shell, Face face)
+    public static void RemoveFaces(Shell shell, IEnumerable<Face> faces)
+    public static void FaceTriangulation(Face face, Vector3D origin, List<Vector3F> positions, List<Int32> indices)
+    public static void FaceTriangulation(Face face, List<Vertex> indices)
+    public static void FaceTriangulation(IEnumerable<Face> faces, Vector3D origin, List<Vector3F> positions, List<Vector3F> normals, List<Int32> indices)
+    public static Boolean IsSolid(Shell shell)
+    public static Int32[] SolidInfo(Shell shell)
+    public static BoundingBox3D GetBounds(Shell shell)
+    public static void Flip(Shell shell)
+    public static void Copy(Shell src, Shell dst)
+    public static Shell Circle(Double radius, Int32 slices)
+    public static Shell Polygon(Vector3D[] positions)
+    public static Shell Cube(Double width, Double height, Double depth)
+    public static Shell Pyramid(Double width, Double height, Double depth)
+    public static Shell Sphere(Double radius, Int32 slices, Int32 stacks)
+    public static Shell Cylinder(Double radius1, Double radius2, Double height, Int32 slices)
+    public static Shell Extrude(Double height, Face face)
+    public static Shell Extrude(Double height, Shell shell1)
+    public static Shell Sweep(IList<Vector3D> path, IList<Vector2D> profile, Int32 mode)
+    public static Shell Difference(Shell solid1, Shell solid2)
+    public static Shell Union(Shell solid1, Shell solid2)
+    public static Shell Intersection(Shell solid1, Shell solid2)
+    public static Shell Translate(Double x, Double y, Double z, Shell shell)
+    public static Shell Rotate(Double ox, Double oy, Double oz, Shell shell)
+    public static Shell Scale(Double scale, Shell shell)
+    public static Shell Multmatrix(Matrix matrix, Shell shell)
+    public static Shell[] Separate(Shell shell)
+    public static Shell[] Slice(Shell shell, Plane plane)
+    public static Shell[] Slice(Shell solid, Shell shell)
+    public static Shell Clip(Shell shell, Shell solid, Boolean inside)
+    public static void SimplifyFaces(Shell shell)
+    public static void SimplifyEdges(Shell shell)
+    public static void RemoveStrayEdges(Shell shell)
+    public static void RemoveStrayFaces(Shell shell)
+    public static void FixHole(Shell shell)
+    public static void SaveToStg(Shell shell, StgNode node)
+    public static void LoadFromStg(Shell shell, StgNode node)
+    public static GeometryModel3D CreateModel3D(Shell shell, Vector3D origin, Color color)
+    public static Boolean PosInsideSolid(Shell solid, Vector3D pos)
+    public static Boolean PosInsideSolid(Shell solid, Vector3D pos, Int32 mask)
+    public static Boolean GetPosOnFace(Face face, Vector3D pos)
+    public static Boolean IsValidTriangle(Vector2D a, Vector2D b, Vector2D c)
+    public static Boolean IsCCW(Vector2D a, Vector2D b, Vector2D c)
+    public static Boolean IsCCW(IList<Vector2D> polygon)
+    public static void MassProperties(Shell shell, Double volume, Vector3D center, Vector3D moments, Vector3D products)
+    public static void MassProperties(Shell shell, Vector3D origin, Double volume, Vector3D center, Vector3D moments, Vector3D products)
+    public static Double Volume(Shell shell)
+
+public class Vertex
+    public Vertex()
+    public Vector3D Position { get; set; }
+    public Int32 Flags { get; set; }
+    public static BoundingBox3D Bounds(Vector3D pos)
+
+public class Vertices
+    public Vertex Add(Vector3D pos)
+    public void Remove(Vertex vertex)
+    public void Clear()
+    public void Find(BoundingBox3D bounds, List<Vertex> list)
+    public IEnumerator<Vertex> GetEnumerator()
+
+=== namespace Topomatic.Cad.Foundation.Bulk ===
+
+public struct BulkTriangulationBuilder.BulkLayers<T>
+    public T Uid
+    public Double[] Depths
+
+public struct BulkLevel<T>
+    public T Uid
+    public Double Depth
+
+public abstract class BulkSectionTriangulation<T>
+    public BulkSectionTriangulation(IEqualityComparer<T> comparer)
+    public IList<Triangle> Triangles { get; }
+    public IList<Vector2D> Nodes { get; }
+    public Vector2D BasePos { get; }
+    public IList<BulkSectionTriangulation.MarkedList<T>> MarkedLayers { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    protected void PrepareTriangulation(IList<BulkSectionTriangulation.Column<T>> columns)
+    protected void PrepareTriangulation(IList<BulkSectionTriangulation.Column<T>> columns, Func<T, T, Int32> compare)
+    public Boolean IsInterpolated(Int32 triangle)
+    nested: MarkedList
+
+public class BulkTriangulationBuilder<T> : BrepDelauney
+    public BulkTriangulationBuilder(IEqualityComparer<T> comparer)
+    public Vector2D BasePos { get; }
+    public IList<Vector2D> Nodes { get; }
+    public IList<Double> Elevations { get; }
+    public IList<Triangle> Triangles { get; }
+    public IList<BulkLevel<T>[]> Levels { get; }
+    protected virtual void AddNode(Int32 index, Int32 a, Int32 b)
+    protected static void Calculate(BulkLevel<T>[][] columns, IEqualityComparer<T> comparer, Action<T, Double[]> apply)
+    public static IList<BulkTriangulationBuilder.BulkLayers<T>> GetLayersFromSource(BulkLevel<T>[][] values, BulkLevel<T>[] source, IEqualityComparer<T> comparer)
+    public static IList<BulkTriangulationBuilder.BulkLayers<T>> CalculateLayers(BulkLevel<T>[][] columns, IEqualityComparer<T> comparer)
+    public Boolean Execute(IList<KeyValuePair<Vector3D, BulkLevel<T>[]>> columns, IEnumerable<Edge> columnEdges)
+    nested: BulkLayers
+
+public class BulkSectionTriangulation.MarkedList<T> : List<Int32>
+    public BulkSectionTriangulation.MarkedList(T mark)
+    public T Mark { get; }
+
+=== namespace Topomatic.Cad.Foundation.Cogo ===
+
+public struct ArcStruc
+    public ArcStruc(Vector2D center, Vector2D startpos, Vector2D endpos, Boolean clockwiseflag)
+    public ArcStruc(Vector2D center, Double radius, Double startAngle, Double endAngle, Boolean clockwiseflag)
+    public ArcStruc(ArcStruc source)
+    public Double Radius { get; set; }
+    public Vector2D Center { get; set; }
+    public Double StartAngle { get; set; }
+    public Double EndAngle { get; set; }
+    public Boolean CounterClockwise { get; set; }
+    public Vector2D MiddlePos { get; }
+    public Double MiddleTangentAngle { get; }
+    public PathItemType ItemType { get; }
+    public Vector2D StartPos { get; }
+    public Vector2D EndPos { get; }
+    public Double DeltaAngle { get; }
+    public Double Length { get; }
+    public IPathItem Reverse { get; }
+    public ArcStruc SupplementArc { get; }
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public Boolean Equals(ArcStruc other)
+
+public enum ClotDirection
+    Forward = 0
+    Backward = 1
+
+public struct ClothoidStruc
+    public ClothoidStruc(Double radius, Double angle, Double length, Double lengthfull, Vector2D beginpos, Vector2D endpos, ClotDirection direction)
+    public ClothoidStruc(Vector2D pt, Double angle, Double radius, Double lengthfull, Double lengthstart, ClotDirection direction)
+    public ClothoidStruc(ClothoidStruc source)
+    public Double RadiusStart { get; }
+    public Vector2D Pt { get; set; }
+    public Double Angle { get; set; }
+    public ClotDirection Direction { get; set; }
+    public Double RadiusEnd { get; set; }
+    public Double LengthFull { get; set; }
+    public Double LengthStart { get; set; }
+    public Double ParameterC { get; }
+    public PathItemType ItemType { get; }
+    public Vector2D StartPos { get; }
+    public Vector2D EndPos { get; }
+    public Vector2D MiddlePos { get; }
+    public Double MiddleTangentAngle { get; }
+    public Double Length { get; }
+    public IPathItem Reverse { get; }
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public Boolean Equals(ClothoidStruc other)
+
+public static class CogoLibrary.ClotLocalParameters
+    public static Double X(Double L, Double R)
+    public static Double Y(Double L, Double R)
+    public static Double Beta(Double L, Double R)
+    public static Double D(Double L, Double R)
+    public static Double t(Double L, Double R)
+    public static Double P(Double L, Double R)
+    public static Double Td(Double L, Double R)
+
+public static class CogoLibrary
+    public static Boolean MateSimmBiclothoid(Vector2D p1, Vector2D p2, Vector2D p3, Double Param, MatingParamTypesEx ParamType, ClothoidStruc Cl1, ClothoidStruc Cl2)
+    public static Boolean MateUnSimmBiclothoid(Vector2D P1, Vector2D P2, Vector2D P3, Double Param1, Double Param2, MatingParamTypes ParamType, ClothoidStruc clot1, ClothoidStruc clot2, Double T1, Double T2)
+    public static MatingResult Mate_2JoinedSegments_by_ClotArcClot(SegmentStruc seg1, SegmentStruc seg2, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, ArcStruc Arc, ClothoidStruc Clot1, ClothoidStruc Clot2, Vector2D MatePos1, Vector2D MatePos2, Double Tan1, Double Tan2)
+    public static MatingResult Mate_2JoinedSegments_by_ClotArcClot_PureGeom(SegmentStruc seg1, SegmentStruc seg2, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, ArcStruc Arc, ClothoidStruc Clot1, ClothoidStruc Clot2)
+    public static MatingResult Mate_2JoinedSegments_by_ClotArcClot_PureGeom_Ex(SegmentStruc seg1, SegmentStruc seg2, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, IList<IPathItem> pathListCut)
+    public static MatingResult Mate_2AimedSegments_by_ClotArcClot_PureGeom_Ex(SegmentStruc seg1, SegmentStruc seg2, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, IList<IPathItem> pathListCut)
+    public static Boolean Mate_2PathLists_by_ClotArcClot(IList<IPathItem> cl1, IList<IPathItem> cl2, Double controlSta1, Double controlSta2, Boolean inverseMating, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, Boolean useTruncatedCloths, Boolean quick, Boolean solveByTruncLen, Double biClotPartLen1, Double biClotPartLen2, List<IPathItem> matingPathList, Vector2D MateP1, Vector2D MateP2, Double sta1, Double sta2)
+    public static Boolean MateCircleCircleCloth(Vector2D C1, Vector2D C2, Double R1, Double R2, Boolean alternative, ClothoidStruc Clot)
+    public static Boolean CanMakeArc(Vector2D a, Vector2D b, Vector2D c, Double epsilon)
+    public static Boolean Mate2SegByLen(SegmentStruc seg1, SegmentStruc seg2, Double Rad, Double l1, Double l2)
+    public static Boolean Mate2SegByTan(SegmentStruc seg1, SegmentStruc seg2, Double Rad, Double tan1, Double tan2)
+    public static Boolean Mate2ArcByLen(ArcStruc arc1, ArcStruc arc2, Double Rad, Double l1, Double l2, ArcStruc Arc, ClothoidStruc Clot1, ClothoidStruc Clot2, Double Sta1, Double Sta2)
+    public static Boolean Mate2ArcBySta(ArcStruc arc1, ArcStruc arc2, Double Rad, Double sta1, Double sta2, ArcStruc Arc, ClothoidStruc Clot1, ClothoidStruc Clot2)
+    public static Boolean Mate_2Segments_by_ClotArcClot(SegmentStruc seg1, SegmentStruc seg2, Boolean inverseMating, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, Boolean leftLocationFlag, ArcStruc Arc, ClothoidStruc Clot1, ClothoidStruc Clot2, Vector2D MatePos1, Vector2D MatePos2, Double Sta1, Double Sta2)
+    public static Boolean Mate_SegmentArc_by_ClotArcClot(SegmentStruc seg, ArcStruc arc, Boolean inverseMating, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, ArcStruc Arc, ClothoidStruc Clot1, ClothoidStruc Clot2, Nullable<ClothoidStruc> Clot2Ex, Vector2D MatePos1, Vector2D MatePos2, Double Sta1, Double Sta2)
+    public static Boolean Mate_SegmentArc_by_ClotArcClot(SegmentStruc seg, ArcStruc arc, Boolean inverseMating, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, Boolean leftLocationFlag, ArcStruc Arc, ClothoidStruc Clot1, ClothoidStruc Clot2, Nullable<ClothoidStruc> Clot2Ex, Vector2D MatePos1, Vector2D MatePos2, Double Sta1, Double Sta2)
+    public static Boolean Mate_SegmentArc_by_ClotArcClotEx(SegmentStruc seg, ArcStruc arc, Boolean inverseMating, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, Boolean leftLocationFlag, Boolean solveByTruncLen, Double biClotPartLen, ArcStruc Arc, ClothoidStruc Clot1, ClothoidStruc Clot2, Nullable<ClothoidStruc> Clot2Ex, Vector2D MatePos1, Vector2D MatePos2, Double Sta1, Double Sta2)
+    public static Boolean Mate_2Arcs_by_ClotArcClot(ArcStruc arc1, ArcStruc arc2, Boolean inverseMating, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, ArcStruc Arc, ClothoidStruc Clot1, Nullable<ClothoidStruc> Clot1Ex, ClothoidStruc Clot2, Nullable<ClothoidStruc> Clot2Ex, Vector2D MatePos1, Vector2D MatePos2, Double Sta1, Double Sta2)
+    public static Boolean Mate_2Arcs_by_ClotArcClot(ArcStruc arc1, ArcStruc arc2, Boolean inverseMating, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, Boolean leftLocationFlag, ArcStruc Arc, ClothoidStruc Clot1, Nullable<ClothoidStruc> Clot1Ex, ClothoidStruc Clot2, Nullable<ClothoidStruc> Clot2Ex, Vector2D MatePos1, Vector2D MatePos2, Double Sta1, Double Sta2)
+    public static Boolean Mate_2Arcs_by_ClotArcClotEx(ArcStruc arc1, ArcStruc arc2, Boolean inverseMating, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, Boolean leftLocationFlag, Boolean solveByTruncLen, Double biClotPartLen1, Double biClotPartLen2, ArcStruc Arc, ClothoidStruc Clot1, Nullable<ClothoidStruc> Clot1Ex, ClothoidStruc Clot2, Nullable<ClothoidStruc> Clot2Ex, Vector2D MatePos1, Vector2D MatePos2, Double Sta1, Double Sta2)
+    public static Boolean Mate_2Arcs_by_ClotArcClot_Alt(ArcStruc arc1, ArcStruc arc2, Boolean inverseMating, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, Boolean leftLocationFlag, ArcStruc Arc, ClothoidStruc Clot1, Nullable<ClothoidStruc> Clot1Ex, ClothoidStruc Clot2, Nullable<ClothoidStruc> Clot2Ex, Vector2D MatePos1, Vector2D MatePos2, Double Sta1, Double Sta2)
+    public static Boolean Mate_SegmentArc_by_ClotArcClot_Alt(SegmentStruc seg, ArcStruc arc, Boolean inverseMating, Double Rad, Double Param1, Double Param2, MatingParamTypes paramTypes, Boolean leftLocationFlag, ArcStruc Arc, ClothoidStruc Clot1, ClothoidStruc Clot2, Nullable<ClothoidStruc> Clot2Ex, Vector2D MatePos1, Vector2D MatePos2, Double Sta1, Double Sta2)
+    public static Boolean Mate_CircleSegmentByCloth(Vector2D center, Double radius, Vector2D sp, Vector2D ep, Boolean alternative, ClothoidStruc clot)
+    public static Boolean Mate_SeparatedCircleLineByArc_Rad(Vector2D center, Double circleradius, Vector2D sp, Vector2D ep, Double rad, Vector2D controlPos, Boolean alternative, ArcStruc arc)
+    public static Boolean Mate_SeparatedCircleLineByArc_PointOnLine(Vector2D center, Double circleradius, Line2D line, Vector2D pointOnLine, Double Rad)
+    public static Boolean Mate_SeparatedCircleLineByArc_PointOnCircle(Vector2D center, Double circleradius, Line2D line, Vector2D pointOnCircle, Double Rad)
+    public static Boolean Mate_CircleCircleBySegment(Vector2D center1, Double radius1, Vector2D center2, Double radius2, MateMode mateMode, MateSide mateSide, Vector2D tangentPos1, Vector2D tangentPos2)
+    public static Boolean Mate_CircleCircleByClotSegClot(Vector2D center1, Double radius1, Vector2D center2, Double radius2, Double l1, Double l2, MateMode mateMode, MateSide mateSide, Nullable<ClothoidStruc> Clot1, SegmentStruc Seg, Nullable<ClothoidStruc> Clot2)
+    public static Boolean Mate_CircleCircleByBiCloth(Vector2D center1, Double radius1, Vector2D center2, Double radius2, MatingParamTypesBiCloth scheme, Double param, MateMode mateMode, MateSide mateSide, Nullable<ClothoidStruc> Clot1, Nullable<ClothoidStruc> Clot2)
+    public static Boolean GetCircleFrom2PointsKasat(Vector2D T1, Vector2D T2, Vector2D P1, Vector2D P2, Double XO, Double YO, Double Radius)
+    public static Boolean MakeArcFrom2PointsKasat(Vector2D T1, Vector2D T2, Vector2D P1, Vector2D P2, Boolean Invert, ArcStruc Arc)
+    public static Boolean MakeArcFrom2PointsRadiusKasat(Vector2D T1, Vector2D T2, Vector2D P1, Vector2D P2, Double R, Boolean Invert, ArcStruc Arc)
+    public static Boolean MakeArcFrom2PointsLengthKasat(Vector2D T1, Vector2D T2, Vector2D P1, Vector2D P2, Double L, Boolean Invert, ArcStruc Arc)
+    public static Boolean MakeArcFrom2PointsRLKasat(Vector2D T1, Vector2D T2, Vector2D P1, Vector2D P2, Double R, Double L, Boolean Invert, ArcStruc Arc)
+    public static Boolean GetClothFrom2PointsKasat(Vector2D SP, Vector2D EP, Vector2D T1, Vector2D T2, Double Radius, Double Length, ClothoidStruc Cl)
+    public static Boolean GetClothBFrom2PointsRLKasat(Vector2D SP, Vector2D EP, Vector2D T1, Vector2D T2, Double R, Double L, ClothoidStruc Cl)
+    public static Boolean GetClothTruncFrom2PointsRLKasat(Vector2D SP, Vector2D EP, Vector2D T1, Vector2D T2, Double Rmin, Double Rmax, Double Lyc, ClothoidStruc Cl)
+    public static Boolean GetClothBTruncFrom2PointsRLKasat(Vector2D SP, Vector2D EP, Vector2D T1, Vector2D T2, Double Rmin, Double Rmax, Double Lyc, ClothoidStruc Cl)
+    public static Boolean MakeArcFromStartPosRLTangent(Vector2D sp, Double tangentAngle, Boolean counterClockWise, Double R, Double L, ArcStruc arc)
+    public static Boolean MakeClothForwardFromStartPosRLTangent(Vector2D sp, Double tangentAngle, Double R, Double L, ClothoidStruc clot)
+    public static Boolean MakeClothBackwardFromStartPosRLTangent(Vector2D sp, Double tangentAngle, Double R, Double L, ClothoidStruc clot)
+    public static Boolean MakeTruncClothForwardFromStartPosRLTangent(Vector2D sp, Double tangentAngle, Double R_start, Double R_end, Double L, ClothoidStruc clot)
+    public static Boolean MakeTruncClothBackwardFromStartPosRLTangent(Vector2D sp, Double tangentAngle, Double R_start, Double R_end, Double L, ClothoidStruc clot)
+    public static Boolean TransformByAngleToPoint(IList<IPathItem> pL, Vector2D pos, Double ta, Double startRadius, Boolean useStartRadius, List<IPathItem> tpL)
+    nested: ClotLocalParameters
+
+public static class CompoundLineConverter
+    public static void ConvertCompoundlineToPathList(IEnumerable<CompoundLine.Item> line, IList<IPathItem> pathList)
+    public static void ConvertCompoundlineToDisplaceTypedPathList(IEnumerable<CompoundLine.Item> line, IList<PathItemWithDisplaceType> dtPathList)
+
+public class CompoundLineMaker
+    public CompoundLineMaker()
+    public Boolean MakeCompoundLineFromPathItems(IList<IPathItem> pathList, CompoundLine line, CompoundLine mainLine)
+    public Boolean MakeCompoundLineFromPathItems(IList<IPathItem> pathList, CompoundLine line)
+    public Boolean MakeCompoundLineFromDisplaceTypedPathItems(IList<PathItemWithDisplaceType> pathList, CompoundLine line, CompoundLine mainLine)
+    public Boolean MakeCompoundLineFromDisplaceTypedPathItems(IList<PathItemWithDisplaceType> pathList, CompoundLine line)
+
+public struct IndexedPathItem
+    public IndexedPathItem(IPathItem pathItem, Int32 index)
+    public IPathItem PathItem { get; set; }
+    public Int32 Index { get; set; }
+
+public interface IPathItem
+    public PathItemType ItemType { get; }
+    public Vector2D StartPos { get; }
+    public Vector2D EndPos { get; }
+    public Double Length { get; }
+    public IPathItem Reverse { get; }
+
+public enum MateMode
+    modeOutSide = 0
+    modeInSide = 1
+
+public enum MateSide
+    sideLeft = 0
+    sideRight = 1
+
+public enum MatingParamTypes
+    sptL1L2 = 0
+    sptT1T2 = 1
+    sptL1T2 = 2
+    sptL2T1 = 3
+
+public enum MatingParamTypesBiCloth
+    sbtSameParameters = 0
+    sbtByLenRelation = 1
+    sbtByFirstLen = 2
+    sbtBySecondLen = 3
+
+public enum MatingParamTypesEx
+    sbtRadius = 0
+    sbtBiss = 1
+    sbtTangens = 2
+    sbtLength = 3
+
+public enum MatingResult
+    Success = 0
+    Missing = 1
+    Fail = 2
+
+public enum PathItemDisplaceType
+    None = 0
+    Straight = 1
+    Clothoid = 2
+    Arc = 3
+
+public enum PathItemType
+    Segment = 0
+    Arc = 1
+    Clothoid = 2
+
+public struct PathItemWithDisplaceType
+    public PathItemWithDisplaceType(IPathItem pathItem, PathItemDisplaceType displaceType)
+    public IPathItem PathItem { get; set; }
+    public PathItemDisplaceType DisplaceType { get; set; }
+
+public struct PathItemWithDisplaceTypeAndOffs
+    public PathItemWithDisplaceTypeAndOffs(IPathItem pathItem, PathItemDisplaceType displaceType, Double offs1, Double offs2)
+    public IPathItem PathItem { get; set; }
+    public PathItemDisplaceType DisplaceType { get; set; }
+    public Double Offs1 { get; set; }
+    public Double Offs2 { get; set; }
+
+public struct PathItemWithOffs
+    public PathItemWithOffs(IPathItem pathItem, Double offs1, Double offs2)
+    public IPathItem PathItem { get; set; }
+    public Double Offs1 { get; set; }
+    public Double Offs2 { get; set; }
+
+public struct PathItemWithSta
+    public PathItemWithSta(IPathItem pathItem, Double sta)
+    public IPathItem PathItem { get; set; }
+    public Double Sta { get; set; }
+
+public struct SegmentStruc
+    public SegmentStruc(Vector2D startpos, Vector2D endpos)
+    public SegmentStruc(SegmentStruc source)
+    public Vector2D Left { get; set; }
+    public Vector2D Right { get; set; }
+    public PathItemType ItemType { get; }
+    public Vector2D StartPos { get; }
+    public Vector2D EndPos { get; }
+    public Double Length { get; }
+    public IPathItem Reverse { get; }
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public Boolean Equals(SegmentStruc other)
+
+public static class SolveLib
+    public static Double AngleSegment(Vector2D a, Vector2D b)
+    public static Double DiffAngle(Double StartAngle, Double EndAngle)
+    public static Boolean IsLeft(Vector2D p, Vector2D a, Vector2D b)
+    public static Vector2D FindArcCenter(Vector2D StartPos, Vector2D EndPos, Double Radius, Boolean Side)
+    public static Vector2D PosToLineProjection(Vector2D Pos, Line2D Line)
+    public static Vector2D SolvePtForClothoid(Double c, Double s, Double fi, Vector2D p)
+    public static Double SolveAngleForClothoid(Double c, Double s, Double tangentAngle)
+    public static void SolvePtAndAngleForClothoid(Double c, Double s, Vector2D p, Double tangentAngle, Vector2D Pt, Double Angle)
+    public static ClothoidStruc MakeTruncatedClothoid_Rmax_Rmin(Double l_trunc, Double Rmax, Double Rmin, Vector2D p, Double tangentAngle, Boolean counterclockwiseFlag)
+    public static ClothoidStruc MakeTruncatedClothoid_Rmin_Rmax(Double l_trunc, Double Rmin, Double Rmax, Vector2D p, Double tangentAngle, Boolean counterclockwiseFlag)
+    public static ClothoidStruc MakeTruncatedClothoidByLenFull_Rmax_Rmin(Double l_full, Double Rmax, Double Rmin, Vector2D p, Double tangentAngle, Boolean counterclockwiseFlag)
+    public static ClothoidStruc MakeTruncatedClothoidByLenFull_Rmin_Rmax(Double l_full, Double Rmin, Double Rmax, Vector2D p, Double tangentAngle, Boolean counterclockwiseFlag)
+    public static ClothoidStruc MakeTruncatedClothoid_From_PointOnArc_To_OtherRadius(ArcStruc arc, Vector2D p, Double l_trunc, Double otherRadius, Boolean counterclockwiseFlag)
+    public static ClothoidStruc MakeTruncatedClothoid_From_PointOnArc_To_OtherRadius_ByLenFull(ArcStruc arc, Vector2D p, Double l_full, Double otherRadius, Boolean counterclockwiseFlag)
+    public static ClothoidStruc MakeClothoidFromPointOnArcByLen(ArcStruc arc, Vector2D p, Double len, Boolean counterclockwiseFlag, Boolean alternative)
+    public static Vector2D CircleCenterForClothoid(ClothoidStruc clot, Double s, Double radius_p)
+    public static Vector2D CircleCenterForClothoid(ClothoidStruc clot, Double radius_p)
+    public static Boolean CircleCenterForClothoid(ClothoidStruc clot, Vector2D p, Vector2D center, Double radius_p)
+    public static Boolean CircleCenterForClothoidAlt(ClothoidStruc clot, Vector2D p, Double R, Vector2D center)
+    public static Vector2D StaOffsToPosArc(ArcStruc arc, Double sta, Double offs)
+    public static Vector2D StaOffsToPosClothoid(ClothoidStruc clot, Double sta, Double offs)
+    public static Vector2D StaOffsToPosSegment(Vector2D pos1, Vector2D pos2, Double sta, Double offs)
+    public static Double AbsAngle2Segments(Vector2D a, Vector2D b, Vector2D c, Vector2D d)
+    public static Line2D ParallelLineDist(Line2D l, Double d)
+    public static Boolean IsPointsOnSameSide(Vector2D p, Vector2D q, Vector2D a, Vector2D b)
+    public static Boolean IsPointsOnSameSide(Vector2D p, Vector2D q, Line2D L)
+    public static Line2D GetParallelLineDistSideOld(Line2D L, Double Dist, Vector2D SidePos)
+    public static Line2D GetParallelLineDistSide(Line2D L, Double Dist, Vector2D SidePos)
+    public static Boolean IsPosOnSegment(Vector2D p, Vector2D a, Vector2D b)
+    public static Boolean IsPosOnSegmentVar(Vector2D p, Vector2D a, Vector2D b, Double delta)
+    public static Boolean IsPosOnSegmentEx(Vector2D p, SegmentStruc seg, Double epsilon)
+    public static Double MinDistSquareFromPosToSegment(Vector2D p, SegmentStruc seg)
+    public static Double MinDistFromPosToSegment(Vector2D p, SegmentStruc segment)
+    public static Boolean IsPosOnArc(Vector2D p, ArcStruc arc)
+    public static Boolean IsPosOnClothoid(Vector2D p, ClothoidStruc clot)
+    public static Boolean IsPosOnPathItem(Vector2D p, IPathItem pathItem)
+    public static Boolean IsPosOnRay(Vector2D p, Ray2D ray)
+    public static Double GetPosStaVectorialSegment(Vector2D p, Vector2D sp, Vector2D ep)
+    public static Vector2D GetSegmentMiddlePos(SegmentStruc seg)
+    public static Boolean EqualsAngles(Double alpha, Double beta)
+    public static Boolean IsAimedSegments(SegmentStruc A, SegmentStruc B, Vector2D Pos)
+    public static IPathItem GetSegmentBySta(IList<IPathItem> pathList, Double sta, Double prevLen, Int32 index)
+    public static List<IPathItem> ReversedPathList(List<IPathItem> pathList)
+    public static Boolean IsIdenticalPathLists(List<IPathItem> pathList1, List<IPathItem> pathList2)
+    public static Boolean IsSamePathLists(List<IPathItem> pathList1, List<IPathItem> pathList2)
+    public static Boolean PosToStaOffsArc(ArcStruc arc, Vector2D pos, Double sta, Double offs)
+    public static Boolean PosToStaOffsPathItem(IPathItem item, Vector2D pos, Double sta, Double offs)
+    public static Vector2D StaOffsToPosPathItem(IPathItem item, Double sta, Double offs)
+    public static Vector2D Reflection(Vector2D Pos, Line2D L)
+    public static Double GetPathListLength(IList<IPathItem> pathList)
+    public static Boolean GetSegmentTangentAngle(SegmentStruc seg, Double sta, Double angle)
+    public static Boolean GetArcTangentAngle(ArcStruc arc, Double sta, Double angle)
+    public static Boolean GetClothoidTangentAngle(ClothoidStruc clot, Double sta, Double angle)
+    public static Boolean GetPathItemTangentAngle(IPathItem item, Double sta, Double angle)
+    public static Boolean GetPathListTangentAngle(IList<IPathItem> pL, Double sta, Double angle)
+    public static Double MinDistFromPosToArc(Vector2D pos, ArcStruc arc)
+    public static Int32 Circle_Circle_Intersection(Double x0, Double y0, Double r0, Double x1, Double y1, Double r1, Double xi, Double yi, Double xi_prime, Double yi_prime)
+    public static Boolean MakeCircleFrom3Points(Vector2D pt1, Vector2D pt2, Vector2D pt3, Vector2D center, Double radius)
+    public static Int32 CircleTangentsFromPos(Vector2D pos, Vector2D center, Double radius, Vector2D p1, Vector2D p2)
+    public static Boolean CircleCircleExternalTangent(Vector2D c1, Vector2D c2, Double r1, Double r2, Vector2D cPos, Vector2D p1, Vector2D p2)
+    public static Boolean CircleCircleInternalTangent(Vector2D c1, Vector2D c2, Double r1, Double r2, Vector2D cPos, Vector2D p1, Vector2D p2)
+    public static Line2D MakeNormal(Line2D L, Vector2D P)
+    public static ClothoidStruc ClothoidPartBetweenSta(ClothoidStruc clot, Double sta1, Double sta2)
+    public static SegmentStruc SegmentPartBetweenSta(SegmentStruc segment, Double sta1, Double sta2)
+    public static ArcStruc ArcPartBetweenSta(ArcStruc arc, Double sta1, Double sta2)
+    public static IPathItem PathItemPartBetweenSta(IPathItem pathItem, Double sta1, Double sta2)
+    public static Double StaToAbsRadiusClothoid(ClothoidStruc clot, Double sta)
+    public static IEnumerable<T> DedupCollection<...>(IEnumerable<T> input)
+    public static IEnumerable<T> DedupCollection<...>(IEnumerable<T> input, IEqualityComparer<T> comparer)
+    public static Boolean SectSegmentsOnSameLine(Vector2D fl, Vector2D fr, Vector2D sl, Vector2D sr, Double epsilon, Vector2D p, Vector2D q)
+    public static void RemoveDublicated(IList<Vector2D> contour, Double eps)
+
+public struct StationingTransitionSolver.StationedPathItem
+    public IPathItem PathItem
+    public Double Station
+    public StationingTransitionSolver.StationedPathItem(Double station, IPathItem pathItem)
+
+public class StationingTransitionSolver.StationedPathItems
+    public StationingTransitionSolver.StationedPathItems()
+    public StationingTransitionSolver.StationedPathItems(Int32 capacity)
+    public StationingTransitionSolver.StationedPathItem Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public StationingTransitionSolver.StationedPathItem[] GetSegment(Double startStation, Double endStation)
+    public Int32 IndexOf(StationingTransitionSolver.StationedPathItem item)
+    public void Insert(Int32 index, StationingTransitionSolver.StationedPathItem item)
+    public void RemoveAt(Int32 index)
+    public void Add(StationingTransitionSolver.StationedPathItem item)
+    public void Clear()
+    public Boolean Contains(StationingTransitionSolver.StationedPathItem item)
+    public void CopyTo(StationingTransitionSolver.StationedPathItem[] array, Int32 arrayIndex)
+    public Boolean Remove(StationingTransitionSolver.StationedPathItem item)
+    public IEnumerator<StationingTransitionSolver.StationedPathItem> GetEnumerator()
+
+public static class StationingTransitionSolver
+    public static StationingTransitionSolver.StationedPathItems CompoundLineDisplace(CompoundLine compoundLine)
+    public static IList<IPathItem> StationedPathItemsDisplace(StationingTransitionSolver.StationedPathItems stationedPath, IList<Vector2D> offsets)
+    public static IList<IPathItem> CompoundLineDisplace(CompoundLine compoundLine, IList<Vector2D> offsets)
+    nested: StationedPathItem
+    nested: StationedPathItems
+
+public static class TransitionSolver
+    public const Double SplitStep = 1
+    public const Double PermissibleVariance = 0.001
+    public const Double PermissibleRecursiveDepth = 1000
+    public static void AddDisplaceRangeForPathItemWithOffs(PathItemWithOffs pathItemWithOffs, List<IPathItem> list)
+    public static SegmentStruc SegmentDisplace(SegmentStruc segment, Double offs1, Double offs2)
+    public static IPathItem ArcDisplaceByClot(ArcStruc arc, Double offs1, Double offs2)
+    public static IEnumerable<IPathItem> ArcDisplaceByFixSplitStep(ArcStruc arc, Double offs1, Double offs2)
+    public static IEnumerable<IPathItem> ArcDisplace(ArcStruc arc, Double offs1, Double offs2)
+    public static IEnumerable<IPathItem> ClothoidDisplace(ClothoidStruc clot, Double offs1, Double offs2)
+    public static IEnumerable<IPathItem> CompoundLineDisplaceByPathItems(CompoundLine cLine, IList<Vector2D> StaOffsList)
+    public static CompoundLine CompoundLineDisplace(CompoundLine cLine, IList<Vector2D> StaOffsList)
+    public static void CompoundLineDisplace(CompoundLine cLine, IList<Vector2D> StaOffsList, CompoundLine result)
+    public static void CompoundLineDisplaceEx(CompoundLine cLine, IList<Vector2D> StaOffsList, CompoundLine result)
+    public static CompoundLine CompoundLineDisplaceEx(CompoundLine cLine, IList<Vector2D> StaOffsList)
+    public static void AddDisplaceRangeForPathItemWithOffsEx(PathItemWithDisplaceTypeAndOffs pathItemWithOffsDT, List<PathItemWithDisplaceType> list)
+    public static Boolean Sta1ToSta2(CompoundLine cl1, CompoundLine cl2, Double sta1, Double sta2)
+    public static Boolean Sta2ToSta1(CompoundLine cl1, CompoundLine cl2, Double sta2, Double sta1)
+
+=== namespace Topomatic.Cad.Foundation.Design ===
+
+public sealed class AngleAttribute : PropertyProviderAttribute
+    public AngleAttribute()
+
+public class AngleConverter : DoubleConverter
+    public static AngleConverter DefaultConverter
+    public AngleConverter()
+    protected virtual Object TransformFromString(String value)
+    protected virtual String TransformToString(Object value)
+
+public sealed class AreaAttribute : PropertyProviderAttribute
+    public AreaAttribute()
+

@@ -1,0 +1,225 @@
+﻿// Topomatic.Ecs.Layers.txt (часть 1)
+// Topomatic.Ecs.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Ecs.Layers ===
+
+public static class AlignmentExtensions
+    public static Ecs GetEcs(Alignment alignment)
+
+public static class EcsDrawer
+    public static void Draw(EcsMastWrapper mw, CadPen pen, CadView cadView)
+    public static void Draw(EcsMastWrapper mw, CadPen pen, CadView cadView, EcsPlanLayer.InfoForCache info, DwgEntity[] list)
+    public static void Draw(EcsMastWrapper mw, CadPen pen, CadView cadView, EcsPlanLayer.InfoForCache info, DwgEntity[] list, Boolean enabled)
+    public static void Draw(EcsMastWrapper mw, CadPen pen, CadView cadView, EcsPlanLayer.InfoForCache info, DwgEntity[] list, Vector2D newPos)
+    public static void Draw(EcsMastWrapper mw, CadPen pen, CadView cadView, EcsPlanLayer.InfoForCache info, DwgEntity[] list, Vector2D newPos, Boolean enabled, Boolean drawWipeout)
+    public static void DrawText(CadPen pen, String content, Vector3D position, Double angle, String styleText, Boolean background, Double scale)
+    public static void DrawText(CadPen pen, String content, Vector3D position, Double angle, TextStandard standard, CadFont font, Boolean background, Double scale)
+    public static void DrawSpan(EcsMastWrapper mast, CadPen pen, Double annotationScale, Boolean enabled, TextStandard standard, CadFont font)
+    public static void DrawSpan(EcsMastWrapper mast, CadPen pen, Vector2D userPoint, Boolean insertUserPoint, Double annotationScale, Boolean enabled)
+    public static void DrawSpan(EcsMastWrapper mast, CadPen pen, Vector2D userPoint, Boolean insertUserPoint, Double annotationScale, Boolean enabled, TextStandard standard, CadFont font)
+
+public class EcsPlanLayer : AlgLayer
+    public static Guid Guid
+    public EcsPlanLayer()
+    public EcsWrapper Ecs { get; }
+    public String Name { get; }
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public List<DwgEntity> Cache { get; }
+    public List<EcsPlanLayer.InfoForCache> InfoCache { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    public void RefreshCache()
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    nested: MastsSelectionSet
+    nested: GripMove
+    nested: TextInvertClickGrip
+    nested: SpanTextClickGrip
+    nested: GripArrow
+    nested: GripMast
+    nested: GripSpan
+    nested: GripText
+    nested: GripOffset
+    nested: GripClearence
+    nested: GripNumber
+    nested: InfoForCache
+
+public static class EcsStyleExtensions
+    public static DwgLayer GetLayer(EcsLayerStyleItem style)
+    public static Boolean GetVisible(EcsLayerStyleItem style)
+    public static void SetVisible(EcsLayerStyleItem style, Boolean value)
+    public static Boolean GetEnable(EcsLayerStyleItem style)
+    public static void SetEnable(EcsLayerStyleItem style, Boolean value)
+    public static CadColor GetColor(EcsLayerStyleItem style)
+    public static DwgBlock GetZigzagSign(EcsStyle style)
+    public static DwgBlock GetMastSign(EcsStyle style, EcsMast mast)
+
+public class EcsPlanLayer.GripArrow : EcsPlanLayer.GripMove
+    public EcsPlanLayer.GripArrow(CadView cadview, EcsMastWrapper mast, Double rotation, EcsPlanLayer layer)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+
+public class EcsPlanLayer.GripClearence : EcsPlanLayer.GripText
+    public EcsPlanLayer.GripClearence(CadView cadview, EcsMastWrapper mast, String content, Double rotationText)
+    public virtual void OnMove(Vector3D vertex)
+    protected virtual CadColor GetColor()
+    protected virtual String GetTextStandard()
+
+public class EcsPlanLayer.GripMast : EcsPlanLayer.GripMove
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+    public virtual void OnCreateMenu(CreateMenuEventArgs e)
+    public virtual void OnMove(Vector3D vertex)
+
+public abstract class EcsPlanLayer.GripMove : Grip
+    protected EcsMastWrapper m_Mast
+    protected EcsPlanLayer m_Layer
+    public EcsPlanLayer.GripMove(CadView cadview, EcsMastWrapper mast, EcsPlanLayer layer)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+    public virtual void OnMove(Vector3D vertex)
+    protected Boolean GetOffsetPosSta(Vector2D pos, Vector2D c, Double sta)
+
+public class EcsPlanLayer.GripNumber : EcsPlanLayer.GripText
+    public EcsPlanLayer.GripNumber(CadView cadview, EcsMastWrapper mast, String content, Double rotationText)
+    public virtual void OnMove(Vector3D vertex)
+    protected virtual CadColor GetColor()
+    protected virtual String GetTextStandard()
+
+public class EcsPlanLayer.GripOffset : EcsPlanLayer.GripText
+    public EcsPlanLayer.GripOffset(CadView cadview, EcsMastWrapper mast, String content, Double rotationText)
+    public virtual void OnMove(Vector3D vertex)
+    protected virtual CadColor GetColor()
+    protected virtual String GetTextStandard()
+
+public class EcsPlanLayer.GripSpan : Grip
+    protected Double m_Rotation
+    protected EcsMastWrapper m_Mast
+    public EcsPlanLayer.GripSpan(CadView cadview, EcsMastWrapper mast, String content, Double rotationText)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+    public virtual void OnMove(Vector3D vertex)
+
+public abstract class EcsPlanLayer.GripText : Grip
+    protected String m_Content
+    protected Double m_Rotation
+    protected EcsMastWrapper m_Mast
+    public EcsPlanLayer.GripText(CadView cadview, EcsMastWrapper mast, String content, Double rotationText)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+    protected abstract String GetTextStandard()
+    protected abstract CadColor GetColor()
+    protected Boolean GetStaOff(Vector2D pos, Double sta, Double off)
+
+public class EcsPlanLayer.InfoForCache
+    public Vector2D NumberPos
+    public Vector2D ClearencePos
+    public Vector2D OffsetPos
+    public Double AngleText
+    public EcsPlanLayer.InfoForCache(Vector2D number, Vector2D clearence, Vector2D offset, Double angleText, Double angleSpanText)
+    public EcsPlanLayer.InfoForCache()
+
+public class EcsPlanLayer.MastsSelectionSet : SelectionSet
+    public EcsPlanLayer.MastsSelectionSet(EcsPlanLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+public class EcsPlanLayer.SpanTextClickGrip : ClickGrip
+    public EcsPlanLayer.SpanTextClickGrip(EcsMastWrapper mast, Vector2D pos, Vector2D posText, Vector2D n, Double angle)
+    public virtual Boolean OnClick(EventArgs e)
+    public virtual void OnPaint(PaintGripEventArgs e)
+
+public class EcsPlanLayer.TextInvertClickGrip : ClickGrip
+    public EcsPlanLayer.TextInvertClickGrip(EcsMastWrapper mast, Vector2D pos, Double angle)
+    public virtual Boolean OnClick(EventArgs e)
+    public virtual void OnPaint(PaintGripEventArgs e)
+
+=== namespace Topomatic.Ecs.Layers.Design ===
+
+public sealed class EcsMastDesignStatusPropertyTypeConverter : BaseEnumConverter
+    public EcsMastDesignStatusPropertyTypeConverter()
+
+public sealed class EcsMastMaterialPropertyTypeConverter : BaseEnumConverter
+    public EcsMastMaterialPropertyTypeConverter()
+
+public sealed class EcsMastTypePropertyTypeConverter : BaseEnumConverter
+    public EcsMastTypePropertyTypeConverter()
+
+public sealed class EcsZigzagDirectionPropertyTypeConverter : BaseEnumConverter
+    public EcsZigzagDirectionPropertyTypeConverter()
+
+=== namespace Topomatic.Ecs.Layers.UIWrappers ===
+
+public abstract class EcsItemCollectionWrapper<ItemWrapperT, ItemT> : UpdatableObject
+    protected IList<ItemT> Items { get; }
+    protected List<ItemWrapperT> WrappedItems { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Int32 Count { get; }
+    public ItemWrapperT Item { get; }
+    event EventHandler BeforeRecreate
+    protected void Internal_RecreateItems()
+    protected virtual void RecreateItems()
+    protected virtual ItemWrapperT CreateItemWrapper(ItemT item, Int32 index)
+    protected virtual ItemT CreateItem()
+    public virtual void Dispose()
+    public Int32 IndexOf(ItemWrapperT item)
+    public IEnumerator GetEnumerator()
+
+public class EcsItemWithIdWrapper<ItemT> : EcsItemWrapper<ItemT>
+    public Guid Id { get; set; }
+
+public class EcsItemWrapper<ItemT> : UpdatableObject
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public Object WrappedObject { get; }
+    public virtual void BeginUpdate()
+    public virtual void EndUpdate()
+    public virtual void Dispose()
+
+public class EcsMastsWrapper : EcsItemCollectionWrapper<EcsMastWrapper, EcsMast>
+    public EcsMasts Masts { get; }
+    public EcsMastsStyle Style { get; }
+
+public class EcsMastWrapper : EcsItemWithIdWrapper<EcsMast>
+    public String Number { get; set; }
+    public String StationStr { get; set; }
+    public Double Offset { get; set; }
+    public Double BasementCutoffElev { get; set; }
+    public Double Clearance { get; set; }
+    public Double Width { get; set; }
+    public Vector3D Coords { get; set; }
+    public EcsMastDesignStatus DesignStatus { get; set; }
+    public EcsMastMaterial Material { get; set; }
+    public EcsMastType MastType { get; set; }
+    public EcsZigzagDirection ZigzagDirection { get; set; }
+    public Double ZigzagOffset { get; set; }
+    public Boolean FixedSta { get; set; }
+    public Boolean InvertText { get; set; }
+    public Boolean InvertSpanText { get; set; }
+    public Nullable<Double> SpanLength { get; set; }
+    public EcsMast Mast { get; }
+    public EcsMastsWrapper Masts { get; }
+    public Double Station { get; set; }
+    public EcsMastWrapper NextMast { get; }
+    public EcsMastWrapper PrevMast { get; }
+    public Int32 Index { get; }
+    public virtual String ToString()
+    public Vector2D GetSpanPosition()
+    public void SetSpanPosition(Vector2D pos)
+
+public class EcsWrapper
+    public EcsWrapper(Ecs Ecs)
+    public EcsMastsWrapper Masts { get; }
+    public Ecs Ecs { get; }
+    public EcsStyle Style { get; }
+    public void Dispose()

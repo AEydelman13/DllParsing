@@ -1,0 +1,8 @@
+﻿// Topomatic.Acax.Com.Controller.txt (часть 1)
+// Topomatic.Acax.Com.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Acax.Com.Controller ===
+
+public class AcaxControllerPluginHost : PluginHostInitializator
+    public AcaxControllerPluginHost()
+    protected virtual Type[] GetTypes()

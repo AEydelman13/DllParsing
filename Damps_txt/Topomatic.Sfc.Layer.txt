@@ -1,0 +1,283 @@
+﻿// Topomatic.Sfc.Layer.txt (часть 1)
+// Topomatic.Sfc.Layer, версия 16.0.67.40
+
+=== namespace Topomatic.Sfc.Layer ===
+
+public abstract class PointsLayer.PointSignDataHolder
+    protected PointsLayer.PointSignDataHolder()
+    public Boolean HasAttributes { get; }
+    public DwgConventionalSign<BlockReference> Reference { get; }
+    public abstract DwgBlock GetBlock(Double scale)
+    public abstract CadColor GetOriginalColor()
+    public abstract Lineweight GetOriginalLineweight()
+    public IEnumerable<DwgEntity> GetEntities(Double scale)
+    public abstract String GetDrawingName(Double scale)
+    public abstract IEnumerable<IGrip> GetGrips(SurfaceLayer layer, Int32 index)
+    public abstract IEnumerable<DwgEntity> GetAttributes()
+    public abstract void DrawAttributes(DwgEntity owner, PaintEntityEventArgs e, Vector3D translate, Vector3D scale, Double rotation, SemanticDataSet dataSet, SurfacePoint sPoint, PointsLayer layer)
+    public abstract void DrawAttributes(DwgInsert insert, Double scale, Double rotation, SemanticDataSet dataSet, SurfacePoint point, Surface surface, CadColor blockColor, CadColor layerColor, CadView cadview)
+    public abstract void UpdateAttributes()
+
+public static class SurfaceExtentions
+    public static void RefreshPointLayer(Surface surface, Int32 index)
+    public static void RefreshPointLayer(Surface surface, SurfacePointExtensiveInformation information)
+    public static void RefreshPointSign(Surface surface, Int32 index)
+    public static void RefreshPointSign(Surface surface, SurfacePointExtensiveInformation information)
+    public static void TranslateExplorationCode(Surface surface, Int32 index, String value)
+    public static void TranslateExplorationCode(Surface surface, SurfacePointExtensiveInformation information, SurfacePoint pt, String value)
+    public static void RefreshLineLayer(Surface surface, Int32 index)
+    public static void RefreshLineSign(Surface surface, Int32 index)
+    public static void RefreshPolygonLayer(Surface surface, Int32 index)
+    public static void RefreshPolygonSign(Surface surface, Int32 index)
+    public static void RefreshStructureLineLayer(Surface surface, Int32 index)
+    public static void RefreshStructureLineSign(Surface surface, Int32 index)
+    public static void RefreshPatchLayer(Surface surface, Int32 handle)
+    public static void RefreshPatchSign(Surface surface, Int32 handle)
+    public static UInt32 GetLayer(Surface surface, xLibraryNode node)
+    public static void UpdatePointAttributes(SurfaceLayer layer, SurfacePoint point)
+    public static void UpdatePointAttributes(SurfaceLayer layer, Int32 index)
+
+public class SurfaceLayer : CadViewLayer
+    public static Guid Guid
+    public SurfaceLayer()
+    public SurfaceLayer(String name)
+    public Surface Surface { get; set; }
+    public Boolean Frozen { get; set; }
+    public Single ProjectScale { get; }
+    Int32 CurrentStructureLineVertexIndex { }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public Int32 SelectedPointsCount { get; }
+    public Int32 SelectedLinesCount { get; }
+    public Int32 SelectedPatchesCount { get; }
+    public ILayer LinesLayer { get; }
+    public ILayer TrianglesLayer { get; }
+    public ILayer RibsLayer { get; }
+    public ILayer PointsLayer { get; }
+    public ILayer HorizonalsLayer { get; }
+    public ILayer InclinationsLayer { get; }
+    public Code[] HighlightedCodes { get; set; }
+    public ILayer ActiveLayer { get; set; }
+    public static SurfaceLayer GetSurfaceLayer(CadView cadview)
+    public static SurfaceLayer GetSurfaceLayer(CadView cadview, Boolean readOnly)
+    public static IEnumerable<SurfaceLayer> GetSurfaceLayers(CadView cadview)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual Boolean OnGetLimits3d(BoundingBox3D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+    protected virtual void OnPrint(CadPen pen, PrintPageEventArgs e)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    public virtual void Dispose()
+    protected virtual void OnVisibleChange()
+    protected virtual void OnAnnotationScaleChanged(Object sender, EventArgs e)
+    protected virtual String OnGetAuxiliaryText(Vector3D location)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D point)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    public IEnumerable<Int32> GetSelectedContours()
+    public IEnumerable<Int32> GetSelectedPatches()
+    public IEnumerable<Int32> GetSelectedPoints()
+    public IEnumerable<Int32> GetHighlightedPoints()
+    public IEnumerable<Int32> GetSelectedStructureLines()
+    public Boolean IsPointSelected(Int32 index)
+    public Boolean IsLineSelected(Int32 index)
+    public Boolean IsPatchSelected(Int32 index)
+    public GetPointResult PickOnePoint(Predicate<Int32> match, Int32 index, String message, String[] args)
+    public GetPointResult SelectPoints(Predicate<Int32> match, String message, String[] args)
+    public GetPointResult SelectStructureLines(Predicate<Int32> match, String message, String[] args)
+    public GetPointResult SelectPatches(Predicate<Int32> match, String message, String[] args)
+    public Int32 SelectOnePatch(Predicate<Int32> match, String message)
+    public GetPointResult SelectContours(Predicate<Int32> match, String message, String[] args)
+    public StructureLine SelectOneStructureLine(Predicate<Int32> match, String message)
+    public StructureLine PeakOneStructureLine(Predicate<Int32> match, String message)
+    public GetPointResult SelectOneStructureLine(Predicate<Int32> match, StructureLine line, String message, String[] args)
+    public Color GetTriangleColor(Int32 index, Color defaultValue, Boolean enable)
+    public Boolean RemoveLayer(ILayer layer)
+    nested: SurfaceSelectionSet
+
+public class SurfaceLayer.SurfaceSelectionSet : SelectionSet
+    public SurfaceLayer.SurfaceSelectionSet(SurfaceLayer layer)
+    public Int32 Count { get; }
+    public Boolean SupportClipboard { get; }
+    public Boolean SupportTransform { get; }
+    public Boolean IsHorizontalSelectable { get; set; }
+    public virtual void Clear()
+    public void ClearSelectedHorizontals()
+    public void ClearSelectedStructureLines()
+    public void ClearSelectedContours()
+    public void ClearSelectedPoints()
+    public void SelectPoint(Int32 index, Boolean select)
+    public void SelectTriangle(Int32 index, Boolean select)
+    public void SelectStructureLine(Int32 index, Boolean select)
+    public Boolean IsStructureLineSelected(Int32 index)
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public IEnumerable<KeyValuePair<Double, Int32>> GetNearestPointIndexes(Vector3D position, Predicate<Object> match, Int32 waitTimeOut)
+    public IEnumerable<KeyValuePair<Double, Int32>> GetNearestContourIndexes(Vector3D position, Predicate<Object> match)
+    public IEnumerable<KeyValuePair<Double, Int32>> GetNearestStructureLineIndexes(Vector3D position, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Double, Triangle3D>> GetTrianglesAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Vector3D, Object>> GetObjectsAtFrustum(BoundingFrustum frustum, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual Boolean SelectByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Boolean select)
+    public virtual void Select(IEnumerable pSelSet, Boolean bFlag)
+    public virtual Boolean IsEnable(Object obj)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    protected virtual IStgSerializable GetClipboardData()
+    protected virtual void PaintClipboardData(IStgSerializable data, CadPen pen)
+    protected virtual void AddClipboardData(IStgSerializable data, Matrix transform, Vector3D basePoint, Boolean select)
+    public virtual Object GetTransformData()
+    public virtual void PaintTransformData(Object data, CadPen pen)
+    public virtual void Transform(Object data, Matrix transform, Boolean copy)
+    public virtual Boolean SupportCopyProperties(Object obj)
+    public virtual Boolean SupportPasteProperties(Object obj, StgNode data)
+    public virtual void CopyProperties(Object obj, StgNode data)
+    public virtual void PasteProperties(Object obj, StgNode data)
+
+=== namespace Topomatic.Sfc.Layer.Design ===
+
+public class SurfaceSituationLineProperties
+    public SurfaceSituationLineProperties(SurfaceStructureLineWrapper wrapper)
+    public SurfaceStructureLineWrapper Wrapper { get; }
+    public Double PointElevation { get; set; }
+    public Double RelationElevation { get; set; }
+    public ElevationBehaviour ElevationBehaviour { get; set; }
+
+=== namespace Topomatic.Sfc.Layer.Wrappers ===
+
+public abstract class SurfaceObjectWrapper
+    public SurfaceObjectWrapper(SurfaceLayer layer)
+    public SurfaceLayer SurfaceLayer { get; }
+    public UInt32 LayerID { get; set; }
+    public DwgLayer Layer { get; set; }
+    ILayer Topomatic.FoundationClasses.ILayeredObject.Layer { }
+    public Surface Surface { get; }
+
+public class SurfacePatchWrapper : SurfaceObjectWrapper
+    public SurfacePatchWrapper(SurfaceLayer layer, Int32 handle, List<Int32> list)
+    public Int32 Handle { get; }
+    public List<Int32> List { get; }
+    public CadColor Color { get; set; }
+    public Boolean NoHorizontals { get; set; }
+    public Boolean NoRibs { get; set; }
+    public Boolean NoInclinations { get; set; }
+    public Double Aread2d { get; }
+    public Double Aread3d { get; }
+    public KeyValuePair<Int32, Surface> ObjectCode { get; set; }
+    public SemanticDataSet Semantic { get; }
+    public UInt32 LayerID { get; set; }
+    public String Documents { get; set; }
+    public Boolean HasDocuments { get; }
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class SurfacePointWrapper : SurfaceObjectWrapper
+    public SurfacePointWrapper(SurfaceLayer layer, Int32 index)
+    public Int32 Index { get; }
+    public String Number { get; set; }
+    public String Description { get; set; }
+    public Vector3D Vertex { get; set; }
+    public Double Rotation { get; set; }
+    public Double Scale { get; set; }
+    public Boolean Situation { get; set; }
+    public Boolean Extended { get; set; }
+    public Boolean Locked { get; set; }
+    public Boolean ShowLeader { get; set; }
+    public String ExplorationCode { get; set; }
+    public KeyValuePair<Int32, Surface> ObjectCode { get; set; }
+    public String BlockName { get; }
+    public Boolean HasSign { get; }
+    public SemanticDataSet Semantic { get; }
+    public UInt32 LayerID { get; set; }
+    public Vector3D BasePoint { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    public String Documents { get; set; }
+    public Boolean HasDocuments { get; }
+    public virtual String ToString()
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class SurfacePolygonWrapper : SurfaceStructureLineWrapper
+    public SurfacePolygonWrapper(SurfaceLayer layer, Int32 index)
+    public Int32 Density { get; set; }
+    public KeyValuePair<Int32, Surface> AreaObjectCode { get; set; }
+    public SemanticDataSet AreaSemantic { get; }
+    public String Name { get; set; }
+    public String Documents { get; set; }
+    public Boolean HasDocuments { get; }
+    public virtual String ToString()
+
+public class SurfaceStructureLineWrapper : SurfaceObjectWrapper
+    public SurfaceStructureLineWrapper(SurfaceLayer layer, Int32 index)
+    public Int32 Index { get; }
+    public StructureLine Line { get; }
+    public String Description { get; set; }
+    public Int32 Count { get; }
+    public Int32 CurrentVertexIndex { get; set; }
+    public Vector3D Vertex { get; set; }
+    public SurfaceSituationLineProperties SutuationProperties { get; }
+    public Double Length2D { get; }
+    public Double Length3D { get; }
+    public Double Area2D { get; }
+    public Boolean Closed { get; set; }
+    public Boolean Limitation { get; set; }
+    public KeyValuePair<Int32, Surface> LinearObjectCode { get; set; }
+    public SemanticDataSet LinearSemantic { get; }
+    public UInt32 LayerID { get; set; }
+    StructureLine Topomatic.FoundationClasses.IWrapped<Topomatic.Sfc.StructureLine>.WrappedObject { }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public CadColor Color { get; set; }
+    public String Name { get; set; }
+    public String Documents { get; set; }
+    public Boolean HasDocuments { get; }
+    public virtual String ToString()
+    public void GetPolyline(IPolyline3D polyline)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class SurfaceTriangleWrapper : SurfaceObjectWrapper
+    public SurfaceTriangleWrapper(SurfaceLayer layer, Int32 index)
+    public Int32 Index { get; }
+    public SurfaceTriangle Contour { get; }
+    public Vector3D FirstPoint { get; set; }
+    public Vector3D SecondPoint { get; set; }
+    public Vector3D ThirdPoint { get; set; }
+    public Double Inclination { get; }
+    public UInt32 LayerID { get; set; }
+    BoundingBox2D Topomatic.Cad.Foundation.IBoundedObject.Bounds { }
+    Boolean Topomatic.Cad.Foundation.IBoundedObject.BoundsInitialized { }
+    public virtual String ToString()
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()

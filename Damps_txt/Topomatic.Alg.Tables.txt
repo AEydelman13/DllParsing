@@ -1,0 +1,92 @@
+﻿// Topomatic.Alg.Tables.txt (часть 1)
+// Topomatic.Alg.Tables, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Sheets ===
+
+public class AreasAndVolumesParamsFrame : UserSheetWizardFrame
+    public AreasAndVolumesParamsFrame()
+    public String Title { get; }
+    public virtual void OnInitialize(UserSheet sheet)
+    public virtual Boolean OnFinallize(UserSheet sheet)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Alg.Tables ===
+
+public abstract class BaseAreasAndVolumes : TemplateStationingSheet
+    public BaseAreasAndVolumes(String id, String caption, String defaultName, Alignment alignment)
+    public SheetType Type { get; set; }
+    public Boolean GenerateOnlySelected { get; set; }
+    public Alignment Alignment { get; }
+    public IAlgStationing Stationing { get; }
+    protected void GenerateSum(Alignment alg, VolumeColumns columns, Double[] sum, Double from, Double to, Boolean useModifiers)
+    protected BaseAreasAndVolumes.SumData GenerateData(Alignment alg, Double from, Double to, Boolean useModifiers, Boolean useAreaKoeff)
+    protected void GenerateSum(Alignment alg, VolumeColumns columns, Double[] sum, Double from, Double to, Boolean useModifiers, Boolean useAreaKoeff)
+    protected void GenerateSum(Alignment alg, VolumeColumns columns, BaseAreasAndVolumes.SumData data, Double[] sum, Boolean useAreaKoeff)
+    protected IEnumerable<RowData> GenerateTable(VolumeData volumeData)
+    protected virtual void GenerateAdditionalTable(VolumeData data, List<RowData> dataSet)
+    protected static String GenerateName(Int32 code, BaseAreasAndVolumes.VolumeSide side, BaseAreasAndVolumes.VolumeType type, String cipher)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class ExcludedVolumesFrame : UserSheetWizardFrame
+    public ExcludedVolumesFrame()
+    public String Title { get; }
+    public virtual void OnInitialize(UserSheet sheet)
+    public virtual Boolean OnFinallize(UserSheet sheet)
+    protected virtual void Dispose(Boolean disposing)
+
+public interface IStationingUserSheet
+    public Double FromStation { get; set; }
+    public Double ToStation { get; set; }
+    public Boolean All { get; set; }
+
+public enum SheetType
+    ByCrossSections = 0
+    ByPickets = 1
+    ByKilometers = 2
+    Common = 3
+
+public class ShtSetting
+    public static Dictionary<Guid, ShtSetting> Settings
+    public ShtSetting()
+    public ExcludedVolumesCollection ExcludedVolumes { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: ShtSettingsSerializer
+
+public class ShtSetting.ShtSettingsSerializer
+    public ShtSetting.ShtSettingsSerializer()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public abstract class StationingTemplateModelsSheet : TemplateModelsSheet
+    public StationingTemplateModelsSheet(String id, String caption, String fileName)
+    protected virtual Boolean ExcludeMoniker(UserSheetWizardFrame frame)
+
+public abstract class StationingUserSheet : UserSheet
+    public StationingUserSheet(String id, String caption, String defaultName)
+    public Double FromStation { get; set; }
+    public Double ToStation { get; set; }
+    public Boolean All { get; set; }
+    public IAlgStationing Stationing { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class StationingUserSheetFrame : UserSheetWizardFrame
+    public StationingUserSheetFrame()
+    public String Title { get; }
+    public virtual void OnInitialize(UserSheet sheet)
+    public virtual Boolean OnFinallize(UserSheet sheet)
+    protected virtual void Dispose(Boolean disposing)
+
+public abstract class TemplateStationingSheet : TemplateSheet
+    public TemplateStationingSheet(String id, String caption, String defaultName)
+    public Double FromStation { get; set; }
+    public Double ToStation { get; set; }
+    public Boolean All { get; set; }
+    public IAlgStationing Stationing { get; }
+    public static IntervalSearcher PrepareExcluded(Alignment alignment)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual UserSheetWizardFrame GetFrame(Object moniker)
+    public virtual IEnumerable<Object> GetMonikers()

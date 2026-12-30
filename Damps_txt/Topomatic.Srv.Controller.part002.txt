@@ -1,0 +1,1009 @@
+﻿// Topomatic.Srv.Controller.part002.txt (часть 2)
+
+public class PointingHeightField : PointingHeightField
+    protected virtual void ParseLine(String line)
+
+public class StationField : StationField
+    protected virtual void ParseLine(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.Topcon ===
+
+public static class TopconFormatConsts
+    public const String sSTNKey = STN
+    public const String sXYZKey = XYZ
+    public const String sFSKey = FS
+    public const String sSSKey = SS
+    public const String sSDKey = SD
+    public const String sHDKey = HD
+    public const String sBKBKey = BKB
+    public const String sHVKey = HV
+    public const String sBSKey = BS
+
+public class TopconFormatReader : TextFormatReader
+    public TopconFormatReader()
+    protected internal virtual FormatField ReadField(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.Topcon.Fields ===
+
+public class TopconBKBField : TopconFormatField
+    public TopconBKBField(String line)
+    public String TargetPointNumber { get; }
+    public Nullable<Double> DirectionAngle { get; }
+    public Nullable<Double> HorizontalLimbValue { get; }
+
+public class TopconBSField : TopconFormatField
+    public TopconBSField(String line)
+    public String PointName { get; }
+    public Nullable<Double> ReflectionHeight { get; }
+    public String PointDescription { get; }
+
+public class TopconDATEField : TopconFormatField
+    public TopconDATEField(String line)
+    public String Date { get; }
+    public String Time { get; }
+
+public class TopconFieldKeyAttribute : Attribute
+    public TopconFieldKeyAttribute(String keyword)
+    public String Keyword { get; }
+
+public class TopconFormatField : TextFormatField
+    public TopconFormatField(String line)
+    protected IList<String> Parameters { get; }
+    public String Key { get; }
+    protected virtual void ParseLine(String line)
+
+public class TopconFSField : TopconFormatField
+    public TopconFSField(String line)
+    public String PointName { get; }
+    public Nullable<Double> ReflectionHeight { get; }
+    public String PointDescription { get; }
+
+public class TopconHDField : TopconFormatField
+    public TopconHDField(String line)
+    public Nullable<Double> HorizontalAngle { get; }
+    public Nullable<Double> Distance { get; }
+    public Nullable<Double> Elevation { get; }
+
+public class TopconHVField : TopconFormatField
+    public TopconHVField(String line)
+    public Nullable<Double> HorizontalAngle { get; }
+    public Nullable<Double> VerticalAngle { get; }
+
+public class TopconJOBField : TopconFormatField
+    public TopconJOBField(String line)
+    public String Name { get; }
+    public String Description { get; }
+
+public class TopconNAMEField : TopconFormatField
+    public TopconNAMEField(String line)
+    public String SurveyorsName { get; }
+
+public class TopconOFFSETField : TopconFormatField
+    public TopconOFFSETField(String line)
+    public Nullable<Double> RadialOffset { get; }
+    public Nullable<Double> TangentialOffset { get; }
+    public Nullable<Double> VerticalOffset { get; }
+
+public class TopconSCALEField : TopconFormatField
+    public TopconSCALEField(String line)
+    public Nullable<Double> GridFactor { get; }
+    public Nullable<Double> ScaleFactor { get; }
+    public Nullable<Double> Elevation { get; }
+
+public class TopconSDField : TopconFormatField
+    public TopconSDField(String line)
+    public Nullable<Double> HorizontalAngle { get; }
+    public Nullable<Double> VerticalAngle { get; }
+    public Nullable<Double> Distance { get; }
+
+public class TopconSSField : TopconFormatField
+    public TopconSSField(String line)
+    public String PkName { get; }
+    public Nullable<Double> ReflectionHeight { get; }
+    public String PkDescription { get; }
+
+public class TopconSTNField : TopconFormatField
+    public TopconSTNField(String line)
+    public String StationName { get; }
+    public Nullable<Double> DeviceHeight { get; }
+    public String StationDescription { get; }
+
+public class TopconTEMPField : TopconFormatField
+    public TopconTEMPField(String line)
+    public Nullable<Double> Temperature { get; }
+    public Nullable<Double> Pressure { get; }
+
+public class TopconUNITSField : TopconFormatField
+    public TopconUNITSField(String line)
+    public String DistanceSettings { get; }
+    public String GradeSettings { get; }
+
+public class TopconXYZField : TopconFormatField
+    public TopconXYZField(String line)
+    public Nullable<Double> X { get; }
+    public Nullable<Double> Y { get; }
+    public Nullable<Double> Z { get; }
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders.Trimble.Fields ===
+
+public class MeasuringField : TrimbleFormatField
+    public MeasuringField(String[] words)
+    public Nullable<Double> VerticalAngle { get; set; }
+    public Nullable<Double> HorizontalLimbValue { get; set; }
+    public Nullable<Double> SlantDistance { get; set; }
+    public virtual void Parse()
+
+public abstract class TrimbleFormatField : FormatField
+    public TrimbleFormatField(String[] words)
+    protected String[] Words { get; }
+    public abstract void Parse()
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders._3TA5 ===
+
+public class _3TA5FormatReader : TextFormatReader
+    public const Int32 TypeCodeStationHeaderField = 0
+    public const Int32 TypeCodeStationCoordsField = 1
+    public const Int32 TypeCodeObservationField = 2
+    public _3TA5FormatReader()
+    protected internal virtual FormatField ReadField(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders._3TA5.Fields ===
+
+public class _3TA5FormatField : TextFormatField
+    public Int32 TypeCode { get; }
+    public Int32 DimentionType { get; }
+    public Int32 AngleType { get; }
+    public Int32 VerticalAngleType { get; }
+    public Int32 Number { get; }
+    public Int32 Code { get; }
+    protected virtual void ParseLine(String line)
+    protected Double ParseAngle(String line, Int32 position)
+
+public class _3TA5ObservationField : _3TA5FormatField
+    public const Int32 DFR_3TA5_DIMENTION_TYPE_POLAR = 0
+    public const Int32 DFR_3TA5_DIMENTION_TYPE_RECTANGLE = 1
+    public Double Distance { get; }
+    public Double HorizontalAngle { get; }
+    public Double VerticalAngle { get; }
+    public Double Height { get; }
+    public Vector2D Coordinates { get; }
+    public Double Elevation { get; }
+    protected virtual void ParseLine(String line)
+
+public class _3TA5StationCoordinatesField : _3TA5FormatField
+    public Vector2D Coordinates { get; }
+    public Double Elevation { get; }
+    protected virtual void ParseLine(String line)
+
+public class _3TA5StationHeaderField : _3TA5FormatField
+    public String Date { get; }
+    public Int32 Orientir { get; }
+    public Double DirAngle { get; }
+    public Double Height { get; }
+    protected virtual void ParseLine(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders._4TA5 ===
+
+public class _4TA5FormatReader : TextFormatReader
+    public const Int32 TypeCodeStationHeaderField = 0
+    public const Int32 TypeCodeStationCoordsField = 1
+    public const Int32 TypeCodeObservationField = 2
+    public _4TA5FormatReader()
+    public virtual void Execute()
+    protected internal virtual FormatField ReadField(String line)
+
+=== namespace Topomatic.Srv.Controller.ImpExp.Import.FormatReaders._4TA5.Fields ===
+
+public class _4TA5FormatField : TextFormatField
+    public Int32 TypeCode { get; }
+    public Int32 DimentionType { get; }
+    public Int32 AngleType { get; }
+    public Int32 VerticalAngleType { get; }
+    public Int32 Number { get; }
+    public Int32 Code { get; }
+    protected virtual void ParseLine(String line)
+    protected Double ParseAngle(String line, Int32 position)
+
+public class _4TA5ObservationField : _4TA5FormatField
+    public const Int32 DFR_4TA5_DIMENTION_TYPE_ANGLEDEFS = 0
+    public const Int32 DFR_4TA5_DIMENTION_TYPE_POLAR = 1
+    public const Int32 DFR_4TA5_DIMENTION_TYPE_RECTANGLE = 2
+    public const Int32 DFR_4TA5_DIMENTION_TYPE_HVA_HD = 3
+    public const Int32 DFR_4TA5_DIMENTION_TYPE_AREA = 4
+    public Nullable<Double> SlantDistance { get; }
+    public Nullable<Double> HorizontalDistance { get; }
+    public Nullable<Double> HorizontalAngle { get; }
+    public Nullable<Double> VerticalAngle { get; }
+    public Nullable<Double> DeviceOrReflectorHeight { get; }
+    public Nullable<Double> X { get; }
+    public Nullable<Double> Y { get; }
+    public Nullable<Double> Elevation { get; }
+    protected virtual void ParseLine(String line)
+
+public class _4TA5StationCoordinatesField : _4TA5FormatField
+    public Vector2D Coordinates { get; }
+    public Double Elevation { get; }
+    protected virtual void ParseLine(String line)
+
+public class _4TA5StationHeaderField : _4TA5FormatField
+    public String Date { get; }
+    public String ReferencePoint { get; }
+    public Nullable<Double> HorizontalAngle { get; }
+    public Double Height { get; }
+    protected virtual void ParseLine(String line)
+
+=== namespace Topomatic.Srv.Controller.Leveling ===
+
+public class ElNivLevelingLineSolver
+    public ElNivLevelingLineSolver()
+    public ElNivLevelingLine Line { get; set; }
+    public Boolean SuppressConfirmations { get; set; }
+    public void SolveLine()
+
+public class ElNivLevelingLineViewFrame : UserControl
+    public ElNivLevelingLineViewFrame()
+    public ElNivLevelingLineWrapper Line { get; set; }
+    protected ElNivLevelingLineSectionWrapper SelectedSection { get; }
+    protected ElNivLevelingLineStationWrapper SelectedStation { get; }
+    protected ElNivLevelingLineSolvedStationWrapper SelectedSolvedStation { get; }
+    protected ElNivLevelingLineSolvedSectionWrapper SelectedSolvedSection { get; }
+    public event EventHandler RepersCacheInvalidate
+    protected virtual void Dispose(Boolean disposing)
+
+public class GeometricLevelingLineSolver
+    public GeometricLevelingLineSolver()
+    public GeometricLevelingLine Line { get; set; }
+    public Boolean SuppressConfirmations { get; set; }
+    public void SolveLine()
+    public void SolveRepers()
+
+public class GeometricLevelingLineViewFrame : UserControl
+    public GeometricLevelingLineViewFrame()
+    public GeometricLevelingLineWrapper Line { get; set; }
+    protected GeometricLevelingLineSectionWrapper SelectedSection { get; }
+    protected GeometricLevelingLineSectionTryWrapper SelectedTry { get; }
+    public event EventHandler RepersCacheInvalidate
+    protected virtual void Dispose(Boolean disposing)
+
+public class LevelingLineSolver
+    public LevelingLineSolver()
+    public LevelingLine Line { get; set; }
+    public Boolean SuppressConfirmations { get; set; }
+    public void SolveLine()
+
+public class LevelingViewFrame : UserControl
+    public LevelingViewFrame()
+    public LevelingLinesWrapper Lines { get; set; }
+    protected LevelingLineWrapper SelectedLine { get; }
+    protected virtual void Dispose(Boolean disposing)
+
+public class ProfileFromSurveyDlg : SimpleDlg
+    public ProfileFromSurveyDlg()
+    protected virtual void DoInit()
+    public static Boolean Execute(String[] algNames, Alignment[] algs, Alignment stationingBy)
+    protected virtual void Dispose(Boolean disposing)
+
+public class TrigLevelingLineSolver
+    public TrigLevelingLineSolver()
+    public TrigLevelingLine Line { get; set; }
+    public Boolean SuppressConfirmations { get; set; }
+    public void SolveLine()
+
+public class TrigLevelingLineViewFrame : UserControl
+    public TrigLevelingLineViewFrame()
+    public TrigLevelingLinePointMeasuringWrapper SelectedMeasuring { get; }
+    public TrigLevelingLineWrapper Line { get; set; }
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Srv.Controller.ObjectInspectionHelpers ===
+
+public sealed class DateTimeConverter : PropertyTypeConverter
+    public DateTimeConverter()
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual String ConvertToString(Object value)
+    public virtual Object ConvertFromString(String value)
+
+public sealed class DirectNotchTypeConverter : BaseEnumConverter
+    public DirectNotchTypeConverter()
+
+public enum LevelingLineSectionAlowedDiscrepancy
+    _30VL = 30
+    _50VL = 50
+    _10Vn = 10
+
+public class PointAligningDlg : SimpleDlg
+    public PointAligningDlg()
+    public Survey Survey { get; set; }
+    public Nullable<Double> X { get; }
+    public Nullable<Double> Y { get; }
+    public Nullable<Double> Z { get; }
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(Survey survey, Double x, Double y, Double z)
+    protected virtual void DoInit()
+    protected virtual void Dispose(Boolean disposing)
+
+public sealed class ResectionTypeConverter : BaseEnumConverter
+    public ResectionTypeConverter()
+
+public class SelectPointDlg : SimpleDlg
+    public SelectPointDlg()
+    public Survey Survey { get; set; }
+    public Point SelectedPoint { get; set; }
+    protected virtual void DoInit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class TacheometryHorizontalDistanceProperty : SimpleProperty
+    public TacheometryHorizontalDistanceProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+
+=== namespace Topomatic.Srv.Controller.Rgt ===
+
+public class RgtChainDlg : StoredDlg
+    public RgtChainDlg()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Srv.Controller.Settings ===
+
+public class SrvCommonEnvironmentSettingsFrame : UserSettingsPanel
+    public SrvCommonEnvironmentSettingsFrame()
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SrvSurveyDefaultSettingsFrame : UserSettingsPanel
+    public SrvSurveyDefaultSettingsFrame()
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SrvUnitsSettingsFrame : UserSettingsPanel
+    public SrvUnitsSettingsFrame()
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Srv.Controller.SurveyTasks ===
+
+public class AngularResectionSolver : BaseSurveyTaskSolver
+    public AngularResectionSolver()
+    protected ResectionTask ResectionTask { get; }
+    public void SolveElevation()
+    public void SolveCoords()
+    public virtual void SolveTask()
+
+public abstract class BaseSurveyTaskSolver
+    public BaseSurveyTaskSolver()
+    public SurveyTask Task { get; set; }
+    public Boolean SuppressConfirmations { get; set; }
+    public abstract void SolveTask()
+
+public class DircetNotchSolver : BaseSurveyTaskSolver
+    public DircetNotchSolver()
+    protected DirectNotchTask DirectNotchTask { get; }
+    public virtual void SolveTask()
+
+public class DirectNotchTaskViewFrame : SurveyTaskViewFrame
+    public DirectNotchTaskViewFrame()
+    protected virtual void UpdateTaskChange()
+    protected virtual void Dispose(Boolean disposing)
+
+public class HansenTaskSolver : BaseSurveyTaskSolver
+    public HansenTaskSolver()
+    protected HansenTask HansenTask { get; }
+    public virtual void SolveTask()
+
+public class HansenTaskViewFrame : SurveyTaskViewFrame
+    public HansenTaskViewFrame()
+    protected virtual void UpdateTaskChange()
+    protected virtual void Dispose(Boolean disposing)
+
+public class LinearResectionSolver : BaseSurveyTaskSolver
+    public LinearResectionSolver()
+    protected ResectionTask ResectionTask { get; }
+    public void SolveElevation()
+    public void SolveCoords()
+    public virtual void SolveTask()
+
+public class ResectionTaskViewFrame : SurveyTaskViewFrame
+    public ResectionTaskViewFrame()
+    protected virtual void UpdateTaskChange()
+    protected virtual void Dispose(Boolean disposing)
+
+public class SurveyTasksViewFrame : UserControl
+    public SurveyTasksViewFrame()
+    public SurveyTasksWrapper Tasks { get; set; }
+    protected SurveyTaskWrapper SelectedTask { get; }
+    protected virtual void Dispose(Boolean disposing)
+
+public class SurveyTaskViewFrame : UserControl
+    public SurveyTaskViewFrame()
+    public SurveyTaskWrapper Task { get; set; }
+    protected virtual void UpdateTaskChange()
+    public virtual void ShowToResults()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Srv.Controller.SurveyTraversing ===
+
+public class SurveyTraverseSystemsViewFrame : UserControl
+    public SurveyTraverseSystemsViewFrame()
+    public SurveyTraverseSystemsWrapper SurveyTraverseSystems { get; set; }
+    protected SurveyTraverseSystemWrapper SelectedSystem { get; }
+    event EventHandler<
+> PointsSelected
+    event EventHandler<
+> PointsHighlighted
+    event EventHandler<
+> SurveyTraversesHighlighted
+    protected virtual void Dispose(Boolean disposing)
+
+public class SurveyTraversingViewFrame : UserControl
+    public SurveyTraversingViewFrame()
+    public Boolean SystemMode { get; set; }
+    public SurveyTraversesWrapper SurveyTraverses { get; set; }
+    protected SurveyTraverseWrapper SelectedTraverse { get; }
+    protected SourcePointWrapper SelectedPoint { get; }
+    protected SolvedPointWrapper SelectedSolvedPoint { get; }
+    event EventHandler<
+> PointsSelected
+    event EventHandler<
+> PointsHighlighted
+    event EventHandler<
+> SurveyTraversesHighlighted
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Srv.Controller.TacheometricSurveying ===
+
+public class TacheometrySolver
+    public TacheometrySolver()
+    public TacheometricStation Station { get; set; }
+    public Boolean SuppressConfirmations { get; set; }
+    public void SolveTacheometry()
+    public void UpdateMeasuringsFromCompilationSurvey()
+
+=== namespace Topomatic.Srv.Controller.UIHelpers ===
+
+public class DirectionAnglesWrapper : SurveyItemCollectionWrapper<DirectionAngleWrapper, DirectionAngle>
+    public DirectionAngles DirectionAngles { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    protected virtual DirectionAngle GetItem(DirectionAngleWrapper itemWrapper)
+    protected virtual void OnBeforeDelete(SurveyItemWrapper<DirectionAngle> itemWrapper)
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+
+public class DirectionAngleWrapper : SurveyItemWithIdWrapper<DirectionAngle>
+    public DirectionAngle DirectionAngle { get; }
+    public Point BasePoint { get; set; }
+    public Point TargetPoint { get; set; }
+    public Nullable<Int32> AzimuthDeg { get; set; }
+    public Nullable<Int32> AzimuthMin { get; set; }
+    public Nullable<Int32> AzimuthSec { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class ObservationMeasuringsWrapper : SurveyItemCollectionWrapper<ObservationMeasuringWrapper, ObservationMeasuring>
+    public ObservationMeasurings ObservationMeasurings { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    protected virtual ObservationMeasuring GetItem(ObservationMeasuringWrapper itemWrapper)
+    protected virtual ObservationMeasuring CreateItem()
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+
+public class ObservationMeasuringWrapper : SurveyItemWithIdWrapper<ObservationMeasuring>
+    public ObservationMeasuring ObservationMeasuring { get; }
+    public Int32 Number { get; }
+    public Nullable<Double> ReflectorHeight { get; set; }
+    public Nullable<Double> SlantDistance { get; set; }
+    public Nullable<Int32> HorizontalLimbValueDeg { get; set; }
+    public Nullable<Int32> HorizontalLimbValueMin { get; set; }
+    public Nullable<Int32> HorizontalLimbValueSec { get; set; }
+    public VerticalWheelPosition VerticalWheelPosition { get; set; }
+    public Nullable<Int32> VerticalLimbValueDeg { get; set; }
+    public Nullable<Int32> VerticalLimbValueMin { get; set; }
+    public Nullable<Int32> VerticalLimbValueSec { get; set; }
+    public Nullable<Double> OverElevation { get; set; }
+    public Nullable<Double> HorizontalDistance { get; set; }
+    public Boolean Enabled { get; set; }
+    public String AnalyzeResult { get; }
+
+public class ObservationsWrapper : SurveyItemCollectionWrapper<ObservationWrapper, Observation>
+    public Observations Observations { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    protected virtual Observation GetItem(ObservationWrapper itemWrapper)
+    protected virtual Observation CreateItem()
+    protected virtual void OnBeforeDelete(SurveyItemWrapper<Observation> itemWrapper)
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+
+public class ObservationWrapper : SurveyItemWithIdWrapper<Observation>
+    public Observation Observation { get; }
+    public ObservationMeasuringsWrapper Measurings { get; }
+    public Point Point { get; set; }
+    public MeasuringMethod MeasuringMethod { get; set; }
+    public Nullable<Double> Northing { get; set; }
+    public Nullable<Double> Easting { get; set; }
+    public Nullable<Double> Elevation { get; set; }
+    public String SurveyCode { get; set; }
+    public Boolean Enabled { get; set; }
+    public String AnalyzeResult { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class PointsWrapper : SurveyItemCollectionWrapper<PointWrapper, Point>
+    public Points Points { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public event EventHandler<Points.PointModifiedEventArgs> PointModified
+    protected virtual Point GetItem(PointWrapper itemWrapper)
+    protected virtual Point CreateItem()
+    public virtual void Dispose()
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+
+public class PointWrapper : SurveyItemWithIdWrapper<Point>
+    public Point Point { get; set; }
+    public String Name { get; set; }
+    public Nullable<Double> Northing { get; set; }
+    public Nullable<Double> Easting { get; set; }
+    public NEIdentType NEIdentType { get; set; }
+    public NEStatus NEStatus { get; set; }
+    public Nullable<Double> Elevation { get; set; }
+    public ElevationIdentType ElevationIdentType { get; set; }
+    public ElevationStatus ElevationStatus { get; set; }
+    public String SurveyCode { get; set; }
+    public Boolean Enabled { get; set; }
+
+public class SourcePointsWrapper : UpdatableObject
+    public SourcePointsWrapper(Points points)
+    public Points Points { get; }
+    public Boolean IsFixedSize { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public Boolean CanCreateInstance { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean Locked { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public void Update()
+    public Int32 Add(Object value)
+    public void Clear()
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+    public Object CreateInstance()
+    public void Dispose()
+    public Int32 Lock()
+    public void Unlock()
+    public void Unlock(Boolean recreateCache)
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+
+public class StationsWrapper : SurveyItemCollectionWrapper<StationWrapper, Station>
+    public PointsWrapper Points { get; }
+    public Stations Stations { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    protected virtual Station GetItem(StationWrapper itemWrapper)
+    protected virtual void OnBeforeDelete(SurveyItemWrapper<Station> itemWrapper)
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+
+public class StationWrapper : SurveyItemWithIdWrapper<Station>
+    public Station Station { get; }
+    public Point Point { get; set; }
+    public Nullable<Double> DeviceElevation { get; set; }
+    public Nullable<Double> ZeroAngle { get; set; }
+    public DeviceType DeviceType { get; set; }
+    public Nullable<Double> Northing { get; set; }
+    public Nullable<Double> Easting { get; set; }
+    public Nullable<Double> Elevation { get; set; }
+    public String SurveyCode { get; set; }
+    public DateTime Date { get; set; }
+    public ObservationsWrapper Observations { get; }
+    public Boolean Enabled { get; set; }
+    public String AnalyzeResult { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public abstract class SurveyItemCollectionWrapper<ItemWrapperT, ItemT> : UpdatableObject
+    protected IList Items { get; }
+    protected List<ItemWrapperT> WrappedItems { get; }
+    public Boolean IsFixedSize { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public Boolean CanCreateInstance { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean Locked { get; }
+    public event EventHandler BeforeDelete
+    protected void Internal_RecreateItems()
+    protected virtual void RecreateItems()
+    protected virtual ItemT GetItem(ItemWrapperT itemWrapper)
+    protected virtual ItemWrapperT CreateItemWrapper(ItemT item)
+    protected virtual ItemT CreateItem()
+    public virtual Int32 Add(Object value)
+    public void Clear()
+    protected virtual void OnBeforeDelete(SurveyItemWrapper<ItemT> itemWrapper)
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+    public Object CreateInstance()
+    public virtual void Dispose()
+    public Int32 Lock()
+    public Int32 Unlock(Boolean recreateCache)
+
+public class SurveyItemWithIdWrapper<ItemT> : SurveyItemWrapper<ItemT>
+    public Guid Id { get; set; }
+
+public class SurveyItemWrapper<ItemT> : UpdatableObject
+    public UpdatableObject Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public ITransactionManager TransactionManager { get; }
+    public Object WrappedObject { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public void Unlock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class SurveyWrapper
+    public SurveyWrapper(Survey survey)
+    public Survey Survey { get; }
+    public StationsWrapper CompilationSurveyStations { get; }
+    public TacheometricStationsWrapper TacheometricStations { get; }
+    public LevelingLinesWrapper LevelingLines { get; }
+    public SourcePointsWrapper SourcePoints { get; }
+    public DirectionAnglesWrapper DirectionAngles { get; }
+    public SurveyTraversesWrapper SurveyTraverses { get; }
+    public SurveyTraverseSystemsWrapper SurveyTraverseSystems { get; }
+    public SurveyTasksWrapper SurveyTasks { get; }
+    public PointsWrapper Points { get; }
+    public Boolean Locked { get; }
+    public void Dispose()
+    public Int32 Lock()
+    public Int32 Unlock(Boolean recreateCache)
+
+=== namespace Topomatic.Srv.Controller.UIHelpers.Leveling ===
+
+public class LevelingLinesWrapper : SurveyItemCollectionWrapper<LevelingLineWrapper, LevelingLine>
+    public LevelingLines Lines { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    protected virtual LevelingLine GetItem(LevelingLineWrapper itemWrapper)
+    protected virtual void RecreateItems()
+    protected virtual LevelingLineWrapper CreateItemWrapper(LevelingLine item)
+    protected virtual LevelingLine CreateItem()
+    public virtual void Dispose()
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+    nested: StubLine
+    nested: StubItemWrapper
+
+public abstract class LevelingLineWrapper : SurveyItemWithIdWrapper<LevelingLine>
+    public LevelingLine Line { get; }
+    public LevelingType LevelingType { get; }
+    public String Name { get; set; }
+    public String LevelingTypeName { get; }
+    public Boolean Enabled { get; set; }
+    public Point StartReper { get; }
+    public Nullable<Double> StartReperElevation { get; set; }
+    public Point EndReper { get; }
+    public Nullable<Double> EndReperElevation { get; set; }
+    public TraverseSolveMethod SolveMethod { get; set; }
+    public LevelingLineSectionAlowedDiscrepancy AllowedDiscrepancy { get; set; }
+
+public class LevelingLinesWrapper.StubItemWrapper : LevelingLineWrapper
+    public LevelingLinesWrapper.StubItemWrapper(LevelingLinesWrapper parent, LevelingLine line)
+
+public class LevelingLinesWrapper.StubLine : LevelingLine
+    public LevelingLinesWrapper.StubLine(LevelingLines levelingLines)
+    public LevelingType LevelingType { get; }
+    public Point StartReper { get; }
+    public Point EndReper { get; }
+    public Nullable<Double> Length { get; set; }
+
+=== namespace Topomatic.Srv.Controller.UIHelpers.Leveling.ElNiv ===
+
+public class ElNivLevelingLineObservationsWrapper : SurveyItemCollectionWrapper<ElNivLevelingLineObservationWrapper, ElNivLevelingLineObservation>
+    public ElNivLevelingLineObservations Observations { get; }
+    protected virtual ElNivLevelingLineObservation GetItem(ElNivLevelingLineObservationWrapper itemWrapper)
+    protected virtual ElNivLevelingLineObservation CreateItem()
+    protected void OnBeforeDelete(SurveyItemWrapper<Observation> itemWrapper)
+
+public class ElNivLevelingLineObservationWrapper : SurveyItemWithIdWrapper<ElNivLevelingLineObservation>
+    public ElNivLevelingLineObservation Observation { get; }
+    public ElNivObservationType ObservationType { get; set; }
+    public Point Point { get; set; }
+    public String AlignmentName { get; set; }
+    public String StationStr { get; set; }
+    public RailSide RailSide { get; set; }
+    public Nullable<Double> Distance { get; set; }
+    public Nullable<Double> Reading { get; set; }
+    public Nullable<Double> Offset { get; set; }
+    public String Description { get; set; }
+    public Boolean EgProfile { get; set; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class ElNivLevelingLineSectionsWrapper : SurveyItemCollectionWrapper<ElNivLevelingLineSectionWrapper, ElNivLevelingLineSection>
+    public ElNivLevelingLineSections Sections { get; }
+    protected virtual ElNivLevelingLineSection GetItem(ElNivLevelingLineSectionWrapper itemWrapper)
+    public virtual void Dispose()
+
+public class ElNivLevelingLineSectionWrapper : SurveyItemWithIdWrapper<ElNivLevelingLineSection>
+    public ElNivLevelingLineSection Section { get; }
+    public String Name { get; set; }
+    public Nullable<Double> Length { get; }
+    public Point StartReper { get; }
+    public Nullable<Double> StartReperElevation { get; set; }
+    public Point EndReper { get; }
+    public Nullable<Double> EndReperElevation { get; set; }
+    public ElNivLevelingLineStationsWrapper Stations { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class ElNivLevelingLineSolvedObservationsWrapper : SurveyItemCollectionWrapper<ElNivLevelingLineSolvedObservationWrapper, ElNivLevelingLineObservation>
+    public ElNivLevelingLineObservations Observations { get; }
+    protected virtual ElNivLevelingLineObservation GetItem(ElNivLevelingLineSolvedObservationWrapper itemWrapper)
+    protected virtual ElNivLevelingLineObservation CreateItem()
+    protected void OnBeforeDelete(SurveyItemWrapper<Observation> itemWrapper)
+
+public class ElNivLevelingLineSolvedObservationWrapper : SurveyItemWrapper<ElNivLevelingLineObservation>
+    public ElNivLevelingLineObservation Observation { get; }
+    public ElNivObservationType ObservationType { get; }
+    public Point Point { get; }
+    public Nullable<Double> Distance { get; }
+    public Nullable<Double> Reading { get; }
+    public Nullable<Double> Offset { get; }
+    public String Description { get; }
+    public Nullable<Int32> Correction { get; }
+    public Nullable<Double> Elevation { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class ElNivLevelingLineSolvedSectionsWrapper : SurveyItemCollectionWrapper<ElNivLevelingLineSolvedSectionWrapper, ElNivLevelingLineSection>
+    public ElNivLevelingLineSections Sections { get; }
+    protected virtual ElNivLevelingLineSection GetItem(ElNivLevelingLineSolvedSectionWrapper itemWrapper)
+    public virtual void Dispose()
+
+public class ElNivLevelingLineSolvedSectionWrapper : SurveyItemWrapper<ElNivLevelingLineSection>
+    public ElNivLevelingLineSection Section { get; }
+    public String Name { get; }
+    public Nullable<Double> Length { get; }
+    public Nullable<Int32> Discrepancy { get; }
+    public ElNivLevelingLineSolvedStationsWrapper Stations { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class ElNivLevelingLineSolvedStationsWrapper : SurveyItemCollectionWrapper<ElNivLevelingLineSolvedStationWrapper, ElNivLevelingLineStation>
+    public PointsWrapper Points { get; }
+    public ElNivLevelingLineStations Stations { get; }
+    protected virtual ElNivLevelingLineStation GetItem(ElNivLevelingLineSolvedStationWrapper itemWrapper)
+    protected virtual void OnBeforeDelete(SurveyItemWrapper<ElNivLevelingLineStation> itemWrapper)
+
+public class ElNivLevelingLineSolvedStationWrapper : SurveyItemWrapper<ElNivLevelingLineStation>
+    public ElNivLevelingLineStation Station { get; }
+    public String Name { get; }
+    public ElNivLevelingLineSolvedObservationsWrapper Observations { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class ElNivLevelingLineStationsWrapper : SurveyItemCollectionWrapper<ElNivLevelingLineStationWrapper, ElNivLevelingLineStation>
+    public PointsWrapper Points { get; }
+    public ElNivLevelingLineStations Stations { get; }
+    protected virtual ElNivLevelingLineStation GetItem(ElNivLevelingLineStationWrapper itemWrapper)
+    protected virtual void OnBeforeDelete(SurveyItemWrapper<ElNivLevelingLineStation> itemWrapper)
+
+public class ElNivLevelingLineStationWrapper : SurveyItemWithIdWrapper<ElNivLevelingLineStation>
+    public ElNivLevelingLineStation Station { get; }
+    public String Name { get; set; }
+    public ElNivLevelingLineObservationsWrapper Observations { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class ElNivLevelingLineWrapper : LevelingLineWrapper
+    public ElNivLevelingLineSectionsWrapper SourceSections { get; }
+    public ElNivLevelingLineSolvedSectionsWrapper SolvedSections { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+=== namespace Topomatic.Srv.Controller.UIHelpers.Leveling.Geometric ===
+
+public class GeometricLevelingLineSectionsWrapper : SurveyItemCollectionWrapper<GeometricLevelingLineSectionWrapper, GeometricLevelingLineSection>
+    public GeometricLevelingLineSections Sections { get; }
+    protected virtual GeometricLevelingLineSection GetItem(GeometricLevelingLineSectionWrapper itemWrapper)
+    public virtual void Dispose()
+
+public class GeometricLevelingLineSectionTriesWrapper : SurveyItemCollectionWrapper<GeometricLevelingLineSectionTryWrapper, GeometricLevelingLineSectionTry>
+    public GeometricLevelingLineSectionTries SectionTris { get; }
+    protected virtual GeometricLevelingLineSectionTry GetItem(GeometricLevelingLineSectionTryWrapper itemWrapper)
+    public virtual void Dispose()
+
+public class GeometricLevelingLineSectionTryWrapper : SurveyItemWithIdWrapper<GeometricLevelingLineSectionTry>
+    public GeometricLevelingLineSectionTry SectionTry { get; }
+    public GeometricLevelingLineSectionTriesWrapper Tries { get; }
+    public GeometricPointMeasuringsWrapper Measurings { get; }
+    public String Name { get; set; }
+    public LevelingDirection Direction { get; set; }
+    public Boolean SelectedForFinalCalc { get; set; }
+    public Boolean Enabled { get; set; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class GeometricLevelingLineSectionWrapper : SurveyItemWithIdWrapper<GeometricLevelingLineSection>
+    public GeometricLevelingLineSection Section { get; }
+    public String Name { get; set; }
+    public Nullable<Double> Length { get; set; }
+    public Nullable<Int32> StaffSampleDifference { get; set; }
+    public GeometricLevelingLineSectionTriesWrapper Tries { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class GeometricLevelingLineWrapper : LevelingLineWrapper
+    public GeometricLevelingLineSectionsWrapper Sections { get; }
+    public SolvedGeometricRepersWrapper SolvedRepers { get; }
+    public SolvedGeometricLevelingLinePointsWrapper SolvedPoints { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class GeometricPointMeasuringsWrapper : SurveyItemCollectionWrapper<GeometricPointMeasuringWrapper, PointMeasuring>
+    public PointMeasurings Measurings { get; }
+    protected virtual PointMeasuring GetItem(GeometricPointMeasuringWrapper itemWrapper)
+    public virtual void Dispose()
+
+public class GeometricPointMeasuringWrapper : SurveyItemWithIdWrapper<PointMeasuring>
+    public PointMeasuring Measuring { get; }
+    public GeometricLevelingLinePoint LevelingLinePoint { get; set; }
+    public String AlignmentName { get; set; }
+    public String StationStr { get; set; }
+    public RailSide RailSide { get; set; }
+    public GeometricLevelingStaffReading BackwardStaffReading { get; set; }
+    public GeometricLevelingStaffReading IntermediateStaffReading { get; set; }
+    public GeometricLevelingStaffReading ForwardStaffReading { get; set; }
+    public Boolean EgProfile { get; set; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class SolvedGeometricLevelingLinePointsWrapper : SurveyItemCollectionWrapper<SolvedGeometricLevelingLinePointWrapper, GeometricLevelingLinePoint>
+    protected virtual void RecreateItems()
+    protected virtual GeometricLevelingLinePoint GetItem(SolvedGeometricLevelingLinePointWrapper itemWrapper)
+    public virtual void Dispose()
+
+public class SolvedGeometricLevelingLinePointWrapper : SurveyItemWrapper<GeometricLevelingLinePoint>
+    public GeometricLevelingLinePoint Point { get; }
+    public String Name { get; }
+    public String AlignmentName { get; }
+    public String StationStr { get; }
+    public Nullable<Double> AverageOverElevation { get; }
+    public Nullable<Double> DeviceElevation { get; }
+    public Nullable<Double> CalculatedElevation { get; }
+    public Nullable<Int32> Correction { get; }
+    public Nullable<Double> CorrectedElevation { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class SolvedGeometricRepersWrapper : SurveyItemCollectionWrapper<SolvedGeometricReperWrapper, GeometricLevelingLineSection>
+    public GeometricLevelingLineSections Sections { get; }
+    protected virtual void RecreateItems()
+    protected virtual GeometricLevelingLineSection GetItem(SolvedGeometricReperWrapper itemWrapper)
+    public virtual void Dispose()
+
+public class SolvedGeometricReperWrapper : SurveyItemWrapper<GeometricLevelingLineSection>
+    public GeometricLevelingLineSection Section { get; }
+    public String Name { get; }
+    public Nullable<Double> AvgOverElevation { get; }
+    public Nullable<Double> Distance { get; }
+    public Nullable<Int32> Correction { get; }
+    public Nullable<Int32> CorrectedOverelevation { get; }
+    public Nullable<Double> Elevation { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+=== namespace Topomatic.Srv.Controller.UIHelpers.Leveling.Trigonometric ===
+
+public class SolvedTrigLevelingLinePointMeasuringsWrapper : SurveyItemCollectionWrapper<SolvedTrigLevelingLinePointMeasuringWrapper, TrigLevelingLinePointMeasuring>
+    public Boolean CanCreateInstance { get; }
+    protected virtual void RecreateItems()
+    protected virtual TrigLevelingLinePointMeasuring CreateItem()
+    protected virtual SolvedTrigLevelingLinePointMeasuringWrapper CreateItemWrapper(TrigLevelingLinePointMeasuring item)
+    protected virtual TrigLevelingLinePointMeasuring GetItem(SolvedTrigLevelingLinePointMeasuringWrapper itemWrapper)
+    public virtual void Dispose()
+
+public class SolvedTrigLevelingLinePointMeasuringWrapper : SurveyItemWrapper<TrigLevelingLinePointMeasuring>
+    SolvedTrigLevelingLinePointMeasuringsWrapper 
+ { }
+    public String Name { get; }
+    public String Direction { get; }
+    public String AlignmentName { get; }
+    public String StationStr { get; }
+    public String HorizontalDistance { get; }
+    public String SlantDistance { get; }
+    public String VerticalAngle { get; }
+    public String DeviceElevation { get; }
+    public String ReflectorHeight { get; }
+    public String SubOverElevation1 { get; }
+    public String SubOverElevation2 { get; }
+    public String AverageOverElevation { get; }
+    public String OverElevationCorrection { get; }
+    public String OverElevation { get; }
+    public String Elevation { get; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class TrigLevelingLinePointMeasuringsWrapper : SurveyItemCollectionWrapper<TrigLevelingLinePointMeasuringWrapper, TrigLevelingLinePointMeasuring>
+    public TrigLevelingLinePoints Points { get; }
+    protected virtual void RecreateItems()
+    protected virtual TrigLevelingLinePointMeasuring CreateItem()
+    protected virtual TrigLevelingLinePointMeasuringWrapper CreateItemWrapper(TrigLevelingLinePointMeasuring item)
+    protected virtual TrigLevelingLinePointMeasuring GetItem(TrigLevelingLinePointMeasuringWrapper itemWrapper)
+    public virtual void Dispose()
+
+public class TrigLevelingLinePointMeasuringWrapper : SurveyItemWithIdWrapper<TrigLevelingLinePointMeasuring>
+    TrigLevelingLinePointMeasuringsWrapper 
+ { }
+    Boolean 
+ { }
+    public TrigLevelingLinePoint LevelingLinePoint { get; }
+    public Point Point { get; set; }
+    public String Direction { get; }
+    public String AlignmentName { get; set; }
+    public String StationStr { get; set; }
+    public TrigLevelingMeasuringMethod MeasuringMethod { get; set; }
+    public Nullable<Double> DeviceElevation { get; set; }
+    public Nullable<Double> ReflectorHeight { get; set; }
+    public Nullable<Double> SlantDistance { get; set; }
+    public Nullable<Int32> VerticalAngleDeg { get; set; }
+    public Nullable<Int32> VerticalAngleMin { get; set; }
+    public Nullable<Int32> VerticalAngleSec { get; set; }
+    public Nullable<Double> HorizontalDistance { get; set; }
+    public Nullable<Double> OverElevation { get; set; }
+    public virtual void Dispose()
+    public virtual void Lock()
+    public virtual void Unlock(Boolean recreateCache)
+
+public class TrigLevelingLineSummaryWrapper : SurveyItemWrapper<TrigLevelingLine>
+    public Point StartReper { get; }
+    public Point EndReper { get; }
+
+public class TrigLevelingLineWrapper : LevelingLineWrapper
+    public TrigLevelingLinePointMeasuringsWrapper PointMeasurings { get; }
+    public SolvedTrigLevelingLinePointMeasuringsWrapper SolvedPointMeasurings { get; }

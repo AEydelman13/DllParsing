@@ -1,0 +1,132 @@
+﻿// Topomatic.Acax.Export.txt (часть 1)
+// Topomatic.Acax.Export, версия 16.0.67.40
+
+=== namespace Topomatic.Acax.Export ===
+
+public static class AcaxExporter
+    public static Boolean ExportWithDialog(String defaultFilename, Drawing drawing, StgDocumentOperationEventHandler additionalSettings)
+    public static Boolean ExportWithDialog(String defaultFilename, Drawing drawing, StgDocumentOperationEventHandler additionalSettings, String[] exclude)
+
+public enum AcaxFormat
+    acUnknown = -1
+    acR12_dxf = 1
+    acR13_dwg = 4
+    acR13_dxf = 5
+    acR14_dwg = 8
+    acR14_dxf = 9
+    acR15_dwg = 12
+    ac2000_dwg = 12
+    acR15_dxf = 13
+    ac2000_dxf = 13
+    ac2000_Template = 14
+    acR15_Template = 14
+    acR18_dwg = 24
+    ac2004_dwg = 24
+    acR18_dxf = 25
+    ac2004_dxf = 25
+    acR18_Template = 26
+    ac2004_Template = 26
+    acNative = 36
+    ac2007_dwg = 36
+    ac2007_dxf = 37
+    ac2007_Template = 38
+
+public abstract class DrawingExportProvider
+    protected DrawingExportProvider()
+    public String Alias { get; }
+    public String DisplayName { get; }
+    public String Extention { get; }
+    public Int32 Order { get; }
+    public static DrawingExportProvider GetPreferedProvider()
+    public static IDictionary<String, DrawingExportProvider> GetProviders()
+    public static DrawingExportProvider GetProvider(String alias)
+    public static Boolean IsSupported(String alias)
+    public abstract void SaveToStream(Stream stream, Drawing drawing, StgDocumentOperationEventHandler additionalSettings)
+    public virtual void SaveToFile(String path, Drawing drawing, StgDocumentOperationEventHandler additionalSettings)
+    public void SaveToFile(String path, Drawing drawing)
+    public virtual String ToString()
+
+public class DwrExportProvider : DrawingExportProvider
+    public DwrExportProvider()
+    public String Alias { get; }
+    public String DisplayName { get; }
+    public String Extention { get; }
+    public Int32 Order { get; }
+    public virtual void SaveToStream(Stream stream, Drawing drawing, StgDocumentOperationEventHandler additionalSettings)
+
+public sealed class DwrWriter
+    public DwrWriter()
+    public void SaveToFile(String filename, Drawing drawing)
+    public void SaveToFile(String filename, Drawing drawing, Int32 version)
+    public void SaveToStream(Stream stream, Drawing drawing)
+    public void SaveToStream(Stream stream, Drawing drawing, Int32 version)
+
+public class Dxf2000ExportProvider : DrawingExportProvider
+    public Dxf2000ExportProvider()
+    public String Alias { get; }
+    public String DisplayName { get; }
+    public String Extention { get; }
+    public Int32 Order { get; }
+    public virtual void SaveToStream(Stream stream, Drawing drawing, StgDocumentOperationEventHandler additionalSettings)
+
+public class DxfR12ExportProvider : DrawingExportProvider
+    public DxfR12ExportProvider()
+    public String Alias { get; }
+    public String DisplayName { get; }
+    public String Extention { get; }
+    public Int32 Order { get; }
+    public virtual void SaveToStream(Stream stream, Drawing drawing, StgDocumentOperationEventHandler additionalSettings)
+
+public sealed class DxfWriter
+    public DxfWriter(String fileName)
+    public Int32 Digits { get; set; }
+    public void Dispose()
+    public void WriteString(Int32 code, String s)
+    public void WriteInteger(Int32 code, Int32 value)
+    public void WriteDouble(Int32 code, Double value)
+    public void WriteVector(Int32 code, Vector3D v)
+    public void WriteVector(Int32 code, Double x, Double y, Double z)
+    public void BeginBlock(String name)
+    public void BeginSection(String name)
+    public void BeginTable(String name, Int32 size)
+    public void EndBlock()
+    public void EndSection()
+    public void EndTable()
+    public void WriteLayer(String name, CadColor color)
+
+public class DxfZipExportProvider : DrawingExportProvider
+    public DxfZipExportProvider()
+    public String Alias { get; }
+    public String DisplayName { get; }
+    public String Extention { get; }
+    public Int32 Order { get; }
+    public virtual void SaveToStream(Stream stream, Drawing drawing, StgDocumentOperationEventHandler additionalSettings)
+
+public class NativeDwpExportProvider : DrawingExportProvider
+    public NativeDwpExportProvider()
+    public String Alias { get; }
+    public String DisplayName { get; }
+    public String Extention { get; }
+    public Int32 Order { get; }
+    public virtual void SaveToStream(Stream stream, Drawing drawing, StgDocumentOperationEventHandler additionalSettings)
+
+public class NativeXmlExportProvider : DrawingExportProvider
+    public NativeXmlExportProvider()
+    public String Alias { get; }
+    public String DisplayName { get; }
+    public String Extention { get; }
+    public Int32 Order { get; }
+    public virtual void SaveToStream(Stream stream, Drawing drawing, StgDocumentOperationEventHandler additionalSettings)
+
+public class SimpleArray<T> : List<T>
+    public SimpleArray()
+    public void LoadFromFile(String path)
+    public virtual void LoadFromStream(Stream stream)
+    public void SaveToFile(String path)
+    public virtual void SaveToStream(Stream stream)
+
+public class UnsupportedArrayVersionException : InvalidOperationException
+    public UnsupportedArrayVersionException()
+    public UnsupportedArrayVersionException(String message)
+    public UnsupportedArrayVersionException(String message, Exception inner)
+    protected UnsupportedArrayVersionException(SerializationInfo info, StreamingContext context)

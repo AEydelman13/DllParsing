@@ -1,0 +1,80 @@
+﻿// Topomatic.Landscaping.Controller.txt (часть 1)
+// Topomatic.Landscaping.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Landscaping.Controller ===
+
+public static class InsertTools
+    public static Boolean RegionSelect(CadView cadView)
+    public static void DoInsert(CadView cadView, TypedObject plant_obj, PlantParams parameters, PlantingEnum plantingType)
+
+public class LandscapingControllerPluginHost : PluginHostInitializator
+    public LandscapingControllerPluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public class LibraryEditorItems<T>
+    protected BaseLibraryList<T> m_MainList
+    protected BaseLibraryList<T> m_TempList
+    protected Predicate<T> m_Match
+    protected T m_Current
+    public LibraryEditorItems()
+    public BaseLibraryList<T> MainList { get; set; }
+    public BaseLibraryList<T> TempList { get; set; }
+    public T Current { get; set; }
+    public Predicate<T> Match { get; set; }
+    public void InitEditorItems(String name, BaseLibraryList<T> list)
+    public void CommitEditorItems()
+    public Boolean GetWarning()
+    public void ChangeName(String text)
+
+public class UndergroundWrapper.UndergrowndRow
+    public UndergroundWrapper.UndergrowndRow(UndergroundWrapper wrapper, UndergroundParams obj, Boolean read_only)
+    public Double PitSize { get; set; }
+    public Double PitDepth { get; set; }
+    public Double PitVolume { get; set; }
+    public Double ClodSize { get; set; }
+    public Double ClodHeight { get; set; }
+    public Double ClodVolume { get; set; }
+    public Double GroundVolume50 { get; set; }
+    public Double GroundVolume100 { get; set; }
+    protected Boolean Conditional { get; }
+    protected Boolean IsReadOnly { get; }
+
+=== namespace Topomatic.Landscaping.Controller.Dialog ===
+
+public class PlantInsertCtl : UserControl
+    public PlantInsertCtl()
+    public PlantInsertCtl(CadView cadView)
+    public PlantingEnum PlantingType { get; }
+    public PlantParams Parameters { get; }
+    public TypedObject Plant { get; }
+    public void Refresh(CadView cadView)
+    protected virtual void Dispose(Boolean disposing)
+
+public class PlantSelector : UserControl
+    public PlantSelector()
+    public PlantingEnum PlantingType { get; }
+    public PlantParams Parameters { get; }
+    public TypedObject Plant { get; }
+    public Int32[] SelectedIndexes { get; }
+    public void DoInit(Int32[] indexes)
+    public void DoCommit()
+    public void Refresh()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Landscaping.Controller.EditDlgs ===
+
+public class LibraryEditDlg : SimpleDlg
+    public ListBox lstBox
+    protected BaseLibrary m_Items
+    protected BaseLibrary m_TempItems
+    protected BaseLibrary m_SetUp
+    protected String m_Name
+    public LibraryEditDlg()
+    public void UpdateListBox()
+    protected virtual void DoInit()
+    protected virtual Boolean DoGetModifiedWarning()
+    protected virtual void OnEdit()
+    protected virtual void OnCopy()
+    protected virtual void OnSelectedIndexChanged()
+    protected virtual void Dispose(Boolean disposing)

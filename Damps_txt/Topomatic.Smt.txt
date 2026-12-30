@@ -1,0 +1,358 @@
+﻿// Topomatic.Smt.txt (часть 1)
+// Topomatic.Smt, версия 16.0.67.40
+
+=== namespace Topomatic.Smt ===
+
+public class DataSetModifyEventArgs : EventArgs
+    public DataSetModifyEventArgs(SemanticNode node, Object oldValue, Object newValue)
+    public SemanticNode Node { get; }
+    public Object OldValue { get; }
+    public Object NewValue { get; }
+
+public static class SemanticConflictResolver
+    public static SemanticLibrarySet ResolveLibrarySetConflict(String origin, String local, String remote, LogWriter writer)
+    public static SemanticLibrary ResolveLibraryConflict(SemanticLibrary origin, SemanticLibrary local, SemanticLibrary remote, LogWriter writer)
+
+public sealed class SemanticDataHolder
+    public SemanticDataHolder()
+    public Boolean IsEmpty { get; }
+    public void Clear()
+    public void SaveToStg(IStgArray stgArray)
+    public void LoadFromStg(IStgArray stgArray)
+    public void SaveToXml(XmlElement element)
+    public void LoadFromXml(XmlElement element)
+    public void SaveToStream(BinaryWriter writer)
+    public void LoadFromStream(BinaryReader reader)
+    public void Assign(SemanticDataHolder other)
+    public Object Clone()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public Boolean Equals(SemanticDataHolder other)
+
+public sealed class SemanticDataSet
+    public const String SEMANTIC_CODE_TAG = $code
+    public SemanticRootNode Root { get; }
+    public ICollection<Int32> Keys { get; }
+    public ICollection<Object> Values { get; }
+    public ICollection<SemanticDataSet.TagedValue> TaggedValues { get; }
+    public Object Item { get; set; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public event EventHandler<DataSetModifyEventArgs> Modify
+    public Boolean ContainsKey(Int32 key)
+    public Boolean TryGetValue(Int32 key, Object value)
+    public Boolean TryGetNode(String tag, SemanticNode node)
+    public Boolean TryGetNode(Int32 key, SemanticNode node)
+    public Boolean TryGetHandle(String tag, Int32 handle)
+    public Boolean TryGetValue(String tag, Object value)
+    public IEnumerable<Object> GetAllValues(String tag)
+    public Boolean TryGetGuid(String tag, Guid guid)
+    public Boolean TryGetValue(String tag, Object value, PropertyTypeConverter converter)
+    public IEnumerator<KeyValuePair<Int32, Object>> GetEnumerator()
+    public void BeginUpdate()
+    public void EndUpdate()
+    public void GetTags(IDictionary<String, Object> dictionary)
+    public void GetStringTags(IDictionary<String, String> dictionary)
+    public IEnumerable<SemanticDataSet.TagedValue> GetVisiblePropertiesWithTags()
+    public IEnumerable<KeyValuePair<String, String>> GetVisibleProperties()
+    nested: TagedValue
+
+public abstract class SemanticDataStyleProvider
+    protected SemanticDataStyleProvider()
+    public abstract SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+public class SemanticDependencyProperty : UpdatableObject
+    public SemanticDependencyProperty(Double value)
+    public SemanticDependencyProperty(Object owner, Double value)
+    public Double Value { get; set; }
+    public Double Randomize { get; set; }
+    public Boolean Constant { get; set; }
+    public String Tag { get; set; }
+    public SemanticDependencyProperty Multiplier { get; }
+    public SemanticDependencyProperty Summand { get; }
+    public Object Owner { get; set; }
+    public event EventHandler Changed
+    protected virtual void OnChanged(EventArgs e)
+    public Double GetValue(IDictionary<String, Object> parameters)
+    public Double GetValue(IDictionary<String, String> parameters)
+    public Double GetValue(SemanticDataSet semantic)
+    public Double GetValue(SemanticDataSet semantic, IDictionary<String, Object> parameters)
+    public Boolean TryGetPositiveValue(SemanticDataSet semantic, Double value)
+    public Boolean TryGetPositiveValue(IDictionary<String, Object> parameters, Double value)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node, Double defaultValue)
+    public void SaveToStg(StgNode node, Double defaultValue)
+    public void Assign(SemanticDependencyProperty source)
+    public Object Clone()
+    public virtual String ToString()
+
+public sealed class SemanticDoubleNode : SemanticPropertyNode
+    public SemanticDoubleNode(Int32 handle)
+    public Double Value { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual void LoadFromStg(StgNode stgNode, List<String> classes)
+    public virtual void SaveToStg(StgNode stgNode, List<String> classes)
+
+public sealed class SemanticIntegerNode : SemanticPropertyNode
+    public SemanticIntegerNode(Int32 handle)
+    public Int32 Value { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual void LoadFromStg(StgNode stgNode, List<String> classes)
+    public virtual void SaveToStg(StgNode stgNode, List<String> classes)
+
+public class SemanticJumper : SemanticPropertyNode
+    public SemanticJumper(Int32 handle)
+    public Int32 Count { get; }
+    public SemanticRootNode Last { get; }
+    public SemanticRootNode AddRootNode(Int32 handle, String caption)
+    public virtual void SaveToStg(StgNode stgNode, List<String> classes)
+    public virtual void LoadFromStg(StgNode stgNode, List<String> classes)
+    public void ResetHandles(SemanticRootNode root)
+    public void ResetHandles(SemanticRootNode root, Int32 handle)
+    public Boolean MoveUp(SemanticRootNode node)
+    public Boolean MoveDown(SemanticRootNode node)
+    public Boolean Remove(Int32 key)
+    public IEnumerator<SemanticRootNode> GetEnumerator()
+
+public sealed class SemanticLibrary : SemanticJumper
+    public SemanticLibrary()
+    public String RelativePath { get; set; }
+    public Int32 Version { get; set; }
+    public Boolean TryGetValue(Int32 key, SemanticRootNode value)
+    public void SetHandle(SemanticRootNode node, Int32 handle)
+    public void GenerateHandle(Int32 handle)
+    public Boolean HasRootHandleHandle(Int32 handle)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void Assign(SemanticLibrary other)
+
+public sealed class SemanticLibrarySet
+    public SemanticLibrarySet Current { get; set; }
+    public SemanticLibrarySet Default { get; }
+    public static SemanticLibrarySet LoadFromFile(String filename)
+    public Boolean TryGetValue(Int32 key, SemanticRootNode value)
+    public void SaveAs(String filename)
+    public SemanticLibrarySet Clone()
+    public void SetHandle(SemanticRootNode node, Int32 handle)
+    public void GenerateHandle(Int32 handle)
+    public Boolean IsValidHandle(Int32 handle)
+    public void Remove(SemanticLibrary lib)
+    public SemanticLibrary AddLibrary(String caption)
+    public SemanticLibrary AddLibrary(SemanticLibrary lib)
+    public Int32 FindSemanticCode(String tag, Guid guid, List<KeyValuePair<Int32, Int32>> jumpers)
+    public SemanticRootNode FindRootSemanticNode(Predicate<SemanticNode> match, List<KeyValuePair<Int32, Int32>> jumpers)
+    public static Boolean FindSemanticPath(Predicate<SemanticNode> match, SemanticJumper jumper, List<KeyValuePair<Int32, Int32>> jumpers)
+    public static Boolean FindSemanticPath(Predicate<SemanticNode> match, SemanticRootNode root, List<KeyValuePair<Int32, Int32>> jumpers)
+    public SemanticRootNode FindRootSemanticNode(Predicate<SemanticNode> match)
+    public static Boolean CheckSemanticNode(Predicate<SemanticNode> match, SemanticJumper jumper)
+    public static Boolean CheckSemanticNode(Predicate<SemanticNode> match, SemanticRootNode root)
+    public IEnumerator<SemanticLibrary> GetEnumerator()
+
+public abstract class SemanticNode
+    public SemanticNode(Int32 handle)
+    public String Caption { get; set; }
+    public String Tag { get; set; }
+    public Int32 Handle { get; }
+    public void ResetHandle(Int32 value)
+    public virtual void SaveToStg(StgNode stgNode, List<String> classes)
+    public virtual void LoadFromStg(StgNode stgNode, List<String> classes)
+    public Object Clone()
+
+public abstract class SemanticPropertyNode : SemanticNode
+    public SemanticPropertyNode(Int32 handle)
+    public String Description { get; set; }
+    public String ConverterType { get; set; }
+    public String EditorType { get; set; }
+    public Boolean ReadOnly { get; set; }
+    public Boolean Visible { get; set; }
+    public PropertyTypeConverter GetConverter()
+    public PropertyEditor GetEditor()
+    public virtual void SaveToStg(StgNode stgNode, List<String> classes)
+    public virtual void LoadFromStg(StgNode stgNode, List<String> classes)
+
+public class SemanticRootNode : SemanticNode
+    public SemanticRootNode(Int32 handle)
+    public Int32 Color { get; set; }
+    public SemanticStringNode AddString(Int32 handle, String caption, String value)
+    public SemanticIntegerNode AddInteger(Int32 handle, String caption, Int32 value)
+    public SemanticDoubleNode AddDouble(Int32 handle, String caption, Double value)
+    public SemanticJumper AddJumper(Int32 handle, String caption)
+    public SemanticDataSet GetData(SemanticDataHolder dataHolder, ITransactable owner)
+    public void GenerateHandle(Int32 handle)
+    public Boolean IsValidHandle(Int32 handle)
+    public void Remove(Int32 key)
+    public virtual void SaveToStg(StgNode stgNode, List<String> classes)
+    public virtual void LoadFromStg(StgNode stgNode, List<String> classes)
+    public Int32 TagReplayCount(String tag)
+    public Boolean TryGetNode(Int32 handle, SemanticPropertyNode node)
+    public Boolean TryGetNode(Int32 handle, SemanticNode node)
+    public void ResetHandles(SemanticRootNode root)
+    public void ResetHandles(SemanticRootNode root, Int32 handle)
+    public Boolean MoveUp(SemanticNode node)
+    public Boolean MoveDown(SemanticNode node)
+    public IEnumerator<SemanticNode> GetEnumerator()
+
+public sealed class SemanticStringNode : SemanticPropertyNode
+    public SemanticStringNode(Int32 handle)
+    public String Value { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual void LoadFromStg(StgNode stgNode, List<String> classes)
+    public virtual void SaveToStg(StgNode stgNode, List<String> classes)
+
+public struct SemanticDataSet.TagedValue
+    public String tag
+    public String name
+    public Object value
+    public String svalue
+    public Int32 handle
+    public SemanticDataSet.TagedValue(String _tag, String _name, Object _value, String _svalue, Int32 _handle)
+
+=== namespace Topomatic.Smt.Design ===
+
+public interface ISemanticLibrarySetDlg
+    public TreeNode SelectedNode { get; }
+    public abstract void Modify(SemanticLibrary library)
+
+public class ProvideRandomizeAttribute : Attribute
+    public ProvideRandomizeAttribute(Boolean provider)
+    public Boolean Provide { get; }
+
+public sealed class SemanticBooleanConverter : PropertyTypeConverter
+    public SemanticBooleanConverter()
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual String ConvertToString(Object value)
+    public virtual Object ConvertFromString(String value)
+
+public sealed class SemanticBooleanEditor : StandardValueEditor
+    public SemanticBooleanEditor()
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public sealed class SemanticCaseWrapper : SemanticNodeWrapper
+    public SemanticCaseWrapper(ISemanticLibrarySetDlg dlg, SemanticRootNode node, SemanticLibrary library)
+    public String Tag { get; set; }
+
+public class SemanticDependencyPropertyProvider : PropertyProvider
+    public SemanticDependencyPropertyProvider()
+    public Boolean InstanceDependence { get; }
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public sealed class SemanticDoubleNodeWrapper : SemanticPropertyWrapper
+    public SemanticDoubleNodeWrapper(ISemanticLibrarySetDlg dlg, SemanticDoubleNode node, SemanticLibrary library)
+    public Double DefaultValue { get; set; }
+
+public sealed class SemanticIntegerNodeWrapper : SemanticPropertyWrapper
+    public SemanticIntegerNodeWrapper(ISemanticLibrarySetDlg dlg, SemanticIntegerNode node, SemanticLibrary library)
+    public Int32 DefaultValue { get; set; }
+
+public sealed class SemanticLibraryWrapper : SemanticNodeWrapper
+    public SemanticLibraryWrapper(ISemanticLibrarySetDlg dlg, SemanticLibrary node, SemanticLibrary library)
+    public String FileName { get; }
+
+public class SemanticNodeWrapper
+    public SemanticNodeWrapper(ISemanticLibrarySetDlg dlg, SemanticNode node, SemanticLibrary library)
+    public TreeNode TreeNode { get; }
+    public ISemanticLibrarySetDlg Dlg { get; }
+    public SemanticNode Node { get; }
+    public String Caption { get; set; }
+    protected SemanticLibrary Library { get; }
+
+public abstract class SemanticProperty : CustomProperty
+    public SemanticProperty(PropertyInfo property, Object[] attributes, SemanticDataSet dataSet, Int32 key, SemanticNode node)
+    protected PropertyTypeConverter DefaultConverter { get; }
+    protected PropertyEditor DefaultEditor { get; }
+    public PropertyTypeConverter Converter { get; }
+    public PropertyEditor Editor { get; }
+    public SemanticDataSet DataSet { get; set; }
+    public SemanticNode Node { get; }
+    public Int32 Key { get; }
+    public String DisplayName { get; }
+    public String Description { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsBrowsable { get; }
+    public Boolean IsEditable { get; }
+    public String Category { get; set; }
+    public PropertyUpdateSequence UpdateSequence { get; }
+    public VisualStyle VisualStyle { get; }
+    public virtual void SetValue(Object value)
+    public virtual Object GetValue()
+
+public class SemanticPropertyWrapper : SemanticNodeWrapper
+    public SemanticPropertyWrapper(ISemanticLibrarySetDlg dlg, SemanticPropertyNode node, SemanticLibrary library)
+    public String Tag { get; set; }
+    public String Description { get; set; }
+    public Boolean ReadOnly { get; set; }
+    public Boolean Visible { get; set; }
+
+public sealed class SemanticRootNodeWrapper : SemanticNodeWrapper
+    public SemanticRootNodeWrapper(ISemanticLibrarySetDlg dlg, SemanticRootNode node, SemanticLibrary library)
+    public Int32 Code { get; set; }
+    public Color Color { get; set; }
+
+public sealed class SemanticStringNodeWrapper : SemanticPropertyWrapper
+    public SemanticStringNodeWrapper(ISemanticLibrarySetDlg dlg, SemanticStringNode node, SemanticLibrary library)
+    public String DefaultValue { get; set; }
+
+=== namespace Topomatic.Smt.Extentions ===
+
+public static class SemanticDataSetExtentions
+    public static Boolean EqualsDataHolder(SemanticDataSet dataSet, SemanticDataSet other)
+
+=== namespace Topomatic.Smt.Gui ===
+
+public class EditFilterDlg : StoredDlg
+    public static Boolean Execute(String[] lines)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SelectSemanticCodeDlg : SimpleDlg
+    SemanticLibrarySet Library { }
+    List<Int32> Codes { }
+    public static Boolean Execute(Int32 code, Predicate<SemanticRootNode> match, SemanticLibrarySet library)
+    public static Boolean Execute(Int32 code, SemanticLibrarySet library)
+    public static Boolean Execute(Int32 code)
+    public static IEnumerable<Int32> ExecuteMulti(SemanticLibrarySet library)
+    public static IEnumerable<Int32> ExecuteMulti(SemanticLibrarySet library, Predicate<SemanticRootNode> match)
+    public static IEnumerable<Int32> ExecuteMulti(SemanticLibrarySet library, Predicate<SemanticRootNode> match, IEnumerable<Int32> codes)
+    public static IEnumerable<Int32> ExecuteMulti(SemanticLibrarySet library, IEnumerable<Int32> codes)
+    public static IEnumerable<Int32> ExecuteMulti()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static String GetLibraryFileName(String libraryPrefix)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Smt.Old ===
+
+public class SmtEntry
+    public SmtEntry(SmtStorage storage)
+    public void LoadFromStream(BinaryReader reader)
+
+public class SmtNode
+    public SmtNode(SmtStorage storage)
+    public SmtNode()
+    public void LoadFromStream(BinaryReader reader)
+
+public sealed class SmtStorage
+    public SmtStorage()
+    public SmtNode RootNode { get; }
+    public void LoadFromStream(Stream stream)
+    public void SaveToStream(Stream stream)
+
+public class SmtStorageObject
+    public SmtStorageObject(SmtStorage storage)
+    public Int64 Id { get; }
+    public void LoadFromStream(BinaryReader reader)
+
+public static class TfcStreamUtils
+    public static String ReadWideString(BinaryReader reader)
+    public static void WriteWideString(BinaryWriter writer, String s)
+    public static String ReadString(BinaryReader reader)
+    public static void WriteString(BinaryWriter writer, String s)
+    public static Object ReadDataItem(BinaryReader reader)
+    public static void WriteDataItem(BinaryWriter writer, Object value)

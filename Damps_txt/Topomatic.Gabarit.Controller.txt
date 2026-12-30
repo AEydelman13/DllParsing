@@ -1,0 +1,75 @@
+﻿// Topomatic.Gabarit.Controller.txt (часть 1)
+// Topomatic.Gabarit.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Gabarit.Controller ===
+
+public sealed class GabaritControllerPluginHost : PluginHostInitializator
+    public GabaritControllerPluginHost()
+    public virtual void Initialize(PluginFactory factory)
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.Gabarit.Controller.Layers ===
+
+public class GabaritPlanLayer.GabaritItem
+    public Int32 PointIndex
+    public Boolean IsWrong
+    public Double Value
+    public GabaritPlanLayer.GabaritItem()
+    public Boolean IsEmpty { get; }
+    public List<KeyValuePair<Vector3D, Double>> ControlPositions { get; }
+
+public class GabaritPlanLayer : CadViewLayer
+    public static Guid Id
+    public GabaritPlanLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public IList<GabaritPlanLayer.GabaritItem> Gabarits { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public void Invalidate()
+    nested: GabaritItem
+
+=== namespace Topomatic.Gabarit.Controller.Settings ===
+
+public class GabaritCommonEnvironmentSettingsFrame : UserSettingsPanel
+    public GabaritCommonEnvironmentSettingsFrame()
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Gabarit.Controller.Style ===
+
+public class GabaritPlanDrawStyle : GabaritStyleItem
+    public GabaritPlanDrawStyle(GabaritStyle owner)
+    public CadColor TextColor { get; set; }
+    public String TextStandardName { get; }
+    public Boolean DrawLines { get; set; }
+    public Boolean DrawCircle { get; set; }
+    public Double LimitDistance { get; set; }
+    public void CopyProperties(GabaritPlanDrawStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public abstract class GabaritStyle
+    public GabaritStyle(Object owner)
+    public Object Owner { get; set; }
+    public abstract void LoadFromStg(StgNode node)
+    public abstract void SaveToStg(StgNode node)
+    protected abstract IEnumerable<GabaritStyleItem> GetStyles()
+    public IEnumerator<GabaritStyleItem> GetEnumerator()
+
+public abstract class GabaritStyleItem
+    public GabaritStyleItem(GabaritStyle owner)
+    public GabaritStyle Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GeneralGabaritStyle : GabaritStyle
+    public GeneralGabaritStyle(Object owner)
+    public GabaritPlanDrawStyle PlanDrawStyle { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual IEnumerable<GabaritStyleItem> GetStyles()

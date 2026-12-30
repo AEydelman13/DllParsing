@@ -1,0 +1,507 @@
+﻿// Topomatic.Alg.Road.Crossing.txt (часть 1)
+// Topomatic.Alg.Road.Crossing, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Road.Crossing ===
+
+public class Crossing : OtherRoadContainer
+    public Crossing(Object parent, UInt32 id)
+    public Crossing(Object parent, UInt32 id, String relativePath)
+    public Crossing(Object parent, Crossing crossing)
+    public String RoadRelativePath { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual Boolean Equals(OtherRoadContainer other)
+
+public static class CrossingConsts
+    public static String PluginID
+    public const UInt32 ALIAS_EMPTY = 0
+    public const UInt32 ALIAS_BACKWARD_DROP_SHAPED_ISLAND = 1
+    public const UInt32 ALIAS_FORWARD_DROP_SHAPED_ISLAND = 2
+    public const UInt32 ALIAS_TRIANGLE_ISLAND_START = 3
+    public const UInt32 ALIAS_TRIANGLE_ISLAND_MIDDLE_WITH_MARKING = 4
+    public const UInt32 ALIAS_TRIANGLE_ISLAND_MIDDLE_WITHOUT_MARKING = 5
+    public const UInt32 ALIAS_TRIANGLE_ISLAND_END = 6
+    public const UInt32 ALIAS_LEFT_FORWARD_DESCENT = 7
+    public const UInt32 ALIAS_LEFT_BACKWARD_DESCENT = 8
+    public const UInt32 ALIAS_RIGHT_FORWARD_DESCENT = 9
+    public const UInt32 ALIAS_RIGHT_BACKWARD_DESCENT = 10
+    public const UInt32 ALIAS_LEFT_HOLE = 11
+    public const UInt32 ALIAS_RIGHT_HOLE = 12
+    public const UInt32 ALIAS_LEFT_EXCLUDE = 13
+    public const UInt32 ALIAS_RIGHT_EXCLUDE = 14
+    public const UInt32 ALIAS_BACKWARD_DIRECTION_ISLAND = 15
+    public const UInt32 ALIAS_FORWARD_DIRECTION_ISLAND = 16
+    public const UInt32 ALIAS_TRIANGLE_ISLAND_START_DIVIDER = 17
+    public const UInt32 ALIAS_LEFT_FORWARD_BROADENING_STRIP = 18
+    public const UInt32 ALIAS_RIGHT_FORWARD_BROADENING_STRIP = 19
+    public const UInt32 ALIAS_LEFT_BACKWARD_BROADENING_STRIP = 20
+    public const UInt32 ALIAS_RIGHT_BACKWARD_BROADENING_STRIP = 21
+
+public class Crossings : UndoObject
+    public Crossings(Object owner, IntersectionBuilder[] builders)
+    public CrossingsStyle Style { get; }
+    public Intersection Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    Crossings Topomatic.Alg.Road.Crossing.ICrossingContainer.Crossings { }
+    public void Clear(Boolean removeLinked)
+    public void Add(Intersection intersection)
+    public void RemoveAt(Int32 index, Boolean removeLinked)
+    public void RemoveAt(Int32 index)
+    public void Remove(Intersection intersection)
+    protected internal void RemoveLinkedObjects(Intersection intersection)
+    public void Build(Intersection item)
+    public Boolean InsideLimits(Intersection item, Double startstation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class CrossingsExtensions
+    public static Crossings GetCrossings(Alignment alignment)
+    public static void RemoveLinkedObjects(Intersection intersection)
+    public static Boolean TryIntersectDescentAlignments(CompoundLine majorRoad, CompoundLine minorRoad, DescentDirection descentDirection, Vector2D intersectionPosition, Double majorStation, Double minorStation, Double tangent)
+    public static Nullable<Double> CalculatePsp3mLength(Double length, Double width, Double jump)
+
+public enum DescentDirection
+    First = 0
+    Last = 1
+
+public interface ICrossingContainer
+    public Crossings Crossings { get; }
+
+public abstract class Intersection : UpdatableObject
+    public Intersection(Object owner)
+    public Intersection(Object owner, Intersection intersection)
+    public Boolean CrossPositionFinded { get; }
+    public Vector2D CrossPosition { get; }
+    public Double LastCrossStation { get; }
+    public IntersectionDirection Direction { get; }
+    public Vector2D UserSignatureDelta { get; set; }
+    public String Name { get; set; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public abstract Intersection Clone(Object parent)
+    public abstract KeyValuePair<UInt32, OtherRoadAttachment> GetUrbObjectAttachment(Guid id)
+    public abstract IEnumerable<KeyValuePair<OtherRoadAttachment, Crossing>> GetContainers()
+    public virtual Boolean Equals(Intersection other)
+
+public abstract class IntersectionBuilder
+    protected IntersectionBuilder()
+    public Type IntersectionType { get; }
+    protected void SetCrossPosition(Intersection intersection, Boolean finded, Vector2D position, IntersectionDirection direction)
+    public abstract void Build(Intersection current)
+    public abstract Boolean InsideLimits(Intersection intersection, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public abstract void Remove(Intersection current)
+
+public enum IntersectionDirection
+    LeftDescent = 0
+    RightDescent = 1
+    Intersection = 2
+
+public enum MinorRoadPspPosition
+    Both = 0
+    Before = 1
+    After = 2
+
+public class MultiLevelMajorRoadDescentCrossing : Crossing
+    public MultiLevelMajorRoadDescentCrossing(Object parent, UInt32 id)
+    public MultiLevelMajorRoadDescentCrossing(Object parent, MultiLevelMajorRoadDescentCrossing crossing)
+    public Boolean HasPsp { get; set; }
+    public Double PspWidth { get; set; }
+    public Double PspLength { get; set; }
+    public Double PspOtgon { get; set; }
+    public Double PspJump { get; set; }
+    public Double PspDividerLength { get; set; }
+    public Double PspDividerOtgon { get; set; }
+    public Double PspDividerWidth { get; set; }
+    public Double Side1WidthStart { get; set; }
+    public Double SideWidthStart { get; set; }
+    public Double Side3WidthStart { get; set; }
+    public Double Side1WidthMiddle { get; set; }
+    public Double SideWidthMiddle { get; set; }
+    public Double Side3WidthMiddle { get; set; }
+    public Double Side1WidthEnd { get; set; }
+    public Double SideWidthEnd { get; set; }
+    public Double Side3WidthEnd { get; set; }
+    public Double PspGrade { get; set; }
+    public Boolean UsePspGrade { get; set; }
+    public Double ExtendedPspWidth { get; set; }
+    public Double ExtendedPspLength { get; set; }
+    public Double ExtendedPspOtgon { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual Boolean Equals(OtherRoadContainer other)
+
+public class MultiLevelMinorRoadDescentCrossing : Crossing
+    public MultiLevelMinorRoadDescentCrossing(Object parent, UInt32 id)
+    public MultiLevelMinorRoadDescentCrossing(Object parent, MultiLevelMinorRoadDescentCrossing crossing)
+    public virtual Boolean Equals(OtherRoadContainer other)
+
+public class MultiLevelRoadDescent : Intersection
+    public const UInt32 MAJOR_ID = 1
+    public const UInt32 MINOR_ID = 2
+    public MultiLevelRoadDescent(Object parent)
+    public MultiLevelRoadDescent(Object parent, MultiLevelRoadDescent intersection)
+    public MultiLevelRoadDescentDirection DescentDirection { get; set; }
+    public MultiLevelMinorRoadDescentCrossing DescentCrossing { get; }
+    public MultiLevelMajorRoadDescentCrossing MajorCrossing { get; }
+    public Boolean UseLinkingRadius { get; set; }
+    public Double LinkingInEdgeRadius { get; set; }
+    public Double LinkingOutEdgeRadius { get; set; }
+    public Int32 RadiusSectionCount { get; set; }
+    public Int32 AsphaltSectionCount { get; set; }
+    public Int32 SideSectionCount { get; set; }
+    public CadColor StripColor { get; set; }
+    public StripHatch StripHatch { get; set; }
+    public CadColor DividerColor { get; set; }
+    public StripHatch DividerHatch { get; set; }
+    public Boolean UseUrbSides { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual KeyValuePair<UInt32, OtherRoadAttachment> GetUrbObjectAttachment(Guid id)
+    public virtual IEnumerable<KeyValuePair<OtherRoadAttachment, Crossing>> GetContainers()
+    public virtual Boolean Equals(Intersection other)
+    public virtual Intersection Clone(Object parent)
+
+public enum MultiLevelRoadDescentDirection
+    Auto = 0
+    First = 1
+    Last = 2
+
+public enum OtherRoadAttachment
+    None = 0
+    Minor = 1
+    Major = 2
+    Descent = 3
+
+public class OtherRoadContainer : UpdatableObject
+    public OtherRoadContainer(Object owner, UInt32 id)
+    public OtherRoadContainer(Object owner, OtherRoadContainer container)
+    public UInt32 Id { get; }
+    protected IList<KeyValuePair<Guid, UInt32>> LockedObjectsKeys { get; }
+    public Int32 LockedObjectKeysCount { get; }
+    public Int32 LockedSectionIdsCount { get; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public void Clear()
+    public void AddLockedObjectKey(Guid id, UInt32 alias)
+    public Boolean RemoveLockedObjectKey(Guid id)
+    public UInt32 ContainsLockedObjectKey(Guid id)
+    public KeyValuePair<Guid, UInt32> GetLockedObjectKey(Int32 index)
+    public void AddLockedSectionId(UInt32 id)
+    public Boolean RemoveLockedSectionId(UInt32 id)
+    public Boolean ContainsLockedSectionId(UInt32 id)
+    public UInt32 GetLockedSectionId(Int32 index)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual Boolean Equals(OtherRoadContainer other)
+
+public class SingleLevelDescentCrossing : Crossing
+    public SingleLevelDescentCrossing(Object parent, UInt32 id)
+    public SingleLevelDescentCrossing(Object parent, UInt32 id, String roadRelativePath, Double l1, Double radius, Double l2)
+    public SingleLevelDescentCrossing(Object parent, SingleLevelDescentCrossing crossing)
+    public Double Radius { get; set; }
+    public Double L1 { get; set; }
+    public Double L2 { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual Boolean Equals(OtherRoadContainer other)
+
+public class SingleLevelMajorRoadDescentCrossing : Crossing
+    public SingleLevelMajorRoadDescentCrossing(Object parent, UInt32 id)
+    public SingleLevelMajorRoadDescentCrossing(Object parent, SingleLevelMajorRoadDescentCrossing crossing)
+    public Double StopLength { get; set; }
+    public Double StopWidth { get; set; }
+    public Double IslandLength { get; set; }
+    public Double IslandWidth { get; set; }
+    public Double MiddleWidth { get; set; }
+    public Double LengthBeforeMiddle { get; set; }
+    public Double LengthAfterMiddle { get; set; }
+    public Double StopDividerWidth { get; set; }
+    public Double StopDividerOtgon { get; set; }
+    public Double StopDividerLength { get; set; }
+    public Double ForwardPspLength { get; set; }
+    public Double ForwardPspOtgon { get; set; }
+    public Double ForwardPspWidth { get; set; }
+    public Double ForwardPspDividerLength { get; set; }
+    public Double ForwardPspDividerOtgon { get; set; }
+    public Double ForwardPspDividerWidth { get; set; }
+    public Double ForwardSide1WidthStart { get; set; }
+    public Double ForwardSideWidthStart { get; set; }
+    public Double ForwardSide3WidthStart { get; set; }
+    public Double ForwardSide1WidthMiddle { get; set; }
+    public Double ForwardSideWidthMiddle { get; set; }
+    public Double ForwardSide3WidthMiddle { get; set; }
+    public Double ForwardSide1WidthEnd { get; set; }
+    public Double ForwardSideWidthEnd { get; set; }
+    public Double ForwardSide3WidthEnd { get; set; }
+    public Double BackwardPspLength { get; set; }
+    public Double BackwardPspOtgon { get; set; }
+    public Double BackwardPspWidth { get; set; }
+    public Double BackwardPspDividerLength { get; set; }
+    public Double BackwardPspDividerOtgon { get; set; }
+    public Double BackwardPspDividerWidth { get; set; }
+    public Double BackwardSide1WidthStart { get; set; }
+    public Double BackwardSideWidthStart { get; set; }
+    public Double BackwardSide3WidthStart { get; set; }
+    public Double BackwardSide1WidthMiddle { get; set; }
+    public Double BackwardSideWidthMiddle { get; set; }
+    public Double BackwardSide3WidthMiddle { get; set; }
+    public Double BackwardSide1WidthEnd { get; set; }
+    public Double BackwardSideWidthEnd { get; set; }
+    public Double BackwardSide3WidthEnd { get; set; }
+    public Double ForwardPspJump { get; set; }
+    public Double BackwardPspJump { get; set; }
+    public Double ForwardPspGrade { get; set; }
+    public Boolean ForwardPspUseGrade { get; set; }
+    public Double BackwardPspGrade { get; set; }
+    public Boolean BackwardPspUseGrade { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual Boolean Equals(OtherRoadContainer other)
+
+public class SingleLevelMajorRoadInterSectionCrossing : Crossing
+    public SingleLevelMajorRoadInterSectionCrossing(Object parent, UInt32 id)
+    public SingleLevelMajorRoadInterSectionCrossing(Object parent, SingleLevelMajorRoadInterSectionCrossing crossing)
+    public Double ForwardStopLength { get; set; }
+    public Double ForwardStopWidth { get; set; }
+    public Double ForwardMiddleWidth { get; set; }
+    public Double ForwardLengthBeforeMiddle { get; set; }
+    public Double ForwardLengthAfterMiddle { get; set; }
+    public Double ForwardStopDividerWidth { get; set; }
+    public Double ForwardStopDividerOtgon { get; set; }
+    public Double ForwardStopDividerLength { get; set; }
+    public Double ForwardLeftPspLength { get; set; }
+    public Double ForwardLeftPspOtgon { get; set; }
+    public Double ForwardLeftPspWidth { get; set; }
+    public Double ForwardLeftPspDividerLength { get; set; }
+    public Double ForwardLeftPspDividerOtgon { get; set; }
+    public Double ForwardLeftPspDividerWidth { get; set; }
+    public Double ForwardRightPspLength { get; set; }
+    public Double ForwardRightPspOtgon { get; set; }
+    public Double ForwardRightPspWidth { get; set; }
+    public Double ForwardRightPspDividerLength { get; set; }
+    public Double ForwardRightPspDividerOtgon { get; set; }
+    public Double ForwardRightPspDividerWidth { get; set; }
+    public Double ForwardLeftSide1WidthStart { get; set; }
+    public Double ForwardLeftSideWidthStart { get; set; }
+    public Double ForwardLeftSide3WidthStart { get; set; }
+    public Double ForwardLeftSide1WidthMiddle { get; set; }
+    public Double ForwardLeftSideWidthMiddle { get; set; }
+    public Double ForwardLeftSide3WidthMiddle { get; set; }
+    public Double ForwardLeftSide1WidthEnd { get; set; }
+    public Double ForwardLeftSideWidthEnd { get; set; }
+    public Double ForwardLeftSide3WidthEnd { get; set; }
+    public Double ForwardRightSide1WidthStart { get; set; }
+    public Double ForwardRightSideWidthStart { get; set; }
+    public Double ForwardRightSide3WidthStart { get; set; }
+    public Double ForwardRightSide1WidthMiddle { get; set; }
+    public Double ForwardRightSideWidthMiddle { get; set; }
+    public Double ForwardRightSide3WidthMiddle { get; set; }
+    public Double ForwardRightSide1WidthEnd { get; set; }
+    public Double ForwardRightSideWidthEnd { get; set; }
+    public Double ForwardRightSide3WidthEnd { get; set; }
+    public Double BackwardStopLength { get; set; }
+    public Double BackwardStopWidth { get; set; }
+    public Double BackwardMiddleWidth { get; set; }
+    public Double BackwardLengthBeforeMiddle { get; set; }
+    public Double BackwardLengthAfterMiddle { get; set; }
+    public Double BackwardStopDividerWidth { get; set; }
+    public Double BackwardStopDividerOtgon { get; set; }
+    public Double BackwardStopDividerLength { get; set; }
+    public Double BackwardLeftPspLength { get; set; }
+    public Double BackwardLeftPspOtgon { get; set; }
+    public Double BackwardLeftPspWidth { get; set; }
+    public Double BackwardLeftPspDividerLength { get; set; }
+    public Double BackwardLeftPspDividerOtgon { get; set; }
+    public Double BackwardLeftPspDividerWidth { get; set; }
+    public Double BackwardRightPspLength { get; set; }
+    public Double BackwardRightPspOtgon { get; set; }
+    public Double BackwardRightPspWidth { get; set; }
+    public Double BackwardRightPspDividerLength { get; set; }
+    public Double BackwardRightPspDividerOtgon { get; set; }
+    public Double BackwardRightPspDividerWidth { get; set; }
+    public Double BackwardLeftSide1WidthStart { get; set; }
+    public Double BackwardLeftSideWidthStart { get; set; }
+    public Double BackwardLeftSide3WidthStart { get; set; }
+    public Double BackwardLeftSide1WidthMiddle { get; set; }
+    public Double BackwardLeftSideWidthMiddle { get; set; }
+    public Double BackwardLeftSide3WidthMiddle { get; set; }
+    public Double BackwardLeftSide1WidthEnd { get; set; }
+    public Double BackwardLeftSideWidthEnd { get; set; }
+    public Double BackwardLeftSide3WidthEnd { get; set; }
+    public Double BackwardRightSide1WidthStart { get; set; }
+    public Double BackwardRightSideWidthStart { get; set; }
+    public Double BackwardRightSide3WidthStart { get; set; }
+    public Double BackwardRightSide1WidthMiddle { get; set; }
+    public Double BackwardRightSideWidthMiddle { get; set; }
+    public Double BackwardRightSide3WidthMiddle { get; set; }
+    public Double BackwardRightSide1WidthEnd { get; set; }
+    public Double BackwardRightSideWidthEnd { get; set; }
+    public Double BackwardRightSide3WidthEnd { get; set; }
+    public Double BackwardLeftPspJump { get; set; }
+    public Double BackwardRightPspJump { get; set; }
+    public Double ForwardLeftPspJump { get; set; }
+    public Double ForwardRightPspJump { get; set; }
+    public Double BackwardLeftPspGrade { get; set; }
+    public Double BackwardRightPspGrade { get; set; }
+    public Double ForwardLeftPspGrade { get; set; }
+    public Double ForwardRightPspGrade { get; set; }
+    public Boolean BackwardLeftUsePspGrade { get; set; }
+    public Boolean BackwardRightUsePspGrade { get; set; }
+    public Boolean ForwardLeftUsePspGrade { get; set; }
+    public Boolean ForwardRightUsePspGrade { get; set; }
+    public virtual Boolean Equals(OtherRoadContainer other)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class SingleLevelMinorRoadDescentCrossing : Crossing
+    public SingleLevelMinorRoadDescentCrossing(Object parent, UInt32 id)
+    public SingleLevelMinorRoadDescentCrossing(Object parent, SingleLevelMinorRoadDescentCrossing crossing)
+    public Double MajorRoadLeftRotationRadius { get; set; }
+    public Double IslandWidth { get; set; }
+    public Double IslandLength { get; set; }
+    public Double PspWidth { get; set; }
+    public Double PspLength { get; set; }
+    public Double PspForwardLength { get; set; }
+    public Double PspBackwardLength { get; set; }
+    public Double Side1WidthStart { get; set; }
+    public Double SideWidthStart { get; set; }
+    public Double Side3WidthStart { get; set; }
+    public Double Side1WidthEnd { get; set; }
+    public Double SideWidthEnd { get; set; }
+    public Double Side3WidthEnd { get; set; }
+    public Double PspJump { get; set; }
+    public MinorRoadPspPosition MinorRoadPspPosition { get; set; }
+    public Boolean HasIslandBroadening { get; set; }
+    public Double IslandBroadeningLength { get; set; }
+    public Double IslandBroadeningWidthBefore { get; set; }
+    public Double IslandBroadeningWidthAfter { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual Boolean Equals(OtherRoadContainer other)
+
+public class SingleLevelMinorRoadInterSectionCrossing : Crossing
+    public SingleLevelMinorRoadInterSectionCrossing(Object parent, UInt32 id)
+    public SingleLevelMinorRoadInterSectionCrossing(Object parent, SingleLevelMinorRoadInterSectionCrossing crossing)
+    public Double MajorRoadRightLeftRotationRadius { get; set; }
+    public Double MajorRoadLeftLeftRotationRadius { get; set; }
+    public Double LeftIslandWidth { get; set; }
+    public Double LeftIslandLength { get; set; }
+    public Double RightIslandWidth { get; set; }
+    public Double RightIslandLength { get; set; }
+    public Double LeftPspLength { get; set; }
+    public Double LeftPspForwardLength { get; set; }
+    public Double LeftPspBackwardLength { get; set; }
+    public Double LeftPspWidth { get; set; }
+    public Double RightPspForwardLength { get; set; }
+    public Double RightPspBackwardLength { get; set; }
+    public Double RightPspLength { get; set; }
+    public Double RightPspWidth { get; set; }
+    public Double LeftSide1WidthStart { get; set; }
+    public Double LeftSideWidthStart { get; set; }
+    public Double LeftSide3WidthStart { get; set; }
+    public Double LeftSide1WidthEnd { get; set; }
+    public Double LeftSideWidthEnd { get; set; }
+    public Double LeftSide3WidthEnd { get; set; }
+    public Double RightSide1WidthStart { get; set; }
+    public Double RightSideWidthStart { get; set; }
+    public Double RightSide3WidthStart { get; set; }
+    public Double RightSide1WidthEnd { get; set; }
+    public Double RightSideWidthEnd { get; set; }
+    public Double RightSide3WidthEnd { get; set; }
+    public Double LeftPspJump { get; set; }
+    public Double RightPspJump { get; set; }
+    public MinorRoadPspPosition MinorRoadLeftPspPosition { get; set; }
+    public MinorRoadPspPosition MinorRoadRightPspPosition { get; set; }
+    public Boolean HasIslandBroadening { get; set; }
+    public Double IslandBroadeningLength { get; set; }
+    public Double IslandBroadeningWidthBefore { get; set; }
+    public Double IslandBroadeningWidthAfter { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual Boolean Equals(OtherRoadContainer other)
+
+public class SingleLevelRoadDescent : Intersection
+    public const UInt32 MAJOR_ID = 1
+    public const UInt32 MINOR_ID = 2
+    public const UInt32 FORWARD_DESCENT_ID = 3
+    public const UInt32 BACKWARD_DESCENT_ID = 4
+    public SingleLevelRoadDescent(Object parent)
+    public SingleLevelRoadDescent(Object parent, SingleLevelRoadDescent intersection)
+    public Boolean UseUrbSides { get; set; }
+    public Boolean InterpolateSlopes { get; set; }
+    public Boolean CalculateElevationFromEdge { get; set; }
+    public Boolean HasLeftRotation { get; set; }
+    public Boolean UseR1R2Cloth { get; set; }
+    public DescentDirection DescentDirection { get; set; }
+    public SingleLevelMinorRoadDescentCrossing MinorRoadCrossing { get; }
+    public SingleLevelMajorRoadDescentCrossing MajorRoadCrossing { get; }
+    public SingleLevelDescentCrossing ForwardDescent { get; }
+    public SingleLevelDescentCrossing BackwardDescent { get; }
+    public CadColor StripColor { get; set; }
+    public StripHatch StripHatch { get; set; }
+    public CadColor DividerColor { get; set; }
+    public StripHatch DividerHatch { get; set; }
+    public Double ProfileDeltaWidth { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual KeyValuePair<UInt32, OtherRoadAttachment> GetUrbObjectAttachment(Guid id)
+    public virtual IEnumerable<KeyValuePair<OtherRoadAttachment, Crossing>> GetContainers()
+    public virtual Boolean Equals(Intersection other)
+    public virtual Intersection Clone(Object parent)
+
+public class SingleLevelRoadIntersection : Intersection
+    public const UInt32 MAJOR_ID = 1
+    public const UInt32 MINOR_ID = 2
+    public const UInt32 LEFT_FORWARD_DESCENT_ID = 3
+    public const UInt32 LEFT_BACKWARD_DESCENT_ID = 4
+    public const UInt32 RIGHT_FORWARD_DESCENT_ID = 5
+    public const UInt32 RIGHT_BACKWARD_DESCENT_ID = 6
+    public SingleLevelRoadIntersection(Object parent)
+    public SingleLevelRoadIntersection(Object parent, SingleLevelRoadIntersection intersection)
+    public CadColor StripColor { get; set; }
+    public StripHatch StripHatch { get; set; }
+    public CadColor DividerColor { get; set; }
+    public StripHatch DividerHatch { get; set; }
+    public Int32 IntersectionIndex { get; set; }
+    public Boolean UseUrbSides { get; set; }
+    public Boolean CalculateElevationFromEdge { get; set; }
+    public Boolean UseR1R2Cloth { get; set; }
+    public Boolean InterpolateSlopes { get; set; }
+    public SingleLevelMinorRoadInterSectionCrossing MinorRoadCrossing { get; }
+    public SingleLevelMajorRoadInterSectionCrossing MajorRoadCrossing { get; }
+    public SingleLevelDescentCrossing LeftForwardDescent { get; }
+    public SingleLevelDescentCrossing LeftBackwardDescent { get; }
+    public SingleLevelDescentCrossing RightForwardDescent { get; }
+    public SingleLevelDescentCrossing RightBackwardDescent { get; }
+    public Double ProfileDeltaWidth { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual KeyValuePair<UInt32, OtherRoadAttachment> GetUrbObjectAttachment(Guid id)
+    public virtual IEnumerable<KeyValuePair<OtherRoadAttachment, Crossing>> GetContainers()
+    public virtual Boolean Equals(Intersection other)
+    public virtual Intersection Clone(Object parent)
+
+=== namespace Topomatic.Alg.Road.Crossing.Style ===
+
+public sealed class CrossingsPlanStyle : AlignmentLayerStyleItem
+    public CrossingsPlanStyle(CrossingsStyle owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public Single TextSize { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class CrossingsStyle
+    public CrossingsStyle(Crossings owner)
+    public IEnumerable<AlignmentLayerStyleItem> LayerStyles { get; }
+    public CrossingsPlanStyle PlanStyle { get; }
+    public Crossings Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual IEnumerable<AlignmentStyleItem> GetStyles()
+    public IEnumerator<AlignmentStyleItem> GetEnumerator()

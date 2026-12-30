@@ -1,0 +1,1000 @@
+﻿// Topomatic.Dwg.txt (часть 1)
+// Topomatic.Dwg, версия 16.0.67.40
+
+=== namespace Topomatic.Dwg ===
+
+public enum AcAngleUnits
+    Degrees = 0
+    DegreMinuteSeconds = 1
+    Grads = 2
+    Radians = 3
+
+public enum AcDimAngleSuppressZeroFeet
+    None = 0
+    Start = 1
+    End = 2
+
+public enum AcDimArrowbodyType
+    None = 0
+    Circle = 1
+    Square = 2
+    UserDefined = 3
+
+public enum AcDimArrowheadType
+    Default = 0
+    ClosedBlank = 1
+    Closed = 2
+    Dot = 3
+    ArchTick = 4
+    Oblique = 5
+    Open = 6
+    Origin = 7
+    Origin2 = 8
+    Open90 = 9
+    Open30 = 10
+    DotSmall = 11
+    DotBlank = 12
+    Small = 13
+    BoxBlank = 14
+    BoxFilled = 15
+    DatumBlank = 16
+    DatumFilled = 17
+    Integral = 18
+    None = 19
+    UserDefined = 20
+    BreakingPointGOST = 21
+    DesignReliefPointGOST = 22
+
+public enum AcDimFit
+    TextAndArrows = 0
+    ArrowsOnly = 1
+    TextOnly = 2
+    BestFit = 3
+
+public enum AcDimFractionType
+    Horizontal = 0
+    Diagonal = 1
+    NotStacked = 2
+
+public enum AcDimHorizontalJustification
+    HorzCentered = 0
+    FirstExtensionLine = 1
+    SecondExtensionLine = 2
+    OverFirstExtension = 3
+    OverSecondExtension = 4
+
+public enum AcDimLUnits
+    Scientific = 1
+    Decimal = 2
+    Engineering = 3
+    Architectural = 4
+    Fractional = 5
+    WindowsDesktop = 6
+
+public enum AcDimPrecision
+    Zero = 0
+    One = 1
+    Two = 2
+    Three = 3
+    Four = 4
+    Five = 5
+    Six = 6
+    Seven = 7
+    Eight = 8
+
+public enum AcDimSuppressZeroFeet
+    None = 0
+    Start = 4
+    End = 8
+
+public enum AcDimTextFillType
+    None = 0
+    Background = 1
+    Defined = 2
+
+public enum AcDimTextMovement
+    DimLineWithText = 0
+    MoveTextAddLeader = 1
+    MoveTextNoLeader = 2
+
+public enum AcDimTextViewDirection
+    FromLeftToRight = 0
+    FromRightToLeft = 1
+
+public enum AcDimToleranceJustify
+    Bottom = 0
+    Middle = 1
+    Top = 2
+
+public enum AcDimUnits
+    Scientific = 1
+    Decimal = 2
+    Engineering = 3
+    ArchitecturalStacked = 4
+    FractionalStacked = 5
+    Architectural = 6
+    Fractional = 7
+    WindowsDesktop = 8
+
+public enum AcDimVerticalJustification
+    VertCentered = 0
+    Above = 1
+    Outside = 2
+    JIS = 3
+    Below = 4
+
+public enum AcEdgeType
+    Line = 1
+    CircularArc = 2
+    EllipticArc = 3
+    Spline = 4
+
+public enum AcLoopType
+    Default = 0
+    External = 1
+    Polyline = 2
+    Derived = 4
+    Textbox = 8
+    Outermost = 16
+
+public struct ArrowbodyInfo
+    public AcDimArrowbodyType ArrowbodyType { get; set; }
+    public String UserBlockName { get; set; }
+    public virtual String ToString()
+
+public struct ArrowheadInfo
+    public AcDimArrowheadType ArrowheadType { get; set; }
+    public String UserBlockName { get; set; }
+    public virtual String ToString()
+
+public enum AttachmentPoint
+    TopLeft = 1
+    TopCenter = 2
+    TopRight = 3
+    MiddleLeft = 4
+    MiddleCenter = 5
+    MiddleRight = 6
+    BottomLeft = 7
+    BottomCenter = 8
+    BottomRight = 9
+
+public enum AttributeFlags
+    None = 0
+    Invisible = 1
+    Constant = 2
+    VerificationRequired = 4
+    Present = 8
+    Fixed = 16
+
+public enum BackgroundFillType
+    Disable = 0
+    UseFillColor = 1
+    UseWindowColor = 2
+
+public abstract class BoundaryPath
+    protected BoundaryPath()
+    public AcLoopType LoopType { get; set; }
+    public IList<Vector2D> Contur { get; }
+    public Boolean IsDefault { get; set; }
+    public Boolean IsExternal { get; set; }
+    public Boolean IsPolyline { get; set; }
+    public Boolean IsDerived { get; set; }
+    public Boolean IsTextbox { get; set; }
+    public Boolean IsOutermost { get; set; }
+    public abstract void Move(Double dX, Double dY)
+    public abstract void SaveToStg(StgNode stgNode)
+    public abstract void LoadFromStg(StgNode stgNode)
+
+public sealed class BoundaryPathList : List<BoundaryPath>
+    public BoundaryPathList()
+    public Boolean IsPointInBoundary(Vector2D p, AcHatchStyle style)
+    public void Move(Double dX, Double dY)
+    public void Transform(Matrix m)
+    public void Stretch(Func<Vector3D, Vector3D> func)
+    public void Assign(BoundaryPathList boundaryPath)
+    public BoundingBox2D GetBoundingBox()
+    public void SaveToStg(StgNode stgNode)
+    public void LoadFromStg(StgNode stgNode)
+    public Object Clone()
+
+public sealed class DisplayStyle : UpdatableObject
+    public DisplayStyle()
+    public Nullable<Boolean> Visible { get; set; }
+    public String Layer { get; set; }
+    public Nullable<CadColor> Color { get; set; }
+    public Nullable<Lineweight> Lineweight { get; set; }
+    public String Linetype { get; set; }
+    public String LinetypeDescription { get; set; }
+    public Nullable<Double> LinetypeScale { get; set; }
+    public LinetypePattern LinetypePattern { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(DisplayStyle other)
+    public Object Clone()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Applay(DwgEntity entity)
+    public void Applay(DwgEntity entity, Drawing drawing)
+
+public sealed class Drawing : UpdatableObject
+    public Drawing()
+    public Drawing(Object owner)
+    public Boolean SuppressNotify { get; set; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    Drawing Topomatic.Dwg.IDrawingContainer.Drawing { }
+    public DwgDatabase Collections { get; }
+    public DwgStyles Styles { get; }
+    public DwgLinetypes Linetypes { get; }
+    public DwgLayers Layers { get; }
+    public DwgBlocks Blocks { get; }
+    public DwgImageDefinitions ImageDefinitions { get; }
+    public DwgMLineStyles MLineStyles { get; }
+    public DwgDimensionStyles DimensionStyles { get; }
+    public DwgTableStyles TableStyles { get; }
+    public DwgLayouts Layouts { get; }
+    public DwgGroups Groups { get; }
+    public DwgLayersStates LayerStates { get; }
+    public DwgLayersFilters Filters { get; }
+    public DwgEmbeddedObjects EmbeddedObjects { get; }
+    public UCS UCS { get; }
+    public DwgLinetype ActiveLinetype { get; set; }
+    public DwgLayer ActiveLayer { get; set; }
+    public DwgStyle ActiveStyle { get; set; }
+    public DwgMLineStyle ActiveMLineStyle { get; set; }
+    public DwgDimensionStyle ActiveDimensionStyle { get; set; }
+    public DwgTableStyle ActiveTableStyle { get; set; }
+    public DwgLayout ActiveLayout { get; set; }
+    public DwgBlock ActiveSpace { get; set; }
+    public CadColor ActiveColor { get; set; }
+    public Lineweight ActiveLineweight { get; set; }
+    public Double ActiveLinetypeScale { get; set; }
+    public String Filename { get; set; }
+    public Int32 PointDisplayMode { get; set; }
+    public Double PointDisplaySize { get; set; }
+    public Vector3D BasePoint { get; set; }
+    public Boolean DisplayWipeout { get; set; }
+    public Boolean DisplayLineweight { get; set; }
+    public Double GlobalLinetypeScale { get; set; }
+    public event EventHandler ActiveObjectChanged
+    public event EventHandler BeforeUpdate
+    public event EventHandler AfterUpdate
+    public event EventHandler AfterAddEntity
+    public event EventHandler BeforeRemoveEntity
+    public event EventHandler ModifyEntity
+    public event EventHandler ModifiedChanged
+    public event EventHandler<UseReferenceRequestEventArgs> UseReferenceRequest
+    public void PushState()
+    public void PopState()
+    public void ResetStateDefault()
+    public void ResetStateByLayer()
+    public void ResetStateByBlock()
+    public void UpdateBounds()
+    public void Assign(IStgSerializable source)
+    public void Clear()
+    public Boolean UseReference(DwgObject obj)
+    public void NotifyChange(DwgObject sender, EventArgs e)
+    public virtual void BeginUpdate(String caption)
+    public virtual void BeginUpdate()
+    public virtual void EndUpdate()
+    public Boolean TryGetObject(UInt32 handle, DwgObject obj)
+    public Boolean ContainsHandle(UInt32 handle)
+    public Boolean ContainsObject(DwgObject obj)
+    public Boolean RemoveObject(UInt32 handle)
+    public IEnumerable<DwgObject> GetObjects()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Dispose()
+    public void Purge()
+    public static void RegisterActivator(String moniker, IActivator activator)
+    public static void RegisterActivator(String moniker, Func<Object> activator)
+    public static IActivator GetActivator(String moniker)
+
+public static class DrawingConsts
+    public static String FunctionGenerateDrawing
+    public const String ByLayer = ByLayer
+    public const String Continuous = Continuous
+    public const String ByBlock = ByBlock
+    public const String Solid = Solid
+    public Single LineweightScreenScale { get; set; }
+    public Lineweight DefaultLineWeight { get; set; }
+    public static Boolean ValidName(String name, ObjectNameType nameType)
+    public static Boolean ValidChracter(Char c, ObjectNameType nameType)
+    public static String MakeValidName(String name, ObjectNameType nameType)
+    public static Single LineweightToScreenPixel(Lineweight weight)
+    public static Single EntityLineweight(DwgEntity e, Single ownWeight, CadPen pen)
+    public static DwgLinetype EntityLinetype(DwgEntity e, DwgLinetype ownLinetype)
+    public static String LineweightToString(Lineweight weight)
+    public static Double ParamToAngle(Double value, Double minorRatio)
+    public static Double AngleToParam(Double value, Double minorRatio)
+    public static Color EntityColor(CadColor color, DwgLayer layer, Color blockColor, Color layerColor, Boolean isWhiteBackgroud, Boolean enable, Boolean print)
+    public static Color EntityColor(CadColor color, Transparency transparency, DwgLayer layer, Color blockColor, Color layerColor, Boolean isWhiteBackgroud, Boolean enable, Boolean print)
+
+public static class DrawingLibrary
+    public static void ConvertToCurves(IList<Vector2D> source, IList<BugleVector2D> dest, Double eps)
+    public static void ConvertToCurves(IList<Vector3D> source, IList<BugleVector3D> dest, Double eps)
+    public static void DeleteOdd(IList<Vector2D> source, IList<Vector2D> dest, Double eps)
+
+public sealed class DwgBlock : DwgNamedObject
+    public String ObjectName { get; }
+    public Boolean IsHiden { get; }
+    public DwgEntities Entities { get; }
+    public String Description { get; set; }
+    public Vector3D Position { get; set; }
+    public Boolean IsXref { get; set; }
+    public Boolean IsOverlaid { get; set; }
+    public Boolean IsUnloaded { get; set; }
+    public String XrefPathName { get; set; }
+    public Drawing Xref { get; set; }
+    public Int32 Count { get; }
+    public DwgEntity Item { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean IsPaperOrModel { get; }
+    Int32 Topomatic.Dwg.IDwgDatabase.Count { }
+    public Matrix TransformationMatrix { get; set; }
+    public virtual Boolean UseReference(DwgObject obj)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public virtual void Dispose()
+    public void Add(DwgEntity obj)
+    public IEnumerator<DwgEntity> GetEnumerator()
+    public DwgFace Add3DFace(Vector3D point1, Vector3D point2, Vector3D point3, Vector3D point4)
+    public DwgArc AddArc(Vector3D center, Double radius, Double startAngle, Double endAngle)
+    public DwgCircle AddCircle(Vector3D center, Double radius)
+    public DwgEntity AddCustomObject(String className)
+    public DwgDimension3PointAngular AddDim3PointAngular(Vector2D angleVertex, Vector2D firstEndPoint, Vector2D secondEndPoint, Vector2D textPoint)
+    public DwgDimensionAligned AddDimAligned(Vector2D extLine1Point, Vector2D extLine2Point, Vector2D textPosition)
+    public DwgDimensionAngular AddDimAngular(Vector2D firstStartPoint, Vector2D secondStartPoint, Vector2D firstEndPoint, Vector2D secondEndPoint, Vector2D textPoint)
+    public DwgDimensionArc AddDimArc(Vector2D arcCenter, Vector2D firstEndPoint, Vector2D secondEndPoint, Vector2D arcPoint)
+    public DwgDimensionDiameter AddDimDiametric(Vector2D chordPoint, Vector2D farChordPoint, Double leaderLength)
+    public DwgDimensionOrdinate AddDimOrdinate(Vector2D definitionPoint, Vector2D leaderEndPoint, Boolean useXAxis)
+    public DwgDimensionRadius AddDimRadial(Vector2D center, Vector2D chordPoint, Double leaderLength)
+    public DwgDimensionRadialLarge AddDimRadialLarge(Vector2D center, Vector2D chordPoint, Vector2D overrideCenter, Vector2D jogPoint)
+    public DwgDimensionRotated AddDimRotated(Vector2D extLine1Point, Vector2D extLine2Point, Vector2D dimLineLocation, Double rotationAngle)
+    public DwgEllipse AddEllipse(Vector3D center, Vector3D majorAxis, Double radiusRatio)
+    public DwgHatch AddHatch(AcPatternType patternType, String patternName, IEnumerable<Vector2D> points)
+    public DwgLine AddLine(Vector3D startPoint, Vector3D endPoint)
+    public DwgMLine AddMLine(IEnumerable<Vector3D> points)
+    public DwgMText AddMText(Vector3D insertionPoint, Double width, Double height, String text, AttachmentPoint attachmentPoint)
+    public DwgPoint AddPoint(Vector3D point)
+    public DwgPolyline AddPolyline(IEnumerable<Vector2D> points)
+    public DwgImage AddRaster(String filename, Vector3D insertionPoint, Double scaleFactor, Double rotationAngle)
+    public DwgRay AddRay(Vector3D point1, Vector3D point2)
+    public DwgShape AddShape(String name, Vector3D insertionPoint, Double scaleFactor, Double rotationAngle)
+    public DwgSolid AddSolid(Vector3D point1, Vector3D point2, Vector3D point3, Vector3D point4)
+    public DwgSpline AddSpline(IEnumerable<Vector3D> pointsArray, Vector3D startTangent, Vector3D endTangent)
+    public DwgText AddText(String textString, Vector3D insertionPoint, Double height, Double ratio, Double rotation, Double oblique)
+    public DwgText AddText(String textString, Vector3D insertionPoint, Double height, Double ratio, Double rotation, Double oblique, TextAlignment alignment)
+    public DwgXLine AddXline(Vector3D point1, Vector3D point2)
+    public DwgInsert AddInsert(Vector3D insertionPoint, Vector3D scale, Double rotation, String name)
+    public DwgFace AddFace(Vector3D a, Vector3D b, Vector3D c, Vector3D d)
+    public DwgWipeout AddWipeout(IEnumerable<Vector2D> points)
+
+public sealed class DwgBlocks : DwgNamedCollection<DwgBlock>
+    public String ObjectName { get; }
+    public ObjectNameType NameType { get; }
+    public DwgBlock ModelSpace { get; }
+    protected virtual UInt32 GetDefaultHandle()
+    protected virtual DwgBlock CreateInstance(String name)
+    protected virtual void CreateRequired(Predicate<String> match)
+    protected virtual DwgBlock AddObject(String name)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual String ToString()
+    public DwgBlock Add(String name)
+    public DwgBlock FindEqualityOrCreate(DwgBlock block, ReferencesContext context, String name, String description)
+    public DwgBlock FindEqualityOrCreate(DwgBlock block, String name, String description)
+
+public abstract class DwgCollections<T> : DwgCollection<T>
+    protected DwgCollections(IDwgDatabase owner)
+    public String ObjectName { get; }
+    public Int32 Capacity { get; set; }
+    public T Item { get; }
+    public ObjectNameType NameType { get; }
+    DwgObject Topomatic.Dwg.IDwgNamedCollection.Item { }
+    public IDictionary<String, UInt32> Names { get; }
+    protected virtual void OnBeforeRemove(IndexerEventArgs e)
+    protected virtual void OnAfterInsert(IndexerEventArgs e)
+    public virtual void Dispose()
+    public Boolean Remove(String name)
+    public void Add(T obj)
+    public Boolean IsExists(String name)
+    public Int32 IndexOf(String name)
+    public Boolean IsSystemName(String name)
+
+public abstract class DwgCollection<T> : DwgObject
+    protected DwgCollection(IDwgDatabase owner)
+    public IDwgDatabase Database { get; }
+    public Int32 Capacity { get; set; }
+    public T Item { get; }
+    public Int32 Count { get; }
+    DwgObject Topomatic.Dwg.IDwgCollection.Item { }
+    Boolean System.Collections.ICollection.IsSynchronized { }
+    Object System.Collections.ICollection.SyncRoot { }
+    public event EventHandler Modify
+    public event IndexerEventHandler AfterInsert
+    public event IndexerEventHandler BeforeRemove
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    public virtual Boolean UseReference(DwgObject obj)
+    public virtual void Dispose()
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    protected virtual void InsertObject(Int32 index, T obj)
+    protected void AddObject(T obj)
+    protected void SetObject(T obj, Int32 index)
+    public void Clear()
+    public Int32 IndexOf(T obj)
+    public Int32 IndexOf(UInt32 handle)
+    public virtual void RemoveAt(Int32 index)
+    public Boolean Remove(T obj)
+    public void RemoveAll(Predicate<T> match)
+    public void SetIndex(T obj, Int32 index)
+    public Boolean TryGetObject(UInt32 handle, DwgObject obj)
+    public Boolean ContainsHandle(UInt32 handle)
+    public Boolean ContainsObject(DwgObject obj)
+    public Boolean RemoveObject(UInt32 handle)
+    public IEnumerable<DwgObject> GetObjects()
+    public IEnumerator<T> GetEnumerator()
+    protected virtual void OnBeforeRemove(IndexerEventArgs e)
+    protected virtual void OnAfterInsert(IndexerEventArgs e)
+    protected virtual void OnModify(EventArgs e)
+
+public sealed class DwgDatabase : DwgCollections<DwgObject>
+    public String ObjectName { get; }
+    public T FindOrCreate<...>(String name)
+
+public sealed class DwgDictionary : DwgObject
+    public DwgDictionary(DwgObject owner)
+    public IDwgDatabase Database { get; }
+    public String ObjectName { get; }
+    public ICollection<String> Keys { get; }
+    public ICollection<Object> Values { get; }
+    public Object Item { get; }
+    public Int32 Count { get; }
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public void CopyOverrides(DwgObject obj, ReferencesContext context)
+    public virtual Boolean UseReference(DwgObject obj)
+    public void SetBytes(String key, Byte[] value)
+    public void SetShort(String key, Int16 value)
+    public void SetInteger(String key, Int32 value)
+    public void SetBoolean(String key, Boolean value)
+    public void SetDouble(String key, Double value)
+    public void SetString(String key, String value)
+    public void SetReference(String key, DwgObject value)
+    public DwgDictionary AddDictionary(String key)
+    public Byte[] GetBytes(String key, Byte[] def)
+    public Int16 GetShort(String key, Int16 def)
+    public Int32 GetInteger(String key, Int32 def)
+    public Boolean GetBoolean(String key, Boolean def)
+    public Double GetDouble(String key, Double def)
+    public String GetString(String key, String def)
+    public DwgObject GetReference(String key)
+    public DwgDictionary GetDictionary(String key)
+    public Boolean ContainsKey(String key)
+    public Boolean Remove(String key)
+    public Boolean TryGetValue(String key, Object value)
+    public void Clear()
+    public IEnumerator<KeyValuePair<String, Object>> GetEnumerator()
+    public void LoadFromStg(IStgArray array)
+    public void SaveToStg(IStgArray array)
+
+public sealed class DwgDimensionStyle : DwgNamedObject
+    public String ObjectName { get; }
+    public IDictionary<String, Object> DefinedVariable { get; }
+    public DwgDimensionStyle ParentStyle { get; set; }
+    public CadColor DimensionLineColor { get; set; }
+    public DwgLinetype DimentionLinetype { get; set; }
+    public Lineweight DimensionLineWeight { get; set; }
+    public Single DimensionLineSpacing { get; set; }
+    public Boolean DimensionLine1Suppress { get; set; }
+    public Boolean DimensionLine2Suppress { get; set; }
+    public Single DimensionLineExtend { get; set; }
+    public CadColor ExtensionLineColor { get; set; }
+    public Lineweight ExtensionLineWeight { get; set; }
+    public DwgLinetype ExtensionLinetype1 { get; set; }
+    public DwgLinetype ExtensionLinetype2 { get; set; }
+    public Boolean ExtensionLine1Suppress { get; set; }
+    public Boolean ExtensionLine2Suppress { get; set; }
+    public Single ExtensionLineOffset { get; set; }
+    public Single ExtensionLineExtend { get; set; }
+    public Boolean ExtensionLineFixed { get; set; }
+    public Single ExtensionLineFixedLenght { get; set; }
+    public Boolean ArrowheadUseTwoBlocks { get; set; }
+    public AcDimArrowheadType ArrowheadLeaderType { get; set; }
+    public String ArrowheadLeaderName { get; set; }
+    public AcDimArrowheadType ArrowheadType { get; set; }
+    public String ArrowheadName { get; set; }
+    public AcDimArrowheadType Arrowhead1Type { get; set; }
+    public String Arrowhead1Name { get; set; }
+    public AcDimArrowheadType Arrowhead2Type { get; set; }
+    public String Arrowhead2Name { get; set; }
+    public Single ArrowheadSize { get; set; }
+    public Single CenterMarkSize { get; set; }
+    public DwgStyle TextStyle { get; set; }
+    public CadColor TextColor { get; set; }
+    public AcDimTextFillType TextBackgroundType { get; set; }
+    public CadColor TextBackgroundColor { get; set; }
+    public Single ToleranceHeightScale { get; set; }
+    public Single TextHeight { get; set; }
+    public Single TextGap { get; set; }
+    public AcDimVerticalJustification VerticalTextPosition { get; set; }
+    public AcDimHorizontalJustification HorizontalTextPosition { get; set; }
+    public AcDimTextViewDirection TextViewDirection { get; set; }
+    public Boolean TextInsideAlign { get; set; }
+    public Boolean TextOutsideAlign { get; set; }
+    public AcDimFit Fit { get; set; }
+    public Boolean TextInsideForcibly { get; set; }
+    public Boolean DimLineInside { get; set; }
+    public AcDimTextMovement TextMovement { get; set; }
+    public Boolean Annotative { get; set; }
+    public Single ScaleFactor { get; set; }
+    public Boolean ForceLineInside { get; set; }
+    public Boolean UserPositionedTextOptions { get; set; }
+    public AcDimLUnits UnitsFormat { get; set; }
+    public AcDimPrecision PrimaryUnitsPrecision { get; set; }
+    public AcDimFractionType FractionFormat { get; set; }
+    public String DecimalSeparator { get; set; }
+    public Single RoundDistance { get; set; }
+    public String TextPrefix { get; set; }
+    public Single LinearScaleFactor { get; set; }
+    public AcDimSuppressZeroFeet SuppressZeroFeet { get; set; }
+    public AcAngleUnits AngleFormat { get; set; }
+    public AcDimPrecision AngleTextPrecision { get; set; }
+    public AcDimAngleSuppressZeroFeet AngleSuppressZeroFeet { get; set; }
+    public Boolean AltUnits { get; set; }
+    public AcDimUnits AltUnitsFormat { get; set; }
+    public AcDimPrecision AltUnitsPrecision { get; set; }
+    public Single AltUnitsScale { get; set; }
+    public Single AltRoundDistance { get; set; }
+    public String AltTextPrefix { get; set; }
+    public AcDimSuppressZeroFeet AltSuppressLeadingZeros { get; set; }
+    public Boolean ToleranceDisplay { get; set; }
+    public AcDimPrecision TolerancePrecision { get; set; }
+    public Single ToleranceUpperLimit { get; set; }
+    public Single ToleranceLowerLimit { get; set; }
+    public Boolean ToleranceAsLimits { get; set; }
+    public AcDimToleranceJustify ToleranceJustification { get; set; }
+    public AcDimSuppressZeroFeet ToleranceSuppressZeroFeet { get; set; }
+    public AcDimPrecision AltTolerancePrecision { get; set; }
+    public AcDimSuppressZeroFeet AltToleranceSuppressLeadingZeros { get; set; }
+    public Single ObliqueStrokesSize { get; set; }
+    public Single TextVerticalOffset { get; set; }
+    public Object Item { get; set; }
+    public IEnumerator<KeyValuePair<String, Object>> GetEnumerator()
+    public void Clear()
+    public static void CreateArrowBody(AcDimArrowbodyType type, BackgroundFillType fillType, Double arrowBodyScale, IList<DwgEntity> entities)
+    public static String GetArrowName(AcDimArrowheadType type)
+    public static DwgBlock CreateArrow(Drawing drawing, AcDimArrowheadType type)
+    public static void CreateArrow(AcDimArrowheadType type, IList<DwgEntity> entities)
+    public Boolean EqualsParams(Object obj)
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public virtual Boolean UseReference(DwgObject obj)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+
+public sealed class DwgDimensionStyles : DwgNamedCollection<DwgDimensionStyle>
+    public String ObjectName { get; }
+    public DwgDimensionStyle Standard { get; }
+    public DwgDimensionStyle ISO { get; }
+    protected virtual UInt32 GetDefaultHandle()
+    protected virtual DwgDimensionStyle CreateInstance(String name)
+    protected virtual void CreateRequired(Predicate<String> match)
+    public virtual String ToString()
+    public DwgDimensionStyle AddStyle(String name)
+
+public class DwgEmbeddedObject : DwgNamedObject
+    public DwgEmbeddedObject(DwgEmbeddedObjects owner, String name)
+    public String ObjectName { get; }
+    public Byte[] Data { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public virtual void Dispose()
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+
+public class DwgEmbeddedObjects : DwgNamedCollection<DwgEmbeddedObject>
+    public String ObjectName { get; }
+    protected virtual UInt32 GetDefaultHandle()
+    protected virtual DwgEmbeddedObject CreateInstance(String name)
+    public virtual String ToString()
+    public DwgEmbeddedObject Add(Byte[] data, String prefix, String suffix)
+
+public sealed class DwgEntities : DwgCollection<DwgEntity>
+    public String ObjectName { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean InitedBounds { get; }
+    public Boolean HasUnlimitedObjects { get; }
+    public Matrix TransformationMatrix { get; set; }
+    protected virtual void OnAfterInsert(IndexerEventArgs e)
+    protected virtual void OnBeforeRemove(IndexerEventArgs e)
+    protected virtual void OnModify(EventArgs e)
+    public void UpdateBounds()
+    public void CopyFrom(IEnumerable collection, ReferencesContext context)
+    public void CopyFrom(IEnumerable collection, Action<DwgEntity> modify, ReferencesContext context)
+    public void Add(DwgEntity obj)
+    public void Replace(DwgEntity oldObj, DwgEntity newObj)
+
+public abstract class DwgEntityController
+    protected DwgEntityController()
+    public Boolean SupportPaint3d { get; }
+    public static DwgEntityController GetEntityController(DwgEntity e)
+    public static void RegisterController(Object moniker, DwgEntityController controller)
+    protected abstract void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public void PaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    protected virtual void OnPaintEntity3d(DwgEntity entity, PaintEntityEventArgs args)
+    protected virtual Boolean OnGetLimits3d(DwgEntity entity, BoundingBox3D limits)
+    public void PaintEntity3d(DwgEntity entity, PaintEntityEventArgs args)
+    public Boolean GetLimits3d(DwgEntity entity, BoundingBox3D limits)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+    public virtual Nullable<Double> Fire(DwgEntity entity, Ray3D ray)
+    public virtual IEnumerable<DwgSubEntity> GetDwgSubEntities(DwgEntity entity, BoundingFrustum bounds)
+    public virtual void OnPaintSubEntity(DwgSubEntity se, PaintEntityEventArgs args)
+
+public static class DwgExtentions
+    public static DwgObject GetObject(IDwgDatabase database, UInt32 handle)
+    public static DwgObject IdToObject(IDwgDatabase database, UInt32 handle)
+    public static String GenerateUnicalName(IDwgNamedCollection collection)
+    public static String GenerateUnicalName(IDwgNamedCollection collection, String preffix)
+    public static void ValidateHandle(DwgObject obj)
+    public static void SetHandle(DwgObject obj, UInt32 handle)
+    public static UInt32 CreateHandle(DwgObject obj)
+    public static void ConvertToGrayScale(Drawing drawing)
+
+public sealed class DwgGroup : DwgNamedObject
+    public String ObjectName { get; }
+    public Int32 EntitysCount { get; }
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public void EraseEntities()
+
+public class DwgGroups : DwgNamedCollection<DwgGroup>
+    public DwgGroups(IDwgCollection owner)
+    public String ObjectName { get; }
+    protected virtual UInt32 GetDefaultHandle()
+    protected virtual DwgGroup CreateInstance(String name)
+    public virtual String ToString()
+    public DwgGroup Add(String name)
+    public DwgGroup Add()
+
+public class DwgImageDefinition : DwgNamedObject
+    public String ObjectName { get; }
+    public String Filename { get; set; }
+    public Int32 Height { get; set; }
+    public Int32 Width { get; set; }
+    public Single HorisontalResolution { get; }
+    public Single VerticalResolution { get; }
+    public Boolean IsEmpty { get; }
+    public String FullPath { get; }
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public virtual void Dispose()
+    protected virtual void OnFieldChanged(Object sender, EventArgs e)
+
+public sealed class DwgImageDefinitions : DwgNamedCollection<DwgImageDefinition>
+    public String ObjectName { get; }
+    protected virtual UInt32 GetDefaultHandle()
+    protected virtual DwgImageDefinition CreateInstance(String name)
+    public virtual String ToString()
+    public DwgImageDefinition Add(String name, String filename, String fullpath)
+    public DwgImageDefinition Add(String name, String filename)
+    public DwgImageDefinition Add(String name, String filename, Int32 width, Int32 height)
+
+public sealed class DwgLayer : DwgNamedObject
+    public String ObjectName { get; }
+    public Int32 EntitysCount { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public CadColor Color { get; set; }
+    public Transparency Transparency { get; set; }
+    public DwgLinetype Linetype { get; set; }
+    public Lineweight Lineweight { get; set; }
+    public Boolean Plottable { get; set; }
+    public String Description { get; set; }
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public virtual Boolean UseReference(DwgObject obj)
+    public void EraseEntities()
+    public IEnumerator<DwgEntity> GetEnumerator()
+    protected virtual void OnFieldChanged(Object sender, EventArgs e)
+
+public sealed class DwgLayers : DwgNamedCollection<DwgLayer>
+    public String ObjectName { get; }
+    public DwgLayer Layer0 { get; }
+    protected virtual UInt32 GetDefaultHandle()
+    protected virtual DwgLayer CreateInstance(String name)
+    protected virtual void CreateRequired(Predicate<String> match)
+    public virtual String ToString()
+    public DwgLayer Add(String name, CadColor color, DwgLinetype linetype)
+    public DwgLayer Add(String name)
+    public DwgLayer ActivateLayer(String name)
+
+public sealed class DwgLayersFilter : DwgNamedObject
+    public DwgLayersFilters Filters { get; }
+    public DwgLayersFilterEquations Equations { get; }
+    public String ObjectName { get; }
+    Int32 Topomatic.Dwg.IDwgDatabase.Count { }
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+
+public sealed class DwgLayersFilterEquation : DwgObject
+    public IDwgDatabase Database { get; }
+    public String ObjectName { get; }
+    public Nullable<Boolean> Used { get; set; }
+    public String Name { get; set; }
+    public Nullable<Boolean> Visible { get; set; }
+    public Nullable<Boolean> Enable { get; set; }
+    public String Color { get; set; }
+    public String Linetype { get; set; }
+    public String Lineweight { get; set; }
+    public Nullable<Boolean> Plottable { get; set; }
+    public String Description { get; set; }
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public virtual String ToString()
+    public void Assign(DwgLayersFilterEquation obj)
+
+public class DwgLayersFilterEquations : DwgCollection<DwgLayersFilterEquation>
+    public String ObjectName { get; }
+    public DwgLayersFilterEquation Add()
+
+public sealed class DwgLayersFilters : DwgNamedCollection<DwgLayersFilter>
+    public DwgLayersFilters(IDwgDatabase owner)
+    public String ObjectName { get; }
+    protected virtual void InsertObject(Int32 index, DwgLayersFilter obj)
+    public DwgLayersFilter Add(String name)
+    protected virtual DwgLayersFilter CreateInstance(String name)
+    public virtual String ToString()
+
+public sealed class DwgLayersState : DwgNamedObject
+    public String ObjectName { get; }
+    public String Description { get; set; }
+    public RestoreLayerPropertiesFlags RestoreLayerProperties { get; set; }
+    public String ActiveLayer { get; set; }
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public virtual Boolean UseReference(DwgObject obj)
+    public void Create()
+    public void Restore()
+    public Boolean Exist(String name)
+    public DwgLayerStateInformation Add(String name)
+    public IEnumerator<DwgLayerStateInformation> GetEnumerator()
+
+public sealed class DwgLayersStates : DwgNamedCollection<DwgLayersState>
+    public String ObjectName { get; }
+    protected virtual UInt32 GetDefaultHandle()
+    protected virtual DwgLayersState CreateInstance(String name)
+    public DwgLayersState Add(String name, String description)
+
+public sealed class DwgLayerStateInformation
+    public DwgLayersState Owner { get; }
+    public String Name { get; }
+    public CadColor Color { get; set; }
+    public Lineweight Lineweight { get; set; }
+    public DwgLinetype Linetype { get; set; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public Boolean Plottable { get; set; }
+    public void SaveToStg(StgNode stgNode)
+    public void LoadFromStg(StgNode stgNode)
+
+public sealed class DwgLayout : DwgNamedObject
+    public String ObjectName { get; }
+    public UCS Ucs { get; }
+    public DwgBlock PaperSpace { get; }
+    public Single LeftMargin { get; set; }
+    public Single BottomMargin { get; set; }
+    public Single RightMargin { get; set; }
+    public Single TopMargin { get; set; }
+    public String PrinterName { get; set; }
+    public Single PaperWidth { get; set; }
+    public Single PaperHeight { get; set; }
+    public Vector2D PaperImageOrigin { get; set; }
+    public Boolean DisplayMargin { get; set; }
+    public Boolean IsModel { get; }
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+
+public sealed class DwgLayouts : DwgNamedCollection<DwgLayout>
+    public String ObjectName { get; }
+    public DwgLayout Model { get; }
+    protected virtual UInt32 GetDefaultHandle()
+    protected virtual DwgLayout CreateInstance(String name)
+    protected virtual void CreateRequired(Predicate<String> match)
+    public DwgLayout Add(String name)
+    public virtual void RemoveAt(Int32 index)
+
+public sealed class DwgLinetype : DwgNamedObject
+    public String ObjectName { get; }
+    public String Description { get; set; }
+    public LinetypePattern LinetypePattern { get; }
+    public virtual String ToString()
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public virtual Boolean UseReference(DwgObject obj)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+
+public sealed class DwgLinetypes : DwgNamedCollection<DwgLinetype>
+    public String ObjectName { get; }
+    public DwgLinetype ByBlock { get; }
+    public DwgLinetype ByLayer { get; }
+    public DwgLinetype Continuous { get; }
+    protected virtual UInt32 GetDefaultHandle()
+    protected virtual void CreateRequired(Predicate<String> match)
+    protected virtual DwgLinetype CreateInstance(String name)
+    public virtual String ToString()
+    public DwgLinetype Add(String name, String description, LinetypePattern pattern)
+    public DwgLinetype FindEqualityOrCreate(LinetypePattern mask, String name, String description)
+
+public class DwgLoadEventArgs : EventArgs
+    public DwgLoadEventArgs()
+    public event ProgressChangedEventHandler ProgressChanged
+    public void OnProgressChanged(Single progress)
+
+public sealed class DwgMLineStyle : DwgNamedObject
+    public String ObjectName { get; }
+    public String Description { get; set; }
+    public DwgMLineStyle.MLineStyleFlags Flags { get; set; }
+    public Boolean FillOn { get; set; }
+    public Boolean DisplayMiters { get; set; }
+    public Boolean StartLine { get; set; }
+    public Boolean StartInnerArc { get; set; }
+    public Boolean StartOuterArc { get; set; }
+    public Boolean EndLine { get; set; }
+    public Boolean EndInnerArc { get; set; }
+    public Boolean EndOuterArc { get; set; }
+    public CadColor FillColor { get; set; }
+    public Double StartAngle { get; set; }
+    public Double EndAngle { get; set; }
+    public Double MaxOffset { get; }
+    public Double MinOffset { get; }
+    public Int32 Count { get; }
+    public Int32 Capacity { get; set; }
+    public DwgMLineStyleItem Item { get; }
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public virtual Boolean UseReference(DwgObject obj)
+    public void Sort()
+    public void RemoveAt(Int32 index)
+    public DwgMLineStyleItem Add(DwgLinetype linetype, CadColor color, Double offset)
+    public void Clear()
+    nested: MLineStyleFlags
+
+public sealed class DwgMLineStyleItem
+    public DwgLinetype Linetype { get; set; }
+    public Double Offset { get; set; }
+    public CadColor Color { get; set; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public sealed class DwgMLineStyles : DwgNamedCollection<DwgMLineStyle>
+    public String ObjectName { get; }
+    public DwgMLineStyle Standard { get; }
+    protected virtual UInt32 GetDefaultHandle()
+    protected virtual DwgMLineStyle CreateInstance(String name)
+    protected virtual void CreateRequired(Predicate<String> match)
+    public virtual String ToString()
+    public DwgMLineStyle Add(String name)
+
+public abstract class DwgNamedCollection<T> : DwgCollection<T>
+    protected DwgNamedCollection(IDwgDatabase owner)
+    public IDictionary<String, UInt32> Names { get; }
+    public Int32 Capacity { get; set; }
+    public T Item { get; }
+    public ObjectNameType NameType { get; }
+    DwgObject Topomatic.Dwg.IDwgNamedCollection.Item { }
+    protected virtual UInt32 GetDefaultHandle()
+    protected virtual void CreateRequired(Predicate<String> match)
+    protected virtual void OnBeforeRemove(IndexerEventArgs e)
+    protected virtual void OnAfterInsert(IndexerEventArgs e)
+    public virtual void Dispose()
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    protected abstract T CreateInstance(String name)
+    protected virtual T AddObject(String name)
+    public T Add(String name, T source, ReferencesContext context)
+    public T Add(String name, T source)
+    public Boolean Remove(String name)
+    public Boolean IsExists(String name)
+    public Boolean IsSystemName(String name)
+    public Int32 IndexOf(String name)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+
+public abstract class DwgNamedObject : DwgObject
+    protected DwgNamedObject(IDwgNamedCollection owner, String name)
+    public IDwgDatabase Database { get; }
+    public IDwgNamedCollection Owner { get; }
+    public Int32 Index { get; set; }
+    public Boolean IsSystem { get; }
+    public Boolean IsHiden { get; }
+    public String Name { get; set; }
+    public event EventHandler<RenameEventArgs> Rename
+    public event EventHandler Modify
+    protected virtual void OnRename(RenameEventArgs e)
+    protected virtual void OnModify(EventArgs e)
+    protected virtual void OnFieldChanged(Object sender, EventArgs e)
+    public virtual String ToString()
+
+public abstract class DwgObject
+    public const UInt32 InvalidHandle = 0
+    protected DwgObject()
+    public IDwgDatabase Database { get; }
+    public String Handle { get; }
+    public UInt32 ObjectID { get; }
+    public UInt32 OwnerID { get; }
+    public String ObjectName { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Boolean HasField { get; }
+    public Drawing Drawing { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public void CreateExtensionDictionary()
+    public DwgDictionary GetExtensionDictionary()
+    public void SetField(String fieldCode)
+    public String GetField()
+    public abstract void OnCopy(DwgObject obj, ReferencesContext context)
+    public void Copy(DwgObject obj, ReferencesContext context)
+    public void Copy(DwgObject obj)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    public virtual Boolean UseReference(DwgObject obj)
+    public virtual void BeginUpdate()
+    public virtual void EndUpdate()
+    public virtual void Dispose()
+    public virtual String ToString()
+
+public enum DwgObjectState
+    Visible = 1
+    Enable = 2
+    Plottable = 4
+    Selected = 8
+    Invalid = 128
+
+public sealed class DwgStyle : DwgNamedObject
+    public String ObjectName { get; }
+    public String FileName { get; set; }
+    public Double Height { get; set; }
+    public Double LastUsedHeight { get; set; }
+    public Double Ratio { get; set; }
+    public Double Oblique { get; set; }
+    public TextFlags Flags { get; set; }
+    public CadFont Font { get; set; }
+    public Boolean Backward { get; set; }
+    public Boolean UpsideDown { get; set; }
+    public Boolean Annotative { get; set; }
+    public Boolean IsShape { get; }
+    public Boolean IsHiden { get; }
+    public void LoadFontFile(String filename)
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    protected virtual void OnFieldChanged(Object sender, EventArgs e)
+
+public sealed class DwgStyles : DwgNamedCollection<DwgStyle>
+    public String ObjectName { get; }
+    public DwgStyle Standard { get; }
+    protected virtual UInt32 GetDefaultHandle()
+    protected virtual DwgStyle CreateInstance(String name)
+    protected virtual void CreateRequired(Predicate<String> match)
+    public virtual String ToString()
+    public DwgStyle Add(String name, String fileName)
+    public DwgStyle FindEqualityOrCreate(String fontname)
+    public DwgStyle FindEquality(String fontname, Nullable<Double> height, Nullable<Double> ratio, Nullable<Double> oblique)
+    public DwgStyle FindEqualityOrCreate(String fontname, Nullable<Double> height, Nullable<Double> ratio, Nullable<Double> oblique)
+    public DwgStyle FindEqualityOrCreate(String name, String fontname, Double height, Double ratio, Double oblique)
+    public DwgStyle FindEqualityOrCreate(CadFont font, String name)
+
+public abstract class DwgSubEntity
+    public DwgSubEntity(DwgEntity owner)
+    public DwgEntity Owner { get; }
+    public Drawing Drawing { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public ILayer Layer { get; set; }
+    public CadColor Color { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public virtual void BeginUpdate()
+    public virtual void EndUpdate()
+
+public class DwgTableBordersStyle
+    public DwgTableBordersStyle(DwgTableRowStyle rstyle)
+    public DwgLinetype Linetype { get; set; }
+    public Lineweight Lineweight { get; set; }
+    public Boolean DoubleBorders { get; set; }
+    public Boolean Visible { get; set; }
+    public CadColor BorderColor { get; set; }
+    public void Copy(DwgTableBordersStyle borderStyle)
+    public Boolean EqualsParams(Object obj)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    protected void FieldsChanged(Object sender, Object e)
+
+public enum DwgTableBorderStyleGroup
+    Top = 0
+    HorizontalInside = 1
+    Bottom = 2
+    Left = 3
+    VerticalInside = 4

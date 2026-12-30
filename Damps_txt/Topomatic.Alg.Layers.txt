@@ -1,0 +1,711 @@
+﻿// Topomatic.Alg.Layers.txt (часть 1)
+// Topomatic.Alg.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Layers ===
+
+public class BaseSectionLayer.AgObject : BaseSectionLayer.LayerObject
+    public BaseSectionLayer.AgObject(BaseSectionLayer layer)
+    public virtual void Paint(DeviceContext dc)
+    public virtual IEnumerable<IGrip> GetGrips(CadView cadView)
+    public virtual String ToString()
+
+public class AgProfileDrawer
+    public AgProfileDrawer(AgProfile profile)
+    public Boolean DoubleDraw { get; set; }
+    public void Draw(DeviceContext dc)
+    public Boolean GetBounds(BoundingBox2D limits)
+
+public static class AlgAuxiliaryDrawer
+    public static void DrawProfileSpline(DeviceContext dc, Color color, Double x, Double y, Double dx, Double dy, Double g1, Double g2)
+    public static void DrawSimpleSpline(DeviceContext dc, Color color, Double x1, Double x2, Double a, Double b, Double c, Double d)
+
+public abstract class AlgBaseCrossSectionLayer : AlgLayer
+    public AlgBaseCrossSectionLayer(String name)
+    protected Corridor Corridor { get; }
+    protected Int32 CurrentSection { get; }
+    protected Int32 EndSection { get; }
+    public Section Section { get; }
+    public String Name { get; }
+    protected internal virtual void AfterAlignmentChange()
+    protected internal virtual void BeforeAlignmentChange()
+
+public abstract class AlgBasePlanLayerSelectionSet : SelectionSet
+    public AlgBasePlanLayerSelectionSet(CadViewLayer layer)
+    protected virtual PlanLine GetPlanLine(Object obj)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public abstract class AlgBaseProfileLayer : AlgLayer
+    public AlgBaseProfileLayer(String name)
+    protected ITransitions Transitions { get; }
+    public Int32 ActiveTransitionIndex { get; }
+    public Transition ActiveTransition { get; }
+    public Int32 CurrentSection { get; }
+    public String Name { get; }
+    protected internal virtual void AfterAlignmentChange()
+    protected internal virtual void BeforeAlignmentChange()
+
+public class AlgBridgesLayer : AlgLayer
+    public static Guid Guid
+    public AlgBridgesLayer(String name)
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected internal virtual void BeforeAlignmentChange()
+    protected internal virtual void AfterAlignmentChange()
+
+public abstract class AlgCompoundLayer : CompoundLayer
+    public AlgCompoundLayer(String name, Guid guid, IAlignmentContainer container)
+    public AlignmentModel AlignmentModel { get; set; }
+    public IAlignmentContainer Container { get; set; }
+    public Alignment Alignment { get; }
+    public virtual void Dispose()
+
+public class AlgCorridorWorkElevationsLayer
+    public AlgCorridorWorkElevationsLayer(BaseSectionLayer owner)
+    public CadViewLayer Owner { get; }
+    public Boolean Enable { get; set; }
+    public String Name { get; }
+    public Boolean Visible { get; set; }
+    public void Paint(CadPen pen, Alignment alignment, CrsDesignContext designContext, CrsContour eg)
+    public IEnumerable<ILayer> GetSubLayers()
+
+public class AlgCrossSectionCompoundLayer : AlgCompoundLayer
+    public static Guid Guid
+    public AlgCrossSectionCompoundLayer(String name, IAlignmentContainer container)
+    public Int32 CurrentSection { get; set; }
+    public Int32 EndSection { get; set; }
+    public Corridor Corridor { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void OnPaint(CadPen pen)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+
+public abstract class AlgEditableItemsController : EditableItemsController
+    public AlgEditableItemsController()
+    public Alignment Alignment { get; }
+    protected internal abstract void BeforeAlignmentChange()
+    protected internal abstract void AfterAlignmentChange()
+
+public class AlgKilometresLayer : AlgPlanSubLayer
+    public AlgKilometresLayer(CadViewLayer owner)
+    protected AlignmentLayerStyleItem Style { get; }
+    public void Paint(CadPen pen)
+
+public abstract class AlgLayer : CadViewLayer
+    protected AlgLayer()
+    public Alignment Alignment { get; }
+    protected internal abstract void BeforeAlignmentChange()
+    protected internal abstract void AfterAlignmentChange()
+
+public class AlgMiddleCompoundLayer : CompoundLayer
+    public AlgMiddleCompoundLayer(String name, Guid guid)
+    public Alignment Alignment { get; }
+
+public class AlgPipesLayer : AlgLayer
+    public static Guid Guid
+    public AlgPipesLayer(String name)
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected internal virtual void AfterAlignmentChange()
+    protected internal virtual void BeforeAlignmentChange()
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+
+public class AlgPlanCompoundLayer : AlgCompoundLayer
+    public static Guid Guid
+    public AlgPlanCompoundLayer(String name, AlignmentModel model)
+    public Drawing Drawing { get; }
+    public Surface Surface { get; }
+    public ILayer ActiveLayer { get; set; }
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    public Boolean RemoveLayer(ILayer layer)
+
+public class AlgPlanLayer : AlgLayer
+    public static Guid Guid
+    public AlgPlanLayer(String name, Boolean alwaysEditMode)
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public AlgKilometresLayer KilometresLayer { get; }
+    public AlgPlanLineLayer PlanLineLayer { get; }
+    public AlgPlanSectionsLayer PlanSectionsLayer { get; }
+    public static AlgPlanLayer GetPlanLayer(CadView cadView)
+    public static AlgPlanLayer GetPlanLayer(CadView cadView, Boolean readOnly)
+    protected internal virtual void BeforeAlignmentChange()
+    protected internal virtual void AfterAlignmentChange()
+    protected virtual Boolean AddNewVertex(Vector2D point)
+    protected virtual Boolean AddNewProjectNode(ProjectProfile profile, Int32 index, ProjectNode node)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual Boolean OnMouseDoubleClick(MouseEventArgs e)
+    protected virtual String OnGetAuxiliaryText(Vector3D location)
+
+public class AlgPlanLineLayer : AlgPlanSubLayer
+    public AlgPlanLineLayer(CadViewLayer owner)
+    protected AlignmentLayerStyleItem Style { get; }
+    public Boolean GetBounds(BoundingBox2D limits)
+    public void Paint(CadPen pen)
+    public void Paint3d(DeviceContext dc)
+
+public class AlgPlanSectionsLayer : AlgPlanSubLayer
+    public AlgPlanSectionsLayer(CadViewLayer owner)
+    protected AlignmentLayerStyleItem Style { get; }
+    public void Paint(CadPen pen)
+
+public abstract class AlgPlanSubLayer
+    public AlgPlanSubLayer(CadViewLayer owner)
+    protected AlignmentLayerStyleItem Style { get; }
+    public String Name { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public CadViewLayer Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public Alignment Alignment { get; }
+    public virtual IEnumerable<ILayer> GetSubLayers()
+
+public class AlgProfileCompoundLayer : AlgCompoundLayer
+    public static Guid Guid
+    public AlgProfileCompoundLayer(String name, IAlignmentContainer container)
+    public Int32 ActiveTransitionIndex { get; set; }
+    public ITransitions Transitions { get; }
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+
+public class AlgProjectProfileElevationsLayer
+    public AlgProjectProfileElevationsLayer(AlgBaseProfileLayer owner)
+    public Boolean Enable { get; set; }
+    public String Name { get; }
+    public Boolean Visible { get; set; }
+    public void Paint(CadPen pen)
+    public IEnumerable<ILayer> GetSubLayers()
+
+public abstract class AlgStyledEditableItemsController : AlgEditableItemsController
+    protected AlgStyledEditableItemsController()
+    protected AlignmentLayerStyleItem Style { get; }
+    public virtual ILayer GetLayer()
+    protected virtual CadColor OnGetColor()
+
+public class BaseSectionLayer : AlgBaseCrossSectionLayer
+    protected SectionList m_TempSections
+    public static Guid Guid
+    public BaseSectionLayer(String name)
+    public SelectionSet SelectionSet { get; }
+    public BaseSectionLayer.SelectedCodes Codes { get; }
+    public Boolean HighlightVolume { get; set; }
+    public String HighlightVolumeId { get; set; }
+    public Guid LayerGuid { get; }
+    protected List<BaseSectionLayer.LayerObject> Objects { get; }
+    public static BaseSectionLayer GetBaseSectionLayer(CadView cadview)
+    public static BaseSectionLayer GetBaseSectionLayer(CadView cadview, Boolean readOnly)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    nested: SelectedCodes
+    nested: LayerObject
+    nested: TransitionObject
+    nested: AgObject
+    nested: SectionSelectionSet
+
+public abstract class BaseZoneDrawer
+    protected ProjectProfile m_Profile
+    public BaseZoneDrawer(ProjectProfile profile)
+    public abstract void Draw(DeviceContext dc)
+    protected void DrawZone(DeviceContext dc, Double startStation, Double endStation, Boolean withCurves)
+
+public class CompoundLineDrawer
+    public CompoundLineDrawer(CompoundLine line)
+    public CompoundLine Line { get; }
+    public virtual Boolean GetBounds(BoundingBox2D limits)
+    public void Draw(DeviceContext dc, Color straight, Color arc, Color cloth)
+    public void Draw(DeviceContext dc, Double start, Double end, Color straight, Color arc, Color cloth)
+    public static void DrawLine(DeviceContext dc, CompoundLine line, Color color)
+
+public class CrsDesignLayer : AlgBaseCrossSectionLayer
+    public static Guid Guid
+    public CrsDesignLayer(String name)
+    public IList<ActBaseComponent> Items { get; set; }
+    public Int32 ReverseCursorPosition { get; set; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public Int32 CurrentSection { get; }
+    public Int32 EndSection { get; }
+    public DesignerSerializationManager SerializationManager { get; }
+    public IAstProvider AstProvider { get; }
+    public Object PythonPackage { get; }
+    public Double CLY { get; }
+    public CrsDesignContext DesignContext { get; }
+    public static CrsDesignLayer GetCrsDesignLayer(CadView cadView)
+    public static CrsDesignLayer GetCrsDesignLayer(CadView cadView, Boolean readOnly)
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnPaint(CadPen pen)
+    protected static CadColor GetCodeColor(Int32 code)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual String OnGetAuxiliaryText(Vector3D location)
+    public Object GetWrapper(ActBaseComponent component)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    public Boolean CreateComponent(DesignInitializer initializator, CrsComponent component)
+    public void CreateComponent(ActBaseComponent component)
+    public void CreatePythonComponent(String fullName, String displayName)
+    public void CreateComplexContour(List<ActNode> nodes, List<AstExpression> contourNodes)
+    public Boolean CreateContourWithVolume()
+    public void Invalidate()
+    public void RenameComponent(ActBaseComponent component, String name)
+    public String GetComponentFullTypeName(CrsComponent component)
+    public Boolean ComponentExist(String typeName)
+    public Boolean SelectComponent2(String message, SelectionType type, CrsComponent component, AstExpression expression, CrsComponent owner)
+    public GetPointResult SelectComponent(String message, SelectionType type, CrsComponent component, AstExpression expression, CrsComponent owner)
+    public GetPointResult SelectComponent(String message, SelectionType type, CrsComponent component, AstExpression expression, CrsComponent owner, CrsComponent except)
+    public GetPointResult SelectComponent(String message, SelectionType type, CrsComponent component, AstExpression expression, CrsComponent owner, CrsComponent except, String[] args)
+    public AstExpression Serialize(CrsComponent component)
+    public CrsComponent Deserialize(AstExpression expression)
+    public Boolean Translate(String category, String value)
+    public void HandleEvent(Object sender, EventArgs e)
+    public AstExpression ParseExpression(TextReader reader)
+    public void GenerateExpression(AstObject ast, TextWriter writer)
+    public static Boolean IsValidIdentifier(String identifier)
+    public static String MakeValidIdentifier(String identifier)
+    public Int32 GetComponentIndex(String name)
+    public Int32 GetComponentIndex(String name, Int32 index)
+    protected internal virtual void PropertyChanged(CustomProperty property, ActBaseComponent component, String propertyName, Object value)
+    protected internal virtual void ComponentAdded(ActBaseComponent component)
+    protected internal virtual void ComponentsRemoved(IEnumerable<ActBaseComponent> components)
+    nested: HatchCache
+    nested: LineCache
+    nested: CrsDrawer
+    nested: CrsDesignLayerSelectionSet
+
+public sealed class CrsDesignLayer.CrsDesignLayerSelectionSet : SelectionSet
+    public CrsDesignLayer.CrsDesignLayerSelectionSet(CrsDesignLayer layer)
+    public CrsDesignLayer DesignLayer { get; }
+    public Int32 Count { get; }
+    public Boolean CanSelectConstructionContours { get; set; }
+    public Boolean CanSelectConstructionNodes { get; set; }
+    public Boolean CanSelectGeology { get; set; }
+    public Boolean SupportDragAndDrop { get; }
+    public Boolean SupportClipboard { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual Boolean DragOver(String path)
+    public virtual Boolean DragDrop(String path)
+    public void Copy()
+    public void Cut()
+    public void Paste()
+    protected virtual IStgSerializable GetClipboardData()
+    protected virtual void AddClipboardData(IStgSerializable data, Matrix transform, Vector3D basePoint, Boolean select)
+
+public class CrsDesignLayer.CrsDrawer
+    public CrsDesignLayer.CrsDrawer()
+    protected static CadColor GetCodeColor(Int32 code)
+    public virtual void BeginDraw(CrsDesignContext dc, AlignmentStyle style)
+    public virtual void EndDraw()
+    public virtual void DrawNode(Double screenRatio, CadPen pen, CrsNode node, Boolean enable)
+    public virtual void DrawRay(CadPen pen, CrsRay ray, Boolean enable)
+    public virtual void DrawContour(CadPen pen, CrsContour contour, Boolean enable)
+    public virtual void DrawVolume(CadPen pen, CrsVolume volume, Boolean enable, IDictionary<Object, CrsDesignLayer.LineCache> cache)
+    public virtual void DrawHatch(CadPen pen, CrsVolume volume, Boolean enable, Double scale, Double rotation, IDictionary<Object, CrsDesignLayer.HatchCache> cache)
+
+public class CrsNodeCaptionLayer : AlgBaseCrossSectionLayer
+    public static Guid Guid
+    public CrsNodeCaptionLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public Boolean Visible { get; set; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+public class CrsPerspectiveLayer : AlgBaseCrossSectionLayer
+    public static Guid Guid
+    public CrsPerspectiveLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public Boolean Visible { get; set; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnPreviewMouseDown(MouseEventArgs e)
+
+public class CrsUnderlayLayer : AlgBaseCrossSectionLayer
+    public static Guid Guid
+    public CrsUnderlayLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public Boolean Visible { get; set; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+public class DummyConstruction : CrsConstruction
+    public DummyConstruction()
+    protected virtual void OnCreateConstruction()
+
+public struct CrsDesignLayer.HatchCache
+    public Guid Guid
+    public AreaSignCache AreaSignCache
+    public CadColor Color
+
+public abstract class BaseSectionLayer.LayerObject
+    public BaseSectionLayer.LayerObject(BaseSectionLayer layer)
+    public Vector2D Position { get; }
+    public BaseSectionLayer Layer { get; }
+    public abstract void Paint(DeviceContext dc)
+    public abstract IEnumerable<IGrip> GetGrips(CadView cadView)
+    public virtual AstExpression GetXFormula()
+    public virtual AstExpression GetYFormula()
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public static class LayerUtils
+    public static T GetLayerOnPlanCadView<...>(Guid layerId, Boolean readOnly)
+    public static T GetLayerOnPlanCadView<...>(Guid layerId)
+    public static T GetLayerOnSectionCadView<...>(Guid layerId, Boolean readOnly)
+    public static T GetLayerOnSectionCadView<...>(Guid layerId)
+    public static T GetLayerOnProfileCadView<...>(Guid layerId)
+    public static T GetLayerOnProfileCadView<...>(Guid layerId, Boolean readOnly)
+    public static T GetLayer<...>(CadView cadView, Guid layerId)
+    public static T GetLayer<...>(CadView cadView, Guid layerId, Boolean readOnly)
+    public static IEnumerable<T> GetLayers<...>(CadView cadview, Guid layerId)
+    nested: LayerVisibilityManager
+
+public class LayerUtils.LayerVisibilityManager
+    public LayerUtils.LayerVisibilityManager(CadView cadView, IEnumerable<Guid> layerId, Predicate<CadViewLayer> isVisible)
+    public void Dispose()
+
+public struct CrsDesignLayer.LineCache
+    public Guid Guid
+    public LinearSignCache[] LinearSignCache
+    public CadColor Color
+
+public abstract class PipeDrawer
+    protected Pipe m_Pipe
+    protected PipesStyle m_Style
+    protected Boolean m_Enable
+    protected LinetypePattern m_Pattern
+    protected PipeDrawer()
+    public void DrawPipe(Pipe pipe, PipesStyle style, Boolean enable)
+    protected abstract void DrawPolyline(Vector2D[] vertices, Boolean solid)
+
+public class PlanLineDrawer : CompoundLineDrawer
+    public PlanLineDrawer(PlanLine line)
+    public CadView CadView { get; set; }
+    public virtual Boolean GetBounds(BoundingBox2D limits)
+    public void DrawItemBorderSigns(CadPen pen, Color color)
+    public static void DrawArcBorderSign(CadPen pen, Vector2D position, Vector2D direction, CadView cadView)
+    public static void DrawClothoidBorderSign(CadPen pen, Vector2D position, Vector2D direction, CadView cadView)
+    public void DrawArcBorderSign(CadPen pen, Double station)
+    public void DrawClothoidBorderSign(CadPen pen, Double station)
+
+public class ProfileDrawer
+    public ProfileDrawer(Profile profile)
+    public ProfileDisplayStyle DisplayStyle { get; set; }
+    public void Draw(DeviceContext dc, Boolean useDisplayStyle)
+    public Boolean GetBounds(BoundingBox2D limits)
+
+public class ProjectProfileDrawer
+    public ProjectProfileDrawer(ProjectProfile profile, Profile egProfile, GapsCollection gaps)
+    protected ProjectProfile Profile { get; }
+    protected Profile EgProfile { get; }
+    protected GapsCollection GapsCollection { get; }
+    public Boolean DoubleThick { get; set; }
+    public Boolean Hatch { get; set; }
+    protected virtual Boolean TryGetY(Double station, Double y)
+    public virtual void Draw(DeviceContext dc)
+    public virtual Boolean GetBounds(BoundingBox2D limits)
+
+public class ProjectTransitionsLayer : AlgBaseProfileLayer
+    public static Guid Guid
+    public ProjectTransitionsLayer(String name)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual IEnumerable<IGrip> GetProfileGrips(CadView cadView, ProjectProfile projectProfile, GapsCollection gaps, ProjectTransitionsLayer layer)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void DrawProjectTransition(CadPen pen)
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    protected virtual void OnMenuAction(CreateMenuEventArgs e)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void DrawGripLine(CadPen pen, CadColor color, ProjectProfile profile, GapsCollection gaps)
+    protected virtual Nullable<ProjectNode> PrepareNewNode(ProjectProfile profile, Int32 index, ProjectNode node)
+    protected virtual Boolean AddNewProjectNode(ProjectProfile profile, Int32 index, ProjectNode node)
+    protected virtual Boolean AddNewSplineNode(SplineProfile spline, Int32 index, SplineNode node)
+    protected virtual Boolean OnPreviewMouseDown(MouseEventArgs e)
+    protected virtual Boolean OnMouseDoubleClick(MouseEventArgs e)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public class BaseSectionLayer.SectionSelectionSet : SelectionSet
+    public BaseSectionLayer.SectionSelectionSet(BaseSectionLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+public class BaseSectionLayer.SelectedCodes
+    protected internal BaseSectionLayer.SelectedCodes()
+    public Boolean IsSelected(Int32 code)
+    public void Clear()
+    public void Select(IEnumerable<Int32> codes)
+    public void Select(Int32 code)
+    public void Remove(Int32 code)
+    public IEnumerator<Int32> GetEnumerator()
+
+public enum ProjectTransitionsLayer.SplineRotationGrip.SplineRotationDirection
+    Left = 0
+    Right = 1
+
+public class BaseSectionLayer.TransitionObject : BaseSectionLayer.LayerObject
+    public BaseSectionLayer.TransitionObject(BaseSectionLayer layer, String name, Int32 index)
+    public Vector2D Position { get; }
+    public virtual void Paint(DeviceContext dc)
+    public static void PaintTransition(DeviceContext dc, CadView cadView, Double offset, Double elevation)
+    public virtual IEnumerable<IGrip> GetGrips(CadView cadView)
+    public virtual AstExpression GetXFormula()
+    public virtual AstExpression GetYFormula()
+    public virtual String ToString()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public enum BaseSectionLayer.AgObject.
+.
+
+
+=== namespace Topomatic.Alg.Layers.Design ===
+
+public class BridgeBaseConverter : BaseEnumConverter
+    public BridgeBaseConverter()
+
+public class BridgeMaterialConverter : BaseEnumConverter
+    public BridgeMaterialConverter()
+
+public class BridgeTypeConverter : BaseEnumConverter
+    public BridgeTypeConverter()
+
+public interface IOrientation
+    public Double Angle { get; }
+
+public sealed class OrientationAttribute : PropertyProviderAttribute
+    public OrientationAttribute()
+
+public class PipeMaterialConverter : BaseEnumConverter
+    public PipeMaterialConverter()
+
+public class PipeModeConverter : BaseEnumConverter
+    public PipeModeConverter()
+
+public class PipeSectionConverter : BaseEnumConverter
+    public PipeSectionConverter()
+
+public class PipeTypeConverter : BaseEnumConverter
+    public PipeTypeConverter()
+
+public class PlanStationEditor : PropertyEditor
+    public PlanStationEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+=== namespace Topomatic.Alg.Layers.EditableLayers.LineSegments ===
+
+public class LineSegmentsEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public LineSegmentsEiController()
+    protected AlignmentLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey editableItemsKey)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected internal virtual void BeforeAlignmentChange()
+    protected internal virtual void AfterAlignmentChange()
+
+public class LineSegmentsEiDrawer : EditableItemsDrawer
+    public LineSegmentsEiDrawer(Alignment alignment, CadView cadView)
+    public static Boolean GetTextPosition(Alignment alignment, Double scale, PlanLine.Vertex firstVertex, PlanLine.Vertex secondVertex, Vector2D position, Double rotation)
+    public void DrawItem(CadPen pen, PlanLine.Vertex firstVertex, PlanLine.Vertex secondVertex, Vector2D textOffset, Double additionalRotation)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public static List<DwgEntity> CreatePlanchetDwgEntities(Alignment alignment, Double scale, Drawing drawing, CadColor color, PlanLine.Vertex firstVertex, PlanLine.Vertex secondVertex, Vector2D textOffset, Double additionalRotation)
+
+=== namespace Topomatic.Alg.Layers.EditableLayers.PlanVertex ===
+
+public class PlanVertexEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public PlanVertexEiController()
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    protected AlignmentLayerStyleItem Style { get; }
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey editableItemsKey)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected internal virtual void BeforeAlignmentChange()
+    protected internal virtual void AfterAlignmentChange()
+
+=== namespace Topomatic.Alg.Layers.EditableLayers.PlanVertexElements ===
+
+public class PlanVertexElementsEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public PlanVertexElementsEiController()
+    protected AlignmentLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey editableItemsKey)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected internal virtual void BeforeAlignmentChange()
+    protected internal virtual void AfterAlignmentChange()
+
+public class PlanVertexElementsEiDrawer : EditableItemsDrawer
+    public PlanVertexElementsEiDrawer(Alignment alignment, CadView cadView)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawItem(Boolean enable, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public void DrawItem(CadPen pen, PlanLine.Vertex vertex, Int32 dataType, Int32 dataIndex, Vector2D textOffset, Double additionalRotation)
+    public static String PrepareElementsString(Alignment alignment, Double angle, Double radius, Double k, Double kk, Double l1, Double l2, Double t1, Double t2)
+    public Vector2D TextPosition(PlanLine.Vertex vertex, Int32 dataType, Int32 dataIndex)
+    public Boolean TextBounds(PlanLine.Vertex vertex, Int32 dataType, Int32 dataIndex, Vector2D textOffset, BoundingBox2D bounds)
+    public static List<DwgEntity> CreatePlanchetDwgEntities(Alignment alignment, TextStandard textStd, Double scale, Drawing drawing, CadColor color, PlanLine.Vertex vertex, Int32 dataType, Int32 dataIndex, Vector2D textOffset, Double additionalRotation)
+
+=== namespace Topomatic.Alg.Layers.EditableLayers.Stationing ===
+
+public class StationingEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public StationingEiController()
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    protected AlignmentLayerStyleItem Style { get; }
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey key)
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey key)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected internal virtual void BeforeAlignmentChange()
+    protected internal virtual void AfterAlignmentChange()
+
+=== namespace Topomatic.Alg.Layers.Extensions ===
+
+public static class AlgBaseCrossEctionLayerExtensions
+    public static IEnumerable<Section> SelectedSections(AlgBaseCrossSectionLayer layer)
+
+=== namespace Topomatic.Alg.Layers.Plugins ===
+
+public interface IAlignmentPluginLayersInitializator
+    public abstract void CreatePlanLayers(Alignment alignment, AlgCompoundLayer compoundLayer)
+    public abstract void CreateProfileLayers(Alignment alignment, AlgCompoundLayer compoundLayer)
+    public abstract void CreateSectionLayers(Alignment alignment, AlgCompoundLayer compoundLayer)
+
+=== namespace Topomatic.Alg.Layers.Settings ===
+
+public static class AlgLayersCommonSettings
+    public static Guid CrossSectionGridRedMultiLayerId
+    public static Guid CrossSectionGridBlackMultiLayerId
+    public static Guid CrossSectionGridCuttingMuliLayerId
+    public static Boolean IsVisible(Guid id)
+    public static void SetVisible(Guid id, Boolean value)
+
+=== namespace Topomatic.Alg.Layers.Wrappers ===
+
+public sealed class AlignmentWrapper
+    public AlignmentWrapper(Alignment alignment, String name)
+    public String AlignmentName { get; }
+    public Alignment Alignment { get; }
+    public Double PlanLength { get; }
+    public Int32 VertexesCount { get; }
+    public Boolean MultiRadius { get; }
+    public Double MinRadius { get; }
+    public Double MaxRadius { get; }
+    public Double MinLength { get; }
+    public Double MaxLength { get; }
+    public Double MinInRadius { get; }
+    public Double MaxInRadius { get; }
+    public Double MinOutRadius { get; }
+    public Double MaxOutRadius { get; }
+    public Double MinLineLength { get; }
+    public Double MaxLineLength { get; }
+    public Double MinGrade { get; }
+    public Double MaxGrade { get; }
+    public ILayer Layer { get; set; }
+    public Object WrappedObject { get; }
+    public virtual String ToString()
+    public void GetPolyline(IPolyline3D polyline)
+    public void GetPathList(IList<IPathItem> pathList)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public sealed class CompoundLineWrapper
+    public CompoundLineWrapper(String name, CompoundLine compoundLine)
+    public CompoundLine CompoundLine { get; }
+    public virtual String ToString()
+    public void GetPolyline(IPolyline3D polyline)
+    public void GetPathList(IList<IPathItem> pathList)
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(AlignmentStyle , Int32 )
+    public Boolean Enable { get; set; }
+    public String Name { get; }
+    public Boolean Visible { get; set; }
+    public CadColor Color { get; set; }
+    public Int32 
+()
+    public IEnumerable<ILayer> GetSubLayers()

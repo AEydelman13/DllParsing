@@ -1,0 +1,1000 @@
+﻿// Topomatic.Crs.part002.txt (часть 2)
+
+public class AstWithStatement : AstStatement
+    public AstWithStatement()
+    public AstExpression Variable { get; set; }
+    public AstExpression ContextManager { get; set; }
+    public AstStatementCollection Body { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstYieldExpression : AstExpression
+    public AstYieldExpression()
+    public AstYieldExpression(AstExpression expression)
+    public AstExpression Expression { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public enum ComponentType
+    DotNet = 0
+    Python = 1
+    Rbt = 2
+    Act = 3
+    None = 4
+
+public interface IAstProvider
+    public abstract AstExpression ParseExpression(TextReader reader)
+    public abstract void GenerateExpression(AstObject ast, TextWriter writer)
+
+public struct Location
+    public static Location None
+    public static Location Invalid
+    public static Location MinValue
+    public Location(Int32 line, Int32 column)
+    public Int32 Line { get; }
+    public Int32 Column { get; }
+    public static Boolean op_Equality(Location left, Location right)
+    public static Boolean op_Inequality(Location left, Location right)
+    public static Boolean op_LessThan(Location left, Location right)
+    public static Boolean op_GreaterThan(Location left, Location right)
+    public static Boolean op_LessThanOrEqual(Location left, Location right)
+    public static Boolean op_GreaterThanOrEqual(Location left, Location right)
+    public static Int32 Compare(Location left, Location right)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+
+public struct LocationSpan
+    public static LocationSpan None
+    public static LocationSpan Invalid
+    public LocationSpan(Location start, Location end)
+    public Location Start { get; }
+    public Location End { get; }
+    public static Boolean op_Equality(LocationSpan left, LocationSpan right)
+    public static Boolean op_Inequality(LocationSpan left, LocationSpan right)
+    public virtual Boolean Equals(Object obj)
+    public virtual String ToString()
+    public virtual Int32 GetHashCode()
+
+public class PropertyList : UpdatableObject
+    public ActProperty Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public Int32 Add(String name, AstExpression value)
+    public void Remove(Int32 index)
+    public void Clear()
+    public Int32 FindIndex(String name)
+    public IEnumerator<ActProperty> GetEnumerator()
+
+public static class PythonLanguage
+    public static String Generate(AstExpression exp)
+    public static AstExpression Parse(String code)
+
+public class SemanticList : UpdatableObject
+    public SemanticDataSet Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public SemanticDataHolder GetHolder(Int32 index)
+    public Int32 GetCode(Int32 index)
+    public PropertyList GetSemanticEx(Int32 index)
+    public void SetCode(Int32 index, Int32 code)
+    public String GetName(Int32 index)
+    public void Clear(Int32 index)
+    public Int32 Add()
+    public Int32 Add(Int32 code, String name)
+    public void Remove(Int32 index)
+    public void Clear()
+    public Int32 IndexOf(SemanticDataSet dataSet)
+
+=== namespace Topomatic.Crs.Design ===
+
+public class ActSideTypeConverter : BaseEnumConverter
+    public static ActSideTypeConverter Default
+    public ActSideTypeConverter()
+
+public class AstExpressionConverter : PropertyTypeConverter
+    public static AstExpressionConverter Default
+    public AstExpressionConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class AstSelectEditor : PropertyEditor
+    public AstSelectEditor(SelectionType selectionType)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public sealed class CodeExpressionProperty : Attribute
+    public CodeExpressionProperty()
+    public CodeExpressionProperty(Boolean expression)
+    public Boolean Expression { get; }
+
+public class CrsAfterPropertyChangeEventArgs : EventArgs
+    public CrsAfterPropertyChangeEventArgs(CustomProperty property, ActBaseComponent component, String propertyName, Object value, Object old_value)
+    public CustomProperty Property { get; }
+    public ActBaseComponent Component { get; }
+    public String PropertyName { get; }
+    public Object Value { get; }
+    public Object OldValue { get; }
+
+public class CrsBeforePropertyChangeEventArgs : CancelEventArgs
+    public CrsBeforePropertyChangeEventArgs(ActBaseComponent component, String propertyName, Object value, Object new_value)
+    public ActBaseComponent Component { get; }
+    public String PropertyName { get; }
+    public Object Value { get; }
+    public Object NewValue { get; }
+
+public class CrsDesignEntityWrapper
+    public CrsDesignEntityWrapper(ICrsDesignHost host, ActBaseComponent actComponent, CrsComponent component)
+    public ActBaseComponent ActComponent { get; }
+    public CrsComponent Component { get; }
+    public ICrsDesignHost DesignHost { get; }
+    public String Name { get; set; }
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+
+public sealed class CrsDesignInitializatorAttribute : Attribute
+    public CrsDesignInitializatorAttribute(String initializatorType)
+    public CrsDesignInitializatorAttribute(Type initializatorType)
+    public String InitializatorType { get; }
+
+public abstract class CrsDesignPropertyProvider
+    protected CrsDesignPropertyProvider()
+    public abstract CustomProperty[] GetProperties(CrsDesignEntityWrapper wrapper, MultiProperty property)
+
+public sealed class CrsDesignPropertyProviderAttribute : Attribute
+    public CrsDesignPropertyProviderAttribute(String providerType)
+    public CrsDesignPropertyProviderAttribute(Type providerType)
+    public String ProviderType { get; }
+
+public class DesignInitializer
+    public DesignInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent crsComponent, CrsComponent owner)
+
+public class EditContourDlg : StoredDlg
+    public EditContourDlg()
+    public static Boolean Execute(CrsComponent contour, List<AstExpression> nodes, ICrsDesignHost host)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class GeosyntheticLedgeParameterConverter : BaseEnumConverter
+    public GeosyntheticLedgeParameterConverter()
+
+public interface IActSerializable
+    public abstract Boolean IsActSerializable()
+
+public interface ICrsDesignHost
+    public DesignerSerializationManager SerializationManager { get; }
+    public IAstProvider AstProvider { get; }
+    public Object PythonPackage { get; }
+    public Double CLY { get; }
+    public CrsDesignContext DesignContext { get; }
+    public abstract void Invalidate()
+    public abstract void RenameComponent(ActBaseComponent component, String name)
+    public abstract String GetComponentFullTypeName(CrsComponent component)
+    public abstract GetPointResult SelectComponent(String message, SelectionType type, CrsComponent compoennt, AstExpression expression, CrsComponent owner)
+    public abstract GetPointResult SelectComponent(String message, SelectionType type, CrsComponent compoennt, AstExpression expression, CrsComponent owner, CrsComponent except)
+    public abstract GetPointResult SelectComponent(String message, SelectionType type, CrsComponent compoennt, AstExpression expression, CrsComponent owner, CrsComponent except, String[] args)
+    public abstract Boolean ComponentExist(String typeName)
+    public abstract AstExpression Serialize(CrsComponent component)
+    public abstract CrsComponent Deserialize(AstExpression expression)
+    public abstract Boolean Translate(String category, String value)
+    public abstract void HandleEvent(Object sender, EventArgs e)
+
+public class RenewLayerTypeEnumConverter : BaseEnumConverter
+    public RenewLayerTypeEnumConverter()
+
+public class SegmentModeConverter : BaseEnumConverter
+    public SegmentModeConverter()
+
+public enum SelectionType
+    Node = 1
+    Ray = 2
+    Contour = 4
+    Construction = 8
+    ConstructionContour = 16
+
+public class SemanticAllowedAttribute : Attribute
+    public SemanticAllowedAttribute(Int32[] intervals, String[] allows)
+    public SemanticAllowedAttribute(Int32[] intervals)
+    public SemanticAllowedAttribute(String[] allows)
+    public Int32[] Intervals { get; }
+    public String[] Allows { get; }
+
+=== namespace Topomatic.Crs.KP ===
+
+public enum Constructions
+    TrackFormation = 0
+    FillSlope = 60
+    BottomFill = 120
+    Berm = 170
+    ImmersedFill = 250
+    CutSlope = 350
+    LayerCutting = 410
+    Drain = 460
+    Ditch = 530
+    Tray = 600
+    Drainage = 670
+    Geotextile = 990
+    Strengthening = 1150
+    Layout = 1330
+    Geotextile2 = 1380
+    Ballast = 1630
+    Replacement = 1730
+    InterceptingChannel = 1780
+    CrsParamBufSize = 2000
+
+public class KPReader
+    public KPReader()
+    public ActConstruction Read(Double* crsParamBuf)
+
+=== namespace Topomatic.Crs.Rail ===
+
+public class Berm : RailCrsConstruction
+    public Berm()
+    public CrsContour Slope { get; set; }
+    public Int32 Side { get; set; }
+    public Double BermLength { get; set; }
+    public Double BermSlopeInclination { get; set; }
+    public Double BermLegdeInclination { get; set; }
+    protected virtual void OnCreateConstruction()
+    protected virtual void OnCreateVolumes()
+    protected virtual Double OutEdgeElevation()
+
+public class BottomFill : RailCrsConstruction
+    public BottomFill()
+    public Int32 BottomFillGround { get; set; }
+    public Double BottomFillLeftLedge { get; set; }
+    public Double BottomFillRightLedge { get; set; }
+    public Double BottomFillTopInclination { get; set; }
+    public Double BottomFillLeftSlopeInclination { get; set; }
+    public Double BottomFillRightSlopeInclination { get; set; }
+    protected virtual Double OutEdgeElevation()
+    protected CrsNode ClipSlope(Int32 side, Double elevation)
+    protected virtual void OnCreateConstruction()
+
+public class CutSlope : RailCrsConstruction
+    public CutSlope()
+    public Int32 Side { get; set; }
+    public Double CutSlopeFirstStepHeight { get; set; }
+    public Double CutSlopeFirstStepInc { get; set; }
+    public Double CutSlopeFirstStepLedge { get; set; }
+    public Double CutSlopeSecondStepHeight { get; set; }
+    public Double CutSlopeSecondStepInc { get; set; }
+    public Double CutSlopeSecondStepLedge { get; set; }
+    public Double CutSlopeThirdStepInc { get; set; }
+    protected void CreateSlope()
+    protected virtual void OnCreateConstruction()
+
+public class Ditch : RailCrsConstruction
+    public Ditch()
+    public Int32 Side { get; set; }
+    public Double InsideLedgeLength { get; set; }
+    public Double OutsideLedgeLength { get; set; }
+    public Double BottomWidth { get; set; }
+    public Double InsideSlopeInc { get; set; }
+    public Double OutsideSlopeInc { get; set; }
+    public Double LedgeLevelDifference { get; set; }
+    public Double InsideLedgeInc { get; set; }
+    public Double OutsideLedgeInc { get; set; }
+    protected virtual Double BottomElevation()
+    protected CrsNode GetLinkEdge()
+    protected virtual void OnCreateConstruction()
+
+public class DitchByDepth : Ditch
+    public DitchByDepth()
+    public Double Depth { get; set; }
+    protected virtual Double BottomElevation()
+
+public class DitchByElevation : Ditch
+    public DitchByElevation()
+    public Double Elevation { get; set; }
+    protected virtual Double BottomElevation()
+
+public class DitchWithDischarge : RailCrsConstruction
+    public DitchWithDischarge()
+    public Int32 Side { get; set; }
+    public Double LedgeLength { get; set; }
+    public Double SlopeInc { get; set; }
+    public Double LedgeInc { get; set; }
+    public Double BottomInc { get; set; }
+    protected virtual Double BottomElevation()
+    protected CrsNode GetLinkEdge()
+    protected virtual void OnCreateConstruction()
+
+public class DitchWithDischargeByDepth : DitchWithDischarge
+    public DitchWithDischargeByDepth()
+    public Double Depth { get; set; }
+    protected virtual Double BottomElevation()
+
+public class DitchWithDischargeByElevation : DitchWithDischarge
+    public DitchWithDischargeByElevation()
+    public Double Elevation { get; set; }
+    protected virtual Double BottomElevation()
+
+public class Drain : RailCrsConstruction
+    public Drain()
+    public Int32 Side { get; set; }
+    public Double BottomWidth { get; set; }
+    public Double InsideSlopeInc { get; set; }
+    public Double OutsideSlopeInc { get; set; }
+    protected virtual Double AxisOffset()
+    protected virtual Double BottomElevation()
+
+public class DrainageBerm : Berm
+    public DrainageBerm()
+    public Double BermOutEdgeElevation { get; set; }
+    protected virtual Double OutEdgeElevation()
+
+public class DrainageBottomFill : BottomFill
+    public DrainageBottomFill()
+    public Double BottomFillOutEdgeElevation { get; set; }
+    protected virtual Double OutEdgeElevation()
+
+public class DrainByElevation : Drain
+    public DrainByElevation()
+    public Double DrainBottomElevation { get; set; }
+    protected virtual Double BottomElevation()
+
+public class DrainFromSlope : Drain
+    public DrainFromSlope()
+    public CrsContour Slope { get; set; }
+    public Double LedgeInc { get; set; }
+    public Double Offset { get; set; }
+    public Int32 OffsetType { get; set; }
+    protected virtual Double GetDepth()
+
+public class DrainWithAddition : DrainFromSlope
+    public DrainWithAddition()
+    public Int32 AdditionGround { get; set; }
+    protected virtual void OnCreateConstruction()
+
+public class DrainWithAdditionByDepth : DrainWithAddition
+    public DrainWithAdditionByDepth()
+    public Double Depth { get; set; }
+    protected virtual Double GetDepth()
+    protected virtual Double BottomElevation()
+    protected virtual Double AxisOffset()
+
+public class DrainWithAdditionByElevation : DrainWithAddition
+    public DrainWithAdditionByElevation()
+    public Double DrainBottomElevation { get; set; }
+    protected virtual Double GetDepth()
+    protected virtual Double BottomElevation()
+    protected virtual Double AxisOffset()
+
+public class DrainWithCutting : DrainFromSlope
+    public DrainWithCutting()
+    protected virtual void OnCreateConstruction()
+
+public class DrainWithCuttingByDepth : DrainWithCutting
+    public DrainWithCuttingByDepth()
+    public Double Depth { get; set; }
+    protected virtual Double GetDepth()
+    protected virtual Double BottomElevation()
+    protected virtual Double AxisOffset()
+
+public class DrainWithCuttingByElevation : DrainWithCutting
+    public DrainWithCuttingByElevation()
+    public Double DrainBottomElevation { get; set; }
+    protected virtual Double GetDepth()
+    protected virtual Double BottomElevation()
+    protected virtual Double AxisOffset()
+
+public class FillSlope : RailCrsConstruction
+    public FillSlope()
+    public Int32 Side { get; set; }
+    public Double FillSlopeLedge { get; set; }
+    public Double FillSlopeFirstStepHeight { get; set; }
+    public Double FillSlopeFirstStepInc { get; set; }
+    public Double FillSlopeSecondStepHeight { get; set; }
+    public Double FillSlopeSecondStepInc { get; set; }
+    public Double FillSlopeThirdStepInc { get; set; }
+    protected void CreateSlope()
+    protected virtual void OnCreateConstruction()
+
+public class Form1 : Form
+    public Form1()
+    protected virtual void Dispose(Boolean disposing)
+
+public class Geotextile : RailCrsConstruction
+    public Geotextile()
+    public CrsNode CatchPoint { get; set; }
+
+public class GeotextileHalfLayer : Geotextile
+    public GeotextileHalfLayer()
+    public Double LayingHeight { get; set; }
+    public Double GeotextileHalfLayerLength { get; set; }
+    public Int32 Side { get; set; }
+    protected virtual Double GetBorderOffset()
+    protected virtual void OnCreateConstruction()
+
+public class GeotextileHalfLayerByOffset : GeotextileHalfLayer
+    public GeotextileHalfLayerByOffset()
+    public Double LayingBorder { get; set; }
+    protected virtual Double GetBorderOffset()
+
+public class GeotextileHalfLayerToBorders : GeotextileHalfLayer
+    public GeotextileHalfLayerToBorders()
+    public CrsContour Slope { get; set; }
+    public Double LayingBorderOffset { get; set; }
+    protected virtual Double GetBorderOffset()
+
+public class GeotextileHalfSleeve : Geotextile
+    public GeotextileHalfSleeve()
+    public Double LayingHeight { get; set; }
+    public Double Bend { get; set; }
+    public Double SleeveWidth { get; set; }
+    public Double SleeveSlopeInc { get; set; }
+    public Double GeotextileHalfSleeveLength { get; set; }
+    public Int32 Side { get; set; }
+    protected virtual Double GetBorderOffset()
+    protected virtual void OnCreateConstruction()
+
+public class GeotextileHalfSleeveByOffset : GeotextileHalfSleeve
+    public GeotextileHalfSleeveByOffset()
+    public Double LayingBorder { get; set; }
+    protected virtual Double GetBorderOffset()
+
+public class GeotextileHalfSleeveToBorders : GeotextileHalfSleeve
+    public GeotextileHalfSleeveToBorders()
+    public CrsContour Slope { get; set; }
+    public Double LayingBorderOffset { get; set; }
+    protected virtual Double GetBorderOffset()
+
+public class GeotextileInSlope : Geotextile
+    public GeotextileInSlope()
+    public CrsContour Slope { get; set; }
+    public Double LayingHeight { get; set; }
+    public Double DrawOffset { get; set; }
+    public Int32 Side { get; set; }
+    public Int32 GetDirection()
+    protected virtual void OnCreateConstruction()
+
+public class GeotextileLayer : Geotextile
+    public GeotextileLayer()
+    public Double LayingHeight { get; set; }
+    protected virtual Double GetLeftBorderOffset()
+    protected virtual Double GetRightBorderOffset()
+    protected virtual void OnCreateConstruction()
+
+public class GeotextileLayerByOffsets : GeotextileLayer
+    public GeotextileLayerByOffsets()
+    public Double LeftLayingBorder { get; set; }
+    public Double RightLayingBorder { get; set; }
+    protected virtual Double GetLeftBorderOffset()
+    protected virtual Double GetRightBorderOffset()
+
+public class GeotextileLayerToBorders : GeotextileLayer
+    public GeotextileLayerToBorders()
+    public CrsContour LeftSlope { get; set; }
+    public CrsContour RightSlope { get; set; }
+    public Double LeftLayingBorderOffset { get; set; }
+    public Double RightLayingBorderOffset { get; set; }
+    protected virtual Double GetLeftBorderOffset()
+    protected virtual Double GetRightBorderOffset()
+
+public class GeotextileSleeve : Geotextile
+    public GeotextileSleeve()
+    public Double LayingHeight { get; set; }
+    public Double Bend { get; set; }
+    public Double SleeveWidth { get; set; }
+    public Double SleeveSlopeInc { get; set; }
+    protected virtual Double GetLeftBorderOffset()
+    protected virtual Double GetRightBorderOffset()
+    protected virtual void OnCreateConstruction()
+
+public class GeotextileSleeveByOffsets : GeotextileSleeve
+    public GeotextileSleeveByOffsets()
+    public Double LeftLayingBorder { get; set; }
+    public Double RightLayingBorder { get; set; }
+    protected virtual Double GetLeftBorderOffset()
+    protected virtual Double GetRightBorderOffset()
+
+public class GeotextileSleeveToBorders : GeotextileSleeve
+    public GeotextileSleeveToBorders()
+    public CrsContour LeftSlope { get; set; }
+    public CrsContour RightSlope { get; set; }
+    public Double LeftLayingBorderOffset { get; set; }
+    public Double RightLayingBorderOffset { get; set; }
+    protected virtual Double GetLeftBorderOffset()
+    protected virtual Double GetRightBorderOffset()
+
+public class HeatingBerm : Berm
+    public HeatingBerm()
+    public Double BermHeight { get; set; }
+    protected virtual Double OutEdgeElevation()
+
+public class HeatingBottomFill : BottomFill
+    public HeatingBottomFill()
+    public Double BottomFillHeight { get; set; }
+    protected virtual Double OutEdgeElevation()
+
+public interface ICrsConstructionSelectionCondition
+    public abstract Boolean Condition(RailCrsConstruction construction)
+
+public class InterceptingChannel : Drain
+    public InterceptingChannel()
+    public CrsNode CatchPoint { get; set; }
+    protected virtual void OnCreateConstruction()
+
+public class InterceptingChannelByDepth : InterceptingChannel
+    public InterceptingChannelByDepth()
+    public Double Depth { get; set; }
+
+public class InterceptingChannelByDepthFromAxis : InterceptingChannelByDepth
+    public InterceptingChannelByDepthFromAxis()
+    public Double Offset { get; set; }
+    protected virtual Double BottomElevation()
+    protected virtual Double AxisOffset()
+
+public class InterceptingChannelByDepthFromCatchPoint : InterceptingChannelByDepth
+    public InterceptingChannelByDepthFromCatchPoint()
+    public Double Offset { get; set; }
+    protected virtual Double BottomElevation()
+    protected virtual Double AxisOffset()
+
+public class InterceptingChannelByElevation : InterceptingChannel
+    public InterceptingChannelByElevation()
+    public Double DrainBottomElevation { get; set; }
+    protected virtual Double BottomElevation()
+
+public class InterceptingChannelByElevationFromAxis : InterceptingChannelByElevation
+    public InterceptingChannelByElevationFromAxis()
+    public Double Offset { get; set; }
+    protected virtual Double AxisOffset()
+
+public class InterceptingChannelByElevationFromCatchPoint : InterceptingChannelByElevation
+    public InterceptingChannelByElevationFromCatchPoint()
+    public Double Offset { get; set; }
+    protected virtual Double AxisOffset()
+
+public class LayerCutting : RailCrsConstruction
+    public LayerCutting()
+    public CrsContour LeftSlope { get; set; }
+    public CrsContour RightSlope { get; set; }
+    public Int32 LayerCuttingFillingGround { get; set; }
+
+public class LayerCuttingParallelToEG : LayerCutting
+    public LayerCuttingParallelToEG()
+    public Double Depth { get; set; }
+    public Double SlopesInclination { get; set; }
+    public Double LeftLedge { get; set; }
+    public Double RightLedge { get; set; }
+    protected virtual void OnCreateConstruction()
+
+public class LayerCuttingToCutSlopes : LayerCutting
+    public LayerCuttingToCutSlopes()
+    public Double Depth { get; set; }
+    protected virtual void OnCreateConstruction()
+
+public class LayerCuttingWithInclinationAndSlope : LayerCutting
+    public LayerCuttingWithInclinationAndSlope()
+    public Double Depth { get; set; }
+    public Double SlopesInclination { get; set; }
+    public Double LeftLedge { get; set; }
+    public Double RightLedge { get; set; }
+    public Double BottomInclination { get; set; }
+    protected virtual void OnCreateConstruction()
+
+public sealed class LeftCutSlope : CutSlope
+    public LeftCutSlope()
+
+public class LeftDitchByDepth : DitchByDepth
+    public LeftDitchByDepth()
+
+public class LeftDitchByElevation : DitchByElevation
+    public LeftDitchByElevation()
+
+public class LeftDitchWithDischargeByDepth : DitchWithDischargeByDepth
+    public LeftDitchWithDischargeByDepth()
+
+public class LeftDitchWithDischargeByElevation : DitchWithDischargeByElevation
+    public LeftDitchWithDischargeByElevation()
+
+public sealed class LeftFillSlope : FillSlope
+    public LeftFillSlope()
+
+public sealed class Pillow : RailCrsConstruction
+    public Pillow()
+    public Double PillowHeight { get; set; }
+    public Double PillowLeftSlopeInclination { get; set; }
+    public Double PillowRightSlopeInclination { get; set; }
+    public Double PillowBottomInclination { get; set; }
+    public Int32 PillowGround { get; set; }
+    protected virtual void OnCreateConstruction()
+
+public class RailConstructionDlg : SimpleDlg
+    public RailConstructionDlg()
+    public RailCrsConstruction Construction { get; set; }
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected void GetPropertiesPlaces()
+    protected virtual void Dispose(Boolean disposing)
+
+public class RailCrsConstruction : CrsSemanticConstruction
+    public static Double UnachievableSlopeHeight
+    public static Double UnachievableCrsWidth
+    public RailCrsConstruction()
+    public RailCrsConstruction(Int32 code)
+    public RailCrsConstruction(IEnumerable<CrsSemanticConstruction.VolumeData> data)
+    public Int32 ElementType { get; set; }
+    public Double X0 { get; }
+    public Double Y0 { get; }
+    public IEnumerable<CrsContour> GetContours()
+    public Double EGY0()
+    public Double EGY(Double offset)
+    public void WriteError(String text)
+    public CrsContour LinkContourByCode(Int32 code, Int32 index)
+    public CrsContour LinkContourByCode(Int32 code)
+    protected Double CotangentsToRadians(Double cotantents)
+    protected Double InclinationToRadians(Double inclination)
+    public RailCrsConstruction LinkConstructionByElementType(Int32 elementType)
+    public RailCrsConstruction LinkConstructionByElementType(Int32 elementType, ICrsConstructionSelectionCondition selectionCondition)
+    public CrsNode ClipSegmentWithConstruction(CrsNode node1, CrsNode node2, CrsContainer container, Int32 index, Int32 code)
+    public void ChangeContourDirection(CrsContour contour)
+    public CrsNode ClipLineWithConstruction(CrsContour line, CrsContainer container)
+    public CrsNode ClipLineWithConstruction(CrsContour line, CrsContainer container, Int32 direction)
+    protected virtual void OnCreateConstruction()
+    public CrsNode GetContoursIntersection(CrsContour contour1, CrsContour contour2, Int32 index)
+    public CrsNode GetSegmentAndContourIntersection(CrsNode node1, CrsNode node2, CrsContour contour, Int32 index)
+    public CrsNode GetSegmentsIntersection(CrsNode node1_1, CrsNode node1_2, CrsNode node2_1, CrsNode node2_2)
+    public CrsNode GetEdge(CrsContour contour, Int32 side)
+
+public sealed class RightCutSlope : CutSlope
+    public RightCutSlope()
+
+public class RightDitchByDepth : DitchByDepth
+    public RightDitchByDepth()
+
+public class RightDitchByElevation : DitchByElevation
+    public RightDitchByElevation()
+
+public class RightDitchWithDischargeByDepth : DitchWithDischargeByDepth
+    public RightDitchWithDischargeByDepth()
+
+public class RightDitchWithDischargeByElevation : DitchWithDischargeByElevation
+    public RightDitchWithDischargeByElevation()
+
+public sealed class RightFillSlope : FillSlope
+    public RightFillSlope()
+    protected virtual void OnCreateConstruction()
+
+public class StrengtheningBerm : Berm
+    public StrengtheningBerm()
+    public Double TopFillHeight { get; set; }
+    protected virtual Double OutEdgeElevation()
+
+public class StrengtheningBottomFill : BottomFill
+    public StrengtheningBottomFill()
+    public Double TopFillHeight { get; set; }
+    protected virtual Double OutEdgeElevation()
+
+public class TableBermRailCrsConstruction : RailCrsConstruction
+    public TableBermRailCrsConstruction(IEnumerable<CrsSemanticConstruction.VolumeData> data, String aliace)
+    public String Aliace { get; }
+    public String Prefix { get; set; }
+
+public class TrackFormation : RailCrsConstruction
+    public TrackFormation()
+    public virtual Double GetLeftEgdeInclination()
+    public virtual Double GetRightEgdeInclination()
+
+public sealed class TrackFormationType1 : TrackFormation
+    public TrackFormationType1()
+    public Double LeftWidth { get; set; }
+    public Double RightWidth { get; set; }
+    public Double WidthWithoutDischarge { get; set; }
+    public Double DischargePrismHeight { get; set; }
+    public Double BorderInclination { get; set; }
+    public Double BorderHeight { get; set; }
+    protected virtual void OnCreateConstruction()
+
+public sealed class TrackFormationType2 : TrackFormation
+    public TrackFormationType2()
+    public Double LeftWidth { get; set; }
+    public Double RightWidth { get; set; }
+    public Double DRR { get; set; }
+    public Double BorderInclination { get; set; }
+    public Double BorderHeight { get; set; }
+    public Double IntertrackSpace { get; set; }
+    protected virtual void OnCreateConstruction()
+
+public sealed class TrackFormationType3 : TrackFormation
+    public TrackFormationType3()
+    public Double LeftWidth { get; set; }
+    public Double RightWidth { get; set; }
+    public Double IntertrackSpace { get; set; }
+    public Double DischargePrismHeight { get; set; }
+    public Double BorderInclination { get; set; }
+    public Double BorderHeight { get; set; }
+    protected virtual void OnCreateConstruction()
+
+=== namespace Topomatic.Crs.Rbt ===
+
+public enum IniNodeType
+    Setion = 0
+    KeyValuePair = 1
+    Unknown = 2
+
+public class IniReader
+    public IniReader(String fileName)
+    public IniReader(Stream stream)
+    public IniNodeType NodeType { get; }
+    public String Name { get; }
+    public String Value { get; }
+    public Boolean EOF { get; }
+    public Int32 Line { get; }
+    public Boolean Read()
+    public void Skip()
+    public void Dispose()
+
+public class IniWriter
+    public IniWriter(String fileName)
+    public void WriteSection(String sectionName)
+    public void WritePair(String key, String value)
+    public void Dispose()
+
+public class Rbt
+    public RbtProjectSettings Settings
+    public RbtGeneral General
+    public RbtVariable[] Variables
+    public RbtNode[] Nodes
+    public RbtRay[] Rays
+    public RbtLine[] Lines
+    public Boolean _LeftSlopeVisited
+    public Boolean _RightSlopeVisited
+    public const String LeftSlope = leftSlope
+    public const String RightSlope = rightSlope
+    public const Int32 LeftNodeCode = 258
+    public const Int32 RightNodeCode = 259
+    public Rbt()
+    public void LoadFromRbt(String fileName)
+    public void LoadFromRbt(Stream stream)
+    public void SaveToRbt(String fileName)
+
+public struct RbtGeneral
+    public String Description
+    public Version Version
+    public String Create
+    public Int32 NodeCount
+    public Int32 RayCount
+    public Int32 LineCount
+    public const String SectionName = General
+
+public class RbtGenerator : AstWalker
+    public RbtGenerator(TextWriter writer)
+    public virtual Boolean Walk(AstOrExpression node)
+    public virtual Boolean Walk(AstAndExpression node)
+    public virtual Boolean Walk(AstBinaryExpression node)
+    public virtual Boolean Walk(AstUnaryExpression node)
+    public virtual Boolean Walk(AstNameExpression node)
+    public virtual Boolean Walk(AstConstantExpression node)
+    public virtual Boolean Walk(AstParenthesisExpression node)
+    public virtual Boolean Walk(AstCallExpression node)
+    public virtual Boolean Walk(AstArg node)
+
+public class RbtInitializator
+    public RbtInitializator()
+    public List<ActBaseComponent> InitializeComponent(Rbt rbt)
+
+public struct RbtLine
+    public String Name
+    public String Description
+    public Int32 Code
+    public Int32 FillCode
+    public Int32 Tag
+    public Int32[] Items
+    public const String SectionName = Line
+
+public enum RbtLineTag
+    LeftSlope = 1
+    RightSlope = 2
+    Reconstruction = 4
+    CalcVolume = 8
+    Unknown = 16
+
+public struct RbtNode
+    public String Name
+    public String Description
+    public Int32 Code
+    public Int32 Link
+    public RbtNodeCalcMode CalcMode
+    public String FormulaX
+    public String FormulaY
+    public Int32 FirstRay
+    public Int32 SecondRay
+    public Boolean _Visited
+    public const String SectionName = Node
+
+public enum RbtNodeCalcMode
+    Absolute = 0
+    RayIntersect = 1
+    _RayConstructionIntersection = 2
+
+public class RbtParser
+    public RbtParser()
+    public AstExpression Parse(String expression)
+
+public struct RbtProjectSettings
+    public Color BaseAxisColor
+    public Color NodeColor
+    public Color RaysColor
+    public Color LinesColor
+    public Color EditorBackgroundColor
+    public Color NodeMarkersColor
+    public const String SectionName = ProjectSettings
+
+public struct RbtRay
+    public String Name
+    public String Description
+    public RbtRayCalcMode CalcMode
+    public Int32 Link
+    public String FormulaDirect
+    public Boolean _Visited
+    public const String SectionName = Ray
+
+public enum RbtRayCalcMode
+    Y = 0
+    X = 1
+    TwoNodes = 2
+
+public struct RbtVariable
+    public String Name
+    public String Description
+    public Double Value
+    public const String SectionName = Variables
+    public const String DefaultsSectionName = VariablesDefaults
+
+public enum RbtVariableIndex
+    LX1 = 0
+    LX2 = 1
+    LX3 = 2
+    LX4 = 3
+    LX5 = 4
+    LX6 = 5
+    LX7 = 6
+    LX8 = 7
+    RX1 = 8
+    RX2 = 9
+    RX3 = 10
+    RX4 = 11
+    RX5 = 12
+    RX6 = 13
+    RX7 = 14
+    RX8 = 15
+    LOFFSX1 = 16
+    LOFFSX2 = 17
+    LOFFSX3 = 18
+    LOFFSX4 = 19
+    LOFFSX5 = 20
+    LOFFSX6 = 21
+    LOFFSX7 = 22
+    LOFFSX8 = 23
+    ROFFSX1 = 24
+    ROFFSX2 = 25
+    ROFFSX3 = 26
+    ROFFSX4 = 27
+    ROFFSX5 = 28
+    ROFFSX6 = 29
+    ROFFSX7 = 30
+    ROFFSX8 = 31
+    LY1 = 32
+    LY2 = 33
+    LY3 = 34
+    LY4 = 35
+    LY5 = 36
+    LY6 = 37
+    LY7 = 38
+    LY8 = 39
+    RY1 = 40
+    RY2 = 41
+    RY3 = 42
+    RY4 = 43
+    RY5 = 44
+    RY6 = 45
+    RY7 = 46
+    RY8 = 47
+    LOFFSY1 = 48
+    LOFFSY2 = 49
+    LOFFSY3 = 50
+    LOFFSY4 = 51
+    LOFFSY5 = 52
+    LOFFSY6 = 53
+    LOFFSY7 = 54
+    LOFFSY8 = 55
+    ROFFSY1 = 56
+    ROFFSY2 = 57
+    ROFFSY3 = 58
+    ROFFSY4 = 59
+    ROFFSY5 = 60
+    ROFFSY6 = 61
+    ROFFSY7 = 62
+    ROFFSY8 = 63
+    H1 = 64
+    H2 = 65
+    H3 = 66
+    H4 = 67
+    LS1 = 68
+    LS2 = 69
+    LS3 = 70
+    LS4 = 71
+    RS1 = 72
+    RS2 = 73
+    RS3 = 74
+    RS4 = 75
+    X0 = 76
+    Y0 = 77
+    V1 = 78
+    V2 = 79
+    V3 = 80
+    V4 = 81
+    V5 = 82
+    V6 = 83
+    V7 = 84
+    V8 = 85
+    V9 = 86
+    V10 = 87
+    V11 = 88
+    V12 = 89
+    V13 = 90
+    V14 = 91
+    V15 = 92
+    V16 = 93
+    V17 = 94
+    V18 = 95
+    V19 = 96
+    V20 = 97
+    V21 = 98
+    V22 = 99
+    V23 = 100
+    V24 = 101
+    V25 = 102
+    V26 = 103
+    V27 = 104
+    V28 = 105
+    V29 = 106
+    V30 = 107
+    V31 = 108
+    V32 = 109
+    V33 = 110
+    V34 = 111
+    V35 = 112
+    V36 = 113
+    V37 = 114
+    V38 = 115
+    V39 = 116
+    V40 = 117
+    V41 = 118
+    V42 = 119
+    V43 = 120
+    V44 = 121
+    V45 = 122
+    V46 = 123
+    V47 = 124
+    V48 = 125
+    V49 = 126
+    V50 = 127
+    P1 = 128
+    P2 = 129
+    P3 = 130
+    P4 = 131
+    P5 = 132
+    P6 = 133
+    P7 = 134
+    P8 = 135
+    P9 = 136
+    P10 = 137
+
+public class RbtVariableWalker : AstWalker
+    public RbtVariableWalker()
+    public virtual Boolean Walk(AstNameExpression node)
+
+=== namespace Topomatic.Crs.Road ===
+
+public enum VolumesBuilder.Aliace
+    FILL = 0
+    CUT = 1
+    DITCH_CUT = 2
+    CUT_SLOPE = 3

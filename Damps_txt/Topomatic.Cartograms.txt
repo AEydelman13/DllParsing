@@ -1,0 +1,419 @@
+﻿// Topomatic.Cartograms.txt (часть 1)
+// Topomatic.Cartograms, версия 16.0.67.40
+
+=== namespace Topomatic.Cartograms ===
+
+public enum Cartogram.CalculationMethod
+    ByMiddleElevation = 0
+    BySurfaces = 1
+    BySquare = 2
+
+public class Cartogram : UndoObject
+    public Cartogram(Object owner, ICartogramBuilder builder)
+    public CartogramContour Contour { get; }
+    public String EarthRelativePath { get; set; }
+    public String ProjectRelativePath { get; set; }
+    public Double HorizontalStep { get; set; }
+    public Double VerticalStep { get; set; }
+    public Double Rotation { get; set; }
+    public CartogramCache Cache { get; }
+    public CartogramInnerContours InnerContours { get; }
+    public CartogramStyle Style { get; }
+    public Guid Id { get; }
+    public Cartogram.CalculationMethod Method { get; set; }
+    public String RenewSurfaceRelativePath { get; set; }
+    public Double RenewMaxFrez { get; set; }
+    public IList<CartogramRenewLayer> RenewLayers { get; }
+    public Boolean SectWithSurfaceContour { get; set; }
+    public Boolean DynamicalUpdateAfterSurfaceChanged { get; set; }
+    public Boolean RoundVolumesByElevations { get; set; }
+    public Boolean RoundSummVolumes { get; set; }
+    public BasicEditedItemsTable EditedItems { get; }
+    public Boolean HasControlPosition { get; set; }
+    public Vector2D ControlPosition { get; set; }
+    public Boolean BuildByAlignment { get; set; }
+    public Boolean VertricalStepByOffsets { get; set; }
+    public String AlignmentRelativePath { get; set; }
+    public Double StationsStep { get; set; }
+    public Double OffsetStep { get; set; }
+    public String AdditionalStations { get; set; }
+    public IDictionary<Int32, Vector2D> HandledNodes { get; }
+    public Object Owner { get; set; }
+    Cartogram Topomatic.Cartograms.ICartogramContainer.Cartogram { }
+    Drawing Topomatic.Dwg.IDrawingContainer.Drawing { }
+    public event EventHandler Regen
+    public void Clear()
+    public void Refresh()
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void AddHandledNode(Vector2D pos)
+    public void DoRegen()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    nested: CalculationMethod
+
+public class CartogramCache
+    public CartogramCache(Object owner)
+    public IDictionary<Int32, CartogramCache.VolumeItem> Volumes { get; }
+    public UInt32 StartColumn { get; set; }
+    public Vector2D InfoPosition { get; set; }
+    public Double InfoRotation { get; set; }
+    public IList<IList<Int32>> NullLines { get; }
+    public IList<IList<Int32>> FillContours { get; }
+    public IList<IList<Int32>> CutContours { get; }
+    public IList<CartogramCell> Cells { get; }
+    public IList<CartogramNode> Nodes { get; }
+    public IDictionary<Int32, CartogramNode> HandledNodes { get; }
+    public Object Owner { get; set; }
+    public Cartogram Cartogram { get; }
+    public void Clear()
+    public void LoadFromOldStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: VolumeItem
+
+public class CartogramCell
+    public CartogramCell(Object owner)
+    public IList<IList<Int32>> Nodes { get; }
+    public IList<Int32> AdditionalElevations { get; }
+    public Double FillVolume { get; set; }
+    public Double CutVolume { get; set; }
+    public Double FillArea { get; set; }
+    public Double CutArea { get; set; }
+    public Double Rotation { get; set; }
+    public Vector2D LeftBottom { get; set; }
+    public Vector2D LeftTop { get; set; }
+    public Vector2D RightBottom { get; set; }
+    public Vector2D RightTop { get; set; }
+    public UInt32 Number { get; set; }
+    public UInt32 Column { get; set; }
+    public Object Owner { get; set; }
+    public Cartogram Cartogram { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class CartogramConsts
+    public const String MODEL_TYPE = cartograms
+
+public class CartogramContour : UndoObject
+    public CartogramContour(Object owner, String name)
+    public Object Owner { get; set; }
+    public Cartogram Cartogram { get; }
+    public Vector2D Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    public ILayer Layer { get; set; }
+    public Int32 IndexOf(Vector2D item)
+    public void Insert(Int32 index, Vector2D item)
+    public void RemoveAt(Int32 index)
+    public void Add(Vector2D item)
+    public void Clear()
+    public Boolean Contains(Vector2D item)
+    public void CopyTo(Vector2D[] array, Int32 arrayIndex)
+    public Boolean Remove(Vector2D item)
+    public IEnumerator<Vector2D> GetEnumerator()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual String ToString()
+    public virtual void EndUpdate()
+
+public abstract class CartogramContours<T> : UndoObject
+    public CartogramContours(Object owner)
+    public T Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public Cartogram Cartogram { get; }
+    protected abstract T CreateContour()
+    protected void InternalAdd(CartogramContour contour)
+    public void RemoveAt(Int32 index)
+    public void Remove(CartogramContour contour)
+    public void Clear()
+    public IEnumerator<T> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class CartogramExtensions
+    public static String ElevationToStr(Cartogram cartogram, Double value)
+    public static String VolumeToStr(Cartogram cartogram, Double value)
+    public static String Name(Cartogram cartogram)
+
+public class CartogramInnerContour : CartogramContour
+    public CartogramInnerContour(Object parent, String name, Boolean additional)
+    public Boolean IsAdditional { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class CartogramInnerContours : CartogramContours<CartogramInnerContour>
+    public CartogramInnerContours(Object parent)
+    protected virtual CartogramInnerContour CreateContour()
+    public CartogramInnerContour Add(Boolean additional)
+
+public struct CartogramNode
+    public Double ProjectElevation
+    public Double EarthElevation
+    public Vector2D Position
+    public Boolean Additional
+    public Boolean NullLineOnly
+    public Double WorkElevation { get; }
+    public static CartogramNode LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+
+public struct CartogramRenewLayer
+    public String Name { get; set; }
+    public Double Thick { get; set; }
+    public Double MinThick { get; set; }
+    public Boolean Frez { get; set; }
+    public static CartogramRenewLayer LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public interface ICartogramBuilder
+    public abstract void Build(CartogramCache cache)
+    public abstract void RefreshHandledNodes(CartogramCache cache)
+
+public interface ICartogramContainer
+    public Cartogram Cartogram { get; }
+
+public struct CartogramCache.VolumeItem
+    public Double CutVolume
+    public Double FillVolume
+    public Double CutArea
+    public Double FillArea
+    public String Description
+
+=== namespace Topomatic.Cartograms.EditableItems ===
+
+public class CartogramEditableItem : EditableItem
+    public CartogramEditableItem(Object parent)
+    public Vector2D TextOffset { get; set; }
+    public Vector2D PositionOffset { get; set; }
+    public Double AdditionalAngle { get; set; }
+    public Boolean DrawLeader { get; set; }
+    public Boolean Hidden { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class CartogramEditableItemsKey : EditableItemsKey
+    public CartogramEditableItemsKey(CartogramEditableItemsKey.eKeyType keyType, Int32 cellNumber, Int32 contourIndex, Int32 nodeIndex, Vector2D position)
+    public CartogramEditableItemsKey.eKeyType ItemType { get; set; }
+    public Int32 CellNumber { get; set; }
+    public Int32 ContourIndex { get; set; }
+    public Int32 NodeIndex { get; set; }
+    public Vector2D Position { get; set; }
+    protected virtual Int32 ResolveHashCode()
+    protected virtual Boolean ResolveEquals(EditableItemsKey other)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    nested: eKeyType
+
+public enum CartogramEditableItemsKey.eKeyType
+    Unknown = -1
+    WorkElevation = 0
+    EarthElevation = 1
+    ProjectElevation = 2
+    Fill = 3
+    Cut = 4
+    GridNumber = 5
+    NodePosition = 6
+
+=== namespace Topomatic.Cartograms.Style ===
+
+public class CartogramInfoStyle : CartogramLayerStyleItem
+    public CartogramInfoStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public Boolean ShowPlusAndMinusSign { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public abstract class CartogramLayerStyleItem : CartogramStyleItem
+    public CartogramLayerStyleItem(CartogramStyle owner)
+    public String StandardName { get; }
+    public DwgLayer GetDwgLayer()
+    public Boolean GetDwgVisible()
+    public Boolean GetDwgEnable()
+    public void SetDwgVisible(Boolean value)
+    public void SetDwgEnable(Boolean value)
+    public virtual CadColor GetDwgColor()
+
+public class CartogramStyle
+    public CartogramStyle(Cartogram owner)
+    public BackgroundFillType BackgroundFillType { get; set; }
+    public CadColor BackgroundFillColor { get; set; }
+    public String NodesTextStandardName { get; }
+    public String VolumesTextStandardName { get; }
+    public String InfoTextStandardName { get; }
+    public ContourStyle ContourStyle { get; }
+    public CellStyle CellStyle { get; }
+    public PrecisionStyle PrecisionStyle { get; }
+    public NodesStyle NodesStyle { get; }
+    public ProjectElevationStyle ProjectElevationStyle { get; }
+    public WorkElevationStyle WorkElevationStyle { get; }
+    public EarthElevationStyle EarthElevationStyle { get; }
+    public NodeLeaderStyle NodeLeaderStyle { get; }
+    public FillStyle FillStyle { get; }
+    public FillHatchStyle FillHatchStyle { get; }
+    public CutStyle CutStyle { get; }
+    public GridStyle GridStyle { get; }
+    public GridNumberStyle GridNumberStyle { get; }
+    public CutHatchStyle CutHatchStyle { get; }
+    public CartogramInfoStyle CartogramInfoStyle { get; }
+    public NullLineStyle NullLineStyle { get; }
+    public HiddenElementStyle HiddenElementStyle { get; }
+    public IEnumerable<CartogramLayerStyleItem> LayerStyles { get; }
+    public Cartogram Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public abstract class CartogramStyleItem
+    public CartogramStyleItem(CartogramStyle owner)
+    public CartogramStyle Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class CellStyle : CartogramLayerStyleItem
+    public CellStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public Boolean ShowArea { get; set; }
+    public virtual CadColor GetDwgColor()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ContourStyle : CartogramLayerStyleItem
+    public ContourStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class CutHatchStyle : CartogramLayerStyleItem
+    public CutHatchStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public Boolean AreaSign { get; set; }
+    public CadColor Color { get; set; }
+    public Guid AreaSignGuid { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class CutStyle : CartogramLayerStyleItem
+    public CutStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class EarthElevationStyle : CartogramLayerStyleItem
+    public EarthElevationStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public Single OffsetSize { get; set; }
+    public CadColor Color { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum ElevationAlignment
+    LeftTop = 0
+    RightTop = 1
+    LeftBottom = 2
+    RightBottom = 3
+
+public class FillHatchStyle : CartogramLayerStyleItem
+    public FillHatchStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public Boolean AreaSign { get; set; }
+    public Guid AreaSignGuid { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class FillStyle : CartogramLayerStyleItem
+    public FillStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GridNumberStyle : CartogramLayerStyleItem
+    public GridNumberStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public virtual CadColor GetDwgColor()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GridStyle : CartogramLayerStyleItem
+    public GridStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public virtual CadColor GetDwgColor()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class HiddenElementStyle : CartogramLayerStyleItem
+    public HiddenElementStyle(CartogramStyle owner)
+    public String StandardName { get; }
+
+public interface ISingleColorStyle
+    public CadColor Color { get; set; }
+
+public class NodeLeaderStyle : CartogramLayerStyleItem
+    public NodeLeaderStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public Single OffsetSize { get; set; }
+    public CadColor Color { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class NodesStyle : CartogramLayerStyleItem
+    public NodesStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public Single PointsSize { get; set; }
+    public Single OffsetSize { get; set; }
+    public Boolean ConsiderZeroWorkElevations { get; set; }
+    public Boolean ShowNodesOnNullLines { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class NullLineStyle : CartogramLayerStyleItem
+    public NullLineStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PrecisionStyle : CartogramStyleItem
+    public PrecisionStyle(CartogramStyle owner)
+    public Int32 ElevationDigits { get; set; }
+    public Int32 VolumeDigits { get; set; }
+    public String ElevationToStr(Double value)
+    public String VolumeToStr(Double value)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ProjectElevationStyle : CartogramLayerStyleItem
+    public ProjectElevationStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public Single OffsetSize { get; set; }
+    public CadColor Color { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class WorkElevationStyle : CartogramLayerStyleItem
+    public WorkElevationStyle(CartogramStyle owner)
+    public String StandardName { get; }
+    public Single OffsetSize { get; set; }
+    public CadColor Color { get; set; }
+    public Boolean ShowPlusSign { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)

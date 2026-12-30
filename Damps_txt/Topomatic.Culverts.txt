@@ -1,0 +1,1000 @@
+﻿// Topomatic.Culverts.txt (часть 1)
+// Topomatic.Culverts, версия 16.0.67.40
+
+=== namespace Topomatic.Culverts ===
+
+public static class BlockTools
+    public static DwgBlock CreateCompoundBlock(Drawing drawing)
+    public static DwgLeader CreateLeader(DynamicComponent data)
+    public static DwgLeader CreateLeader(DynamicComponent data, Double height)
+    public static DwgText CreateText(DynamicComponent data)
+    public static DwgText CreateText(DynamicComponent data, Double height, TextAlignment justify, Double ratio)
+    public static void SetSignedEntity(DwgEntity entity, String id)
+    public static DwgBlock CreateSystemBlock(Drawing drawing, String prefix)
+    public static DwgTable CreateTableBlock(Drawing drawing, String id)
+    public static KeyValuePair<DwgTable, String>[] GetTables(Drawing drawing, String[] ids)
+    public static DwgBlock Mirror(DwgBlock source)
+    public static void Mirror(DwgEntities source, Int32 indexFrom, DwgBlock result)
+    public static void MirrorOXOY(DwgEntities source, Int32 indexFrom, DwgBlock result)
+    public static void ClearDictionary(Drawing drawing, Predicate<String> match)
+    public static void ClearDrawing(Drawing drawing)
+    public static void InitalizeProps(DwgEntity entity, String propsKey)
+    public static String GetValidPropertyKey(String key)
+    public static DwgDictionary GetOrCreatePropertiesDictionary(Drawing source, String propertyKey, ImProperties properties)
+    public static String PackProperties(Drawing source, String name, String prefix, ImProperties properties)
+    public static List<ModelPropertyItem> UnpackProperties(Drawing source, String propKey, String name)
+    public static String GetPrepareGrade(Double grade, Boolean inceptionRequired, Int32 digit)
+    public static String ParseGrade(Vector2D from, Vector2D to, Boolean inceptionRequired, Int32 digit)
+    public static Double ParseIncline(Vector2D from, Vector2D to)
+    public static String ConvertToSizeMM(Double value)
+    public static Vector2D[] PreparePrism(Vector2D v1, Vector2D v2, Vector2D v3, Vector2D v4)
+    public static List<DwgEntity> Clip(DwgBlock block, Vector2D pos, Vector2D normal)
+
+public enum BoolOperationKinds
+    Empty = 0
+    Union = 1
+    Difference = 2
+    Intersection = 3
+
+public enum ClvArrangement
+    None = 0
+    BySlope = 1
+    BySteps = 2
+
+public static class ClvElementTags
+    public const String CULVERT = culvert
+    public const String SECTION = section
+    public const String BANDAGE = bandage
+    public const String SHEET = sheet
+    public const String BORDERING_ANGLE = BORDERING_ANGLE
+    public const String CORDON = cordon
+    public const String MIDDLE_PART = middle_part
+    public const String MIDDLE_PART_SHELL = middle_part_shell
+    public const String MIDDLE_PART_SECTION = middle_part_section
+    public const String MIDDLE_LINK = middle_link
+    public const String MIDDLE_OUTER_WALL = middle_outer_wall
+    public const String MIDDLE_CEILING = middle_ceiling
+    public const String MIDDLE_PATTERN_BLOCK = middle_pattern_block
+    public const String MIDDLE_FOUNDATION = middle_foundation
+    public const String MIDDLE_MONOLITHIC_FOUNDATION = middle_monolithic_foundation
+    public const String MIDDLE_U1_MONOLITHIC_FOUNDATION = middle_u1_monolithic_foundation
+    public const String MIDDLE_U2_MONOLITHIC_FOUNDATION = middle_u2_monolithic_foundation
+    public const String MIDDLE_U3_MONOLITHIC_FOUNDATION = middle_u3_monolithic_foundation
+    public const String MIDDLE_PART_BASE = middle_part_base
+    public const String MIDDLE_PART_BASE_RUBBLE = middle_part_base_rubble
+    public const String MIDDLE_PART_BASE_SGM = middle_part_base_sgm
+    public const String HEADER_LINK = header_link
+    public const String HEADER_SHEET = header_sheet
+    public const String HEADER_SHIELD = header_shield
+    public const String HEADER_CEILING = header_ceiling
+    public const String HEADER_FOUNDATION = header_foundation
+    public const String HEADER_MONOLITHIC_FOUNDATION = header_monolithic_foundation
+    public const String SLOPE_WALL = slope_wall
+    public const String INPUT_HEADER = input_header
+    public const String INPUT_HEADER_LINK = input_header_link
+    public const String INPUT_HEADER_SHIELD = input_header_shield
+    public const String INPUT_HEADER_PATTERN_BLOCK = input_header_pattern_block
+    public const String INPUT_HEADER_FOUNDATION = input_header_foundation
+    public const String INPUT_HEADER_MONOLITHIC_FOUNDATION = input_header_monolithic_foundation
+    public const String INPUT_HEADER_SHELL = input_header_shell
+    public const String INPUT_HEADER_BASE = input_header_base
+    public const String INPUT_HEADER_SLOPE_WALL = input_header_slope_wall
+    public const String INPUT_CLIPPED_COFFERDAM = input_clipped_cofferdam
+    public const String INPUT_HEADER_BASE_RUBBLE = input_header_base_rubble
+    public const String INPUT_HEADER_BASE_SGM = input_header_base_sgm
+    public const String INPUT_ALIFORM_CONCRETE_LAYER = input_aliform_concrete_layer
+    public const String INPUT_ALIFORM_SGM_LAYER = input_aliform_sgm_layer
+    public const String OUTPUT_HEADER = output_header
+    public const String OUTPUT_HEADER_LINK = output_header_link
+    public const String OUTPUT_HEADER_SHIELD = output_header_shield
+    public const String OUTPUT_HEADER_PATTERN_BLOCK = output_header_pattern_block
+    public const String OUTPUT_HEADER_FOUNDATION = output_header_foundation
+    public const String OUTPUT_HEADER_MONOLITHIC_FOUNDATION = output_header_monolithic_foundation
+    public const String OUTPUT_HEADER_SHELL = output_header_shell
+    public const String OUTPUT_HEADER_BASE = output_header_base
+    public const String OUTPUT_HEADER_SLOPE_WALL = output_header_slope_wall
+    public const String OUTPUT_CLIPPED_COFFERDAM = output_clipped_cofferdam
+    public const String OUTPUT_HEADER_BASE_RUBBLE = output_header_base_rubble
+    public const String OUTPUT_HEADER_BASE_SGM = output_header_base_sgm
+    public const String OUTPUT_ALIFORM_CONCRETE_LAYER = output_aliform_concrete_layer
+    public const String OUTPUT_ALIFORM_SGM_LAYER = output_aliform_sgm_layer
+    public const String RECONSTRUCTION_EXISTING_BASE = reconstruction_existing_base
+    public const String INPUT_SLOPE_P1_PLATE = input_slope_p1_plate
+    public const String OUTPUT_SLOPE_P1_PLATE = output_slope_p1_plate
+    public const String INPUT_STREN_CUTTING_SOLID = input_stren_cutting_solid
+    public const String OUTPUT_STREN_CUTTING_SOLID = output_stren_cutting_solid
+    public const String INPUT_SLOPE_STREN_SHELL = input_slope_stren_shell
+    public const String OUTPUT_SLOPE_STREN_SHELL = output_slope_stren_shell
+    public const String STREN_END_ELEMENT = stren_end_element
+    public const String INPUT_STREN = input_stren
+    public const String OUTPUT_STREN = output_stren
+    public const String BED = bed
+    public const String INPUT_STREN_INITIAL_CONCRETE_LAYER = input_stren_initial_concrete_layer
+    public const String INPUT_STREN_INITIAL_RUBBLE_LAYER = input_stren_initial_rubble_layer
+    public const String OUTPUT_STREN_INITIAL_CONCRETE_LAYER = output_stren_initial_concrete_layer
+    public const String OUTPUT_STREN_INITIAL_RUBBLE_LAYER = output_stren_initial_rubble_layer
+    public const String GROUND_WORKS_EMBANKMENT = ground_works_embankment
+    public const String GROUND_WORKS_EMBANKMENT_ABOVE_TRAY_SHELL = ground_works_embankment_above_tray_shell
+    public const String GROUND_WORKS_EMBANKMENT_UNDER_TRAY_LAYER = ground_works_embankment_under_tray_layer
+    public const String GROUND_WORKS_EMBANKMENT_LAYER = ground_works_backfilling_layer
+    public const String INFILL_SINUSES = infill_sinuses
+    public const String INFILL_SINUSES_SHELL = infill_sinuses_shell
+    public const String INFILL_SINUSES_INITIAL_SHELL = infill_sinuses_initial_shell
+    public const String INFILL_SINUSES_RECONSTRUCTION_SHELL = infill_sinuses_reconstruction_shell
+    public const String INPUT_TRAY_LAYER_ELEMENT = input_tray_layer_element
+    public const String OUTPUT_TRAY_LAYER_ELEMENT = output_tray_layer_element
+    public const String EG_SOLID = eg_solid
+    public const String TS_SOLID = ts_solid
+    public const String FG_SOLID = fg_solid
+    public const String HILLSIDE_BASE_TROUGH_LAYER_ = hillside_base_trough_layer_
+    public const String HILLSIDE_BASE_TROUGH_LAYER_0 = hillside_base_trough_layer_0
+
+public sealed class Construction : UndoObject
+    public Construction(Object owner)
+    public ConstructionState State { get; }
+    public Object Owner { get; set; }
+    public ClvArrangement Arrangement { get; set; }
+    public Culvert Culvert { get; }
+    public Drawing Drawing { get; }
+    public IList<ClvTreeOperation> TreeOperations { get; }
+    public DwgComponents DwgComponents { get; }
+    public List<Message> Messages { get; }
+    public Boolean IsEmpty { get; }
+    public event EventHandler MessagesUpdated
+    public virtual void BeginUpdate()
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public T AddComponent<...>()
+    public T FindComponent<...>(Predicate<T> match)
+    public List<T> FindComponents<...>()
+    public void Clear()
+    public IEnumerator<ConstructionComponent> GetEnumerator()
+    public Boolean TryGetDataValue<...>(String key, T value)
+    public String GetDynamicDataValue(DieselEngine engine, String key, String defaultValue)
+    public String EvaluateDynamicData(DieselEngine engine, String expression)
+    public IDictionary<String, String> GetDynamicData(DieselEngine engine)
+    public void SetRootElement(ClvElement element)
+    public ClvElement GetRootElement()
+    public ImElement CreateCompoundModel()
+    public List<ClvElement> GetSelectableElements(ClvView view)
+    public EntityCollection<DwgEntity> GetDwgEntities(DwgKeys key)
+    public IEnumerable<ComponentSpecification> GetSpecifications(SpecificationType type)
+    public List<RowData> CreateSpecificationDataset(String tableId, SpecificationType specType)
+    public List<DwgComponent> GetDwgComponents(DwgKeys key)
+    public List<DynamicComponent> GetDynamicComponents(DwgKeys key)
+    public List<NamedPolyline> GetPolylines()
+    public void CreateSection(Double station, IList<String> excludedElements, IList<String> excludedPolylines, List<SectionElement> elements, List<DwgComponent> components)
+    public void AddSectionBlock(String blockName, IList<String> dependentPolylines)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public abstract class ConstructionComponent : UndoObject
+    public ConstructionComponent(Construction owner)
+    protected String Moniker { get; }
+    public Construction Construction { get; }
+    public Object Owner { get; set; }
+    public Culvert Culvert { get; }
+    public Drawing Drawing { get; }
+    public static Boolean TryLoadFromStg(Construction owner, StgNode node, ISerializationContext context, ConstructionComponent component)
+    protected internal virtual void Refresh(DataContext context)
+    protected internal virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected internal virtual void RefreshClvElements(ClvElement root)
+    protected internal virtual void GetDwgEntities(DwgKeys key, EntityCollection<DwgEntity> entities)
+    protected internal virtual void GetDwgComponents(DwgKeys key, IList<DwgComponent> components)
+    protected internal virtual void GetDynamicComponents(DwgKeys key, IList<DynamicComponent> components)
+    protected internal virtual void GetPolylines(IList<NamedPolyline> namedPolylines)
+    protected internal virtual void GetSectionComponents(IList<DynamicSectionComponent> sectionComponents)
+    protected internal virtual void PrepareSpecifications(SpecificationType type, IList<ComponentSpecification> values)
+    protected abstract void OnLoadFromStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    protected abstract void OnSaveToStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public enum ConstructionState
+    Invalidate = 0
+    Refreshing = 1
+    Ready = 2
+    ReadOnly = 3
+
+public sealed class Culvert : UndoObject
+    public Culvert(Object owner)
+    public Guid AlbumGuid { get; set; }
+    public String AlbumName { get; set; }
+    public HoleType HoleType { get; set; }
+    public Int32 HoleCount { get; set; }
+    public Double Diameter { get; set; }
+    public ValuePerValue Hole { get; set; }
+    public String LeaderText { get; set; }
+    public PlanCaptionSide PlanCaptionSide { get; set; }
+    public Boolean IsRotatedPlanCaption { get; set; }
+    public Double PlanCaptionSta { get; set; }
+    public LeaderInfo PlanSectionStartLeader { get; set; }
+    public LeaderInfo PlanSectionEndLeader { get; set; }
+    public Object Owner { get; set; }
+    Culvert Topomatic.Culverts.ICulvertContainer.Culvert { }
+    public Drawing Drawing { get; }
+    public SectionInfo SectionInfo { get; }
+    public Boolean Modified { get; set; }
+    public Boolean ReadOnly { get; set; }
+    public Prism Prism { get; }
+    public Place Place { get; }
+    public Construction Construction { get; }
+    public Reconstruction Reconstruction { get; }
+    public PrecisionStyle PrecisionStyle { get; }
+    public SheetContext SheetContext { get; }
+    public IList<String> SectSurfaces { get; }
+    public String[] ReportTemplate { get; set; }
+    public String Aliace { get; set; }
+    public String PropertiesKey { get; set; }
+    public StgDocument Inputs { get; set; }
+    public Restrictions Restrictions { get; }
+    public Boolean ExtendedGrips { get; set; }
+    public Boolean ProfileElementSelectionStatus { get; set; }
+    public String BuildDetails { get; set; }
+    public Boolean Simplified3DRepresentation { get; set; }
+    public Boolean IncludeToAlgSheet { get; set; }
+    public String Material { get; set; }
+    public String GeologyAlignment { get; set; }
+    public SmdxConfig SmdxConfig { get; }
+    public event EventHandler ProfileElementSelectionStatusChanged
+    public ImProperties GetProperties()
+    public Shell CreateShell()
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public static class CulvertConsts
+    public const String MODEL_TYPE = culvert
+    public const String TASK_ALBUMS = culvert_albums
+    public const String ARRANGEMENT_EDITABLE = arrangement_editable
+    public const String PROPERTIES_KEY = props
+    public const String MIDDLE_PART_AXIS = middle_axis
+    public const String MIDDLE_LENGTH = middle_length
+    public const String MIDDLE_PART_STEPS = middle_part_steps
+    public const String MIDDLE_PART_FOUNDATION_OFFSET = middle_part_foundation_offset
+    public const String MIDDLE_PART_SECTION_WIDTH = middle_part_section_width
+    public const String MIDDLE_PART_HEADER_OFFSETS = middle_offsets
+    public const String PIPE_SHELL = pipe_shell
+    public const String INPUT_SLOPE_STREN_SHELL = input_slope_stren_shell
+    public const String OUTPUT_SLOPE_STREN_SHELL = output_slope_stren_shell
+    public const String PIPE_PROFILE_BOUNDS = pipe_profile_bounds
+    public const String ARRANGEMENT_DELTA_Z = arrangement_delta_z
+    public const String HEADER_OFFSETS = header_offsets
+    public const String SECTION_LENGTHS = section_lengths
+    public const String HEADER_BOTTOM = header_bottom
+    public const String FOUNDATION_BOTTOM = foundation_bottom
+    public const String HEADER_BASE_BOTTOM_Z = header_base_bottom_z
+    public const String HEADER_TOP_FORTIFICATION = header_top_fortification
+    public const String HOLE_COUNT = hole_count
+    public const String FILL_HEIGHT = fill_height
+    public const String H3_POSITION = h3_position
+    public const String H4_POSITION = h4_position
+    public const String H6_POSITION = h6_position
+    public const String DYNAMIC_MODELS_DATA = dynamic_models_data
+    public const String CUTTING_CONTOURS = cutting_contours
+    public const String ARRANGED_SECTIONS_DATA_MIDDLE_PART = arranged_sections_data_middle_part
+    public const String ARRANGED_SECTIONS_DATA_LEFT_HEADER_PART = arranged_sections_data_left_header_part
+    public const String ARRANGED_SECTIONS_DATA_RIGHT_HEADER_PART = arranged_sections_data_right_header_part
+    public const String TRAY_LEFT_POS = tray_left_pos
+    public const String TRAY_RIGHT_POS = tray_right_pos
+    public const String LENGTH = length
+    public const String INPUT_STRENGTHENING_BERM_START = input_strengthening_berm_start
+    public const String INPUT_STRENGTHENING_BERM_END = input_strengthening_berm_end
+    public const String INPUT_STRENGTHENING_SLOPE_TOP = input_strengthening_slope_top
+    public const String INPUT_STRENGTHENING_PROFILE_CONTOUR = input_strengthening_profile_contour
+    public const String OUTPUT_STRENGTHENING_BERM_START = output_strengthening_berm_start
+    public const String OUTPUT_STRENGTHENING_BERM_END = output_strengthening_berm_end
+    public const String OUTPUT_STRENGTHENING_SLOPE_TOP = output_strengthening_slope_top
+    public const String OUTPUT_STRENGTHENING_PROFILE_CONTOUR = output_strengthening_profile_contour
+    public const String SCALED_HEADER_OFFSETS = SCALED_HEADER_OFFSETS
+    public const Double ASPHALT_PLANK_HEIGTH = 0.03
+    public const Double TEXT_HEIGHT = 0.25
+    public const Double MIDDLE_PART_DISTANCE_BETWEEN_SECTION = 0.03
+    public const Double P1_WIDTH = 0.49
+    public const Double P1_HEIGHT = 0.49
+    public const Double P1_FORTIFICATION_CARD_HEIGHT = 0.55
+    public const String HEAD_INSIDE_RIGHT = HEAD_INSIDE_RIGHT
+    public const String HEAD_OUTSIDE_RIGHT = HEAD_OUTSIDE_RIGHT
+    public const String HEAD_INSIDE_LEFT = HEAD_INSIDE_LEFT
+    public const String HEAD_OUTSIDE_LEFT = HEAD_OUTSIDE_LEFT
+    public const String BED_INSIDE_RIGHT = BED_INSIDE_RIGHT
+    public const String BED_OUTSIDE_RIGHT = BED_OUTSIDE_RIGHT
+    public const String BED_INSIDE_LEFT = BED_INSIDE_LEFT
+    public const String BED_OUTSIDE_LEFT = BED_OUTSIDE_LEFT
+    public const String PLAN_BED_WIDTH = PLAN_BED_WIDTH
+    public const String PLAN_MIDDLE_FOUNDATION_WIDTH = PLAN_MIDDLE_FOUNDATION_WIDTH
+    public const String FACADE_SCHEME_INPUT = *SECTION_SCHEME
+    public const String FACADE_SCHEME_OUTPUT = FACADE_SCHEME_OUTPUT
+    public const String MIDDLE_PART_LINK_STRUCTURE = middle_links_structure
+    public const String MIDDLE_PART_LINKS_COUNT = middle_links_count
+    public const String PLAN_DESIGN_STANDARD = culvert_plan
+    public const String PLAN_AXIS_DESIGN_STANDARD = culvert_plan_axis
+    public const String PLAN_SIMPLIFIED_REPRESENTATION_STANDARD = culvert_plan_simplified_representation
+    public const String PLAN_CAPTION_STANDARD = culvert_plan_caption
+    public const String PLAN_ELEVATIONS_STANDARD = culvert_plan_elevations
+    public const String PLAN_SECTIONS_STANDARD = culvert_plan_sections
+
+public struct ReconstructionPart.DismantileLink
+    public ImElement Model
+    public Double Length
+    public Double Width
+    public Double Height
+    public Double DistanceBetween
+    public String PropertyKey
+    public static ReconstructionPart.DismantileLink LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public enum DwgEntityType
+    Dimension = 0
+    Leader = 1
+    Text = 2
+
+public enum DwgKeys
+    None = 0
+    CulvertPlan = 1
+    CulvertProfile = 2
+    CulvertConstruction = 3
+    CulvertSection = 4
+    CamberScheme = 5
+    CulvertFacade = 6
+
+public struct DynamicComponent
+    public DwgEntityType EntityType
+    public List<Vector2D> UpperPoints
+    public List<Vector2D> BasePoints
+    public String Text
+    public Double Height
+    public String Id
+    public DynamicComponentType SourceType
+    public Double Offset
+    public Double TextRotation
+    public Boolean Mirror
+    public TextAlignment Justify
+    public static DynamicComponent LoadFromStg(StgNode node)
+    public static void SaveToStg(DynamicComponent value, StgNode node)
+    public void Assign(DynamicComponent result)
+
+public class DynamicComponents : UpdatableObject
+    public DynamicComponents(Object owner)
+    public Int32 Count { get; }
+    public DynamicComponent Item { get; set; }
+    public Object Owner { get; set; }
+    public void AddDimension(DynamicComponent dimension)
+    public void Filter(IList<DynamicComponent> dimensions, DynamicComponentType type)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public IEnumerator<DynamicComponent> GetEnumerator()
+
+public enum DynamicComponentType
+    DimensionPlan = 0
+    DimensionProfile = 1
+    DimensionSection = 2
+    DimensionInputFacade = 3
+    DimensionOutputFacade = 13
+    LeaderPlan = 4
+    LeaderProfile = 5
+    LeaderSection = 6
+    LeaderInputFacade = 7
+    LeaderOutputFacade = 12
+    TextPlan = 8
+    TextProfile = 9
+    TextSection = 10
+    TextScheme = 11
+    TextInputFacade = 14
+    TextOutputFacade = 15
+
+public sealed class DynamicDataScope : DieselScope
+    public DynamicDataScope(Construction construction)
+    public Boolean Contains(String key)
+    public Boolean Remove(String key)
+    public virtual DieselFunction GetFunction(String name)
+    public void Clear()
+    public void RegisterConst(String key, String volume)
+    public void RegisterConst(String key, Int32 volume)
+    public void RegisterConst(String key, Double volume)
+    public void RegisterExpression(String key, String expression)
+    public void RegisterSumOfImProps(String key, String propertyTag, String[] elementTags)
+    public void RegisterElementsCount(String key, String[] elementTags)
+    public void RegisterElevation(String keyValue, String keyRound, Double value)
+    public void RegisterLength(String keyValue, String keyRound, Double value)
+    public void RegisterGrade(String keyValue, String keyRound, Double value)
+    public String Evaluate(DieselEngine engine, String expression)
+    public String GetValue(DieselEngine engine, String key, String defaultValue)
+    public Nullable<Double> GetDoubleValue(DieselEngine engine, String key)
+    public IDictionary<String, String> GetValues(DieselEngine engine)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class DynamicPolyline
+    public DynamicPolyline()
+    public String Name { get; set; }
+    public List<DynamicPositionInfo> Positions { get; }
+    public Polyline3D GetPolyline(Dictionary<String, Double> variables)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct DynamicSectionComponent
+    public DwgComponent Component
+    public IList<String> DependentPolylines
+    public static DynamicSectionComponent LoadFromStg(Culvert culvert, StgNode node)
+    public DynamicSectionComponent Clone(Culvert culvert)
+    public void SaveToStg(StgNode node)
+
+public enum ExcavationCalculateType
+    Project = 0
+    Ground = 1
+
+public static class Global
+    public Boolean DrawPolylines { get; set; }
+    public Boolean DrawLastAlgCrsCommunication { get; set; }
+    public Nullable<Vector2D> CommunicationBegin { get; set; }
+    public Nullable<Vector2D> CommunicationEnd { get; set; }
+    public Culvert CommunicationCulvert { get; set; }
+    public List<CulvertCommunicationBody> CommunicationBodies { get; set; }
+    public List<Vector3D> AlgCrsClvSectionCache { get; set; }
+
+public static class Hatches
+    public const String CONCRETE_PATTERN_NAME = ANSI31
+    public const Single CONCRETE_PATTERN_SCALE = 0.0394
+    public const String SGM_PATTERN_NAME = AR-CONC
+    public const Single SGM_PATTERN_SCALE = 0.00256
+    public const String SAND_PATTERN_NAME = AR-SAND
+    public const Single SAND_PATTERN_SCALE = 0.00197
+    public const String GRAVEL_PATTERN_NAME = GRAVEL
+    public const Single GRAVEL_PATTERN_SCALE = 0.0394
+
+public enum HoleType
+    Empty = 0
+    Round = 1
+    Rect = 2
+
+public interface ICulvertContainer
+    public Culvert Culvert { get; }
+
+public interface ICulvertGlobalSettings
+    public Boolean SimplifiedCommunicationSection { get; set; }
+
+public interface IDynamicSection
+    public SectionInfo SectionInfo { get; }
+
+public interface ISectionsContainer
+    public Sections Sections { get; }
+
+public struct LeaderInfo
+    public Boolean Mirror
+    public Vector2D Offset
+    public Double Rotation
+    public static LeaderInfo LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct Message
+    public TaskLevel Level
+    public String Text
+    public static Message LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct NamedPolyline
+    public String Name
+    public Polyline3D Polyline
+    public static NamedPolyline LoadFromStg(StgNode node)
+    public void SaveTostg(StgNode node)
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public virtual String ToString()
+
+public enum ReconstructionPart.PartState
+    NotExists = 0
+    Exists = 1
+    Dismantile = 2
+
+public sealed class Place : UpdatableObject
+    public Place(Object owner)
+    public Object Owner { get; set; }
+    public Vector2D StaticCenter { get; set; }
+    public Vector2D StaticDirection { get; set; }
+    public IList<String> EgSurfaces { get; }
+    public IList<String> FgSurfaces { get; }
+    public IList<String> TargetSurfaces { get; }
+    public CrsLine StaticEg { get; }
+    public CrsLine StaticTargetSurface { get; }
+    public CrsLine StaticFg { get; }
+    public String StationStr { get; set; }
+    public Double PipeAlignmentAngle { get; set; }
+    public Double EgFgSurfaceLeftBounds { get; set; }
+    public Double EgFgSurfaceRightBounds { get; set; }
+    public Double EgTsSectionWidth { get; set; }
+    public Boolean UseSfcSolids { get; set; }
+    public Boolean CreateEgSolidByStaticSection { get; set; }
+    public Boolean CreateFgSolidByStaticSection { get; set; }
+    public Boolean CreateTargetSurfaceSolidByStaticSection { get; set; }
+    public IList<Int32> FgCuttingLineCodes { get; }
+    public Culvert Culvert { get; }
+    public Shell GetEgSolid()
+    public void SetStaticEgSolid(Shell egSolid)
+    public Shell CreateTargetSurfaceShellBySection(Double leftWidthOffset, Double rightWidthOffset)
+    public Shell GetTargetSurfaceSolid()
+    public void SetStaticTargetSurfaceSolid(Shell targetSurfaceSolid)
+    public Shell GetFgSolid()
+    public void SetStaticFgSolid(Shell fgSolid)
+    public String TestInfo()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum PlanCaptionSide
+    SectionStart = 0
+    SectionEnd = 1
+
+public sealed class Prism : UndoObject
+    public Prism(Object owner)
+    public Object Owner { get; set; }
+    public Culvert Culvert { get; }
+    public Double LeftLength { get; }
+    public Double RightLength { get; }
+    public Double ScaleFactor { get; }
+    public Vector2D LeftCulvertPosition { get; }
+    public Vector2D RightCulvertPosition { get; }
+    public Double LeftCulvertOffset { get; set; }
+    public Double RightCulvertOffset { get; set; }
+    public Vector2D LeftUrbPosition { get; set; }
+    public Vector2D CenterUrbPosition { get; set; }
+    public Vector2D RightUrbPosition { get; set; }
+    public Vector2D LeftSlopePosition { get; set; }
+    public Vector2D LeftSlopeDirection { get; set; }
+    public Vector2D RightSlopePosition { get; set; }
+    public Vector2D RightSlopeDirection { get; set; }
+    public Vector2D CulvertCenterPosition { get; set; }
+    public Vector2D CulvertDirection { get; set; }
+    public Vector2D CulvertArrangementOffs { get; }
+    public Double CulvertArrangementAngle { get; }
+    public Boolean IsLeftHeaderOutput()
+    public Matrix CalcCulvertArrangementTransform()
+    public Vector2D ApplyCulvertPointArrangementTransform(Vector2D culvertPoint)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class Reconstruction : UndoObject
+    public Reconstruction(Object owner)
+    public Object Owner { get; set; }
+    public Culvert Culvert { get; }
+    public Boolean Enabled { get; set; }
+    public Double LeftManualOffset { get; set; }
+    public Double LeftOffset { get; }
+    public Double RightOffset { get; }
+    public Double RightManualOffset { get; set; }
+    public ReconstructionPart LeftDismantle { get; }
+    public ReconstructionPart RightDismantle { get; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public class ReconstructionPart : UpdatableObject
+    public ReconstructionPart(Object owner)
+    public Object Owner { get; set; }
+    public Culvert Culvert { get; }
+    public IList<ReconstructionPart.DismantileLink> Links { get; }
+    public ReconstructionPart.PartState PortalState { get; set; }
+    public ReconstructionPart.PartState SlopeState { get; set; }
+    public ReconstructionPart.DismantileLink Portal { get; set; }
+    public ReconstructionPart.DismantileLink MainSlopeWall { get; set; }
+    public ReconstructionPart.DismantileLink AddSlopeWall { get; set; }
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    nested: PartState
+    nested: DismantileLink
+
+public sealed class Restrictions : UpdatableObject
+    public Restrictions(Object owner)
+    public Object Owner { get; set; }
+    public Culvert Culvert { get; }
+    public Double MinimumGrade { get; set; }
+    public Double MaximumGrade { get; set; }
+    public Double VerticalDistance { get; set; }
+    public Double HorizontalDistance { get; set; }
+    public Double StandardSlopeGrade { get; set; }
+    public Double StandardBermLength { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class Section : UndoObject
+    public Section(Sections sections)
+    public Object Owner { get; set; }
+    public Sections Sections { get; }
+    public Int32 Number { get; set; }
+    public Double Station { get; set; }
+    public void Invalidate()
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void GetSectionElements(List<SectionElement> sectionElements, List<DwgComponent> sectionComponents)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public struct SectionElement
+    public EntityCollection<DwgEntity> Entities
+    public ImElement Element
+    public Boolean Selectable
+    public SectionElementType ElementType
+    public Boolean ExcludeBounds
+    public static SectionElement LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public enum SectionElementType
+    Empty = 0
+    Construction = 1
+    Eg = 2
+    Ts = 3
+
+public static class SectionHelper
+    public static Boolean TryGetPlanSectionStationByCursor(Culvert culvert, Vector2D cursorPos, Double station)
+    public static Boolean TryGetPlanSectionLine(Culvert culvert, Double station, Vector2D sectionPos, Vector2D lineStart, Vector2D lineEnd)
+    public static Boolean TryGetPlanSectionLineByCursor(Culvert culvert, Vector2D cursorPos, Vector2D lineStart, Vector2D lineEnd)
+    public static Boolean TryGetProfileSectionStationByCursor(Culvert culvert, Vector2D cursorPos, Double station)
+    public static Boolean TryGetProfileSectionLine(Culvert culvert, Double station, Vector2D sectionPos, Vector2D lineStart, Vector2D lineEnd)
+    public static Boolean TryGetProfileSectionLineByCursor(Culvert culvert, Vector2D cursorPos, Vector2D lineStart, Vector2D lineEnd)
+
+public struct SectionInfo
+    public UInt32 Handle
+    public Vector2D Center
+    public Vector2D Direction
+    public CrsLineNode[] Eg
+    public CrsLineNode[] Fg
+    public Vector2D[] AxisPoints
+    public Double FgElevation
+    public Double EgElevation
+    public Double PipeAlignmentAngle
+    public const Int32 AXIS = 0
+    public const Int32 LEDGE = 1
+    public const Int32 REDGE = 2
+    public const Int32 LFOOT = 3
+    public const Int32 RFOOT = 4
+
+public sealed class Sections : UndoObject
+    public Sections(Object owner, Culvert culvert)
+    public Object Owner { get; set; }
+    public Culvert Culvert { get; }
+    public Int32 SelectedIndex { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public event EventHandler Invalidated
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public Boolean TryGetSelectedSection(Section section)
+    public void Add(Section item)
+    public void Clear()
+    public Boolean Contains(Section item)
+    public void CopyTo(Section[] array, Int32 arrayIndex)
+    public Boolean Remove(Section item)
+    public IEnumerator<Section> GetEnumerator()
+    public Int32 IndexOf(Section item)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public sealed class SmdxConfig : UndoObject
+    public SmdxConfig(Culvert culvert)
+    public Object Owner { get; set; }
+    public List<String> GetElementTags()
+    public List<String> GetOverdefinedSmdxTypesElementTags()
+    public void SetSmdxType(String elementTag, ImTypeDescriptor smdxType)
+    public void RemoveSmdxType(String elementTag)
+    public ImTypeDescriptor GetSmdxType(String elementTag, Boolean different)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public static class SmdxProps
+    public const String PROP_TAG_HEAD_KIND = headkind
+    public const String PROP_NAME_HEAD_KIND = Вид оголовка
+    public const String HEAD_KIND_INLET = INLET
+    public const String HEAD_KIND_OUTLET = OUTLET
+    public const String GEOMETRY_VOLUME = geometry_volume
+    public const String LAYER_AREA = layer_area
+    public const String PLAN_AREA = plan_area
+    public const String THICKNESS = thickness
+    public const String MATERIAL_NAME = material_name
+
+public static class SmdxTypes
+    public const String SmdxEntity = SmdxEntity
+    public const String SmdxCulvertElement = SmdxCulvertElement
+    public const String SmdxCulvertModel = SmdxCulvertModel
+    public const String SmdxCulvertHead = SmdxCulvertHead
+    public const String SmdxCulvertMiddle = SmdxCulvertMiddle
+    public const String SmdxCulvertSection = SmdxCulvertSection
+    public const String SmdxCulvertStrengthening = SmdxCulvertStrengthening
+    public const String SmdxCulvertConstructionElement = SmdxCulvertConstructionElement
+
+public static class StgTools
+    public const String CONTEXT_NAME = Context
+    public static ImElement LoadFromStg(StgNode node, String guidKey, String modelKey, ISerializationContext context)
+    public static void SaveToStg(ImElement model, StgNode node, String modelKey, ISerializationContext context)
+    public static void LoadVectorListFromStgArray(IStgArray arr, List<Vector2D> list)
+    public static void SaveVectorListToStgArray(IStgArray arr, List<Vector2D> list)
+    public static void LoadVectorListFromStgArray(IStgArray arr, List<Vector3D> list)
+    public static void SaveVectorListToStgArray(IStgArray arr, List<Vector3D> list)
+    public static void LoadVectorArrayFromStgArray(IStgArray arr, Vector2D[] array)
+    public static void SaveVectorArrayToStgArray(IStgArray arr, Vector2D[] array)
+
+public struct UnitsPerValue
+    public Int32 Units
+    public Double Value
+    public static UnitsPerValue LoadFromStg(StgNode node)
+    public static void SaveToStg(UnitsPerValue value, StgNode node)
+
+public sealed class UnitsPerValueConverter : PropertyTypeConverter
+    public UnitsPerValueConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public struct ValuePerValue
+    public Double Value1
+    public Double Value2
+    public ValuePerValue(Double value1, Double value2)
+    public ValuePerValue Empty { get; }
+    public static ValuePerValue LoadFromStg(StgNode node)
+    public static ValuePerValue LoadFromStg(StgNode node, ValuePerValue defaultValue)
+    public static void SaveToStg(ValuePerValue value, StgNode node)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public Int32 CompareTo(ValuePerValue other)
+
+public sealed class ValuePerValueConverter : PropertyTypeConverter
+    public ValuePerValueConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public static class Variables
+    public const String MIDDLE_PART_SECTION_LX = middle_part_section_lx
+    public const String MIDDLE_PART_SECTION_RX = middle_part_section_rx
+    public const String MIDDLE_PART_LX = middle_part_lx
+    public const String MIDDLE_PART_RX = middle_part_rx
+    public const String MIDDLE_PART_REC_LX = middle_part_rec_lx
+    public const String MIDDLE_PART_REC_RX = middle_part_rec_rx
+    public const String INPUT_ALIFORM_TRAY_DX = input_aliform_tray_dx
+    public const String OUTPUT_ALIFORM_TRAY_DX = output_aliform_tray_dx
+    public const String INPUT_ALIFORM_TRAY_DZ = input_aliform_tray_dz
+    public const String OUTPUT_ALIFORM_TRAY_DZ = output_aliform_tray_dz
+    public const String INPUT_ALIFORM_SHELL_TOP = input_aliform_shell_top
+    public const String OUTPUT_ALIFORM_SHELL_TOP = output_aliform_shell_top
+
+public static class VolumeConstsGlobal
+    public const String _VALUE = _value
+    public const String _ROUND = _round
+    public const String COORDINATE_CONVERTER_DIGITS = coordinate_converter_digits
+    public const String ELEVATION_CONVERTER_DIGITS = elevation_converter_digits
+    public const String LENGTH_CONVERTER_DIGITS = length_converter_digits
+    public const String GRADE_CONVERTER_DIGITS = grade_converter_digits
+    public const String GENERAL_CONVERTER_DIGITS = general_converter_digits
+    public const Int32 VALUE_DIGITS = 8
+    public const String SHOW_END_ZERO_FEET = show_end_zero_feet
+    public const String CONSTRUCTION_TYPE_STR = construction_type_str
+    public const String INITIAL_ALBUM = INITIAL_ALBUM
+    public const String STATION_STR = station_str
+    public const String PIPE_ALIGNMENT_ANGLE_VALUE = pipe_alignment_angle_value
+    public const String PIPE_ALIGNMENT_ANGLE_ROUND = pipe_alignment_angle_round
+    public const String SECTION_GRADE_STR = section_grade_str
+    public const String TERRAIN_TYPE_STR = terrain_type_str
+    public const String GROUND_TYPE_STR = ground_type_str
+    public const String FLOW_TYPE_STR = flow_type_str
+    public const String WATER_CONSUMPTION_VALUE = water_consumption_value
+    public const String WATER_CONSUMPTION_ROUND = water_consumption_round
+    public const String H1_VALUE = h1_value
+    public const String H1_ROUND = h1_round
+    public const String H2_VALUE = h2_value
+    public const String H2_ROUND = h2_round
+    public const String H3_VALUE = h3_value
+    public const String H3_ROUND = h3_round
+    public const String H4_VALUE = h4_value
+    public const String H4_ROUND = h4_round
+    public const String H5_VALUE = h5_value
+    public const String H5_ROUND = h5_round
+    public const String H6_VALUE = h6_value
+    public const String H6_ROUND = h6_round
+    public const String H7_VALUE = h7_value
+    public const String H7_ROUND = h7_round
+    public const String H8_VALUE = h8_value
+    public const String H8_ROUND = h8_round
+    public const String H9_VALUE = h9_value
+    public const String H9_ROUND = h9_round
+    public const String UVV_VALUE = uvv_value
+    public const String UVV_ROUND = uvv_round
+    public const String CHANNEL_ELEVATION_VALUE = channel_elevation_value
+    public const String CHANNEL_ELEVATION_ROUND = channel_elevation_round
+    public const String FREEZING_DEPTH_VALUE = freezing_depth_value
+    public const String FREEZING_DEPTH_ROUND = freezing_depth_round
+    public const String FREEZING_DEPTH_ALBUM_1484 = freezing_depth_album_1484
+    public const String FREEZING_DEPTH_PLUS_025_VALUE = freezing_depth_plus_025_value
+    public const String GROUND_FREEZING_ELEVATION_ON_H7_POINT_ROUND = ground_freezing_elevation_on_h7_point_round
+    public const String INSERT_KEY_FREEZING_INPUT = insert_key_freezing_input
+    public const String FREEZING_INPUT_KEY = freezing_input_key_
+    public const String GROUND_ELEVATION_ON_H9_POINT_VALUE = ground_elevation_on_h9_point_value
+    public const String GROUND_FREEZING_ELEVATION_ON_H9_POINT_ROUND = ground_freezing_elevation_on_h9_point_round
+    public const String INSERT_KEY_FREEZING_OUTPUT = insert_key_freezing_output
+    public const String FREEZING_OUTPUT_KEY = freezing_output_key_
+    public const String LENGTH_LEFT_VALUE = length_left_value
+    public const String LENGTH_LEFT_ROUND = length_left_round
+    public const String LENGTH_RIGHT_VALUE = length_right_value
+    public const String LENGTH_RIGHT_ROUND = length_right_round
+    public const String FILL_HEIGHT_VALUE = fill_height_value
+    public const String FILL_HEIGHT_ROUND = fill_height_round
+    public const String INPUT_A_VALUE = input_a_value
+    public const String INPUT_A_ROUND = input_a_round
+    public const String INPUT_N1_VALUE = input_n1_value
+    public const String INPUT_N1_ROUND = input_n1_round
+    public const String INPUT_M1_VALUE = input_m1_value
+    public const String INPUT_M1_ROUND = input_m1_round
+    public const String INPUT_P1_VALUE = input_p1_value
+    public const String INPUT_P1_ROUND = input_p1_round
+    public const String INPUT_Q1_VALUE = input_q1_value
+    public const String INPUT_Q1_ROUND = input_q1_round
+    public const String INPUT_H025_VALUE = input_h025_value
+    public const String INPUT_H025_ROUND = input_h025_round
+    public const String OUTPUT_D_VALUE = output_d_value
+    public const String OUTPUT_D_ROUND = output_d_round
+    public const String OUTPUT_NK1 = output_nk1
+    public const String OUTPUT_NK2 = output_nk2
+    public const String OUTPUT_NK3 = output_nk3
+    public const String OUTPUT_NK4 = output_nk4
+    public const String OUTPUT_N2_VALUE = output_n2_value
+    public const String OUTPUT_N2_ROUND = output_n2_round
+    public const String OUTPUT_L_VALUE = output_l_value
+    public const String OUTPUT_L_ROUND = output_l_round
+    public const String OUTPUT_M2_VALUE = output_m2_value
+    public const String OUTPUT_M2_ROUND = output_m2_round
+    public const String OUTPUT_P2_VALUE = output_p2_value
+    public const String OUTPUT_P2_ROUND = output_p2_round
+    public const String OUTPUT_Q2_VALUE = output_q2_value
+    public const String OUTPUT_Q2_ROUND = output_q2_round
+    public const String OUTPUT_H025_VALUE = output_h025_value
+    public const String OUTPUT_H025_ROUND = output_h025_round
+    public const String END_T_VALUE = end_t_value
+    public const String END_T_ROUND = end_t_round
+    public const String END_TK_VALUE = end_tk_value
+    public const String END_TK_ROUND = end_tk_round
+    public const String END_B_VALUE = end_b_value
+    public const String END_B_ROUND = end_b_round
+    public const String DELTA_BETWEEN_MIDDLE_FULL = delta_between_middle_full
+    public const String DELTA_BETWEEN_MIDDLE_SMALL = delta_between_middle_small
+    public const String LENGTH_TOTAL_VALUE = length_total_value
+    public const String LENGTH_TOTAL_ROUND = length_total_round
+    public const String LENGTH_TEORY_VALUE = length_teory_value
+    public const String LENGTH_TEORY_ROUND = length_teory_round
+    public const String LENGTH_DELTA_VALUE = length_delta_value
+    public const String LENGTH_DELTA_ROUND = length_delta_round
+    public const String LENGTH_WITHOUT_HEADER_VALUE = length_without_header_value
+    public const String LENGTH_WITHOUT_HEADER_ROUND = length_without_header_round
+    public const String WIDTH_ROAD_VALUE = width_road_value
+    public const String WIDTH_ROAD_ROUND = width_road_round
+    public const String SECTION_GRADE_VALUE = section_grade_value
+    public const String SECTION_GRADE_ROUND = section_grade_round
+    public const String WATER_DIRECTION = water_direction
+    public const String MIDDLE_DEPTH_VALUE = middle_depth_value
+    public const String MIDDLE_DEPTH_ROUND = middle_depth_round
+    public const String MIDDLE_ELEVATION_VALUE = middle_elevation_value
+    public const String MIDDLE_ELEVATION_ROUND = middle_elevation_round
+    public const String INPUT_INCLINE_VALUE = input_incline_value
+    public const String INPUT_INCLINE_ROUND = input_incline_round
+    public const String INPUT_INCLINE_TO_STR = input_incline_to_str
+    public const String OUTPUT_INCLINE_VALUE = output_incline_value
+    public const String OUTPUT_INCLINE_ROUND = output_incline_round
+    public const String OUTPUT_INCLINE_TO_STR = output_incline_to_str
+    public const String GRADE_PIPE_VALUE = grade_pipe_value
+    public const String GRADE_PIPE_ROUND = grade_pipe_round
+    public const String PIPE_PLAN_ALIGNMENT_ANGLE_VALUE = pipe_plan_alignment_angle_value
+    public const String PIPE_PLAN_ALIGNMENT_ANGLE_ROUND = pipe_plan_alignment_angle_round
+    public const String PIPE_PLAN_ALIGNMENT_ANGLE_STR = pipe_plan_alignment_angle_str
+    public const String CRITICAL_DEPTH_VALUE = critical_depth_value
+    public const String CRITICAL_DEPTH_ROUND = critical_depth_round
+    public const String TIGHT_SECTION_VALUE = tight_section_value
+    public const String TIGHT_SECTION_ROUND = tight_section_round
+    public const String GRADE_CRITICAL_VALUE = grade_critical_value
+    public const String GRADE_CRITICAL_ROUND = grade_critical_round
+    public const String OUTPUT_SPEED_CRITICAL_GRADE_VALUE = output_speed_critical_grade_value
+    public const String OUTPUT_SPEED_CRITICAL_GRADE_ROUND = output_speed_critical_grade_round
+    public const String FRONT_SUPPORT_VALUE = front_support_value
+    public const String FRONT_SUPPORT_ROUND = front_support_round
+    public const String OUT_SPEED_NORMATIVE_VALUE = out_speed_normative_value
+    public const String OUT_SPEED_NORMATIVE_ROUND = out_speed_normative_round
+    public const String OUT_SPEED_VALUE = out_speed_value
+    public const String OUT_SPEED_ROUND = out_speed_round
+    public const String CONSTRUCTION_LIFT_VALUE = construction_lift_value
+    public const String CONSTRUCTION_LIFT_ROUND = construction_lift_round
+    public const String SELECTED_FILL_HEIGHT_VALUE = selected_fill_height_value
+    public const String SELECTED_FILL_HEIGHT_ROUND = selected_fill_height_round
+    public const String REQUIRED_FILL_HEIGHT_VALUE = required_fill_height_value
+    public const String REQUIRED_FILL_HEIGHT_ROUND = required_fill_height_round
+    public const String BEAM_THICKNESS_VALUE = beam_thickness_value
+    public const String BEAM_THICKNESS_ROUND = beam_thickness_round
+    public const String WALL_WIDTH_VALUE = wall_width_value
+    public const String WALL_WIDTH_ROUND = wall_width_round
+    public const String SHEET_THICKNESS_VALUE = sheet_thickness_value
+    public const String SHEET_THICKNESS_ROUND = sheet_thickness_round
+    public const String HOLE_COUNT = holes_count
+    public const String MIDDLE_PART_LINKS_COUNT = middle_part_links_count
+    public const String MIDDLE_PART_SECTIONS_COUNT = middle_part_sections_count
+    public const String STANDARD_SLOPE_GRADE_VALUE = standard_slope_grade_value
+    public const String STANDARD_SLOPE_GRADE_ROUND = standard_slope_grade_round
+    public const String MINIMUM_GRADE_VALUE = minimum_grade_value
+    public const String MAXIMUM_GRADE_VALUE = maximum_grade_value
+    public const String VERTICAL_DISTANCE_VALUE = vertical_distance_value
+    public const String LINK_COUNT_VALUE = link_count_value
+    public const String SECTION_COUNT_KEY = section_count_key_
+    public const String INSERT_KEY_SECTION = insert_key_section
+    public const String LINK_IN_SECTION_COUNT_KEY_FOR_REPORT = link_in_section_count_key_for_report_
+    public const String LINK_IN_MIDDLE_COUNT_KEY_FOR_CALC = link_in_middle_count_key_for_calc_
+    public const String LINK_IN_MIDDLE_VOLUME_KEY_FOR_CALC = link_in_middle_volume_key_for_calc
+    public const String INSERT_KEY_LINK_COUNT = insert_key_link_count
+    public const String HOLE_WIDTH_VALUE = hole_width_value
+    public const String HOLE_WIDTH_ROUND = hole_width_round
+    public const String HOLE_HEIGHT_VALUE = hole_height_value
+    public const String HOLE_HEIGHT_ROUND = hole_height_round
+    public const String DIAMETER_VALUE = diameter_value
+    public const String DIAMETER_ROUND = diameter_round
+    public const String INPUT_HEADER_TYPE_STR = input_header_type_str
+    public const String OUTPUT_HEADER_TYPE_STR = output_header_type_str
+    public const String ALBUM_INPUT_HEADER_RUBBLE_HEIGHT_VALUE = album_input_header_rubble_height_value
+    public const String ALBUM_INPUT_HEADER_RUBBLE_HEIGHT_ROUND = album_input_header_rubble_height_round
+    public const String ALBUM_OUTPUT_HEADER_RUBBLE_HEIGHT_VALUE = album_output_header_rubble_height_value
+    public const String ALBUM_OUTPUT_HEADER_RUBBLE_HEIGHT_ROUND = album_output_header_rubble_height_round
+    public const String INPUT_HEADER_STONE_HEIGHT_VALUE = input_header_stone_height_value
+    public const String INPUT_HEADER_STONE_HEIGHT_ROUND = input_header_stone_height_round
+    public const String INPUT_HEADER_SGM_HEIGHT_VALUE = input_header_sgm_height_value
+    public const String INPUT_HEADER_SGM_HEIGHT_ROUND = input_header_sgm_height_round
+    public const String OUTPUT_HEADER_STONE_HEIGHT_VALUE = output_header_stone_height_value
+    public const String OUTPUT_HEADER_STONE_HEIGHT_ROUND = output_header_stone_height_round
+    public const String OUTPUT_HEADER_SGM_HEIGHT_VALUE = output_header_sgm_height_value
+    public const String OUTPUT_HEADER_SGM_HEIGHT_ROUND = output_header_sgm_height_round
+    public const String FORTIFICATION_TYPE_STR = fortification_type_str
+    public const String FOUNDATION_TYPE_STR = foundation_type_str
+    public const String PIT_WIDTH_VALUE = pit_width_value
+    public const String PIT_WIDTH_ROUND = pit_width_round
+    public const String OUTPUT_BERM_LENGTH_VALUE = output_berm_length_value
+    public const String OUTPUT_BERM_LENGTH_ROUND = output_berm_length_round
+    public const String INPUT_BERM_LENGTH_VALUE = input_berm_length_value
+    public const String INPUT_BERM_LENGTH_ROUND = input_berm_length_round
+    public const String INPUT_STRENGTHENING_VALID = input_strengthening_valid
+    public const String OUTPUT_STRENGTHENING_VALID = output_strengthening_valid
+    public const String EXCAVATION_PIT_MIDDLE_VALUE = excavation_pit_middle_value
+    public const String EXCAVATION_PIT_MIDDLE_ROUND = excavation_pit_middle_round
+    public const String EXCAVATION_PIT_MIDDLE_ALBUM_VALUE = excavation_pit_middle_album_value
+    public const String EMBANKMENT_PIT_MIDDLE_ALBUM_VALUE = embankment_pit_middle_album_value
+    public const String EXCAVATION_PIT_MIDDLE_ADD_VALUE = excavation_pit_middle_add_value
+    public const String EMBANKMENT_PIT_MIDDLE_ADD_VALUE = embankment_pit_middle_add_value
+    public const String EXCAVATION_PIT_MIDDLE_PER_METER = excavation_pit_middle_per_meter
+    public const String EMBANKMENT_PIT_MIDDLE_AREA_VALUE = embankment_pit_middle_area_value
+    public const String EXCAVATION_PIT_MIDDLE_AREA_VALUE = excavation_middle_area_value
+    public const String EXCAVATION_PIT_HEADER_VALUE = excavation_pit_header_value
+    public const String EXCAVATION_PIT_HEADER_ROUND = excavation_pit_header_round
+    public const String EXCAVATION_PIT_HEADER_ALBUM_VALUE = excavation_pit_header_album_value
+    public const String EMBANKMENT_PIT_HEADER_ALBUM_VALUE = embankment_pit_header_album_value
+    public const String EXCAVATION_PIT_HEADER_ADD_VALUE = excavation_pit_header_add_value
+    public const String EMBANKMENT_PIT_HEADER_ADD_VALUE = embankment_pit_header_add_value
+    public const String EXCAVATION_PIT_HEADER_BASE = excavation_pit_header_base
+    public const String EXCAVATION_PIT_HEADER_CALC = excavation_pit_header_calc
+    public const String EMBANKMENT_PIT_LEFT_HEADER_AREA_VALUE = embankment_pit_left_header_area_value
+    public const String EXCAVATION_PIT_LEFT_HEADER_AREA_VALUE = excavation_pit_left_header_area_value
+    public const String EMBANKMENT_PIT_RIGHT_HEADER_AREA_VALUE = embankment_pit_right_header_area_value
+    public const String EXCAVATION_PIT_RIGHT_HEADER_AREA_VALUE = excavation_pit_right_header_area_value
+    public const String GRAVEL_SAND_MIX_TOTAL_VALUE = gravel_sand_mix_total_value
+    public const String GRAVEL_SAND_MIX_TOTAL_ROUND = gravel_sand_mix_total_round
+    public const String GRAVEL_SAND_MIX_HEADER = gravel_sand_mix_header
+    public const String GRAVEL_SAND_MIX_HEADER_VALUE = gravel_sand_mix_header_value
+    public const String GRAVEL_SAND_MIX_HEADER_ROUND = gravel_sand_mix_header_round
+    public const String GRAVEL_SAND_MIX_INFILLSINUSES_PER_METR = gravel_sand_mix_infillsinuses_per_metr
+    public const String GRAVEL_SAND_MIX_INFILLSINUSES = gravel_sand_mix_infillsinuses
+    public const String GRAVEL_SAND_MIX_MIDDLE_PER_METR = gravel_sand_mix_middle_per_metr
+    public const String SAFETY_BLOCK_ASPHALT_CONCRETE_MIDDLE_VALUE = safety_block_asphalt_concrete_middle_value
+    public const String SAFETY_BLOCK_ASPHALT_CONCRETE_MIDDLE_ROUND = safety_block_asphalt_concrete_middle_round
+    public const String SAFETY_BLOCK_ASPHALT_CONCRETE_HEADER_VALUE = safety_block_asphalt_concrete_header_value
+    public const String SAFETY_BLOCK_ASPHALT_CONCRETE_HEADER_ROUND = safety_block_asphalt_concrete_header_round
+    public const String GRAVEL_SAND_MIX_MIDDLE_VALUE = gravel_sand_mix_middle_value
+    public const String GRAVEL_SAND_MIX_MIDDLE_ROUND = gravel_sand_mix_middle_round
+    public const String GRAVEL_HEADER_VALUE = gravel_header_value
+    public const String GRAVEL_HEADER_ROUND = gravel_header_round
+    public const String PRECAST_CONCRETE_HEADER_VALUE = precast_concrete_header_value
+    public const String PRECAST_CONCRETE_HEADER_ROUND = precast_concrete_header_round

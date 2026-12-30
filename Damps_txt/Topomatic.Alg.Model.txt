@@ -1,0 +1,43 @@
+﻿// Topomatic.Alg.Model.txt (часть 1)
+// Topomatic.Alg.Model, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Model ===
+
+public class AlignmentActivityManager : UpdatableObject
+    public AlignmentActivityManager(Object owner)
+    public Int32 CurrentSection { get; set; }
+    public Int32 EndSection { get; set; }
+    public Int32 ActiveTransitionIndex { get; set; }
+    public Object Owner { get; set; }
+    public event EventHandler ActiveTransitionIndexChanged
+    public event EventHandler CurrentSectionChanged
+
+public abstract class AlignmentModel : StateControllerObject
+    public AlignmentModel()
+    public ImElementCollection ImCollection { get; }
+    public AlignmentActivityManager ActivityManager { get; }
+    public LayerLinks LayerLinks { get; }
+    public Guid Id { get; set; }
+    public Drawing Drawing { get; }
+    public Surface Surface { get; }
+    public Alignment Alignment { get; }
+    IStationing Topomatic.Cad.Foundation.Stationing.IStationingRepository.Stationing { }
+    IKilometers Topomatic.Cad.Foundation.Stationing.IKilometersRepository.Kilometers { }
+    Double Topomatic.Cad.Foundation.ICurve.Length { }
+    public Boolean HasBasisCurve { get; set; }
+    public String BasisCurveRelativePath { get; set; }
+    public IStationingCurve BasisCurve { get; }
+    protected abstract Alignment CreateAlignment()
+    public void Dispose()
+    public void GenerateNewId()
+    public void LoadFromFile(String path)
+    public void LoadFromStream(Stream stream)
+    public void SaveToFile(String path)
+    public void SaveToStream(Stream stream)
+    protected virtual void LoadStg(Object sender, StgDocumentOperationEventArgs e)
+    protected virtual void SaveStg(Object sender, StgDocumentOperationEventArgs e)
+    public void UpdateSurface()
+    public void InvalidateSurface()
+    public abstract void BuildSurface(Surface surface, Boolean forced)
+    public void BuildSurface()
+    public abstract void RefreshRelativePaths(URI folderUri)

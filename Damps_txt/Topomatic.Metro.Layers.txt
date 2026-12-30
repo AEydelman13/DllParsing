@@ -1,0 +1,523 @@
+﻿// Topomatic.Metro.Layers.txt (часть 1)
+// Topomatic.Metro.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Metro.Layers ===
+
+public class MetroAlgPlanLayer : MetroLayer
+    public static Guid Guid
+    public MetroAlgPlanLayer(String name)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual String OnGetAuxiliaryText(Vector3D location)
+    nested: MetroPlanLineController
+
+public class MetroDatumsLayer : AlgLayer
+    public static Guid Guid
+    public MetroDatumsLayer(String name)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public static MetroDatumsLayer GetPlanLayer(CadView cadView)
+    public static MetroDatumsLayer GetPlanLayer(CadView cadView, Boolean readOnly)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void PaintItem(DeviceContext dc, Datum datum, Boolean off_enable, Double radius)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected List<KeyValuePair<Vector3D, GeometryModelsCache>> GetCache()
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual Boolean OnGetLimits3d(BoundingBox3D limits)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual String OnGetAuxiliaryText(Vector3D location)
+
+public abstract class MetroLayer : AlgLayer
+    protected MetroLayer()
+    protected virtual void DrawLines(DeviceContext dc, Polyline2DCurve line, Color straight, Color arc, Int32 start, Int32 end)
+    protected virtual void OnPaint3d(DeviceContext dc)
+
+public class MetroReferenceCrsAdditionalLayer.MetroLayerObject
+    public MetroReferenceCrsAdditionalLayer.MetroLayerObject(AlgBaseCrossSectionLayer layer, CrsNode node, CadColor color)
+    public Vector2D Position { get; }
+    public CadColor Color { get; }
+    public Int32 Code { get; }
+    public AlgBaseCrossSectionLayer Layer { get; }
+    public void Paint(DeviceContext dc)
+    public virtual String ToString()
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public class MetroPlanLayer : MetroLayer
+    public static Guid Guid
+    public MetroPlanLayer(String name)
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public static MetroPlanLayer GetPlanLayer(CadView cadView)
+    public static MetroPlanLayer GetPlanLayer(CadView cadView, Boolean readOnly)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    protected virtual Boolean AddNewVertex(Vector2D point)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnMouseDoubleClick(MouseEventArgs e)
+    protected virtual String OnGetAuxiliaryText(Vector3D location)
+
+public class MetroAlgPlanLayer.MetroPlanLineController
+    public MetroAlgPlanLayer.MetroPlanLineController()
+    public IEnumerable GetGrips(Alignment alg, MetroPlanLine aline, CadColor color, Object cadview)
+
+public class MetroReferenceCrossSectionLayer : AlgBaseCrossSectionLayer
+    public static Guid Guid
+    public MetroReferenceCrossSectionLayer(String name)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+public class MetroReferenceCrsAdditionalLayer : AlgBaseCrossSectionLayer
+    public static Guid Guid
+    public MetroReferenceCrsAdditionalLayer(String name)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnPaint(CadPen pen)
+    nested: ReferenceCrsSelectionSet
+    nested: MetroLayerObject
+
+public class MetroTonnelLayer : MetroLayer
+    public static Guid Guid
+    public MetroTonnelLayer(String name)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual String OnGetAuxiliaryText(Vector3D location)
+    protected virtual void OnPaint3d(DeviceContext dc)
+
+public class MetroTransitionsLayer : ProjectTransitionsLayer
+    public MetroTransitionsLayer(String name)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void DrawProjectTransition(CadPen pen)
+    protected virtual void DrawGripLine(CadPen pen, CadColor color, ProjectProfile profile, GapsCollection gaps)
+
+public class MetroReferenceCrsAdditionalLayer.ReferenceCrsSelectionSet : SelectionSet
+    public MetroReferenceCrsAdditionalLayer.ReferenceCrsSelectionSet(MetroReferenceCrsAdditionalLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+public class StaticSignsLayer : MetroLayer
+    public static Guid Guid
+    public StaticSignsLayer(String name)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public StaticSigns Signs { get; }
+    public String Name { get; }
+    public MetroStaticSignsStyle Style { get; }
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    public static String ParseAttribute(SemanticDataSet semantic, String attrValue)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+public class StaticSignsProfileLayer : AlgBaseProfileLayer
+    public static Guid Guid
+    public StaticSignsProfileLayer(String name)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+=== namespace Topomatic.Metro.Layers.EditableLayers.Azimuth ===
+
+public class AzimuthEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public AzimuthEiController()
+    protected AlignmentLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual EditableItemsWrapper CreateWrapper(CadView cadView, EditableItemsKey editableItemsKey)
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+
+public class AzimuthEiDrawer : EditableItemsDrawer
+    public AzimuthEiDrawer(MetroAlignment alignment, CadView cadView)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public void DrawItem(CadPen pen, PlanLine.Vertex firstVertex, PlanLine.Vertex secondVertex, Vector2D textOffset, Double additionalRotation, Boolean flipped, Boolean isTurnedDirection)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public static Boolean GetTextPosition(MetroAlignment alignment, Double scale, PlanLine.Vertex firstVertex, PlanLine.Vertex secondVertex, Boolean isTurnedDirection, Vector2D position, Double rotation)
+    public static String GetAzimuthString(PlanLine.Vertex firstVertex, PlanLine.Vertex secondVertex, Boolean back, MetroAzimuthStyle style)
+    public static String GetLenghtString(MetroAlignment alignment, PlanLine.Vertex first, PlanLine.Vertex second)
+    public static List<DwgEntity> CreatePlanchetDwgEntities(MetroAlignment alignment, DwgLayer layer, TextStandard textStd, PlanLine.Vertex firstVertex, PlanLine.Vertex secondVertex, Double scale, Vector2D offset, Double additionalRotation, Boolean flipped, Boolean isTurnedDirection)
+
+=== namespace Topomatic.Metro.Layers.EditableLayers.ClothoidElements ===
+
+public class MetroClothoidElementsEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public MetroClothoidElementsEiController()
+    protected AlignmentLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey editableItemsKey)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+public class MetroClothoidElementsEiDrawer : EditableItemsDrawer
+    public MetroClothoidElementsEiDrawer(MetroAlignment alignment, CadView cadView)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawItem(Boolean enable, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public void DrawItem(CadPen pen, Int32 index, Int32 dataType, Int32 dataIndex, Vector2D textOffset, Double additionalRotation, Boolean flipped)
+    public static TextAlignment Convert(TextJustify justify)
+    public static Double GetStation(MetroAlignment alignment, Int32 index, Int32 dataType)
+    public Vector2D TextPosition(Int32 index, Int32 dataType, Int32 dataIndex)
+    public Boolean TextBounds(Int32 index, Int32 dataType, Int32 dataIndex, Vector2D textOffset, BoundingBox2D bounds)
+    public static List<DwgEntity> CreatePlanchetDwgEntities(MetroAlignment alignment, TextStandard textStd, Double scale, Drawing drawing, Int32 index, Int32 dataType, Int32 dataIndex, Vector2D textOffset, Double additionalRotation, Boolean flip)
+
+=== namespace Topomatic.Metro.Layers.EditableLayers.CrossElements ===
+
+public class CrossCache
+    public CrossCache(MetroAlignment metroAlignment)
+    public Int32 Count { get; }
+    public Dictionary<String, List<CrossCache.Item>> Items { get; }
+    public void Update()
+    public static Boolean GetCrossInfo(MetroAlignment alignment, MetroAlignment secondAlignment, Double station, Int32 dataIndex, Nullable<Double> offset, Vector2D sect1, Vector2D sect2, Vector2D pos, Vector2D second_pos)
+    nested: Item
+
+public class CrossElementEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public CrossElementEiController()
+    protected AlignmentLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey editableItemsKey)
+
+public class CrossElementsEiDrawer : EditableItemsDrawer
+    public CrossElementsEiDrawer(MetroAlignment alignment, CrossCache cache, CadView cadView)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public static void TextPosition(Int32 positionIndex, Double scale, TextStandard textStandard, Vector2D pos1, Vector2D pos2, Vector2D textPos, Double rotation, TextJustify tj)
+    public CadColor GetColor(Int32 index)
+
+public struct CrossCache.Item
+    public String Uid
+    public Double Station
+    public Int32 DataIndex
+    public Int32 DataPosition
+    public Vector2D Pos1
+    public Vector2D Pos2
+    public Double Offset
+
+=== namespace Topomatic.Metro.Layers.EditableLayers.DatumsLayer ===
+
+public class DatumsEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public DatumsEiController()
+    protected AlignmentLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual EditableItemsWrapper CreateWrapper(CadView cadView, EditableItemsKey editableItemsKey)
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+
+public class DatumsEiDrawer : EditableItemsDrawer
+    public DatumsEiDrawer(MetroAlignment alignment, CadView cadView)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public void DrawItem(CadPen pen, Double station, UInt32 num, Double angle, Vector2D pos_offset, Double offset, OffsetSide off_side)
+    public static Boolean GetTextPosition(MetroAlignment alignment, Double scale, Double station, OffsetSide offsetSide, Double dtm_offset, Vector2D position, Double rotation, TextJustify justify)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+
+=== namespace Topomatic.Metro.Layers.EditableLayers.GeometricPoints ===
+
+public class GeometricPointsDrawer : EditableItemsDrawer
+    public GeometricPointsDrawer(MetroAlignment alignment, CadView cadView)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawItem(Boolean enable, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public void DrawItem(CadPen pen, Int32 index, Int32 dataIndex, Vector2D textOffset, Double additionalRotation, Boolean flipped)
+    public void DrawText(CadPen pen, String text, Vector2D position, Double additionalRotation, Int32 side)
+    public static Boolean TextPosition(MetroAlignment metro, Int32 index, Int32 dataIndex, Double scale, TextStandard std, Vector2D textPos)
+    public Boolean TextBounds(String text, Vector2D position, Int32 side, BoundingBox2D bounds)
+    public virtual void DrawLayer(Boolean enabled, CadPen pen)
+    public static List<DwgEntity> CreatePlanchetDwgEntities(MetroAlignment alignment, GeometricPoint point, Vector2D textPos, TextStandard textStd, Double scale, Double rotation, Drawing drawing, Int32 dataIndex)
+
+public class GeometricPointsEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public GeometricPointsEiController()
+    protected AlignmentLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey editableItemsKey)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+=== namespace Topomatic.Metro.Layers.EditableLayers.LineSegments ===
+
+public class MetroLineSegmentsEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public MetroLineSegmentsEiController()
+    public IList<LineSegmentItems> LineSegmentsCache { get; }
+    protected AlignmentLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey editableItemsKey)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+public class MetroLineSegmentsEiDrawer : EditableItemsDrawer
+    public MetroLineSegmentsEiDrawer(MetroAlignment alignment, CadView cadView)
+    public static Boolean GetTextPosition(MetroAlignment alignment, Double scale, Double startSta, Double endSta, Boolean general, Vector2D position, Double rotation)
+    public void DrawItem(CadPen pen, Double start, Double end, Vector2D textOffset, Double additionalRotation, Boolean flipped, Boolean general)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public static List<DwgEntity> CreatePlanchetDwgEntities(MetroAlignment alignment, DwgLayer layer, Double scale, Double start, Double end, Vector2D textOffset, Double additionalRotation, Boolean flipped, Boolean general)
+
+=== namespace Topomatic.Metro.Layers.EditableLayers.PlanVertex ===
+
+public class MetroPlanVertexEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public MetroPlanVertexEiController()
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    protected AlignmentLayerStyleItem Style { get; }
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey editableItemsKey)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+public class MetroPlanVertexEiDrawer : EditableItemsDrawer
+    public MetroPlanVertexEiDrawer(Alignment alignment, CadView cadView)
+    public Vector2D TextPosition(PlanLine.Vertex vertex, Int32 index)
+    public void DrawItem(CadPen pen, PlanLine.Vertex vertex, Int32 index, Vector2D textOffset, Double additionalAngle, Boolean flip)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public virtual void DrawLayer(Boolean enabled, CadPen pen)
+    public static List<DwgEntity> GetLayerDwgEntities(Alignment alignment, DwgLayer layer, Double scale)
+    public static DwgText GetDwgText(Alignment alignment, DwgLayer layer, Double scale, PlanVertexEditableItemsKey key, MetroEditableItem item, TextStandard textStandard)
+
+=== namespace Topomatic.Metro.Layers.EditableLayers.PlanVertexElements ===
+
+public class MetroPlanVertexElementsEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public MetroPlanVertexElementsEiController()
+    protected AlignmentLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey editableItemsKey)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+public class MetroPlanVertexElementsEiDrawer : EditableItemsDrawer
+    public MetroPlanVertexElementsEiDrawer(MetroAlignment alignment, CadView cadView)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawItem(Boolean enable, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public void DrawItem(CadPen pen, Int32 index, Int32 dataType, Int32 dataIndex, Vector2D textOffset, Double additionalRotation, Boolean flipped)
+    public static TextAlignment Convert(TextJustify justify)
+    public static String PrepareElementsString(MetroAlignment alignment, Double angle, Double radius, Double k, Double kk, Double l, Double t, Double c, Double h, Double q, Double z)
+    public Vector2D TextPosition(Int32 index, Int32 dataType, Int32 dataIndex)
+    public Boolean TextBounds(Int32 index, Int32 dataType, Int32 dataIndex, Vector2D textOffset, BoundingBox2D bounds)
+    public static List<DwgEntity> CreatePlanchetDwgEntities(MetroAlignment alignment, TextStandard textStd, Double scale, Drawing drawing, Int32 index, Int32 dataType, Int32 dataIndex, Vector2D textOffset, Double additionalRotation, Boolean flip)
+
+=== namespace Topomatic.Metro.Layers.EditableLayers.PlanVertexElementsExtension ===
+
+public class MetroPlanVertexElementsExtensionEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public MetroPlanVertexElementsExtensionEiController()
+    protected AlignmentLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey editableItemsKey)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+public class MetroPlanVertexElementsExtensionEiDrawer : EditableItemsDrawer
+    public MetroPlanVertexElementsExtensionEiDrawer(MetroAlignment alignment, CadView cadView)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawItem(Boolean enable, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public void DrawItem(CadPen pen, Int32 index, Int32 dataType, Int32 dataIndex, Vector2D textOffset, Double additionalRotation, Boolean flipped)
+    public static String PrepareElementsString(MetroAlignment alignment, Int32 index, Vector2D center, Double angle, Double radius, Double k, Double kk, Double l, Double t, Double c, Double h, Double q, Double z)
+    public Vector2D TextPosition(Int32 index, Int32 dataType, Int32 dataIndex, Boolean flipped)
+    public Boolean TextBounds(Int32 index, Int32 dataType, Int32 dataIndex, Boolean flipped, Vector2D textOffset, BoundingBox2D bounds)
+    public static List<DwgEntity> CreatePlanchetDwgEntities(MetroAlignment alignment, TextStandard textStd, Double scale, Drawing drawing, Int32 index, Int32 dataType, Int32 dataIndex, Vector2D textOffset, Double additionalRotation, Boolean flip)
+
+=== namespace Topomatic.Metro.Layers.EditableLayers.Stationing ===
+
+public class MetroStationingEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public MetroStationingEiController()
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    protected AlignmentLayerStyleItem Style { get; }
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey key)
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey key)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+public class MetroStationingEiDrawer : EditableItemsDrawer
+    public MetroStationingEiDrawer(CadView cadView, MetroAlignment alignment)
+    public Boolean TextPosition(Double station, Vector2D pos)
+    public Vector2D TextPosition(Vector2D pos, Double angle)
+    public static Vector2D TextPosition(MetroAlignment alignment, Double scale, Vector2D pos, Double angle)
+    public static String GetPkString(MetroAlignment alignment, Double station, Int32 stepIndex, Boolean showDecimal)
+    public virtual Boolean GetLimits(EditableItemsKey editableKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawLayer(Boolean enable, CadPen pen)
+    public virtual void DrawItem(Boolean enable, CadPen pen, EditableItemsKey editableKey, Object editableItem)
+    public void DrawChopText(CadPen pen, Double station, Double chopValue, Boolean flipped, Vector2D textOffset)
+    public Boolean ChopTextPosition(Double station, Double chopValue, Vector2D tmpPos)
+    public static List<DwgEntity> GetLayerEntitis(MetroAlignment alignment, Drawing drawing, Double scale)
+    public static List<DwgEntity> GetLayerEntitis(MetroAlignment alignment, Drawing drawing, Double station, Double scale)
+    public static DwgText GetChopDwgText(MetroAlignment alignment, Drawing drawing, Double scale, Boolean flipped, Vector2D textOffset, Double prevSta, Double length)
+    public static DwgText GetDwgText(MetroAlignment alignment, Drawing drawing, Double station, Int32 stepIndex, Vector2D textOffset, Double scale, Boolean flipped, StationingItemStyle itemStyle)
+
+=== namespace Topomatic.Metro.Layers.EditableLayers.StationongCoordinates ===
+
+public class StationingCoordinatesEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public StationingCoordinatesEiController()
+    protected AlignmentLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey key)
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey key)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+
+public class StationingCoordinatesEiDrawer : EditableItemsDrawer
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public static String GetCoordinatesString(MetroAlignment alignment, Vector2D pos)
+    public static Vector2D TextPosition(MetroAlignment alignment, Double station, Double scale)
+    public Boolean TextPosition(Double station, Vector2D pos)
+    public Vector2D TextPosition(Vector2D pos, Double angle)
+    public static List<DwgEntity> CreatePlanchetDwgEntities(MetroAlignment alignment, TextStandard textStd, Double scale, DwgLayer layer, Double station, Vector2D offset, Boolean flipped)
+
+=== namespace Topomatic.Metro.Layers.MetroCRSegments ===
+
+public class CRSegmentWrapper
+    public CRSegmentWrapper(MetroCRSegmentsLayer layer, MetroCRSegment segment)
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public String Name { get; }
+    public String Length { get; }
+    public Double LeftGap { get; }
+    public Double RightGap { get; }
+    public Boolean StartBend { get; }
+    public Double StartBendLen { get; }
+    public BendGradeType StartBendGrade { get; }
+    public Boolean EndBend { get; }
+    public Double EndBendLen { get; }
+    public BendGradeType EndBendGrade { get; }
+    public MetroRailsSegmentStatus Status { get; }
+    public IStationing Stationing { get; }
+    public MetroCRSegment Segment { get; }
+    public ILayer Layer { get; set; }
+    public virtual String ToString()
+    public Boolean Equals(CRSegmentWrapper other)
+
+public class MetroCRSegmentsLayer.CRSelectionSet : SelectionSet
+    public MetroCRSegmentsLayer.CRSelectionSet(CadViewLayer layer)
+    public Boolean IsLayerVisible { get; }
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+public class MetroCRSegmentsLayer : AlgLayer
+    public static Guid Guid
+    public MetroCRSegmentsLayer(String name)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public String ObjectName { get; }
+    public MetroCRSegmentsTable LeftSide { get; }
+    public MetroCRSegmentsTable RightSide { get; }
+    public MetroCRSegmentStyle Style { get; }
+    public static MetroCRSegmentsLayer GetPlanLayer(CadView cadView)
+    public static MetroCRSegmentsLayer GetPlanLayer(CadView cadView, Boolean readOnly)
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnPaint(CadPen pen)
+    public void DrawLine(DeviceContext dc, IList<BugleVector2D> line)
+    public void DrawBends(DeviceContext dc, MetroCRSegment segment)
+    nested: CRSelectionSet

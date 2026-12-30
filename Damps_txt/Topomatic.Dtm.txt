@@ -1,0 +1,35 @@
+﻿// Topomatic.Dtm.txt (часть 1)
+// Topomatic.Dtm, версия 16.0.67.40
+
+=== namespace Topomatic.Dtm ===
+
+public abstract class DrawingModel : StateControllerObject
+    public const String MODEL_TYPE = application/dwg
+    public DrawingModel()
+    public Drawing Drawing { get; }
+    public void Dispose()
+    public abstract void LoadFromFile(String path)
+    public abstract void SaveToFile(String path)
+
+public sealed class TerrainModel : StateControllerObject
+    public const String MODEL_TYPE = dtm
+    public TerrainModel()
+    public Surface Surface { get; }
+    public Double MaxSlopeOffset { get; set; }
+    public IList<String> References { get; }
+    Double Topomatic.Cad.Foundation.ICurve.Length { }
+    IStationing Topomatic.Cad.Foundation.Stationing.IStationingRepository.Stationing { }
+    IKilometers Topomatic.Cad.Foundation.Stationing.IKilometersRepository.Kilometers { }
+    public Guid Id { get; set; }
+    Drawing Topomatic.Dwg.IDrawingContainer.Drawing { }
+    Surface Topomatic.Sfc.ISurfaceContainer.Surface { }
+    public ImElementCollection ImCollection { get; }
+    public Boolean HasBasisCurve { get; set; }
+    public String BasisCurveRelativePath { get; set; }
+    public IStationingCurve BasisCurve { get; }
+    public void Dispose()
+    public void LoadFromFile(String path)
+    public void LoadFromStream(Stream stream)
+    public void SaveToFile(String path)
+    public void SaveToStream(Stream stream)
+    public IEnumerable<String> GetReferences()

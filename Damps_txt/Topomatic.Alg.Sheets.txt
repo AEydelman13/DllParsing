@@ -1,0 +1,112 @@
+﻿// Topomatic.Alg.Sheets.txt (часть 1)
+// Topomatic.Alg.Sheets, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Sheets ===
+
+public sealed class AlgSheetsPluginHost : PluginHostInitializator
+    public AlgSheetsPluginHost()
+    public virtual void Initialize(PluginFactory factory)
+    protected virtual Type[] GetTypes()
+
+public class MeasuringsOnCrsSheetFrame : UserSheetWizardFrame
+    public MeasuringsOnCrsSheetFrame()
+    public String Title { get; }
+    public virtual void OnInitialize(UserSheet sheet)
+    public virtual Boolean OnFinallize(UserSheet sheet)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Alg.Sheets.Sheets ===
+
+public class AlgGradeSheetFrame : UserSheetWizardFrame
+    public AlgGradeSheetFrame()
+    public String Title { get; }
+    public virtual void OnInitialize(UserSheet sheet)
+    public virtual Boolean OnFinallize(UserSheet sheet)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public Double 
+
+    public Double 
+
+    public String 
+
+
+=== namespace 
+ ===
+
+public struct 
+.
+.
+
+    public Double 
+
+    public Int32 
+
+    public Boolean 
+
+    public Double 
+
+    public Boolean 
+
+    public Double 
+
+    public Boolean 
+
+    public Double 
+
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+public struct 
+.
+
+    public Double 
+
+    public 
+.
+ 
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+    public Vector2D 
+
+    public Int32 
+
+
+public struct 
+.
+
+    public Double 
+
+    public Double 
+
+    public Vector2D 
+
+    public Vector2D 
+
+    public 
+.
+(Double , Double , Vector2D , Vector2D , Boolean )
+    public Boolean 
+(PlanLine , Double , Double , Double , Double )
+    public Boolean 
+(Double )

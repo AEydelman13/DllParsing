@@ -1,0 +1,115 @@
+﻿// Topomatic.Maps.Controller.txt (часть 1)
+// Topomatic.Maps.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Maps.Controller ===
+
+public class MapsPluginHost : PluginHostInitializator
+    public MapsPluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace Topomatic.Maps.Controller.Design ===
+
+public class DatumPropertyProvider.
+ : PropertyEditor
+    public DatumPropertyProvider.
+(DatumPropertyProvider.
+ )
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext )
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext , Int32 )
+    public virtual Object EditValue(IPropertyTypeDescriptorContext , IPropertyWindowsFormsEditorService , Int32 )
+
+public class DatumPropertyProvider.
+ : PropertyTypeConverter
+    public DatumPropertyProvider.
+()
+    public virtual Boolean CanConvertFromString(Type )
+    public virtual Boolean CanConvertToString(Type )
+    public virtual Object ConvertFromString(String )
+    public virtual String ConvertToString(Object )
+
+public class DatumPropertyProvider.
+ : SimpleProperty
+    public DatumPropertyProvider.
+(DatumPropertyProvider , PropertyInfo , Object , Object[] )
+    public PropertyTypeConverter Converter { get; }
+    public Boolean IsEditable { get; }
+    public PropertyEditor Editor { get; }
+    public DatumPropertyProvider 
+()
+    public virtual void SetValue(Object )
+    public virtual Object GetValue()
+
+=== namespace Topomatic.Maps.Controller.Dialogs ===
+
+public class MapsLeaderStylesInspectorDlg : SimpleDlg
+    public MapsLeaderStylesInspectorDlg()
+    public static Boolean Execute(MapsLeaderStyles styles, MapsLeaderStyle selected)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace 
+ ===
+
+public enum 
+.Type
+    None = 0
+    Accept = 1
+    Connection = 2
+    ContentLength = 3
+    ContentType = 4
+    Expect = 5
+    Date = 6
+    Host = 7
+    IfModifiedSince = 8
+    Range = 9
+    Referer = 10
+    TransferEncoding = 11
+    UserAgent = 12
+
+=== namespace 
+ ===
+
+public enum 
+.ProjectionType
+    Ellipsoid = 0
+    Spherical = 1
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , 
+ )
+    public 
+.
+(
+.Type , 
+ )
+    public 
+.Type 
+ { get; set; }
+    public String 
+ { get; set; }
+    public 
+ 
+ { get; }
+    public 
+.Type 
+()
+    public void 
+(
+.Type )
+    public String 
+()
+    public void 
+(String )
+    public 
+ 
+()

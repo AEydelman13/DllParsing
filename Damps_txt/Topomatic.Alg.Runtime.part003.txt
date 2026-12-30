@@ -1,0 +1,137 @@
+﻿// Topomatic.Alg.Runtime.part003.txt (часть 3)
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public Boolean CanCreateInstance { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public Int32 Add(Object value)
+    public void Clear()
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+    public Object CreateInstance()
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+
+public sealed class AlgStationingWrapper : SimpleChangeTrackingWrapper
+    public AlgStationingWrapper(AlgStationing stationing)
+    public Boolean CanCreateInstance { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public Boolean IsReadOnly { get; }
+    public Object CreateInstance()
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+    public virtual void AcceptChanges()
+
+public class ExcludedVolumesWrapper : SimpleChangeTrackingWrapper
+    public ExcludedVolumesWrapper(ExcludedVolumesCollection excludedVolumes, Alignment alignment)
+    public Boolean IsReadOnly { get; }
+    public Boolean CanCreateInstance { get; }
+    public ExcludedVolumesCollection ExcludedVolumes { get; }
+    public Alignment Alignment { get; }
+    public virtual void AcceptChanges()
+    public Object CreateInstance()
+
+public sealed class GapsWrapper : SimpleChangeTrackingWrapper
+    public GapsWrapper(GapsCollection gaps, Alignment alignment, Boolean hasTransition)
+    public Boolean CanCreateInstance { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public Boolean IsReadOnly { get; }
+    public Object CreateInstance()
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+    public virtual void AcceptChanges()
+
+public class TransitionItemsWrapper.Item
+    public TransitionItemsWrapper.Item(ITransitions transitions, Int32 index, Boolean use)
+    public Int32 Index { get; }
+    public String Name { get; }
+    public Boolean Use { get; set; }
+
+public abstract class SimpleChangeTrackingWrapper
+    protected List<Object> Items
+    public SimpleChangeTrackingWrapper()
+    public Boolean IsFixedSize { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public Boolean IsChanged { get; set; }
+    public Int32 Add(Object value)
+    public void Clear()
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+    public abstract void AcceptChanges()
+
+public sealed class StaticStationingWrapper : SimpleChangeTrackingWrapper
+    public StaticStationingWrapper(StaticStationing stationing)
+    public Boolean CanCreateInstance { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public Boolean IsReadOnly { get; }
+    public Object CreateInstance()
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+    public virtual void AcceptChanges()
+
+public sealed class TransitionItemsWrapper
+    public TransitionItemsWrapper(ITransitions transitions, Dictionary<Int32, Boolean> values)
+    public IEnumerator GetEnumerator()
+    nested: Item
+
+=== namespace Topomatic.Runtime.Design ===
+
+public sealed class SemanticEditor : PropertyEditor
+    public SemanticEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public sealed class SemanticEditorAttribute : PropertyEditorAttribute
+    public SemanticEditorAttribute()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(CrsContainer , CrsComponent )
+    public CrsComponent 
+()
+    public virtual String ToString()
+    public virtual Boolean Equals(Object )
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public Int32 
+
+    public String 
+
+    public 
+.
+()
+    public virtual String ToString()

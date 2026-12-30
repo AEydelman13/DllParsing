@@ -1,0 +1,202 @@
+﻿// Topomatic.ExportDocumentation.txt (часть 1)
+// Topomatic.ExportDocumentation, версия 16.0.67.40
+
+=== namespace Topomatic.ExportDocumentation ===
+
+public class Documentation : DocumentationItemsContainer<DocumentationItem>
+    public Documentation(Object owner, String outputFolder)
+    public Documentation(Object owner)
+    public String ItemType { get; }
+    public String OutputPath { get; set; }
+    public Boolean ShowExportDiff { get; set; }
+    public Boolean MassImportAll { get; set; }
+    public Boolean MassImportSaveFolders { get; set; }
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<String>>> GetStringFields()
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<Boolean>>> GetBoolFields()
+
+public static class DocumentationConsts
+    public const String MODEL_TYPE = application/edocx
+    public const String WINDOW_ID = edocx_window
+    public const String DEFAULT_ITEM_CONTEXT = ctx_edocx_item
+    public const String DEFAULT_CONTAINER_CONTEXT = ctx_edocx_container
+    public const String TASK_BUILDERS = edocxbuilders
+    public const String ROOT = edocx_documentation
+    public const String DWL_LINK_ITEM = edocx_link_dwl
+    public const String DWL_FOLDER_LINK_ITEM = edocx_folder_link_dwl
+    public const String DWL_VOLUME_ITEM = edocx_volume_dwl
+    public const String ARCHIVE_ITEM = edocx_archive
+    public const String FOLDER_ITEM = edocx_folder
+    public const String FILE_ITEM = edocx_file
+    public const String DRAWING_ITEM = edocx_drawing
+    public const String SHEET_ITEM = edocx_sheet
+    public const String UNKONOW_ITEM = edocx_unkonow
+    public const String MAPX_ITEM = edocx_mapx
+    public const String DWP_VOLUME_FOLDER = edocx_volume_folder
+    public const String DWP_VOLUME_LINK = edocx_volume_link
+
+public abstract class DocumentationItem : UndoObject
+    protected DocumentationItem(Object owner)
+    public String ItemType { get; }
+    public Object Owner { get; set; }
+    public Documentation Documentation { get; }
+    public static void ThrowFormatError(JsonReader reader)
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<String>>> GetStringFields()
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<Boolean>>> GetBoolFields()
+    public virtual void LoadFromJSON(JsonReader reader)
+    protected virtual Boolean OnLoadFromJSON(JsonReader reader, String name)
+    public virtual void SaveToJSON(JsonWriter writer)
+    protected virtual void OnSaveToJSON(JsonWriter writer)
+
+public abstract class DocumentationItemsContainer<T> : DocumentationItem
+    public DocumentationItemsContainer(Object owner)
+    public Int32 Count { get; }
+    public T Item { get; set; }
+    public virtual Boolean CanContains(Type type)
+    public void Add(T item)
+    public void Insert(Int32 index, T item)
+    public void RemoveAt(Int32 index)
+    public IEnumerator<DocumentationItem> GetEnumerator()
+    protected virtual void OnSaveToJSON(JsonWriter writer)
+    protected virtual Boolean OnLoadFromJSON(JsonReader reader, String name)
+    public virtual void LoadFromJSON(JsonReader reader)
+
+public interface IDocumentationContainer
+    public Documentation Documentation { get; }
+
+public interface IDocumentationItemsContainer
+    public abstract Boolean CanContains(Type type)
+
+public interface IReferenceItem
+    public String RelativePath { get; set; }
+
+=== namespace Topomatic.ExportDocumentation.Builder ===
+
+public abstract class DocumentationContainerBuilder : DocumentationItemBuilder
+    protected DocumentationContainerBuilder()
+    public String Context { get; }
+    public virtual Boolean CanAppendItem(IDocumentationItemsContainer container, DocumentationItem item)
+    public abstract void Add(IDocumentationItemsContainer container, DocumentationItem item)
+    public abstract void Insert(IDocumentationItemsContainer container, DocumentationItem item, Int32 index)
+    public abstract Boolean Remove(IDocumentationItemsContainer container, DocumentationItem item)
+    public abstract void PrepareDocumentationStorage(IDocumentationItemsContainer container, String storage, String folder)
+
+public abstract class DocumentationContainerBuilder<T, U> : DocumentationContainerBuilder
+    protected DocumentationContainerBuilder()
+    public virtual Boolean CanAppend(IDocumentationItemsContainer container)
+    public virtual DocumentationItem CreateItem(Object parent)
+    public virtual void Add(IDocumentationItemsContainer container, DocumentationItem item)
+    public virtual void Insert(IDocumentationItemsContainer container, DocumentationItem item, Int32 index)
+    public virtual Boolean Remove(IDocumentationItemsContainer container, DocumentationItem item)
+
+public abstract class DocumentationItemBuilder
+    protected DocumentationItemBuilder()
+    public String ItemId { get; }
+    public String Description { get; }
+    public String Icon { get; }
+    public String Context { get; }
+    public abstract DocumentationItemWrapper CreateWrapper(DocumentationItem item)
+    public abstract String CreateDocumentationStorage(DocumentationItem item, String folder)
+    public abstract void AssignData(DocumentationItem item, String pathid)
+    public abstract Boolean CanAssignData(String modelType, String pathid)
+    public abstract Boolean IsEmpty(DocumentationItem item)
+    public abstract DocumentationItem CreateItem(Object parent)
+    public abstract Boolean CanAppend(IDocumentationItemsContainer container)
+
+public abstract class DocumentationItemWrapper
+    protected DocumentationItemWrapper()
+    public String ToolTip { get; }
+    public DocumentationItem Item { get; }
+    public virtual void Refresh()
+
+=== namespace Topomatic.ExportDocumentation.Items ===
+
+public class ArchiveDocumentationItem : DocumentationItemsContainer<DocumentationItem>
+    public ArchiveDocumentationItem(Object owner)
+    public ArchiveDocumentationItem(Object owner, String archiveItem)
+    public String ItemType { get; }
+    public String ArchiveName { get; set; }
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<String>>> GetStringFields()
+
+public abstract class DwgDocumentationItem : ReferenceDocumentationItem
+    public DwgDocumentationItem(Object owner)
+    public DwgDocumentationItem(Object owner, String name, String provider)
+    public String Name { get; set; }
+    public String Provider { get; set; }
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<String>>> GetStringFields()
+
+public class DwgDrawingDocumentationItem : DwgDocumentationItem
+    public DwgDrawingDocumentationItem(Object owner)
+    public DwgDrawingDocumentationItem(Object owner, String name, String provider)
+    public String ItemType { get; }
+
+public class DwgSheetDocumentationItem : DwgDocumentationItem
+    public DwgSheetDocumentationItem(Object owner)
+    public DwgSheetDocumentationItem(Object owner, String name, String provider)
+    public String ItemType { get; }
+
+public class DwlFolderLinkDocumentationItem : DwlLinkDocumentationItem
+    public DwlFolderLinkDocumentationItem(Object owner)
+    public String ItemType { get; }
+    public Boolean Subfolders { get; set; }
+    public String Filter { get; set; }
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<String>>> GetStringFields()
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<Boolean>>> GetBoolFields()
+
+public class DwlLinkDocumentationItem : ReferenceDocumentationItem
+    public DwlLinkDocumentationItem(Object owner)
+    public String ItemType { get; }
+
+public class DwlVolumeItem : DocumentationItemsContainer<DwlLinkDocumentationItem>
+    public DwlVolumeItem(Object owner)
+    public DwlVolumeItem(Object owner, String fileName)
+    public String ItemType { get; }
+    public String Name { get; set; }
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<String>>> GetStringFields()
+
+public class DwpVolumeFolder : DocumentationItemsContainer<DocumentationItem>
+    public DwpVolumeFolder(Object owner)
+    public DwpVolumeFolder(Object owner, String folderName)
+    public String ItemType { get; }
+    public String FolderName { get; set; }
+    public virtual Boolean CanContains(Type type)
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<String>>> GetStringFields()
+
+public class DwpVolumeLink : ReferenceDocumentationItem
+    public DwpVolumeLink(Object owner)
+    public DwpVolumeLink(Object owner, String layout)
+    public String ItemType { get; }
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<String>>> GetStringFields()
+
+public class FileDocumentationItem : ReferenceDocumentationItem
+    public FileDocumentationItem(Object owner)
+    public FileDocumentationItem(Object owner, String fileName)
+    public String ItemType { get; }
+    public String FileName { get; set; }
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<String>>> GetStringFields()
+
+public class FolderDocumentationItem : DocumentationItemsContainer<DocumentationItem>
+    public FolderDocumentationItem(Object owner)
+    public FolderDocumentationItem(Object owner, String folderName)
+    public String ItemType { get; }
+    public String FolderName { get; set; }
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<String>>> GetStringFields()
+
+public class MapxDocumentationItem : ReferenceDocumentationItem
+    public MapxDocumentationItem(Object owner)
+    public MapxDocumentationItem(Object owner, String fileName)
+    public String ItemType { get; }
+    public String Name { get; set; }
+    public String Provider { get; set; }
+    public Boolean ExportOnlyVisible { get; set; }
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<String>>> GetStringFields()
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<Boolean>>> GetBoolFields()
+
+public abstract class ReferenceDocumentationItem : DocumentationItem
+    public ReferenceDocumentationItem(Object owner)
+    public String RelativePath { get; set; }
+    protected virtual IEnumerable<KeyValuePair<String, TransactableField<String>>> GetStringFields()
+
+public sealed class UnkonwDocumentationItem : DocumentationItem
+    public String ItemType { get; }
+    protected virtual Boolean OnLoadFromJSON(JsonReader reader, String name)
+    protected virtual void OnSaveToJSON(JsonWriter writer)

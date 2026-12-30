@@ -1,0 +1,472 @@
+﻿// Topomatic.FoundationClasses.part002.txt (часть 2)
+    public static List<MergeValue> PrepareThreeWayCompare(List<OperationValue> ourOperations, List<OperationValue> theirOperations)
+
+public enum Operation
+    InsertFromB = 0
+    RemoveFromA = 1
+    ReplaceAB = 2
+    EqualsAB = 3
+
+public struct OperationValue
+    public Operation Operation
+    public Int32 IndexA
+    public Int32 IndexB
+
+public struct Value
+    public MergeResult State
+    public Int32 Base
+    public Int32 Our
+    public Int32 Their
+    public Int32 Item { get; set; }
+
+public struct VcsContext.Value<T>
+    public MergeResult State
+    public T Origin
+    public T Local
+    public T Remote
+    public T Item { get; set; }
+    public Boolean HasConflict { get; }
+    public Boolean HasOrigin { get; }
+    public Boolean HasLocal { get; }
+    public Boolean HasRemote { get; }
+
+public abstract class VcsContext
+    public VcsContext(LogWriter writer)
+    protected NeedlemanWunschAlgorithm Comparer { get; }
+    protected StgDocument Document { get; }
+    public LogWriter Writer { get; }
+    protected static MergeResult Compare<...>(T origin, T local, T remote, VcsEqualityValue<T> equals)
+    protected void ThreeWayCompare(List<MergeValue> values, Action<VcsContext.Value<Int32>> resolve, Action<MergeResult, Int32> remove)
+    protected String GenerateUniqueNodeName(String prefix)
+    protected abstract IHelpProvider CreateProvider(Object prms)
+    public void Clear()
+    public void AppendParameter(String key, Object value)
+    public Boolean TryGetParameter(String key, Object value)
+    public Boolean TryGetParameter<...>(String key, T value)
+    public void LogChange(MergeResult state, String message, Object prms)
+    public void LogRemove(MergeResult state, String message, Object prms)
+    public Boolean Equals(IStgSerializable a, IStgSerializable b)
+    public Boolean MergeValues(IStgSerializable origin, IStgSerializable local, IStgSerializable remote, IStgSerializable result, String caption)
+    public Boolean MergeValues<...>(BasicEditedItemsTable origin, BasicEditedItemsTable local, BasicEditedItemsTable remote, BasicEditedItemsTable result, Func<VcsContext.Value<T>, T> createKey, String caption)
+    public VcsContext.Value<T> MergeValue<...>(T origin, T local, T remote, VcsEqualityValue<T> equals)
+    public Boolean MergeValue<...>(T origin, T local, T remote, VcsContextResolver<T> resolver)
+    public Boolean MergeValues<...>(IList<T> origin, IList<T> local, IList<T> remote, VcsContextResolver<T> resolver)
+    public Boolean MergeValues<...>(VcsContext.CollectionWrapper<T> origin, VcsContext.CollectionWrapper<T> local, VcsContext.CollectionWrapper<T> remote, VcsContextResolver<T> resolver)
+    public void MergeValues<...>(IList<T> origin, IList<T> local, IList<T> remote, VcsEqualityValue<T> equality, Action<VcsContext.Value<Int32>> append, Action<MergeResult, Int32> remove)
+    public void MergeValues<...>(IDictionary<T, U> origin, IDictionary<T, U> local, IDictionary<T, U> remote, VcsEqualityValue<U> equals, Action<T, VcsContext.Value<U>> append, Action<MergeResult, T> remove)
+    public void MergeValues<...>(VcsContext.CollectionWrapper<T> origin, VcsContext.CollectionWrapper<T> local, VcsContext.CollectionWrapper<T> remote, VcsEqualityValue<T> equality, Action<VcsContext.Value<Int32>> append, Action<MergeResult, Int32> remove)
+    public void MergeValues<...>(VcsContext.DictionaryWrapper<T, U> origin, VcsContext.DictionaryWrapper<T, U> local, VcsContext.DictionaryWrapper<T, U> remote, VcsEqualityValue<U> equals, Action<T, VcsContext.Value<U>> append, Action<MergeResult, T> remove)
+    public void MergeValues<...>(IList<T> local, IList<T> remote, Func<T, T, Boolean> equality, Action<VcsContext.Value<Int32>> resolve)
+    nested: Value`1
+    nested: MergedDictionary`2
+    nested: CollectionWrapper`1
+    nested: DictionaryWrapper`2
+
+public class VcsContextCollecitonItemResolver<T> : VcsContextResolver<T>
+    public VcsContextCollecitonItemResolver(Action<T> apply, Func<T, String> message)
+    public VcsContextCollecitonItemResolver(Action<T> apply, VcsEqualityValue<T> equals, Func<T, String> message)
+    public VcsContextCollecitonItemResolver(Action<T> apply, Action<T> remove, VcsEqualityValue<T> equals, Func<T, String> message)
+    public VcsContextCollecitonItemResolver(Action<T> apply, Action<T> remove, VcsEqualityValue<T> equals, Func<T, String> message, Func<T, Object> prms)
+    public String Message { get; }
+    public Object ProviderPrms { get; }
+    public void Refresh(T value)
+    public virtual void Append(T value)
+    public virtual void Remove(T value)
+    public virtual Boolean Equals(T a, T b, MergeResult state)
+
+public abstract class VcsContextResolver<T>
+    protected VcsContextResolver()
+    public String Message { get; }
+    public Object ProviderPrms { get; }
+    public abstract Boolean Equals(T a, T b, MergeResult state)
+    public abstract void Append(T value)
+    public abstract void Remove(T value)
+
+public class VcsContextValueResolver<T> : VcsContextResolver<T>
+    public VcsContextValueResolver(String message, Action<T> apply)
+    public VcsContextValueResolver(String message, Action<T> apply, VcsEqualityValue<T> equals)
+    public VcsContextValueResolver(String message, Action<T> apply, VcsEqualityValue<T> equals, Object prms)
+    public String Message { get; }
+    public Object ProviderPrms { get; }
+    public virtual void Append(T value)
+    public virtual void Remove(T value)
+    public virtual Boolean Equals(T a, T b, MergeResult state)
+
+public delegate VcsEqualityValue<T>
+    public virtual Boolean Invoke(T a, T b, MergeResult state)
+
+public struct NeedlemanWunschAlgorithm.
+.
+
+    public Int32 
+
+    public Operation 
+
+
+=== namespace Topomatic.UTI ===
+
+public enum DialogResult
+    None = 0
+    OK = 1
+    Cancel = 2
+    Abort = 3
+    Retry = 4
+    Ignore = 5
+    Yes = 6
+    No = 7
+
+public enum DialogStyle
+    MinimizeButton = 1
+    MaximizeButton = 2
+    CloseButton = 4
+    Resizable = 8
+    AutoCommit = 16
+    AutoRallback = 32
+
+public enum EditBoxStyle
+    Multiline = 1
+    Borderless = 2
+    Readonly = 4
+    Password = 8
+    Upper = 16
+    Lower = 32
+    Searchbox = 64
+    Positive = 1024
+    Negative = 2048
+    Zero = 4096
+    Integer = 8192
+    Decimal = 16384
+    AllDecimal = 23552
+    AllInteger = 15360
+
+public interface ITextHolder
+    public String Text { get; }
+
+public interface IUTIFont
+    public Single Size { get; }
+    public abstract Single Measure(String s, UTIFontStyle style, Single viewScaling)
+
+public interface IUTIGraphics2dRenderable
+    public abstract void Render(UTIGraphics2d g)
+
+public interface IUTIIcon
+
+public interface IUTILayout
+    public UTIViewFactory Factory { get; }
+    public Int32 Count { get; }
+    public IUTIView Item { get; }
+    public abstract Int32 IndexOf(IUTIView view)
+    public abstract void RemoveAt(Int32 index)
+    public abstract Boolean Remove(IUTIView view)
+    public abstract void Clear()
+    public abstract void Add(IUTIView view)
+
+public interface IUTILayoutEngine
+    public abstract void Applay(IUTIView view, Single x, Single y, Single width, Single height, Boolean visible, Boolean enable)
+
+public interface UTIViewFactory.IUTIResources
+    public abstract Stream Open(String uri)
+    public abstract IUTIIcon Icon(String id)
+
+public interface IUTITheme
+    public Color BackgroundColor { get; }
+    public Color ForegroundColor { get; }
+    public Color AccentColor { get; }
+    public Color ContentColor { get; }
+    public Color BorderColor { get; }
+    public Single ScreenScaling { get; }
+    public Single GridSize { get; }
+    public IUTIFont Font { get; }
+
+public interface IUTIView
+    public Single X { get; }
+    public Single Y { get; }
+    public Single Width { get; }
+    public Single Height { get; }
+    public Boolean Visible { get; }
+    public Boolean Enable { get; }
+    public UTIViewController Controller { get; }
+    public IUTILayout Parent { get; }
+    public IUTITheme Theme { get; }
+    public abstract void NotifyChanged(String id, EventArgs e)
+
+public class UTIAbstractLayoutController.LayoutInformation
+    public static UTIAbstractLayoutController.LayoutInformation Default
+    public UTIAbstractLayoutController.LayoutInformation()
+
+public class UTIStack.LayoutInformation : UTIAbstractLayoutController.LayoutInformation
+    public UTIPadding Padding
+    public UTISize Min
+    public UTISize Max
+    public UTIStack.UTIStackDocking Dock
+    public UTIDimension Width
+    public UTIDimension Height
+    public Boolean Visible
+    public Boolean Enable
+    public UTIStack.LayoutInformation()
+
+public class UTIToolbar.LayoutInformation : UTIAbstractLayoutController.LayoutInformation
+    public UTIToolbar.LayoutInformation()
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public Boolean Align { get; set; }
+    public UTIDimension Width { get; set; }
+    public UTIDimension Min { get; set; }
+    public UTIDimension Max { get; set; }
+
+public class TextChangedEventArgs : EventArgs
+    public TextChangedEventArgs(ITextHolder holder)
+    public ITextHolder Holder { get; }
+    public Boolean Accept { get; set; }
+
+public abstract class UTIAbstractButtonController : UTIViewController
+    public const String TitleEvent = Title
+    public const String ButtonTypeEvent = ButtonType
+    protected UTIAbstractButtonController()
+    public abstract String GetTitle()
+    public abstract UTIButtonType GetButtonType()
+    public virtual Single GetPrefferedWidth(Single available)
+    public virtual Single GetPrefferedHeight(Single available)
+
+public abstract class UTIAbstractEditBoxController : UTIViewController
+    public static UTIDimension PreferredEditWidth
+    public const String EditSizeEvent = EditSize
+    public const String TextEvent = Text
+    public const String LabelEvent = Label
+    public const String EditBoxStyleEvent = EditBoxStyle
+    public const String TabOrderEvent = TabOrder
+    protected UTIAbstractEditBoxController()
+    public abstract String GetText()
+    public abstract String GetLabel()
+    public virtual void OnTextChanged(TextChangedEventArgs e)
+    public abstract UTIDimension GetEditSize()
+    public abstract EditBoxStyle GetEditBoxStyle()
+    public abstract Int32 GetTabOrder()
+    public virtual Single GetPrefferedHeight(Single available)
+    public virtual Single GetPrefferedWidth(Single available)
+
+public abstract class UTIAbstractLayoutController : UTIViewController
+    public const String MarginEvent = Margin
+    public UTIAbstractLayoutController()
+    public UTIPadding Margin { get; set; }
+    public virtual UTIAbstractLayoutController.LayoutInformation CreateLayoutInformation()
+    public virtual void Add(Object obj)
+    public virtual void OnAddView(EventArgs e)
+    public virtual void OnRemoveView(EventArgs e)
+    public abstract void LayoutContent(IUTILayoutEngine engine)
+    public virtual void Dispose()
+    nested: LayoutInformation
+
+public abstract class UTIAbstractToolButtonController : UTIViewController
+    protected UTIAbstractToolButtonController()
+    public void GetNeighbors(UTIViewController left, UTIViewController right)
+    public virtual Single GetPrefferedHeight(Single available)
+    public virtual Single GetPrefferedWidth(Single available)
+    public abstract IUTIIcon GetIcon()
+
+public class UTIButtonController : UTIAbstractButtonController
+    public UTIButtonController()
+    public UTIButtonController(String title)
+    public UTIButtonType ButtonType { get; set; }
+    public String Title { get; set; }
+    public virtual UTIButtonType GetButtonType()
+    public virtual String GetTitle()
+
+public enum UTIButtonType
+    Primary = 0
+    Secondary = 1
+    Destructive = 2
+
+public abstract class UTIDialog
+    protected UTIDialog(String layout)
+    public UTIDialogController Dialog { get; }
+    public UTIStack Bottom { get; }
+    public UTIButtonController Ok { get; }
+    public UTIButtonController Cancel { get; }
+    protected virtual void OnInit()
+    protected virtual Boolean OnCommit()
+    protected virtual Boolean OnRallback()
+    public DialogResult ShowDialog()
+    public void Dispose()
+
+public class UTIDialogController : UTIStack
+    public const String DialogStyleEvent = DialogStyle
+    public const String TitleEvent = Title
+    public UTIDialogController()
+    public UTISize Min { get; set; }
+    public UTISize Max { get; set; }
+    public String Title { get; set; }
+    public DialogStyle DialogStyle { get; set; }
+    public virtual Boolean Commit()
+    public virtual Boolean Rallback()
+
+public struct UTIDimension
+    public UTIDimensionUnit Units
+    public Single Value
+    public UTIDimension(Single value)
+    public UTIDimension(Single value, UTIDimensionUnit units)
+    public Boolean Empty { get; }
+    public Single Pixel(IUTIView view, Single size)
+    public static Boolean op_Equality(UTIDimension a, UTIDimension b)
+    public static Boolean op_Inequality(UTIDimension a, UTIDimension b)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+
+public enum UTIDimensionUnit
+    Point = 0
+    Pixel = 1
+    Percent = 2
+    Em = 3
+    Grid = 4
+
+public static class UTIExtentions
+    public static UTIViewController Find(IUTIView view, String id)
+    public static Boolean CoreVisible(IUTIView view)
+    public static Boolean CoreEnable(IUTIView view)
+    public static UTIViewController Inflate(UTIViewFactory factory, String uri)
+    public static Color Lighter(Color color, Single percent)
+    public static Color Darker(Color color, Single percent)
+    public static Color HSLtoRGB(Double hue, Double saturation, Double luminance)
+    public static Boolean IsDarkTheme(IUTITheme theme)
+
+public enum UTIFontStyle
+    Regular = 0
+    Bold = 1
+    Italic = 2
+    Underline = 4
+    Strikeout = 8
+
+public abstract class UTIGraphics2d
+    protected UTIGraphics2d()
+    public abstract void Clear(Color color)
+    public abstract void FillRectangle(Color color, RectangleF rectangle)
+    public void FillRectangle(Color color, Rectangle rectangle)
+    public abstract void DrawRectangle(Color color, Single width, RectangleF rectangle)
+    public void DrawRectangle(Color color, Single width, Rectangle rectangle)
+    public abstract void DrawRectangleRound(Color color, Single width, RectangleF rectangle, Single tl, Single tr, Single bl, Single br)
+    public void DrawRectangleRound(Color color, Single width, Rectangle rectangle, Int32 tl, Int32 tr, Int32 bl, Int32 br)
+    public abstract void FillRectangleRound(Color color, RectangleF rectangle, Single tl, Single tr, Single bl, Single br)
+    public void FillRectangleRound(Color color, Rectangle rectangle, Int32 tl, Int32 tr, Int32 bl, Int32 br)
+    public abstract void DrawIcon(IUTIIcon icon, Int32 size, RectangleF rectangle)
+
+public struct UTIPadding
+    public UTIDimension Left
+    public UTIDimension Right
+    public UTIDimension Bottom
+    public UTIDimension Top
+    public UTIPadding(UTIDimension all)
+    public UTIPadding(UTIDimension left, UTIDimension top, UTIDimension right, UTIDimension bottom)
+    public static Boolean op_Equality(UTIPadding a, UTIPadding b)
+    public static Boolean op_Inequality(UTIPadding a, UTIPadding b)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+
+public class UTIPointerEvent : EventArgs
+    public UTIPointerEvent(UTIPointerType type, Single x, Single y)
+    public UTIPointerType PointerType { get; }
+    public Single X { get; }
+    public Single Y { get; }
+    public Boolean Prevented { get; }
+    public void PreventDefault()
+
+public enum UTIPointerType
+    None = 0
+    MouseLeft = 1
+    MouseRight = 2
+    MouseMiddle = 3
+
+public struct UTISize
+    public UTIDimension Width
+    public UTIDimension Height
+    public UTISize(UTIDimension all)
+    public UTISize(UTIDimension width, UTIDimension height)
+    public virtual String ToString()
+
+public class UTIStack : UTIAbstractLayoutController
+    public UTIStack()
+    public virtual UTIAbstractLayoutController.LayoutInformation CreateLayoutInformation()
+    public virtual Single GetPrefferedWidth(Single available)
+    public virtual Single GetPrefferedHeight(Single available)
+    public virtual void LayoutContent(IUTILayoutEngine engine)
+    nested: LayoutInformation
+    nested: UTIStackDocking
+
+public enum UTIStack.UTIStackDocking
+    Top = 0
+    Left = 1
+    Right = 2
+    Bottom = 3
+    Fill = 4
+
+public class UTIToolbar : UTIAbstractLayoutController
+    public UTIToolbar()
+    public virtual UTIAbstractLayoutController.LayoutInformation CreateLayoutInformation()
+    public virtual void LayoutContent(IUTILayoutEngine engine)
+    public virtual Single GetPrefferedWidth(Single available)
+    public virtual Single GetPrefferedHeight(Single available)
+    nested: LayoutInformation
+
+public class UTIToolButton : UTIAbstractToolButtonController
+    public UTIToolButton()
+    public UTIToolButton(String icon)
+    public String Icon { get; set; }
+    public virtual IUTIIcon GetIcon()
+
+public class UTIToolSeparator : UTIViewController
+    public UTIToolSeparator()
+    public virtual Single GetPrefferedWidth(Single available)
+    public virtual Single GetPrefferedHeight(Single available)
+
+public class UTITreeViewController : UTIViewController
+    public UTITreeViewController()
+    public virtual Single GetPrefferedWidth(Single available)
+    public virtual Single GetPrefferedHeight(Single available)
+
+public abstract class UTIViewController
+    public const String LayoutEvent = Layout
+    public const String ViewScalingEvent = ViewScaling
+    protected UTIViewController()
+    public IUTIView View { get; }
+    public String Id { get; set; }
+    public Single ViewScaling { get; }
+    public Single OverallScale { get; }
+    public UTIAbstractLayoutController.LayoutInformation Layout { get; set; }
+    protected void NotifyChanged(String id, EventArgs e)
+    public virtual Single GetPrefferedWidth(Single available)
+    public virtual Single GetPrefferedHeight(Single available)
+    public virtual void Add(Object obj)
+    public virtual void OnAttachView(EventArgs e)
+    public virtual void OnVisibleChanged(EventArgs e)
+    public virtual void OnEnableChanged(EventArgs e)
+    public virtual void OnPositionChanged(EventArgs e)
+    public virtual void OnSizeChanged(EventArgs e)
+    public virtual void OnPointerMove(UTIPointerEvent e)
+    public virtual void OnPointerDown(UTIPointerEvent e)
+    public virtual void OnPointerUp(UTIPointerEvent e)
+    public virtual void OnPointerClick(UTIPointerEvent e)
+    public virtual void OnPointerLongClick(UTIPointerEvent e)
+    public virtual void OnPointerDoubleClick(UTIPointerEvent e)
+    public virtual void OnPointerEnter(UTIPointerEvent e)
+    public virtual void OnPointerLeave(UTIPointerEvent e)
+    public virtual void OnPointerHover(UTIPointerEvent e)
+    public virtual void Dispose()
+
+public abstract class UTIViewFactory
+    public static UTIViewFactory System
+    protected UTIViewFactory()
+    public UTIViewFactory.IUTIResources Resources { get; }
+    public IUTIView Create(UTIViewController controller)
+    public abstract Int64 InvokeDelayed(Int32 milliseconds, Action callback, Boolean regular, Boolean ui)
+    public abstract Boolean RevokeDelayed(Int64 id)
+    protected abstract IUTIView CreateDialog(UTIDialogController controller)
+    protected abstract IUTIView CreateLayout(UTIAbstractLayoutController controller)
+    protected abstract IUTIView CreateButton(UTIAbstractButtonController controller)
+    protected abstract IUTIView CreateEditBox(UTIAbstractEditBoxController controller)
+    protected abstract IUTIView CreateCustomView(UTIViewController controller)
+    protected abstract IUTIView CreateTreeView(UTITreeViewController controller)
+    protected abstract IUTIView CreateToolButton(UTIAbstractToolButtonController controller)
+    public abstract DialogResult DisplayModal(UTIDialogController controller)
+    public abstract void CloseModal(UTIDialogController controller, DialogResult result)
+    nested: IUTIResources

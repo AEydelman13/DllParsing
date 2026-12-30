@@ -1,0 +1,53 @@
+﻿// Topomatic.Alg.Straightening.Layers.txt (часть 1)
+// Topomatic.Alg.Straightening.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Straightening.Layers ===
+
+public static class AlignmentExtensions
+    public static Straightening GetStraightening(Alignment alignment)
+    public static void JoinStraightening(Alignment alignment, AlignmentJoinType joinType, Alignment first, Alignment second)
+    public static void SplitStraightening(Alignment alignment, Double station, Alignment before, Alignment after)
+
+public class StraighteningLayer : AlgLayer
+    public static Guid Guid
+    public StraighteningLayer(String name)
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public Straightening Straightening { get; }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+
+public class StraighteningPlanLayer : StraighteningPlanSubLayer
+    public StraighteningPlanLayer(CadViewLayer owner)
+    protected AlignmentLayerStyleItem Style { get; }
+    public void Paint(CadPen pen)
+    public Boolean GetBounds(BoundingBox2D limits)
+
+public abstract class StraighteningPlanSubLayer
+    public StraighteningPlanSubLayer(CadViewLayer owner)
+    protected AlignmentLayerStyleItem Style { get; }
+    public String Name { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public CadViewLayer Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public Straightening Straightening { get; }
+    public virtual IEnumerable<ILayer> GetSubLayers()
+
+=== namespace Topomatic.Alg.Straightening.Layers.Wrapper ===
+
+public sealed class StraighteningWrapper
+    public String AlignmentName { get; }
+    public Int32 VertexesCount { get; }
+    public Alignment Alignment { get; }
+    public ILayer Layer { get; set; }
+    public Straightening Straightening { get; }
+    public virtual String ToString()
+    public void GetPolyline(IPolyline3D polyline)

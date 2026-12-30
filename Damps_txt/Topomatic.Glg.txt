@@ -1,0 +1,1000 @@
+﻿// Topomatic.Glg.txt (часть 1)
+// Topomatic.Glg, версия 16.0.67.40
+
+=== namespace Topomatic.Glg ===
+
+public class AlignmentGeology : UndoObject
+    public static Double m_BoundContourDepth
+    public static Guid CrsTaskId
+    public static Guid PrfTaskId
+    public AlignmentGeology(Object owner)
+    public AlignmentGeologyStyle Style { get; }
+    public GeologySection ProfileSection { get; }
+    public GeologySection EditableProfileSection { get; }
+    public GeologyCrossSections CrossSections { get; }
+    public SimpleEditedItemsTable BoreholeEditableItems { get; }
+    public SimpleEditedItemsTable ImpellerTestEditableItems { get; }
+    public SimpleEditedItemsTable ConePenetrationTestEditableItems { get; }
+    public Object Parent { get; set; }
+    AlignmentGeology Topomatic.Glg.IAlignmentGeologyContainer.Geology { }
+    public Object Owner { get; set; }
+    public Boolean IsLimitsExists { get; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public GeologyRelativeReferences References { get; }
+    public Boolean IsEmpty { get; }
+    public event EventHandler ProfileSectionModified
+    public event EventHandler EditableProfileSectionModified
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Clear(Boolean clearOldreferences)
+    public void Clear()
+
+public class BulkGround
+    public Ground Ground
+    public UInt32 CuttingIndex
+    public UInt32 WedgingOrder
+    public BulkGround(Ground ground, UInt32 cuttingNumber, UInt32 wedgingOrder)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public enum GlgSolveLib.CompleteResult
+    Success = 1
+    Fail = -1
+
+public class Dijkstra
+    public Dijkstra(Double[,] graph, Int32 startVertex)
+    public Dijkstra(List<KeyValuePair<Vector2D, List<Vector2D>>> vertexRelations, Int32 startVertex)
+    public Double[,] Graph { get; set; }
+    public List<KeyValuePair<Vector2D, List<Vector2D>>> GraphRelations { get; set; }
+    public Int32 StartVertex { get; set; }
+    public List<KeyValuePair<Double, List<Int32>>> Solution { get; }
+    public Double GetMinPathValue(Int32 destinationVertex)
+    public List<Int32> GetMinPathRoute(Int32 destinationVertex)
+    public Boolean Execute()
+    public Boolean ExecuteEx()
+    public List<Int32> ExecuteFast(Int32 destinationVertex, Double minDist)
+
+public enum GlgSolveLib.DivideSide
+    Left = 0
+    Right = 1
+
+public class DynamicGeology : UndoObject
+    public DynamicGeology(Object owner)
+    public Object Owner { get; set; }
+    public Boolean HasDynamicGeology { get; set; }
+    public String RelativeAlignmentPath { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class GeologyConsts
+    public static String BoreholesLayerName
+    public static String FictiveBoreholesLayerName
+    public static String ImpellerTestsLayerName
+    public static String ConePenetrationTestsLayerName
+    public static String DummyDirectionsLayerName
+    public static String GEOLOGY_SECTION_WINDOW
+    public const String MODEL_TYPE = global_glg
+    public const String PluginUID = Geology
+    public const String DynamicPluginUID = DynamicGeology
+    public const String DWL_MODEL_TYPE = application/borehole-dwl
+    public const String DWL_CPT_MODEL_TYPE = application/conepenetrationtest-dwl
+    public const String DWL_GLOBAL_BOREHOLE_MODEL_TYPE = application/global-borehole-dwl
+    public const String DWL_SECTION_MODEL_TYPE = application/sections-dwl
+
+public class GeologyCrossSection : GeologySection
+    public IList<GeometryLink> LinkedContours { get; }
+    public IList<GeometryLink> LinkedNodes { get; }
+    public IList<GeometryLink> Splitters { get; }
+    public UInt32 Id { get; }
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public class GeologyCrossSections : UndoObject
+    public GeologyCrossSections(Object owner)
+    public GeologyCrossSection Item { get; }
+    public Object Owner { get; set; }
+    public Boolean ContainsSection(UInt32 id)
+    public void ClearSections()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public IEnumerator<KeyValuePair<UInt32, GeologyCrossSection>> GetEnumerator()
+
+public class GeologySection : UndoObject
+    public GeologySection(Object owner)
+    public GeologySection(Object owner, GroundReference ground)
+    public GeologyContour BoundContour { get; }
+    public GeologyLines Lines { get; }
+    public Boolean IsEmpty { get; }
+    public Object Owner { get; set; }
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public class GeologyStructureLine : UndoObject
+    public GeologyStructureLine(GeologyStructureLines lines, String name)
+    public Object Owner { get; set; }
+    public Boolean IsValid { get; }
+    public Guid Item { get; set; }
+    public String Name { get; set; }
+    public Boolean IsBorder { get; set; }
+    public Int32 BoreholesCount { get; }
+    public Double Length { get; }
+    public IList<Vector2D> Polyline { get; }
+    public Int32 Count { get; }
+    public Boolean Closed { get; }
+    public ILayer Layer { get; set; }
+    public void Invalidate()
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public Boolean TryConnect(GeologyStructureLine line, List<Guid> resultList)
+    public Boolean IsIntersect(GeologyStructureLine line)
+    public void Add(Guid value)
+    public void Add(Borehole value)
+    public void Insert(Int32 index, Guid value)
+    public Boolean Remove(Guid value)
+    public void RemoveAt(Int32 index)
+    public Boolean Contains(Guid id)
+    public Int32 IndexOf(Guid guid)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public Double GetStation(Int32 index)
+    public Double GetStation(Guid id)
+    public virtual String ToString()
+    public virtual Boolean TryGetProperty(String tag, ImProperty value)
+    public virtual HashSet<String> FillTags()
+
+public class GeologyStructureLines : UpdatableObject
+    public GeologyStructureLines(BoreholeTable boreholeTable)
+    public GeologyStructureLine Item { get; }
+    public GeologyStructureLine Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public GeologyStructureLine Add(String name)
+    public void Clear()
+    public Int32 IndexOf(GeologyStructureLine line)
+    public void RemoveAt(Int32 index)
+    public Boolean Remove(GeologyStructureLine line)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct GeometryLink
+    public Vector2D From
+    public Vector2D To
+    public static GeometryLink LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class GlgSolveLib
+    public static Boolean IsSegmentsSectsWithoutEndings(Vector2D a1, Vector2D a2, Vector2D b1, Vector2D b2, Boolean allowOverlay)
+    public static Boolean IsPosOnEdge(Vector2D p, Vector2D a, Vector2D b, Double epsilon)
+    public static Boolean PosInContourEdge(Vector2D p, IList<Vector2D> contour)
+    public static Boolean PosOnUnclosedLine(Vector2D p, IList<Vector2D> line)
+    public static Boolean PosInContourEdge(Vector2D p, IList<Vector2D> contour, Int32 edgeIndex)
+    public static Boolean PosInContour(Vector2D p, IList<Vector2D> contour)
+    public static Boolean PosStrictlyInContour(Vector2D p, IList<Vector2D> contour)
+    public static Boolean PosInContourOrOnBorder(Vector2D p, IList<Vector2D> contour)
+    public static Boolean PosStrictlyOutContour(Vector2D p, IList<Vector2D> contour)
+    public static Boolean FindContourByPos(Vector2D p, GeologyContour root, GeologyContour contour)
+    public static Boolean FindContourByPos(Vector2D p, GeologyContour root, Ground ground, GeologyContour contour)
+    public static Boolean FindContourByPosEx(Vector2D p, GeologyContour root, GeologyContour contour)
+    public static GlgSolveLib.PosClassification ClassifyPos(Vector2D pos1, Vector2D pos2, Vector2D pos)
+    public static Int32 Classify_Point2D(Vector2D p0, Vector2D p1, Vector2D p2)
+    public static Boolean IsPolyConvex(IList<Vector2D> poly)
+    public static Int32 PolyOrientation(IList<Vector2D> poly)
+    public static IEnumerable<Vector2D> GetCounterClockwised(IList<Vector2D> poly)
+    public static IEnumerable<Vector2D> GetClockwised(IList<Vector2D> poly)
+    public static Boolean SegmentContainsPolygonInteriorPos(Vector2D s, Vector2D f, IList<Vector2D> poly)
+    public static Boolean SegmentContainsPolygonExteriorPos(Vector2D s, Vector2D f, IList<Vector2D> poly)
+    public static GlgSolveLib.SegmCrossResult SegmCross(Vector2D fl, Vector2D fr, Vector2D sl, Vector2D sr)
+    public static Boolean AllVertexesInContour(IList<Vector2D> vertexes, IList<Vector2D> contour)
+    public static Boolean AllVertexesInContourFast(IList<Vector2D> vertexes, IList<Vector2D> contour)
+    public static Boolean SegmentTouchCounterEdge(Vector2D p, Vector2D q, IList<Vector2D> poly)
+    public static Boolean SegmentTouchExterior(Vector2D s, Vector2D f, IList<Vector2D> poly)
+    public static Boolean SegmentTouchInterior(Vector2D s, Vector2D f, IList<Vector2D> poly)
+    public static Boolean EdgeIsCorrect(IList<Vector2D> contour, Int32 index)
+    public static Boolean ContourIsSimple(IList<Vector2D> contour)
+    public static GlgSolveLib.CompleteResult ContourIsSimple(IList<Vector2D> contour, ISolveCancellator cancellator, Boolean res)
+    public static IEnumerable<GeologyContour> GetInnerContours(GeologyContour root)
+    public static IEnumerable<KeyValuePair<GeologyContour, Int32>> GetContourIndexPairsForPos(Vector2D p, IEnumerable<GeologyContour> contours)
+    public static void AppendVertexToPolySet(IList<IList<Vector2D>> polySet, Vector2D vertex)
+    public static void AppendVerticesForPolySet(IList<IList<Vector2D>> polySet)
+    public static void AppendVerticesForPolySetFast(IList<IList<Vector2D>> polySet)
+    public static void AppendVerticesForPolySetVeryFast(IList<IList<Vector2D>> polySet)
+    public static Double[,] MakeGraphForPolySet(IList<IList<Vector2D>> polySet, List<KeyValuePair<Vector2D, List<Vector2D>>> vertexRelations)
+    public static List<KeyValuePair<Vector2D, List<Vector2D>>> MakeGraphRelationsForPolySet(IList<IList<Vector2D>> polySet)
+    public static List<KeyValuePair<Vector2D, List<Vector2D>>> MakeGraphRelationsForPolySetFast(IList<IList<Vector2D>> polySet)
+    public static GeologyContour Clone(GeologyContour contour, Object parent)
+    public static List<GeologyContour> ClipChilds(GeologyContour c)
+    public static GlgSmtLine Clone(GlgSmtLine line, Object parent)
+    public static Boolean FirstPolygonEntirelyInsideSecondPolygon(IList<Vector2D> A, IList<Vector2D> B)
+    public static Boolean FirstPolygonEntirelyInsideSecondPolygonFast(IList<Vector2D> A, IList<Vector2D> B)
+    public static GlgSolveLib.CompleteResult FirstPolygonEntirelyInsideSecondPolygonFast(IList<Vector2D> A, IList<Vector2D> B, ISolveCancellator cancellator, Boolean res)
+    public static Boolean FirstPolygonEntirelyOutsideSecondPolygon(IList<Vector2D> A, IList<Vector2D> B)
+    public static Boolean FirstPolygonEntirelyOutsideSecondPolygonFast(IList<Vector2D> A, IList<Vector2D> B)
+    public static GlgSolveLib.CompleteResult FirstPolygonEntirelyOutsideSecondPolygonFast(IList<Vector2D> A, IList<Vector2D> B, ISolveCancellator cancellator, Boolean res)
+    public static List<List<Vector2D>> ClipLineByContour(IList<Vector2D> line, IList<Vector2D> contour)
+    public static GeologyContour UniteContours(GeologyContour cl, GeologyContour cr, GeologyContour parent, Boolean checkGrounds)
+    public static void TessalateContour(IList<Vector2D> contour, Double station, Boolean closed)
+    public static void ClipContour(IList<Vector2D> contour, Double startSta, Double endSta, Boolean closed)
+    public static GeologyLines CopyGeologyLines(GeologyLines sourceLines, Object parent)
+    public static GeologyLines ClipLinesByContour(GeologyLines sourceLines, IList<Vector2D> contour, Object parent)
+    public static Boolean IsSimilarSmdx(GeologyLine a, GeologyLine b)
+    public static void UniteLines(IList<GeologyLine> leftLines, IList<GeologyLine> rightLines, IList<GeologyLine> res)
+    public static void PolygonLineAmputation(IList<Vector2D> polygon, Double sta, GlgSolveLib.DivideSide side, List<List<Vector2D>> solution)
+    public static void PolygonStripAmputation(IList<Vector2D> polygon, Double start, Double end, List<List<Vector2D>> solution)
+    public static Vector2D PolygonCentroid(IList<Vector2D> vertices)
+    public static Vector2D PolygonCentroidEx(IList<Vector2D> vertices)
+    public static void TrimPoly(IList<Vector2D> contour, Double startSta, Double endSta)
+    public static List<GeologyContour> TrimContour(GeologyContour contour, Double startSta, Double endSta, IList<GeologyContour> parents)
+    public static List<GeologyContour> TrimChilds(GeologyContour c, Double startSta, Double endSta)
+    public static void RemoveDublicated(GeologyContour contour, GeologyContour parent)
+    public static Boolean FindPosOnSegmentByX(Vector2D p, Vector2D q, Double x, Vector2D pos)
+    public static void FindClippedSegments(IList<Vector2D> contour, Double station, Action<Double, Double> func)
+    public static List<Double> FindClippedBorders(IList<Vector2D> contour, Double station)
+    public static List<BulkLevel<Guid>> FillDepths(GeologyContour contour, Double station)
+    nested: PosClassification
+    nested: CompleteResult
+    nested: SegmCrossResult
+    nested: DivideSide
+
+public class GlobalGeologyActivityManager : UndoObject
+    public GlobalGeologyActivityManager(Object owner)
+    public Int32 ActiveSection { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public interface IAlignmentChangeLimits
+    public Boolean IsLimitsExists { get; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+
+public interface IAlignmentGeologyContainer
+    public AlignmentGeology Geology { get; }
+
+public interface IBoreholeTableContainer
+    public BoreholeTable BoreholeTable { get; }
+
+public interface IConePenetrationTableContainer
+    public ConePenetrationTestTable ConePenetrationTestTable { get; }
+
+public interface IDynamicAlignmentGeologyContainer
+    public DynamicGeology Geology { get; }
+
+public interface IGlobalGeologyContainer
+    public GlobalGeologyStyle Style { get; }
+    public SimpleEditedItemsTable BoreholeEditableItems { get; }
+
+public interface IGroundTableContainer
+    public GroundTable GroundTable { get; }
+
+public interface IImpellerConstTableContainer
+    public ImpellerConstTable ImpellerConstTable { get; }
+
+public interface IImpellerTestTableContainer
+    public ImpellerTestTable ImpellerTestTable { get; }
+
+public interface ILabTableContainer
+    public LabTable LabTable { get; }
+
+public interface ILabTableModelCollectionContainer
+    public IEnumerable<Object> LabTableModels { get; }
+
+public interface ISolveCancellator
+    public Boolean IsCancel { get; }
+
+public enum GlgSolveLib.PosClassification
+    CLASSIFY_POS_LEFT = 0
+    CLASSIFY_POS_RIGHT = 1
+    CLASSIFY_POS_BEYOND = 2
+    CLASSIFY_POS_BEHIND = 3
+    CLASSIFY_POS_BETWEEN = 4
+    CLASSIFY_POS_ORIGIN = 5
+    CLASSIFY_POS_DESTINATION = 6
+
+public enum GlgSolveLib.SegmCrossResult
+    CrossAtOnePointAndSegsLieOnSameLine = 0
+    NoCrossAndSegsLieOnSameLine = 1
+    CrossAtMoreThanOnePointAndSegsLieOnSameLine = 2
+    NoCrossSegsLieOnParallelLines = 3
+    NoCrossAndSegsNoLieOnSameLine = 4
+    CrossAtEndPointsAndSegsNoLieOnSameLine = 5
+    CrossPointLiesOnOneSegAndItIsEndPointOfOtherSeg = 6
+    CrossAtOnePointNoMatchWithEndPointsAndSegsNoLieOnSameLine = 7
+
+=== namespace Topomatic.Glg.Boreholes ===
+
+public class Assay
+    public Assay(AssayType type, String cipher, String probeNumber, Double depth, Double endDepth)
+    public AssayType Type { get; }
+    public String Cipher { get; }
+    public String ProbeNumber { get; }
+    public Double Depth { get; }
+    public Double EndDepth { get; }
+    public virtual String ToString()
+
+public enum AssayType
+    None = 0
+    Water = 1
+    DisturbedGround = 2
+    UnDisturbedGround = 3
+    Gross = 4
+    Last = 5
+
+public sealed class AssayTypeConverter : BaseEnumConverter
+    public AssayTypeConverter()
+
+public class Borehole : UndoObject
+    public const String PARENT_SMDX = SmdxGeologyBorehole
+    public Borehole(Object owner)
+    public Borehole(Object owner, Guid id)
+    public Borehole(Object owner, Borehole borehole)
+    public String Number { get; set; }
+    public BoreholeType BoreholeType { get; set; }
+    public String BoringDate { get; set; }
+    public String ArchiveNumber { get; set; }
+    public String Description { get; set; }
+    public Double Depth { get; }
+    public Boolean Marked { get; set; }
+    public Boolean SeasonMeasurement { get; }
+    public Nullable<Double> SeasonFrostDepth { get; set; }
+    public Nullable<Double> SeasonThawingDepth { get; set; }
+    public String DrillingEquipmentType { get; set; }
+    public String ConstructionType { get; set; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Double X { get; set; }
+    public Double Y { get; set; }
+    public Double Z { get; set; }
+    public Vector3D Position { get; }
+    public Boolean BulkCalculate { get; set; }
+    public Boolean IsFictive { get; set; }
+    public BoreholeFrostLevelsTable FrostLevelsTable { get; }
+    public BoreholeWaterPlaneLevelsTable WaterPlaneLevelsTable { get; }
+    public IEnumerable<Assay> Assays { get; }
+    public Guid Id { get; }
+    public BoreholeGround Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public GroundTable GroundTable { get; }
+    public virtual void Assign(Borehole borehole)
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public Int32 IndexOf(BoreholeGround item)
+    public void Insert(Int32 index, BoreholeGround item)
+    public void RemoveAt(Int32 index)
+    public void Add(BoreholeGround item)
+    public void Clear()
+    public Boolean Contains(BoreholeGround item)
+    public void CopyTo(BoreholeGround[] array, Int32 arrayIndex)
+    public Boolean Remove(BoreholeGround item)
+    public IEnumerator<BoreholeGround> GetEnumerator()
+    public void LoadFromStg(StgNode node, ISerializationContext serializationContext)
+    public virtual void SaveToStg(StgNode node, ISerializationContext serializationContext)
+    public virtual String ToString()
+
+public class BoreholeFrostLevel
+    public BoreholeFrostLevel()
+    public Nullable<Double> TopLevel { get; set; }
+    public Nullable<Double> BottomLevel { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public virtual String ToString()
+
+public class BoreholeFrostLevelsTable : UpdatableObject
+    public BoreholeFrostLevelsTable(Object owner)
+    public Object Owner { get; set; }
+    public BoreholeFrostLevel Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Assign(BoreholeFrostLevelsTable boreholeFrostLevelTable)
+    public void Add(BoreholeFrostLevel item)
+    public void Clear()
+    public Boolean Contains(BoreholeFrostLevel item)
+    public void CopyTo(BoreholeFrostLevel[] array, Int32 arrayIndex)
+    public IEnumerator<BoreholeFrostLevel> GetEnumerator()
+    public Int32 IndexOf(BoreholeFrostLevel item)
+    public void Insert(Int32 index, BoreholeFrostLevel item)
+    public Boolean Remove(BoreholeFrostLevel item)
+    public void RemoveAt(Int32 index)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public virtual String ToString()
+
+public class BoreholeGround : UpdatableObject
+    public const String PARENT_SMDX = SmdxGeologyBoreholeGround
+    public BoreholeGround(Borehole owner)
+    public BoreholeGround(Borehole owner, Ground ground)
+    public BoreholeGround(Borehole owner, BoreholeGround ground)
+    public BoreholeGround(Borehole owner, Ground ground, Double depth)
+    public Ground Ground { get; set; }
+    public Int32 CuttingIndex { get; set; }
+    public Double Depth { get; set; }
+    public String Description { get; set; }
+    public String ExcavationCategory { get; set; }
+    public String Genesis { get; set; }
+    public Double Power { get; }
+    public Boolean IsZero { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public UInt32 WedgingOrder { get; set; }
+    public Object Owner { get; set; }
+    public void SaveToStg(StgNode node, ISerializationContext serializationContext)
+    public void LoadFromStg(GroundTable groundTable, StgNode node, ISerializationContext serializationContext)
+
+public class BoreholeTable : UndoObject
+    public BoreholeTable(Object owner)
+    public BoreholeTable(Object owner, Guid id)
+    public Boolean Refresh { get; set; }
+    public GeologyStructureLines Lines { get; }
+    public Borehole Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public GroundTable GroundTable { get; }
+    public Guid Id { get; set; }
+    public LabTable LabTable { get; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    protected virtual Borehole CreateBorehole(Guid id)
+    protected virtual void OnBoreholesBeforeRemove(Object sender, IndexerEventArgs e)
+    public Boolean Contains(Guid id)
+    public Boolean TryGetBorehole(Guid id, Borehole value)
+    public Borehole GetBorehole(Guid id)
+    public Boolean Remove(Guid id)
+    public Boolean ContainsWithNumber(String number)
+    public Boolean TryGetBoreholeWithNumber(String number, Borehole value)
+    public Boolean RemoveWithNumber(String number)
+    public Int32 IndexOf(Borehole item)
+    public void Insert(Int32 index, Borehole item)
+    public void RemoveAt(Int32 index)
+    public void Add(Borehole item)
+    public virtual void Clear()
+    public Boolean Contains(Borehole item)
+    public void CopyTo(Borehole[] array, Int32 arrayIndex)
+    public Boolean Remove(Borehole item)
+    public IEnumerator<Borehole> GetEnumerator()
+    public virtual void LoadFromStg(StgNode node, GroundTable groundTable, ISerializationContext serializationContext)
+    public void LoadFromStg(StgNode node, ISerializationContext serializationContext)
+    public virtual void SaveToStg(StgNode node, ISerializationContext serializationContext)
+
+public enum BoreholeType
+    DigHole = 0
+    SoundingHole = 1
+    ClearingHole = 2
+    Borehole = 3
+    Pit = 4
+    BorePit = 5
+    Pipe = 6
+
+public sealed class BoreholeTypeConverter : BaseEnumConverter
+    public BoreholeTypeConverter()
+
+public class BoreholeWaterPlaneLevel : UpdatableObject
+    public const String PARENT_SMDX = SmdxBoreholeWaterPlaneLevel
+    public BoreholeWaterPlaneLevel(BoreholeWaterPlaneLevelsTable owner)
+    public BoreholeWaterPlaneLevelsTable Table { get; }
+    public Double WaterPlane { get; set; }
+    public Nullable<Double> EstWaterPlane { get; set; }
+    public Nullable<Double> WaterProofPlane { get; set; }
+    public String WaterPlaneDate { get; set; }
+    public String EstWaterPlaneDate { get; set; }
+    public Boolean FloodingOnPlan { get; set; }
+    public Nullable<Double> FloodingElevation { get; set; }
+    public Double AbsoluteWaterPlane { get; set; }
+    public Nullable<Double> AbsoluteEstWaterPlane { get; set; }
+    public Nullable<Double> FloodingAbsElevation { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Object Owner { get; set; }
+    public void Assign(BoreholeWaterPlaneLevel boreholeWaterPlaneLevel)
+    public void LoadFromStg(StgNode node, ISerializationContext serializationContext)
+    public void SaveToStg(StgNode node, ISerializationContext serializationContext)
+    public Boolean Equals(BoreholeWaterPlaneLevel boreholeWaterPlaneLevel)
+    public virtual String ToString()
+
+public class BoreholeWaterPlaneLevelsTable : UpdatableObject
+    public BoreholeWaterPlaneLevelsTable(Borehole borehole)
+    public BoreholeWaterPlaneLevelsTable(Borehole borehole, IEnumerable<BoreholeWaterPlaneLevel> collection)
+    public Borehole Borehole { get; }
+    public Object Owner { get; set; }
+    public BoreholeWaterPlaneLevel Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Add(BoreholeWaterPlaneLevel item)
+    public void Clear()
+    public Boolean Contains(BoreholeWaterPlaneLevel item)
+    public void CopyTo(BoreholeWaterPlaneLevel[] array, Int32 arrayIndex)
+    public IEnumerator<BoreholeWaterPlaneLevel> GetEnumerator()
+    public Int32 IndexOf(BoreholeWaterPlaneLevel item)
+    public void Insert(Int32 index, BoreholeWaterPlaneLevel item)
+    public Boolean Remove(BoreholeWaterPlaneLevel item)
+    public void RemoveAt(Int32 index)
+    public void Assign(BoreholeWaterPlaneLevelsTable boreholeFrostLevelTable)
+    public void SaveToStg(StgNode node, ISerializationContext serializationContext)
+    public void LoadFromStg(StgNode node, ISerializationContext serializationContext)
+    public void LoadFromStgOld(StgNode node)
+    public Boolean Equals(BoreholeWaterPlaneLevelsTable waterPlaneLevelsTable)
+    public virtual String ToString()
+
+public enum DummyType
+    No = 0
+    YesEverywhere = 1
+    ProfileOnly = 2
+    CrossSectionOnly = 3
+
+public sealed class DummyTypeConverter : BaseEnumConverter
+    public DummyTypeConverter()
+
+=== namespace Topomatic.Glg.Contours ===
+
+public sealed class ContourGroundTypeConverter : PropertyTypeConverter
+    public ContourGroundTypeConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class GeologyContour : UpdatableObject
+    public GeologyContour(Object owner)
+    public GeologyContour(Object owner, GroundReference ground)
+    public GeologyContour(Object owner, GroundReference ground, UInt32 cuttingIndex, UInt32 wedgingOrder)
+    public GroundReference Ground { get; set; }
+    public UInt32 CuttingIndex { get; }
+    public UInt32 WedgingOrder { get; }
+    public UpdatableTypedObjectWrapper GroundWrapper { get; }
+    public CadColor GroundColor { get; }
+    public AreaSignWrapper AreaSignWrapper { get; }
+    public Double AreaSignScale { get; }
+    public AreaSignWrapper AreaSignExWrapper { get; }
+    public Double AreaSignExScale { get; }
+    public CadColor HatchExScale { get; }
+    public GeologyContour ParentContour { get; }
+    public IList<GeologyContour> InnerContours { get; }
+    Boolean NotEmpty { }
+    Boolean GroundReadOnly { }
+    public Double Scale { get; set; }
+    public Object Owner { get; set; }
+    public Vector2D Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsEmpty { get; }
+    public Boolean ContainsContor(GeologyContour geologyContour)
+    public Boolean ContainsGround(Ground ground)
+    public Boolean IntersectWith(BoundingBox2D box)
+    public Boolean IntersectSnap(BoundingBox2D box)
+    public Int32 IndexOf(Vector2D item)
+    public void Insert(Int32 index, Vector2D item)
+    public void RemoveAt(Int32 index)
+    public void Add(Vector2D item)
+    public void Clear()
+    public Boolean Contains(Vector2D item)
+    public void CopyTo(Vector2D[] array, Int32 arrayIndex)
+    public Boolean Remove(Vector2D item)
+    public IEnumerator<Vector2D> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual String ToString()
+
+=== namespace Topomatic.Glg.Cpt ===
+
+public class ConePenetrationTest : UpdatableObject
+    public const String PARENT_SMDX = SmdxGeologyConePenetrationTest
+    public ConePenetrationTest(Object parent, Guid id)
+    public ConePenetrationTest(Object parent, ConePenetrationTest cptData)
+    public Guid Id { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public String Number { get; set; }
+    public String TestingDate { get; set; }
+    public String ProbingUnitType { get; set; }
+    public Guid BoreholeReference { get; set; }
+    public String Description { get; set; }
+    public Double Depth { get; }
+    public SondeType PenetrometerType { get; set; }
+    public Double MaxQc { get; }
+    public Double X { get; set; }
+    public Double Y { get; set; }
+    public Double Z { get; set; }
+    public Vector3D Position { get; }
+    public Boolean IsFictive { get; set; }
+    public ConePenetrationTestMeasuring Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public void Assign(ConePenetrationTest cptData)
+    public ConePenetrationTestMeasuring CreateItem()
+    public ConePenetrationTestMeasuring Add()
+    public void Clear()
+    public IEnumerator<ConePenetrationTestMeasuring> GetEnumerator()
+    public virtual void LoadFromStg(StgNode node, ISerializationContext serializationContext)
+    public virtual void SaveToStg(StgNode node, ISerializationContext serializationContext)
+    public virtual String ToString()
+
+public static class ConePenetrationTestExtentions
+    public static Borehole GetLinkedBorehole(ConePenetrationTest conePenetrationTest)
+
+public abstract class ConePenetrationTestMeasuring : UpdatableObject
+    public ConePenetrationTestMeasuring(Object parent)
+    public Double Depth { get; set; }
+    public Double Qc { get; set; }
+    public Object Owner { get; set; }
+    public virtual void Assign(ConePenetrationTestMeasuring source)
+    public abstract ConePenetrationTestMeasuring Clone(Object parent)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class ConePenetrationTestTable : UndoObject
+    public ConePenetrationTestTable(Object parent)
+    public Boolean Refresh { get; set; }
+    public ConePenetrationTest Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public Boolean Contains(Guid id)
+    public Boolean TryGetValue(Guid id, ConePenetrationTest value)
+    public ConePenetrationTest[] FindByBorehole(Guid boreholeReference)
+    public Boolean Remove(Guid id)
+    public Int32 IndexOf(ConePenetrationTest item)
+    public void Insert(Int32 index, ConePenetrationTest item)
+    public void RemoveAt(Int32 index)
+    public void Add(ConePenetrationTest item)
+    public void Clear()
+    public Boolean Contains(ConePenetrationTest item)
+    public void CopyTo(ConePenetrationTest[] array, Int32 arrayIndex)
+    public Boolean Remove(ConePenetrationTest item)
+    public IEnumerator<ConePenetrationTest> GetEnumerator()
+    public void LoadFromStg(StgNode node, ISerializationContext serializationContext)
+    public void SaveToStg(StgNode node, ISerializationContext serializationContext)
+
+public class ElectricalConePenetrationTestMeasuring : ConePenetrationTestMeasuring
+    public ElectricalConePenetrationTestMeasuring(Object parent)
+    public Double Fs { get; set; }
+    public Double Rf { get; }
+    public virtual void Assign(ConePenetrationTestMeasuring source)
+    public virtual ConePenetrationTestMeasuring Clone(Object parent)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class MechanicalConePenetrationTestMeasuring : ConePenetrationTestMeasuring
+    public MechanicalConePenetrationTestMeasuring(Object parent)
+    public Double Qs { get; set; }
+    public virtual void Assign(ConePenetrationTestMeasuring source)
+    public virtual ConePenetrationTestMeasuring Clone(Object parent)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public enum SondeType
+    Mechanical = 0
+    Electrical = 1
+
+=== namespace Topomatic.Glg.Design ===
+
+public class AreaSignWrapper
+    public AreaSignWrapper(Guid id)
+    public Guid Id { get; }
+    public AreaSign AreaSign { get; }
+    public String Caption { get; }
+    public virtual String ToString()
+
+=== namespace Topomatic.Glg.EditableItems ===
+
+public class ConePenetrationEditableItemKey : GuidEditableItemKey
+    public ConePenetrationEditableItemKey()
+    public ConePenetrationEditableItemKey(Guid guid, Int32 index)
+    public Int32 IndexInBorehole { get; }
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ConePenetrationReferenceEditableItemKey : ReferenceEditableItemKey
+    public ConePenetrationReferenceEditableItemKey()
+    public ConePenetrationReferenceEditableItemKey(GuidReference reference)
+    public ConePenetrationReferenceEditableItemKey(GuidReference reference, Int32 index)
+    public Int32 IndexInBorehole { get; }
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class GuidEditableItemKey : EditableItemsKey
+    public GuidEditableItemKey()
+    public GuidEditableItemKey(Guid value)
+    public Guid Id { get; }
+    protected virtual Int32 ResolveHashCode()
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ReferenceEditableItemKey : EditableItemsKey
+    public ReferenceEditableItemKey()
+    public ReferenceEditableItemKey(GuidReference reference)
+    public UInt32 CollectionUid { get; }
+    public UInt32 Uid { get; }
+    public Nullable<Guid> OldUid { get; }
+    protected virtual Int32 ResolveHashCode()
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class TextOffsetEditableItem : EditableItem
+    public TextOffsetEditableItem(Object parent)
+    public Vector2D TextOffset { get; set; }
+    public Boolean DrawJoinLine { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Glg.FastDijkstra ===
+
+public class BinaryPriorityQueue
+    protected ArrayList InnerList
+    protected IComparer Comparer
+    public BinaryPriorityQueue()
+    public BinaryPriorityQueue(IComparer c)
+    public BinaryPriorityQueue(Int32 C)
+    public BinaryPriorityQueue(IComparer c, Int32 Capacity)
+    protected BinaryPriorityQueue(ArrayList Core, IComparer Comp, Boolean Copy)
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    Boolean System.Collections.IList.IsReadOnly { }
+    Object System.Collections.IList.Item { }
+    Boolean System.Collections.IList.IsFixedSize { }
+    protected void SwitchElements(Int32 i, Int32 j)
+    protected virtual Int32 OnCompare(Int32 i, Int32 j)
+    public Int32 Push(Object O)
+    public Object Pop()
+    public void Update(Int32 i)
+    public Object Peek()
+    public Boolean Contains(Object value)
+    public void Clear()
+    public void CopyTo(Array array, Int32 index)
+    public Object Clone()
+    public static BinaryPriorityQueue Syncronized(BinaryPriorityQueue P)
+    public static BinaryPriorityQueue ReadOnly(BinaryPriorityQueue P)
+
+public class DijkstraFast
+    protected readonly DijkstraFast.NearbyNodesHint Hint
+    protected readonly DijkstraFast.InternodeTraversalCost TraversalCost
+    protected readonly Int32 TotalNodeCount
+    public DijkstraFast(Int32 totalNodeCount, DijkstraFast.InternodeTraversalCost traversalCost, DijkstraFast.NearbyNodesHint hint)
+    public virtual DijkstraFast.Results Perform(Int32 start)
+    public virtual DijkstraFast.Results Perform2(Int32 start)
+    public virtual Int32[] GetMinimumPath(Int32 start, Int32 finish, Single minDist)
+    protected virtual Int32[] GetMinimumPath(Int32 start, Int32 finish, Int32[] shortestPath)
+    protected virtual Int32[] GetStartingBestPath(Int32 startingNode)
+    protected virtual Single[] GetStartingTraversalCost(Int32 start)
+    nested: NearbyNodesHint
+    nested: InternodeTraversalCost
+    nested: Results
+    nested: QueueElement
+
+public struct HeapNode
+    public Int32 index
+    public Single weight
+    public HeapNode(Int32 i, Single w)
+
+public delegate DijkstraFast.InternodeTraversalCost
+    public virtual Single Invoke(Int32 start, Int32 finish)
+
+public interface IPriorityQueue
+    public abstract Int32 Push(Object O)
+    public abstract Object Pop()
+    public abstract Object Peek()
+    public abstract void Update(Int32 i)
+
+public delegate DijkstraFast.NearbyNodesHint
+    public virtual IEnumerable<Int32> Invoke(Int32 startingNode)
+
+public class DijkstraFast.QueueElement
+    public Int32 index
+    public Single weight
+    public DijkstraFast.QueueElement()
+    public DijkstraFast.QueueElement(Int32 i, Single val)
+    public Int32 CompareTo(Object obj)
+
+public struct DijkstraFast.Results
+    public readonly Int32[] MinimumPath
+    public readonly Single[] MinimumDistance
+    public DijkstraFast.Results(Int32[] minimumPath, Single[] minimumDistance)
+
+=== namespace Topomatic.Glg.Grounds ===
+
+public class Ground : UpdatableObject
+    public const Int32 SEMANTIC_CODE = 999
+    public const String PARENT_SMDX = SmdxGeologyGround
+    public Ground(Object owner)
+    public Ground(Object owner, Guid id)
+    public Boolean Parallel3D { get; set; }
+    public String Cipher { get; set; }
+    public String ExcavationCategory { get; set; }
+    public String Genesis { get; set; }
+    public Guid AreaSignId { get; }
+    public String AreaSignCaption { get; }
+    public AreaSign AreaSign { get; }
+    public Guid AreaSignExId { get; }
+    public String AreaSignExCaption { get; }
+    public AreaSign AreaSignEx { get; }
+    public CadColor HatchExColor { get; set; }
+    public Boolean WaterProof { get; set; }
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public CadColor Color { get; set; }
+    public GroundDensity Density { get; set; }
+    public GroundState State { get; set; }
+    public GroundSubsidence Subsidence { get; set; }
+    public Double HatchScale { get; set; }
+    public Double HatchExScale { get; set; }
+    public String DrillingCategory { get; set; }
+    public Int32 BeddingGroup { get; set; }
+    public Guid Id { get; }
+    public Object Owner { get; set; }
+    public GroundTable GroundTable { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Boolean TryGetGuid(String tag, Guid guid)
+    public void Assign(Ground ground)
+    public void Assign(TypedObject aggregates)
+    public void ApplayProperties(IEnumerable<ImProperty> imProperties)
+    public void SetCustomHatch(Guid id, String caption, AreaSign areaSign)
+    public void SetCustomHatchEx(Guid id, String caption, AreaSign areaSign)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual String ToString()
+
+public enum GroundDensity
+    None = 0
+    Dense = 1
+    MiddleDense = 2
+    Mellow = 3
+
+public sealed class GroundDensityTypeConverter : BaseEnumConverter
+    public GroundDensityTypeConverter()
+
+public enum GroundState
+    None = 0
+    Solid = 1
+    HalfSolid = 2
+    DifPlastic = 3
+    Plastic = 4
+    Damp = 5
+    SoftPlastic = 6
+    FluidPlastic = 7
+    Fluid = 8
+    Frost = 9
+    Dry = 10
+    WaterSaturated = 11
+
+public sealed class GroundStateTypeConverter : BaseEnumConverter
+    public GroundStateTypeConverter()
+
+public enum GroundSubsidence
+    None = 0
+    First = 1
+    Second = 2
+    Third = 3
+    Fourth = 4
+    FourthA = 5
+    NonSubsidence = 6
+    LowSubsidence = 7
+    MiddleSubsidence = 8
+    HighSubsidence = 9
+
+public sealed class GroundSubsidenceTypeConverter : BaseEnumConverter
+    public GroundSubsidenceTypeConverter()
+
+public class GroundTable : UndoObject
+    public GroundTable(Object owner)
+    public Boolean Refresh { get; set; }
+    TransactableList<Ground> InternalGrounds { }
+    public Object Owner { get; set; }
+    public Guid Id { get; set; }
+    public Ground Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    GroundTable Topomatic.Glg.IGroundTableContainer.GroundTable { }
+    protected virtual void OnUndo()
+    protected virtual void OnModified()
+    public Boolean Remove(Guid id)
+    public Boolean TryGetGround(Guid id, Ground value)
+    public Boolean Contains(Guid id)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public Int32 IndexOf(Ground item)
+    public void Insert(Int32 index, Ground item)
+    public void RemoveAt(Int32 index)
+    public void Add(Ground item)
+    public void Clear()
+    public Boolean Contains(Ground item)
+    public void CopyTo(Ground[] array, Int32 arrayIndex)
+    public Boolean Remove(Ground item)
+    public IEnumerator<Ground> GetEnumerator()
+
+=== namespace Topomatic.Glg.ImpellerTests ===
+
+public class ImpellerConstKeyRec : UpdatableObject
+    public ImpellerConstKeyRec(Object owner)
+    public ImpellerConstKeyRec(Object owner, Guid id)
+    public Guid Id { get; set; }
+    public String Key { get; set; }
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public Double Calibrating { get; set; }
+    public String FactoryCalibrationDate { get; set; }
+    public String RegularCalibrationDate { get; set; }
+    public String Description { get; set; }
+    public Double ImpellerConst { get; }
+    public Object Owner { get; set; }
+    public void Assign(ImpellerConstKeyRec source)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public virtual String ToString()
+
+public class ImpellerConstTable : UndoObject
+    public ImpellerConstTable(Object owner)
+    public ImpellerConstTable(Object owner, Guid id)
+    public ImpellerConstKeyRec Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public ImpellerConstKeyRec CreateRecord()
+    public Boolean Contains(Guid id)
+    public Boolean TryGetRecord(Guid id, ImpellerConstKeyRec value)
+    public Boolean TryGetRecord(String key, ImpellerConstKeyRec value)
+    public Int32 IndexOf(ImpellerConstKeyRec item)
+    public void Insert(Int32 index, ImpellerConstKeyRec item)
+    public void Add(ImpellerConstKeyRec item)
+    public void Clear()
+    public Boolean Contains(ImpellerConstKeyRec item)
+    public void CopyTo(ImpellerConstKeyRec[] array, Int32 arrayIndex)
+    public void RemoveAt(Int32 index)
+    public Boolean Remove(ImpellerConstKeyRec item)
+    public IEnumerator<ImpellerConstKeyRec> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ImpellerTest : UpdatableObject
+    public const String PARENT_SMDX = SmdxGeologyImpellerTest
+    public ImpellerTest(Object owner)
+    public ImpellerTest(Object owner, Guid id)
+    public ImpellerTest(Object parent, ImpellerTest impTest)
+    public Guid Id { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public String Number { get; set; }
+    public String TestingDate { get; set; }
+    public ImpellerConstKeyRec Key { get; set; }
+    public String Description { get; set; }
+    public Double Depth { get; }
+    public Double X { get; set; }
+    public Double Y { get; set; }
+    public Double Z { get; set; }
+    public Vector3D Position { get; }
+    public Boolean IsFictive { get; set; }
+    public ImpellerTestCalculation Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public ImpellerConstTable ImpellerConstTable { get; }
+    public void Assign(ImpellerTest it)
+    public Int32 IndexOf(ImpellerTestCalculation item)
+    public void Insert(Int32 index, ImpellerTestCalculation item)
+    public void RemoveAt(Int32 index)
+    public void Add(ImpellerTestCalculation item)
+    public void Clear()
+    public Boolean Contains(ImpellerTestCalculation item)
+    public void CopyTo(ImpellerTestCalculation[] array, Int32 arrayIndex)
+    public Boolean Remove(ImpellerTestCalculation item)
+    public IEnumerator<ImpellerTestCalculation> GetEnumerator()
+    public virtual void LoadFromStg(StgNode node, ISerializationContext serializationContext)
+    public virtual void SaveToStg(StgNode node, ISerializationContext serializationContext)
+    public virtual String ToString()
+
+public class ImpellerTestCalculation : UpdatableObject
+    public ImpellerTestCalculation(Object owner)
+    public Double Depth { get; set; }
+    public RefusingState Refusing { get; set; }

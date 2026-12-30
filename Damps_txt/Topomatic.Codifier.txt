@@ -1,0 +1,48 @@
+﻿// Topomatic.Codifier.txt (часть 1)
+// Topomatic.Codifier, версия 16.0.67.40
+
+=== namespace Topomatic.Codifier ===
+
+public sealed class Code
+    public Code()
+    public String Pattern { get; set; }
+    public String DefaultValue { get; set; }
+    public String Description { get; set; }
+    public Int32 Semantic { get; set; }
+    public Int32 Flags { get; set; }
+    public SemanticDataHolder SemanticData { get; }
+    public String Script { get; set; }
+    public Boolean IsMatch(String value)
+
+public static class CodeExtentions
+    public static Code FindFirstMatch(IEnumerable<Code> codes, String code)
+    public static Boolean IsMatch(IEnumerable<Code> codes, String code)
+
+public sealed class Codifier
+    public Codifier()
+    public Guid Guid { get; }
+    public Int32 Count { get; }
+    public Code Item { get; }
+    public IEnumerable<Code> FindMatch(String code)
+    public void SaveToFile(String filename)
+    public void LoadFromFile(String filename)
+    public void SaveToStream(Stream stream)
+    public Code Add(String value)
+    public Boolean Remove(Code code)
+    public void RemoveAt(Int32 index)
+    public IEnumerator<Code> GetEnumerator()
+
+public sealed class CodifierManager
+    public CodifierManager Current { get; }
+    public Codifier Item { get; }
+    public Codifier Default { get; }
+    public IEnumerator<String> GetEnumerator()
+
+=== namespace Topomatic.Codifier.Gui ===
+
+public class SelectCodeDlg : SimpleDlg
+    public String Codifier { get; set; }
+    public Code Code { get; set; }
+    public static List<Code> ExecuteMulti(String codifier, Code[] selected)
+    public static Boolean Execute(String codifier, Code code)
+    protected virtual void Dispose(Boolean disposing)

@@ -1,0 +1,72 @@
+﻿// Topomatic.Sites.Layer.txt (часть 1)
+// Topomatic.Sites.Layer, версия 16.0.67.40
+
+=== namespace Topomatic.Sites.Layer ===
+
+public class SitePlanLayer.PaintSiteObjectEventArgs : EventArgs
+    public SitePlanLayer.PaintSiteObjectEventArgs(CadPen pen)
+    public SitePlanLayer.PaintSiteObjectEventArgs(Boolean enable, CadPen pen, CadColor layerColor, Double annotationScale)
+    public CadPen Pen { get; set; }
+    public Boolean Enable { get; set; }
+    public CadColor LayerColor { get; set; }
+    public Double AnnotationScale { get; set; }
+
+public class SiteLineVerticalLayer : CadViewLayer
+    public static Guid Id
+    public SiteLineVerticalLayer()
+    public Site Site { get; set; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+
+public abstract class SitePlanLayer.SiteObjectController
+    protected SitePlanLayer.SiteObjectController()
+    public static void PaintEntity(SiteObject entity, SitePlanLayer.PaintSiteObjectEventArgs args)
+    public static void PaintEntity3d(SiteObject entity, SitePlanLayer.PaintSiteObjectEventArgs args)
+    public virtual void DynamicDraw(SiteObject entity, SitePlanLayer.PaintSiteObjectEventArgs args)
+    public IEnumerable GetGrips(SiteObject entity, Object cadView)
+    public virtual Nullable<Vector3D> CastRay(SiteObject entity, Ray3D ray)
+    protected abstract void OnPaint(SiteObject entity, SitePlanLayer.PaintSiteObjectEventArgs args)
+    protected virtual void OnPaint3d(SiteObject entity, SitePlanLayer.PaintSiteObjectEventArgs args)
+    protected virtual IEnumerable OnGetGrips(SiteObject entity, Object cadView)
+    public static void RegisterController(String typeName, SitePlanLayer.SiteObjectController controller)
+    public static SitePlanLayer.SiteObjectController GetController(SiteObject siteObj)
+
+public class SitePlanLayer : CadViewLayer
+    public static Guid Id
+    public SitePlanLayer()
+    public Site Site { get; set; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public CadColor LayerColor { get; }
+    public static SitePlanLayer GetLayer(CadView cadView)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+    protected virtual Boolean OnMouseDoubleClick(MouseEventArgs e)
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    nested: PaintSiteObjectEventArgs
+    nested: SiteObjectController
+
+=== namespace Topomatic.Sites.Layer.Wrappers ===
+
+public class MaterialLayerWrapper
+    public MaterialLayerWrapper(Surface surface, MaterialsLayers.MaterialLayer materialLayer)
+    public Surface Surface { get; }
+    public String Id { get; }
+    public Double Thickness { get; }
+    public virtual String ToString()

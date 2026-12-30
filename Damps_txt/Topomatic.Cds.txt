@@ -1,0 +1,984 @@
+﻿// Topomatic.Cds.txt (часть 1)
+// Topomatic.Cds, версия 16.0.67.40
+
+=== namespace Topomatic.Cds ===
+
+public abstract class CdsDecoratorEssence : CdsEssence
+    public CdsDecoratorEssence(Object parent)
+    public CdsEssence DecoratedEssence { get; }
+    protected abstract CdsEssence CreateDecorated()
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public class CdsDrawing : UndoObject
+    public const Double DEFAULT_HP = 150
+    public CdsDrawing(Object owner)
+    public IList<CdsBoard> Boards { get; }
+    public Object Owner { get; set; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean ExtendedSnaps { get; set; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public IEnumerator<CdsEssence> GetEnumerator()
+    public virtual String ToString()
+
+public class CdsElement : CdsEssence
+    public const Int32 LEFT = 0
+    public const Int32 TOP = 1
+    public const Int32 RIGHT = 2
+    public const Int32 BOTTOM = 3
+    protected CdsElement(Object parent, CadColor color)
+    protected CdsElement(Object parent)
+    public CadColor Color { get; set; }
+    public String Description { get; set; }
+    public CdsWidthDimension WidthDimension { get; set; }
+    public CdsDimensionPosition WidthDimensionPosition { get; }
+    public CdsHeightDimension HeightDimension { get; set; }
+    public CdsDimensionPosition HeightDimensionPosition { get; }
+    public CdsIdentDimension IdentDimension { get; set; }
+    public CdsDimensionPosition[] IdentDimensionPositions { get; }
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+
+public abstract class CdsEssence : UndoObject
+    public const Int32 COLOR_BLUE = -16776961
+    public const Int32 COLOR_GREEN = -16744448
+    public const Int32 COLOR_WHITE = -1
+    public const Int32 COLOR_RED = -65536
+    public const Int32 COLOR_YELLOW = -256
+    public const Int32 COLOR_ORANGE = -16640
+    public const Int32 COLOR_BROWN = -7650029
+    protected CdsEssence(Object owner)
+    public Object Owner { get; set; }
+    public BoundingBox2D Bounds { get; }
+    public Vector2D InsertionPos { get; }
+    protected internal static String GetSerializableString(Type type)
+    public static CdsEssence CloneEssence(Object parent, CdsEssence value)
+    public static String ConvertFromHpSize(Double value)
+    public static String ConvertFromMillimetres(Double value, Double hp)
+    public static T Find<...>(CdsEssence essence)
+    public abstract void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public abstract void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void Regen(RegenEventArgs args)
+    protected internal virtual void UpdateBounds(BoundingBox2D bounds)
+
+public sealed class CdsFontManager
+    public static CdsFontManager Current
+    public const String DEFAULT_FONT = default
+    public CdsFontManager()
+    public RoadSignsFont Item { get; }
+    public Boolean IsValidAliace(String aliace)
+    public void Dispose()
+
+public sealed class CdsModel : StateControllerObject
+    public const String MODEL_TYPE = cds
+    public CdsModel()
+    public CdsDrawing SignDrawing { get; }
+    public Drawing Drawing { get; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class CdsSize
+    public CdsSize(ITransactable owner, String size)
+    public String Size { get; set; }
+    public Double Value { get; }
+    public static Double Parse(Double hp, String s)
+    public void Regen(Double hp)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void LoadFromStg(StgNode node, String defaultValue)
+    public virtual String ToString()
+
+public class CdsSizes
+    public const Char DIVIDER = ;
+    public CdsSizes(ITransactable owner, String size, Int32 count)
+    public String Size { get; set; }
+    public Int32 Count { get; }
+    public Double Item { get; }
+    public Double[] ToArray()
+    public void Regen(Double hp)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public virtual String ToString()
+
+public class RegenEventArgs : EventArgs
+    public RegenEventArgs(Double hp)
+    public Double Hp { get; }
+
+=== namespace Topomatic.Cds.Boards ===
+
+public abstract class CdsBoard : CdsCoordinateEssence
+    public CdsBoard(Object parent)
+    public UInt32 Uid { get; }
+    public CadColor EdgeColor { get; set; }
+    public CdsSize UserWidth { get; }
+    public CdsSize UserHeight { get; }
+    public CdsSize IdentWidth { get; }
+    public CdsSize EdgeWidth { get; }
+    public CdsSizes Radius { get; }
+    public CdsBoardSize BoardSize { get; set; }
+    public String RealSize { get; }
+    public String Name { get; set; }
+    public String Number { get; set; }
+    public CdsSize Hp { get; }
+    public CdsRadiusDimension EdgeRadiusDimension { get; set; }
+    public CdsDimensionPosition[] EdgeRadiusDimensionPositions { get; }
+    public Boolean ShowGrid { get; set; }
+    public CdsSize GridX { get; }
+    public CdsSize GridY { get; }
+    public Guid DataHash { get; }
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void Regen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class CdsBoardDirectrix : UpdatableObject
+    protected internal CdsBoardDirectrix(CdsBoardDirectrixContainer owner, String size, Boolean vertical)
+    public CdsSize Value { get; }
+    public Boolean Vertical { get; set; }
+    public Vector2D Pos1 { get; }
+    public Vector2D Pos2 { get; }
+    public CdsBoardDirectrixContainer Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void Regen(BoundingBox2D bounds, Double hp)
+    public virtual String ToString()
+
+public class CdsBoardDirectrixContainer : UpdatableObject
+    public CdsBoardDirectrixContainer(CdsBoard board)
+    public CdsBoardDirectrix Item { get; }
+    public Int32 Count { get; }
+    public CdsBoard Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public CdsBoardDirectrix Add(String size, Boolean vertical)
+    public void RemoveAt(Int32 index)
+    public Boolean Remove(CdsBoardDirectrix directrix)
+    public void Regen(BoundingBox2D bounds, Double hp)
+    public IEnumerator<CdsBoardDirectrix> GetEnumerator()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public enum CdsBoardSize
+    Auto = 0
+    UZDP = 1
+    Custom = 2
+
+public class CdsDirectionBoard : CdsBoard
+    public CdsDirectionBoard(Object parent)
+    protected virtual CdsEssence CreateDecorated()
+
+public class CdsGuideBoard : CdsBoard
+    public static Double BEAK_VALUE
+    public const Double BEAK_HP_KOEFF = 0.07
+    public CdsGuideBoard(Object parent)
+    protected virtual CdsEssence CreateDecorated()
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+
+public class CdsObjectNameBoard : CdsBoard
+    public CdsObjectNameBoard(Object parent)
+    protected virtual CdsEssence CreateDecorated()
+
+public class CdsRouteBoard : CdsBoard
+    public CdsRouteBoard(Object parent)
+    protected virtual CdsEssence CreateDecorated()
+
+public class CdsSettlementBoard : CdsObjectNameBoard
+    public CdsSettlementBoard(Object parent)
+    public CdsSize BandIdent { get; }
+    public CdsSize BandHeight { get; }
+    public Boolean HasBand { get; set; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+
+public class CdsUserBoard : CdsBoard
+    public CdsUserBoard(Object parent)
+    public CdsBoardDirectrixContainer Directrix { get; }
+    protected virtual CdsEssence CreateDecorated()
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+
+=== namespace Topomatic.Cds.Containers ===
+
+public enum CdsBeakDirection
+    Left = 0
+    Right = 1
+
+public class CdsCoordinatePanel : CdsPanel
+    public CdsCoordinatePanel(Object parent)
+    public Int32 Count { get; }
+    public CdsCoordinateEssence Item { get; }
+    public CdsCoordinateEssence<T> Add<...>(String x, String y)
+    public void Add(CdsCoordinateEssence insertion)
+    public Int32 IndexOf(CdsCoordinateEssence direction)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public virtual IEnumerator<CdsEssence> GetEnumerator()
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+
+public class CdsDirection : CdsElement
+    public CdsDirection(Object parent)
+    public CdsArrow LeftArrow { get; }
+    public CdsArrow RightArrow { get; }
+    public Boolean HasLeftArrow { get; set; }
+    public Boolean HasRightArrow { get; set; }
+    public CdsSize Spacing { get; }
+    public Int32 Count { get; }
+    public CdsDirectionItem Item { get; }
+    public CdsDirectionItem Add()
+    public void Exchange(Int32 from, Int32 to)
+    public Int32 IndexOf(CdsDirectionItem text)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public IEnumerator<CdsEssence> GetEnumerator()
+    public virtual String ToString()
+
+public abstract class CdsDirectionInsertion : CdsPanel
+    protected const Int32 LEFT_ARROW = 0
+    protected const Int32 LEFT_ARROW_SPACING = 1
+    protected const Int32 TEXT = 2
+    protected const Int32 TEXT_SPACING = 3
+    protected const Int32 DISTANCE_PART1 = 4
+    protected const Int32 DISTANCE_PART2 = 5
+    protected const Int32 DISTANCE_SPACING = 6
+    protected const Int32 RIGHT_ARROW = 7
+    protected const Int32 COUNT = 8
+    public CdsDirectionInsertion(Object parent)
+    public CdsSize LeftArrowSpacing { get; }
+    public CdsSize TextsSpacing { get; }
+    public CdsSize DistancesSpacing { get; }
+    public Boolean DistancesDotAlign { get; set; }
+    protected void CalculateOffsetsAndHeight(CdsDirection direction, Double[] values, Double[] align_parts)
+    protected void CorrectBoundsAndPositions(CdsDirection direction, Double[] values, Double[] align_parts, Double halfWidth)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+
+public class CdsGuideDirectionInsertion : CdsSingleDirectionInsertion
+    public CdsGuideDirectionInsertion(Object parent)
+    public CdsBeakDirection BeakDirection { get; set; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+
+public enum CdsLinearJustify
+    Left = 0
+    Center = 1
+    Right = 2
+
+public class CdsMultiDirectionInsertion : CdsDirectionInsertion
+    public CdsMultiDirectionInsertion(Object parent)
+    public CdsSize Spacing { get; }
+    public CdsDirection Item { get; }
+    public Int32 Count { get; }
+    public CdsSize Separate { get; }
+    public void Clear()
+    public CdsDirection Add()
+    public void Exchange(Int32 from, Int32 to)
+    public Int32 IndexOf(CdsDirection direction)
+    public void RemoveAt(Int32 index)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual IEnumerator<CdsEssence> GetEnumerator()
+
+public abstract class CdsPanel : CdsElement
+    public CdsPanel(Object parent, CadColor color, CadColor borderColor, String borderHeight, String borderRadius, String marigns)
+    public CadColor BorderColor { get; set; }
+    public CdsSize BorderHeight { get; }
+    public CdsSizes BorderRadius { get; }
+    public CdsSizes Marigns { get; }
+    public CdsRadiusDimension BorderRadiusDimension { get; set; }
+    public CdsDimensionPosition[] BorderRadiusDimensionPositions { get; }
+    public CdsBorderIdentDimension BorderDimension { get; set; }
+    public CdsDimensionPosition[] BorderDimensionPositions { get; }
+    public static BoundingBox2D Align<...>(IList<T> essences, CdsLinearJustify justify, Double lineSpacing)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    protected BoundingBox2D ResolveBounds(BoundingBox2D bounds)
+    public abstract IEnumerator<CdsEssence> GetEnumerator()
+
+public enum CdsPictogrammPosition
+    Left = 0
+    Right = 1
+    None = 2
+
+public class CdsRoute : CdsPanel
+    public CdsRoute(Object parent)
+    public CdsRoute(Object parent, String borderHeight)
+    public CdsText Text { get; }
+    public CdsArrow Arrow { get; }
+    public CdsRouteArrowPosition ArrowPosition { get; set; }
+    protected internal virtual void UpdateBounds(BoundingBox2D bounds)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual IEnumerator<CdsEssence> GetEnumerator()
+    public virtual String ToString()
+
+public enum CdsRouteArrowPosition
+    None = 0
+    Left = 1
+    Right = 2
+
+public enum CdsRoutePosition
+    Center = 0
+    Up = 1
+    Down = 2
+    None = 3
+
+public class CdsSingleDirectionInsertion : CdsDirectionInsertion
+    public CdsSingleDirectionInsertion(Object parent)
+    public CdsDirection Direction { get; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual IEnumerator<CdsEssence> GetEnumerator()
+
+public class CdsTextInsertion : CdsPanel
+    public CdsTextInsertion(Object parent)
+    public CdsTextInsertion(Object parent, CadColor color, CadColor borderColor, String borderHeight, String borderRadius, String marigns)
+    public CdsRoute Route { get; }
+    public CdsPictogram Pictogramm { get; }
+    public CdsPictogrammPosition PictogramPosition { get; set; }
+    public CdsRoutePosition RoutePosition { get; set; }
+    public CdsSize PictogramSpacing { get; }
+    public CdsSize RouteSpacing { get; }
+    public CdsSize LineSpacing { get; }
+    public CdsLinearJustify Justify { get; set; }
+    public Int32 Count { get; }
+    public CdsText Item { get; }
+    public CdsText Add()
+    public void Exchange(Int32 from, Int32 to)
+    public Int32 IndexOf(CdsText text)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual IEnumerator<CdsEssence> GetEnumerator()
+    public virtual String ToString()
+
+=== namespace Topomatic.Cds.Decorators ===
+
+public abstract class CdsCoordinateEssence : CdsDecoratorEssence
+    public CdsCoordinateEssence(Object parent)
+    public CdsSize X { get; }
+    public CdsSize Y { get; }
+    public CdsSizes Paddings { get; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+
+public class CdsCoordinateEssence<T> : CdsCoordinateEssence
+    public CdsCoordinateEssence(Object parent)
+    protected virtual CdsEssence CreateDecorated()
+
+public class CdsDirectionItem : CdsDecoratorEssence
+    public CdsDirectionItem(Object parent)
+    public CdsText Distance { get; }
+    public CdsDistancePosition DistancePosition { get; set; }
+    protected virtual CdsEssence CreateDecorated()
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public IEnumerator<CdsEssence> GetEnumerator()
+
+public enum CdsDistancePosition
+    None = 0
+    Center = 1
+    Up = 2
+    Down = 3
+
+=== namespace Topomatic.Cds.Design ===
+
+public sealed class CdsBorderDimensionTypeConverter : PropertyTypeConverter
+    public CdsBorderDimensionTypeConverter()
+    public static String ConvertHorizontal(CdsBorderDimension dimension, Boolean left)
+    public static String ConvertVertical(CdsBorderDimension dimension, Boolean bottom)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public sealed class CdsColorTypeConverter : PropertyTypeConverter
+    public CdsColorTypeConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public sealed class CdsDecoratedEssencePropertyProvider : PropertyProvider
+    public CdsDecoratedEssencePropertyProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public sealed class CdsDistancePositionEnumConverter : BaseEnumConverter
+    public CdsDistancePositionEnumConverter()
+
+public sealed class CdsIdentDimensionTypeConverter : PropertyTypeConverter
+    public CdsIdentDimensionTypeConverter()
+    public static String ConvertHorizontal(CdsDistanceDimension dimension)
+    public static String ConvertVertical(CdsDistanceDimension dimension)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public sealed class CdsPictogrammPositionEnumConverter : BaseEnumConverter
+    public CdsPictogrammPositionEnumConverter()
+
+public sealed class CdsRadiusDimensionTypeConverter : PropertyTypeConverter
+    public CdsRadiusDimensionTypeConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public sealed class CdsRoutePositionEnumConverter : BaseEnumConverter
+    public CdsRoutePositionEnumConverter()
+
+=== namespace Topomatic.Cds.Dimensions ===
+
+public enum CdsBorderDimension
+    None = 0
+    Inside = 1
+    OnBoard = 2
+
+public struct CdsBorderIdentDimension
+    public CdsBorderDimension LeftTop
+    public CdsBorderDimension TopLeft
+    public CdsBorderDimension LeftBottom
+    public CdsBorderDimension BottomLeft
+    public CdsBorderDimension RightTop
+    public CdsBorderDimension TopRight
+    public CdsBorderDimension RightBottom
+    public CdsBorderDimension BottomRight
+    public const Int32 TOP_LEFT = 0
+    public const Int32 TOP_RIGHT = 1
+    public const Int32 RIGHT_TOP = 2
+    public const Int32 RIGHT_BOTTOM = 3
+    public const Int32 BOTTOM_RIGHT = 4
+    public const Int32 BOTTOM_LEFT = 5
+    public const Int32 LEFT_BOTTOM = 6
+    public const Int32 LEFT_TOP = 7
+    public void SaveToStg(StgNode node)
+    public static CdsBorderIdentDimension LoadFromStg(StgNode node)
+
+public class CdsDimensionPosition
+    public CdsDimensionPosition(CdsEssence parent)
+    public Int32 Level { get; set; }
+    public Vector2D Offset { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum CdsDistanceDimension
+    None = 0
+    Inside = 1
+    Before = 2
+    After = 3
+
+public enum CdsHeightDimension
+    None = 0
+    Left = 1
+    Right = 2
+    LeftBoard = 3
+    RightBoard = 4
+
+public struct CdsIdentDimension
+    public CdsDistanceDimension LeftIdent
+    public CdsDistanceDimension RightIdent
+    public CdsDistanceDimension TopIdent
+    public CdsDistanceDimension BottomIdent
+    public void SaveToStg(StgNode node)
+    public static CdsIdentDimension LoadFromStg(StgNode node)
+
+public enum CdsLetterDimension
+    None = 0
+    OverString = 1
+    UnderString = 2
+    TopBoard = 3
+    BottomBoard = 4
+
+public struct CdsRadiusDimension
+    public Boolean LeftTop
+    public Boolean RightTop
+    public Boolean LeftBottom
+    public Boolean RightBottom
+    public Boolean Item { get; }
+    public void SaveToStg(StgNode node)
+    public static CdsRadiusDimension LoadFromStg(StgNode node)
+
+public enum CdsWidthDimension
+    None = 0
+    Top = 1
+    Bottom = 2
+    TopBoard = 3
+    BottomBoard = 4
+
+=== namespace Topomatic.Cds.Elements ===
+
+public class CdsArrow : CdsDrawingInsertion
+    public CdsArrow(Object parent)
+    public CdsArrow(Object parent, CdsArrowView arrowView, Double angle)
+    public CdsArrowView ArrowView { get; set; }
+    public Double Angle { get; set; }
+    protected virtual void RegenDrawing(Drawing drawing)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public enum CdsArrowView
+    Full = 0
+    Short = 1
+    Swerve60Left = 2
+    Swerve60Right = 3
+    Swerve120Left = 4
+    Swerve120Right = 5
+    TurnLeft = 6
+    TurnRight = 7
+    LoopLeft = 8
+    LoopRight = 9
+    Alt = 10
+    ByPassLeft = 11
+    ByPassRight = 12
+    RouteArrow = 13
+
+public class CdsContour : CdsElement
+    public CdsContour(Object parent)
+    protected CdsContour(Object parent, CadColor color)
+    public IList<CdsContour.ContourVertex> Vertexes { get; }
+    public BoundaryPathList Path { get; }
+    public Int32 CurrentVertexIndex { get; set; }
+    public CdsSize CurrentVertexX { get; }
+    public CdsSize CurrentVertexY { get; }
+    public CdsSize CurrentVertexRadius { get; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+    nested: ContourVertex
+
+public abstract class CdsDrawingInsertion : CdsElement
+    public CdsDrawingInsertion(Object parent)
+    public Drawing Icon { get; }
+    public CdsSize Size { get; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    protected abstract void RegenDrawing(Drawing drawing)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+
+public class CdsPictogram : CdsDrawingInsertion
+    public CdsPictogram(Object parent)
+    public Double Angle { get; set; }
+    public CdsPictogramIconType IconType { get; set; }
+    protected virtual void RegenDrawing(Drawing drawing)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public enum CdsPictogramIconType
+    Airport = 0
+    Highway = 1
+    SportObject = 2
+    Memorial = 3
+    Museum = 4
+    Park = 5
+
+public class CdsSeparatorLine : CdsElement
+    public CdsSeparatorLine(Object parent)
+    protected CdsSeparatorLine(Object parent, CadColor color)
+    public BoundaryPathList Path { get; }
+    public Boolean Vertical { get; set; }
+    public Boolean Reversive { get; set; }
+    public Int32 Count { get; set; }
+    public CdsSize Length { get; }
+    public CdsSize Height { get; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public class CdsStaticSign : CdsDrawingInsertion
+    public CdsStaticSign(Object parent)
+    public IEnumerable<IAttrib> Attribs { get; }
+    public Boolean HasAttribs { get; }
+    public void ChangeAttribute(String tag, String value)
+    protected virtual void RegenDrawing(Drawing drawing)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public class CdsText : CdsElement
+    public CdsText(Object parent)
+    public CdsText(Object parent, String text, String height, String fontAliace, CdsLetterDimension dimensions, Boolean pressured)
+    public String Text { get; set; }
+    public Boolean Pressured { get; set; }
+    public String FontAliace { get; set; }
+    public CdsSize TextHeight { get; }
+    public CdsLetterDimension LetterDimension { get; set; }
+    public CdsDimensionPosition LetterDimensionPosition { get; }
+    public static Double GetPressure(Boolean pressured)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public class CdsContour.ContourVertex : UpdatableObject
+    public CdsContour.ContourVertex(Object owner, String x, String y, String radius)
+    public CdsSize X { get; }
+    public CdsSize Y { get; }
+    public CdsSize Radius { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Cds.Elements.Pointers ===
+
+public class ArcBranchDirectLeftRight : BranchThreeDirection
+    public ArcBranchDirectLeftRight(Object parent)
+    public CdsSize LeftRadius { get; }
+    public CdsSize RightRadius { get; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public class ArcBranchLeft : BranchOneDirection
+    public ArcBranchLeft(Object parent)
+    public CdsSize Radius { get; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public class ArcBranchLeftRight : BranchTwoDirection
+    public ArcBranchLeftRight(Object parent)
+    public CdsSize LeftRadius { get; }
+    public CdsSize RightRadius { get; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public class ArcBranchRight : BranchOneDirection
+    public ArcBranchRight(Object parent)
+    public CdsSize Radius { get; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public abstract class ArcTurn : CdsPointerElem
+    public ArcTurn(Object parent, Boolean isLeft, Int32 connectorsCount)
+    public Boolean IsLeft { get; }
+    public CdsSize Radius { get; }
+    public Double Angle { get; set; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+
+public class ArcTurnLeft : ArcTurn
+    public ArcTurnLeft(Object parent)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class ArcTurnRight : ArcTurn
+    public ArcTurnRight(Object parent)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public abstract class BranchOneDirection : CdsPointerElem
+    public const Int32 FORWARD_CONNECTOR = 0
+    public const Int32 TURN_CONNECTOR = 1
+    public BranchOneDirection(Object parent)
+    public CdsSize BeforeLength { get; }
+    public CdsSize AfterLength { get; }
+    public Double Angle { get; set; }
+    public Boolean ForwardSmaller { get; set; }
+    public Boolean TurnSmaller { get; set; }
+    protected virtual Boolean IsSmaller(Int32 connector)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+
+public abstract class BranchThreeDirection : CdsPointerElem
+    public const Int32 FORWARD_CONNECTOR = 0
+    public const Int32 LEFT_CONNECTOR = 1
+    public const Int32 RIGHT_CONNECTOR = 2
+    public BranchThreeDirection(Object parent)
+    public CdsSize BeforeLeftLength { get; }
+    public CdsSize BeforeRightLength { get; }
+    public CdsSize AfterLength { get; }
+    public Double LeftAngle { get; set; }
+    public Double RightAngle { get; set; }
+    public Boolean ForwardSmaller { get; set; }
+    public Boolean LeftSmaller { get; set; }
+    public Boolean RightSmaller { get; set; }
+    protected virtual Boolean IsSmaller(Int32 connector)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+
+public abstract class BranchTwoDirection : CdsPointerElem
+    public const Int32 LEFT_CONNECTOR = 0
+    public const Int32 RIGHT_CONNECTOR = 1
+    public BranchTwoDirection(Object parent)
+    public CdsSize BeforeLeftLength { get; }
+    public CdsSize BeforeRightLength { get; }
+    public Double LeftAngle { get; set; }
+    public Double RightAngle { get; set; }
+    public Boolean LeftSmaller { get; set; }
+    public Boolean RightSmaller { get; set; }
+    protected virtual Boolean IsSmaller(Int32 connector)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+
+public abstract class CdsPointerElem : CdsEssence
+    protected const Double SMALLER_KOEFF = 0.7
+    public CdsPointerElem(Object parent, Int32 connectorsCount)
+    public Vector2D[] Connectors { get; }
+    public BoundaryPathList Path { get; }
+    public Double Rotation { get; }
+    public Double Width { get; }
+    public CadColor Color { get; }
+    protected virtual Boolean IsSmaller(Int32 connector)
+    public void Connect(CdsPointerElem element, Int32 connector)
+    public Boolean Disconnect(CdsPointerElem element)
+    protected Boolean IsSmaller(CdsPointerElem element)
+    public CdsPointerElem ConnectedEssence(Int32 index)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public IEnumerator<CdsEssence> GetEnumerator()
+    public virtual void Regen(RegenEventArgs args)
+
+public class CircleJunction : CdsPointerElem
+    public CircleJunction(Object parent)
+    public CdsSize LengthBefore { get; }
+    public CdsSize LengthAfter { get; }
+    public Double Angle { get; set; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public class DoubleCircleJunction : CdsPointerElem
+    public const Int32 LEFT_CONNECTOR = 0
+    public const Int32 RIGHT_CONNECTOR = 1
+    public DoubleCircleJunction(Object parent)
+    public CdsSize LeftLength { get; }
+    public CdsSize RightLength { get; }
+    public CdsSize BeforeLength { get; }
+    public Double LeftAngle { get; set; }
+    public Double RightAngle { get; set; }
+    public Boolean LeftSmaller { get; set; }
+    public Boolean RightSmaller { get; set; }
+    protected virtual Boolean IsSmaller(Int32 connector)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public class HeadArrow : CdsPointerElem
+    public HeadArrow(Object parent)
+    public CdsSize Length { get; }
+    public CdsSize ArrowWidth { get; }
+    public CdsSize ArrowHeight { get; }
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class LeftRingBranchIn : RingBranch
+    public LeftRingBranchIn(Object parent)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class LeftRingBranchOut : RingBranch
+    public LeftRingBranchOut(Object parent)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class LeftRingEntry : RingEntry
+    public LeftRingEntry(Object parent)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class LeftRingOutlet : RingEntry
+    public LeftRingOutlet(Object parent)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class LineSegment : CdsPointerElem
+    public LineSegment(Object parent)
+    public CdsSize Length { get; }
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class LineSegmentBridge : CdsPointerElem
+    public LineSegmentBridge(Object parent)
+    public CdsSize Length { get; }
+    public Double Angle { get; set; }
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class LineSegmentOverBridge : CdsPointerElem
+    public LineSegmentOverBridge(Object parent)
+    public CdsSize BeforeLength { get; }
+    public CdsSize AfterLength { get; }
+    public Double Angle { get; set; }
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class PointerRoot : CdsPointerElem
+    public PointerRoot(Object parent)
+    public CadColor RootColor { get; set; }
+    public CdsSize Length { get; }
+    public CdsSize PointerHeight { get; }
+    public Boolean Smaller { get; set; }
+    public Boolean Reversive { get; set; }
+    protected virtual Boolean IsSmaller(Int32 connector)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual void Regen(RegenEventArgs args)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class RightRingBranchIn : RingBranch
+    public RightRingBranchIn(Object parent)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class RightRingBranchOut : RingBranch
+    public RightRingBranchOut(Object parent)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class RightRingEntry : RingEntry
+    public RightRingEntry(Object parent)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class RightRingOutlet : RingEntry
+    public RightRingOutlet(Object parent)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public abstract class RingBranch : ArcTurn
+    public const Int32 DIRECTION_CONNECTOR = 0
+    public const Int32 ARC_CONNECTOR = 1
+    public RingBranch(Object parent, Boolean isLeft, Boolean inside)
+    protected Boolean IsInside { get; }
+    public CdsSize Length { get; }
+    public Boolean DirectionSmaller { get; set; }
+    protected virtual Boolean IsSmaller(Int32 connector)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+
+public abstract class RingEntry : ArcTurn
+    public RingEntry(Object parent, Boolean isLeft, Boolean outlet)
+    protected Boolean IsOutlet { get; }
+    public CdsSize Length { get; }
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+
+public class StraightBranchDirectLeftRight : BranchThreeDirection
+    public StraightBranchDirectLeftRight(Object parent)
+    public CdsSize LeftLength { get; }
+    public CdsSize RightLength { get; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public class StraightBranchLeft : BranchOneDirection
+    public StraightBranchLeft(Object parent)
+    public CdsSize Length { get; }
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class StraightBranchLeftRight : BranchTwoDirection
+    public StraightBranchLeftRight(Object parent)
+    public CdsSize LeftLength { get; }
+    public CdsSize RightLength { get; }
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+public class StraightBranchRight : BranchOneDirection
+    public StraightBranchRight(Object parent)
+    public CdsSize Length { get; }
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual String ToString()
+
+public class TripleCircleJunction : CdsPointerElem
+    public const Int32 FORWARD_CONNECTOR = 0
+    public const Int32 LEFT_CONNECTOR = 1
+    public const Int32 RIGHT_CONNECTOR = 2
+    public TripleCircleJunction(Object parent)
+    public CdsSize LeftLength { get; }
+    public CdsSize RightLength { get; }
+    public CdsSize ForwardLength { get; }
+    public CdsSize BeforeLength { get; }
+    public Double ForwardAngle { get; set; }
+    public Double LeftAngle { get; set; }
+    public Double RightAngle { get; set; }
+    public Boolean ForwardSmaller { get; set; }
+    public Boolean LeftSmaller { get; set; }
+    public Boolean RightSmaller { get; set; }
+    protected virtual Boolean IsSmaller(Int32 connector)
+    protected virtual BoundingBox2D OnRegen(RegenEventArgs args)
+    public virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public virtual String ToString()
+
+=== namespace Topomatic.Cds.Font ===
+
+public abstract class RoadSignsFont : CadFont
+    protected const Char DEFAULT_CHAR = ?
+    public RoadSignsFont()
+    public String FileName { get; }
+    protected abstract Boolean TryGetLetter(Char ch, RoadSignsLetter letter)
+    protected virtual Double InternalSize()
+    protected virtual void DoDrawString(String s, CadPen pen, Vector3D point, Double sinA, Double cosA, Double height, Double ratio, Double oblique, Double pressure, TextJustify justify)
+    public void Layout(String s, Vector3D point, Double sinA, Double cosA, Double height, Double ratio, Double oblique, Double pressure, TextJustify justify, DwgBlock block, Matrix matrix, DwgLayer layer, CadColor color)
+    protected virtual SizeF GetTextSize(String s, Double height, Double ratio, Double pressure, Boolean trimLastSpace)
+    public Boolean GetActualCharSpaces(Char c, Double height, Double ratio, Double pressure, Double WidthSpace, Double LeftSpace, Double RightSpace)
+
+public class RoadSignsLetter
+    public RoadSignsLetter(Double width, Double leftspace)
+    public Double Width { get; set; }
+    public Double LeftSpace { get; set; }
+    public BoundaryPathList BoundaryPath { get; set; }
+    public DwgHatch Hatch { get; }
+    public void LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)

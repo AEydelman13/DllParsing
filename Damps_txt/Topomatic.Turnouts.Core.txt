@@ -1,0 +1,34 @@
+﻿// Topomatic.Turnouts.Core.txt (часть 1)
+// Topomatic.Turnouts.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Turnouts.Core ===
+
+public sealed class TurnoutCorePluginHost : PluginHostInitializator
+    public TurnoutCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace Topomatic.Turnouts.Core.Plt.Prf.Metro ===
+
+public class TurnoutFormatDlg : SimpleDlg
+    public TurnoutFormatDlg()
+    public static Boolean Execute(String format, TurnoutParam[] curveParams)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class TurnoutParam
+    public TurnoutParam(String name, Char c, Int32 index, Boolean visible)
+    public String Name { get; }
+    public Char Char { get; }
+    public Int32 Index { get; set; }
+    public Boolean Visible { get; set; }
+
+=== namespace Topomatic.Turnouts.Core.Plt.Prf.Metro.Dialogs ===
+
+public class TurnoutParamDlg : SimpleDlg
+    public TurnoutParamDlg()
+    public static Boolean Execute(String name, Char sign, Boolean visible)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)

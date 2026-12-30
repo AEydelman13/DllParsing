@@ -1,0 +1,8 @@
+﻿// Topomatic.PlnOpt.Controller.txt (часть 1)
+// Topomatic.PlnOpt.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.PlnOpt.Controller ===
+
+public sealed class PlnOptPluginHost : PluginHostInitializator
+    public PlnOptPluginHost()
+    protected virtual Type[] GetTypes()

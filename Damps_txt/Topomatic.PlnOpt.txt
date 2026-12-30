@@ -1,0 +1,312 @@
+﻿// Topomatic.PlnOpt.txt (часть 1)
+// Topomatic.PlnOpt, версия 16.0.67.40
+
+=== namespace Topomatic.PlnOpt ===
+
+public class Descent : PlanLineOptimizor
+    public Descent()
+    public Descent.InputParams Input { get; set; }
+    public Descent.OutputParams Output { get; set; }
+    public virtual Boolean Solve()
+    public virtual void Optimize()
+    public virtual PlanLine BuildPlanLine()
+    nested: InputParams
+    nested: OutputParams
+
+public class Descent2 : PlanLineOptimizor
+    public Descent2()
+    public Descent2.InputParams Input { get; set; }
+    public Descent2.OutputParams Output { get; set; }
+    public virtual Boolean Solve()
+    public virtual void Optimize()
+    public virtual PlanLine BuildPlanLine()
+    nested: InputParams
+    nested: OutputParams
+
+public class Descent3 : PlanLineOptimizor
+    public Descent3()
+    public Descent3.InputParams Input { get; set; }
+    public Descent3.OutputParams Output { get; set; }
+    public virtual Boolean Solve()
+    public virtual void Optimize()
+    public virtual PlanLine BuildPlanLine()
+    nested: InputParams
+    nested: OutputParams
+
+public class DescentFromCurve : PlanLineOptimizor
+    public DescentFromCurve()
+    public DescentFromCurve.InputParams Input { get; set; }
+    public DescentFromCurve.OutputParams Output { get; set; }
+    public virtual Boolean Solve()
+    public virtual void Optimize()
+    public virtual PlanLine BuildPlanLine()
+    nested: InputParams
+    nested: OutputParams
+
+public class FittingOnChord : PlanLineOptimizor
+    public FittingOnChord()
+    public FittingOnChord.InputParams Input { get; set; }
+    public FittingOnChord.OutputParams Output { get; set; }
+    public virtual Boolean Solve()
+    public virtual void Optimize()
+    public virtual PlanLine BuildPlanLine()
+    nested: InputParams
+    nested: OutputParams
+
+public class FittingOnTangent : PlanLineOptimizor
+    public FittingOnTangent()
+    public FittingOnTangent.InputParams Input { get; set; }
+    public FittingOnTangent.OutputParams Output { get; set; }
+    public virtual Boolean Solve()
+    public virtual void Optimize()
+    public virtual PlanLine BuildPlanLine()
+    nested: InputParams
+    nested: OutputParams
+
+public class FixedStraight : PlanLineOptimizor
+    public FixedStraight()
+    public FixedStraight.InputParams Input { get; set; }
+    public FixedStraight.OutputParams Output { get; set; }
+    public virtual Boolean Solve()
+    public virtual void Optimize()
+    public virtual PlanLine BuildPlanLine()
+    nested: InputParams
+    nested: OutputParams
+
+public static class FromCurve
+    public static void Solve(FromCurve.OutputParams output, FromCurve.InputParams input)
+    nested: InputParams
+    nested: OutputParams
+
+public struct Descent2.InputParams
+    public Vector2D V0
+    public Vector2D Dir1
+    public Vector2D Dir2
+    public Double L11
+    public Double R1
+    public Double L12
+    public Double L
+    public Double L21
+    public Double R2
+    public Double L22
+    public Double Beta
+    public Double D
+    public Double Gamma
+    public Double LB
+    public Double LE
+
+public struct Descent3.InputParams
+    public Vector2D V0
+    public Vector2D Dir0
+    public Vector2D V3
+    public Vector2D Dir2
+    public Double W
+    public Double H
+    public Double Beta
+    public Double R1
+    public Double R2
+    public Double L11
+    public Double L12
+    public Double L21
+    public Double L22
+    public Double W2
+    public Double H2
+    public Double LB
+    public Double LE
+
+public struct DescentFromCurve.InputParams
+    public Vector2D V0
+    public Vector2D V1
+    public Vector2D V2
+    public Double Angle
+    public Double T1Max
+    public Double T2Max
+    public Double L1
+    public Double L2
+
+public struct FromCurve.InputParams
+    public Double Angle
+    public Double T1Max
+    public Double T2Max
+    public Double L1
+    public Double L2
+
+public struct FittingOnChord.InputParams
+    public Vector2D P0
+    public Vector2D Center
+    public Double R1
+    public Double R2
+    public Double L
+    public Double L11
+    public Double L12
+    public Double L21
+    public Double L22
+    public Double R
+
+public struct OnChord.InputParams
+    public Double R1
+    public Double R2
+    public Double L
+    public Double L11
+    public Double L12
+    public Double L21
+    public Double L22
+    public Double R
+
+public struct FittingOnTangent.InputParams
+    public Vector2D Center
+    public Vector2D Pos
+    public Double Radius
+    public Double Angle
+
+public struct Descent.InputParams
+    public Vector2D V0
+    public Vector2D Dir0
+    public Vector2D V3
+    public Vector2D Dir2
+    public Double W
+    public Double H
+    public Double L
+    public Double Beta
+    public Double R1
+    public Double L11
+    public Double L12
+    public Double L21
+    public Double L22
+    public Double W2
+    public Double H2
+    public Double LB
+    public Double LE
+
+public struct SlantingDescentFormStraight.InputParams
+    public Double W
+    public Double H
+    public Double L
+    public Double Beta
+    public Double R1
+    public Double L11
+    public Double L12
+    public Double L21
+    public Double L22
+
+public struct FixedStraight.InputParams
+    public Vector2D V1
+    public Vector2D V2
+    public Vector2D Dir1
+    public Vector2D Dir2
+    public Double R1
+    public Double L11
+    public Double L12
+    public Double L21
+    public Double L22
+    public Double L
+    public Double Alpha
+    public Double Beta
+    public Double W
+    public Double Gamma1
+    public Double Gamma2
+
+public struct StraightIncreasing.InputParams
+    public Double R1
+    public Double L11
+    public Double L12
+    public Double L21
+    public Double L22
+    public Double L
+    public Double Alpha
+    public Double Beta
+    public Double W
+
+public struct SingleRadiusConvergence.InputParams
+    public Vector2D V1
+    public Vector2D Dir1
+    public Vector2D Dir2
+    public Double Beta
+    public Double Gamma
+    public Double D
+    public Double L1
+    public Double R
+    public Double L2
+    public Boolean FirstStraight
+
+public static class OnChord
+    public static void Solve(OnChord.OutputParams output, OnChord.InputParams input)
+    nested: InputParams
+    nested: OutputParams
+
+public static class OptLib
+    public const Double eps = 0.0001
+    public const Int32 maxIter = 20
+    public static void SolveNewton(Func<Double, Double, Double> f1, Func<Double, Double, Double> f2, Double x1, Double x2, Double eps, Int32 maxIter)
+    public static Boolean SolveNewton(OptLib.VectorFunction2 f, Double x1, Double x2, Double eps, Int32 maxIter)
+    public static Boolean SolveNewton(Func<Double, Double> f, Double x, Double eps, Int32 maxIter)
+    public static void SolveGradient(Func<Double, Double, Double> f, Double x1, Double x2)
+    public static Double SolveDichotomy(Func<Double, Double> f, Double a, Double b, Double eps)
+    public static void SolveSequanceVariation(Func<Double, Double, Double> f, Double x1, Double x2)
+    nested: VectorFunction2
+
+public struct Descent2.OutputParams
+    public Double Alpha
+
+public struct Descent3.OutputParams
+    public Double L
+    public Double Alpha
+
+public struct DescentFromCurve.OutputParams
+    public Double R
+
+public struct FromCurve.OutputParams
+    public Double R
+
+public struct FittingOnChord.OutputParams
+    public Double Alpha
+    public Double Beta
+
+public struct OnChord.OutputParams
+    public Double Alpha
+    public Double Beta
+
+public struct FittingOnTangent.OutputParams
+    public Double Lenght
+
+public struct Descent.OutputParams
+    public Double R2
+    public Double Alpha
+
+public struct SlantingDescentFormStraight.OutputParams
+    public Double R2
+    public Double Alpha
+
+public struct FixedStraight.OutputParams
+    public Double R2
+
+public struct StraightIncreasing.OutputParams
+    public Double R2
+
+public abstract class PlanLineOptimizor
+    public const Double k_MinRadius = 0.5
+    protected PlanLineOptimizor()
+    public abstract Boolean Solve()
+    public abstract void Optimize()
+    public abstract PlanLine BuildPlanLine()
+
+public class SingleRadiusConvergence : PlanLineOptimizor
+    public SingleRadiusConvergence()
+    public SingleRadiusConvergence.InputParams Input { get; set; }
+    public virtual Boolean Solve()
+    public virtual void Optimize()
+    public virtual PlanLine BuildPlanLine()
+    nested: InputParams
+
+public static class SlantingDescentFormStraight
+    public static void Solve(SlantingDescentFormStraight.OutputParams output, SlantingDescentFormStraight.InputParams input)
+    nested: InputParams
+    nested: OutputParams
+
+public static class StraightIncreasing
+    public static void Solve(StraightIncreasing.OutputParams output, StraightIncreasing.InputParams input)
+    nested: InputParams
+    nested: OutputParams
+
+public delegate OptLib.VectorFunction2
+    public virtual Boolean Invoke(Double y1, Double y2, Double x1, Double x2)

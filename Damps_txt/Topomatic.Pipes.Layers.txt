@@ -1,0 +1,1000 @@
+﻿// Topomatic.Pipes.Layers.txt (часть 1)
+// Topomatic.Pipes.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Pipes.Layers ===
+
+public struct BasisPointInfo
+    public String StationBasisName
+    public String Station
+    public String PlanBasisName
+    public Double Offset
+    public String ProfileBasisName
+    public Double Elevation
+    public String StationOffsetString
+
+public static class GeometryModelsCreator
+    public const Int32 SphereSlices = 8
+    public const Int32 SphereStacks = 8
+    public static void Cylinder(Vector3dCollection positions, TrianglesCollection triangles, Double baseRadius, Double topRadius, Double height, Int32 slices, Int32 stacks)
+    public static void Cube(Vector3dCollection positions, TrianglesCollection triangles, Double length, Double width, Double height)
+    public static void Icosahedron(Vector3dCollection positions, TrianglesCollection triangles, Double radius)
+    public static void Sphere(Vector3dCollection positions, TrianglesCollection triangles, Double radius)
+    public static void PolylineBased(Vector3dCollection positions, TrianglesCollection triangles, List<Vector2D> baseLine, Double baseElevation, Double height)
+    public static void SetMeshMaterial(GeometryModel3D model, MeshGeometry3D mesh, String name, Vector3F diffuse)
+
+public interface IPlanBounds
+    public Nullable<BoundingBox2D> PlanBounds { get; }
+
+public abstract class PipeNetworkCustomFrameWrapper
+    protected PipeNetworkCustomFrameLayer m_Layer
+    protected const String IsReadOnlyName = IsReadOnly
+    public PipeNetworkCustomFrameWrapper(PipeNetworkCustomFrameLayer layer, Object wrappedObject)
+    public PipeNetworkCustomFrameLayer Layer { get; }
+    public PipeNetwork PipeNetwork { get; }
+    public Object WrappedObject { get; }
+    public Boolean ReadOnly { get; set; }
+    public Boolean IsSelectable { get; set; }
+    public CadView CadView { get; }
+    public String LayerName { get; }
+    protected String GetLayerName { get; }
+    protected Boolean IsReadOnly { get; }
+    public Boolean SupportCopyProperties { get; }
+    public Boolean SupportPasteProperties { get; }
+    protected abstract Boolean ResolveEquals(Object obj)
+    public Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual void Erase()
+    public void InvalidateCadView()
+    public virtual void CopyProperties(StgNode data)
+    public virtual void PasteProperties(StgNode data)
+
+public abstract class PipeNetworkExtendWrapper
+    protected readonly CadView CadView
+    protected readonly Boolean ReadOnly
+    protected readonly Object WrappedObject
+    protected const String IsReadOnlyName = IsReadOnly
+    public PipeNetworkExtendWrapper(PipeNetworkExtendWrapper parentWrapper)
+    public PipeNetworkExtendWrapper(CadView cadView, Object wrappedObject, Boolean readOnly)
+    public PipeNetwork PipeNetwork { get; }
+    protected Boolean IsReadOnly { get; }
+    protected void InvalidateCadView()
+
+=== namespace Topomatic.Pipes.Layers.Caches ===
+
+public class CacheDictionary<K, V>
+    public CacheDictionary(Func<K, V> createValue)
+    public V Item { get; }
+    public void Invalidate()
+    public void Invalidate(K key)
+
+public static class CacheTools
+    public const Double PipePartMaxLength = 0.25
+    public const Double AbsoluteMaxLength = 1
+    public const Double CompoundLineConvertToPosArrayEps = 0.0001
+    public static Boolean PairPlanCompoundLine(CompoundLine source, CompoundLine other, Boolean atStart)
+    public static Boolean PairProfileCompoundLine(CompoundLine source, CompoundLine other, Double maxLength, Boolean atStart)
+    public static Boolean PairCompoundLine(CompoundLine source, CompoundLine other, Double maxLength, Boolean atStart, Boolean isProfile)
+    public static T GetItemByNameId<...>(TechDuctSegmentData techDuct, T item, Boolean atStart)
+    public static CompoundLine GetInterpolatedPlanCompoundLine(PnSegment segment, Double startOffset, Double endOffset)
+    public static CompoundLine GetInterpolatedProfileCompoundLine(PnSegment pipe, Double startOffset, Double endOffset)
+    public static List<Vector2D> GetContourFromCompoundLines(CompoundLine[] compoundLines)
+
+public class DrawingDataParams
+    public readonly CadView CadView
+    public readonly DwgStyle Style
+    public readonly Func<IOwned, String> GetModelName
+    public readonly Func<ReferenceNodeData, Object> GetNodeReference
+    public DrawingDataParams()
+    public DrawingDataParams(DwgStyle style, Func<IOwned, String> getNetworkName, Func<ReferenceNodeData, Object> getNodeReference)
+    public DrawingDataParams(CadView cadView, DwgStyle style)
+    public Double AnnotationScale { get; set; }
+    public Double ScreenRatio { get; set; }
+    public Double HorizontalScale { get; set; }
+    public Double VerticalScale { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public void AssignToLeaderParamsWithAnnotative(PipeNetwork network, LeaderParams lp)
+
+public class LineSurfaceCacheProfileData
+    public LineSurfaceCacheProfileData(LineSurfacesCache parent, IList<LineSurfacePoint> userSurface)
+    public List<LineSurfacePoint> DynamicSurface { get; }
+    public void ClearCache()
+    public IList<LineSurfacePoint> GetProfile()
+    public IList<LineSurfacePoint> GetProfile(Double startStation, Double endStation)
+    public void GetPointsByStation(Double station, LineSurfacePoint first, LineSurfacePoint second)
+    public Boolean TryGetElevations(Double station, Double startElevation, Double endElevation)
+    public static Boolean TryGetElevations(IList<LineSurfacePoint> profile, Double station, Double startElevation, Double endElevation)
+    public Boolean TryGetSource(Double station, String source1, String source2)
+    public static Boolean TryGetSource(IList<LineSurfacePoint> profile, Double station, String source1, String source2)
+
+public class LineSurfacesCache
+    public LineSurfacesCache(PnLine line, PnLineCrossCache crossesCache, Func<PipeNetwork, IList<String>, List<KeyValuePair<String, Surface>>> getSurfaces)
+    public PnLine Line { get; }
+    public LineSurfaceCacheProfileData EgProfileData { get; }
+    public LineSurfaceCacheProfileData PgProfileData { get; }
+    public List<List<LineSurfacePoint>> CrProfilesData { get; }
+    public List<Double> GridStations { get; }
+    public void InvalidateAll()
+    public void InvalidateCr()
+    public Boolean TryGetPgThenEgProfileElevation(Double station, Double firstElevation, Double secondElevation)
+    public IList<LineSurfacePoint> GetProfile(IList<LineSurfacePoint> surface, Double startStation, Double endStation)
+    public List<KeyValuePair<Double, Boolean>> GetSurfacesStations()
+
+public class LineSurfacesCacheDict
+    public LineSurfacesCacheDict(Func<PipeNetwork, IList<String>, List<KeyValuePair<String, Surface>>> getSurfaces, PipeNetwork pipeNetwork, PnLineCrossCacheDict crossesCache)
+    public PipeNetwork PipeNetwork { get; set; }
+    public Func<PipeNetwork, IList<String>, List<KeyValuePair<String, Surface>>> GetSurfaces { get; }
+    public LineSurfacesCache Item { get; }
+    public LineSurfacesCache Item { get; }
+    public void Clear(UInt32 id)
+    public void ClearAll()
+
+public class MassiveElevationsCache
+    public MassiveElevationsCache(Func<PipeNetwork, IList<String>, List<KeyValuePair<String, Surface>>> getSurfaces, MassiveObject massive)
+    public MassiveObject Massive { get; }
+    public Nullable<Double> EgElevation { get; }
+    public Nullable<Double> PgElevation { get; }
+    public Double TopDepth { get; set; }
+    public Double BotDepth { get; set; }
+    public PipeNetwork PipeNetwork { get; }
+    public void Invalidate()
+
+public class PnLineCrossCache
+    public PnLineCrossCache(PnLine line, Func<Boolean, List<PipeNetworkInfo>> getAllPipeNetworks, Func<ReferenceNodeData, Object> getNodeReference)
+    public List<CrossAtSegmentProfileKey> CrossAtPipes { get; }
+    public List<CrossAtNodeProfileKey> CrossAtNodes { get; }
+
+public class PnLineCrossCacheDict
+    public PnLineCrossCacheDict(Func<Boolean, List<PipeNetworkInfo>> getPipeNetworks, Func<ReferenceNodeData, Object> getNodeReference, PipeNetwork pipeNetwork)
+    public PipeNetwork PipeNetwork { get; set; }
+    public PnLineCrossCache Item { get; }
+    public PnLineCrossCache Item { get; }
+    public void ClearAll()
+
+public struct ShellCacheKey
+    public ShellCacheKey(Shell shell)
+    public UInt32 LineId { get; }
+    public Int32 PipeIndex { get; }
+    public Int32 ShellStartSta { get; }
+    public Int32 ShellEndSta { get; }
+    public Boolean Equals(ShellCacheKey x, ShellCacheKey y)
+    public Int32 GetHashCode(ShellCacheKey obj)
+
+=== namespace Topomatic.Pipes.Layers.Caches.Ditches ===
+
+public class DitchLayersCacheDict
+    public DitchLayersCacheDict(PipeNetwork pipeNetwork, GeometryModelsCacheBuilder cacheBuilder)
+    public PipeNetwork PipeNetwork { get; set; }
+    public DitchLayersPlanCache Item { get; }
+    public IEnumerable<GeometryModelsCache> Layer3DModelsCaches { get; }
+    public void InvalidateAll(GeometryModelsCacheBuilder models3DCacheBuilder)
+
+public class DitchLayersPlanCache
+    public DitchLayersPlanCache(GeometryModelsCacheBuilder cacheBuilder, ICreatableDitchLayer ditchLayer)
+    public DitchLayersCacheHolder Model3DCacheHolder { get; }
+    public void Invalidate(GeometryModelsCacheBuilder cacheBuilder)
+
+=== namespace Topomatic.Pipes.Layers.Caches.GridPanel ===
+
+public static class GpLayersIds
+    public static Guid EgGuid
+    public static Guid PgGuid
+    public static Guid ShaftTopGuid
+    public static Guid ShaftBotGuid
+    public static Guid PipeOuterTopGuid
+    public static Guid PipeInnerTopGuid
+    public static Guid PipeMiddleGuid
+    public static Guid PipeInnerBotGuid
+    public static Guid PipeOuterBotGuid
+    public static Guid DitchGuid
+    public static Guid NominalDitchGuid
+    public static Guid PlanProfileVertexGuid
+    public static Guid GpElevation_SegmentConstructionProfile0Guid
+    public static Guid GpElevation_SegmentConstructionProfile1Guid
+    public static Guid GpElevation_SegmentConstructionProfile2Guid
+    public static Guid GpElevation_SegmentConstructionProfile3Guid
+    public static Guid GpElevation_SegmentConstructionProfile4Guid
+    public static Guid GpElevation_SegmentConstructionProfile5Guid
+    public static Guid GpElevation_SegmentConstructionProfile6Guid
+    public static Guid GpElevation_SegmentConstructionProfile7Guid
+    public static Guid GpElevation_SegmentConstructionProfile8Guid
+    public static Guid GpElevation_SegmentConstructionProfile9Guid
+    public static Guid NodeName
+    public static Guid VertexName
+    public static Guid NodeVertexName
+    public static Guid NodeStationsLayer
+    public static Guid NodeStationsLayerSimplified
+    public static Guid PipeTopOuterToEgGuid
+    public static Guid PipeTopInnerToEgGuid
+    public static Guid PipeMiddleToEgGuid
+    public static Guid PipeBotInnerToEgGuid
+    public static Guid PipeBotOuterToEgGuid
+    public static Guid PipeTopOuterToPgGuid
+    public static Guid PipeTopInnerToPgGuid
+    public static Guid PipeMiddleToPgGuid
+    public static Guid PipeBotInnerToPgGuid
+    public static Guid PipeBotOuterToPgGuid
+    public static Guid GpDepthToEg_SegmentConstructionProfile0Guid
+    public static Guid GpDepthToEg_SegmentConstructionProfile1Guid
+    public static Guid GpDepthToEg_SegmentConstructionProfile2Guid
+    public static Guid GpDepthToEg_SegmentConstructionProfile3Guid
+    public static Guid GpDepthToEg_SegmentConstructionProfile4Guid
+    public static Guid GpDepthToEg_SegmentConstructionProfile5Guid
+    public static Guid GpDepthToEg_SegmentConstructionProfile6Guid
+    public static Guid GpDepthToEg_SegmentConstructionProfile7Guid
+    public static Guid GpDepthToEg_SegmentConstructionProfile8Guid
+    public static Guid GpDepthToEg_SegmentConstructionProfile9Guid
+    public static Guid GpDepthToPg_SegmentConstructionProfile0Guid
+    public static Guid GpDepthToPg_SegmentConstructionProfile1Guid
+    public static Guid GpDepthToPg_SegmentConstructionProfile2Guid
+    public static Guid GpDepthToPg_SegmentConstructionProfile3Guid
+    public static Guid GpDepthToPg_SegmentConstructionProfile4Guid
+    public static Guid GpDepthToPg_SegmentConstructionProfile5Guid
+    public static Guid GpDepthToPg_SegmentConstructionProfile6Guid
+    public static Guid GpDepthToPg_SegmentConstructionProfile7Guid
+    public static Guid GpDepthToPg_SegmentConstructionProfile8Guid
+    public static Guid GpDepthToPg_SegmentConstructionProfile9Guid
+
+public class GridStationProfile
+    public List<GridStationProfile.GridStationProfileItem> Items
+    public GridStationProfile()
+    public void Add(Double station, Double e1, Double e2)
+    public void Add(Double station, Double e1, Double e2, Boolean rewriteEndElevation)
+    public GridStationProfile CreateOffset(Double offset)
+    nested: GridStationProfileItem
+
+public struct GridStationProfile.GridStationProfileItem
+    public Double Station
+    public Double Elevation1
+    public Double Elevation2
+
+=== namespace Topomatic.Pipes.Layers.Caches.Models3d ===
+
+public struct Segment3DModelsBuilder.ChunkProfile
+    public List<Vector3D> Positions
+    public Nullable<Vector3D> Back
+    public Nullable<Vector3D> Forward
+    public Vector2D OyDirection
+    public Vector3D Pivot
+    public Boolean RemoveStartPositions
+    public Boolean RemoveEndPositions
+    public Segment3DModelsBuilder.ChunkProfile(List<Vector3D> positions)
+
+public class DitchLayersCacheHolder : ModelCacheHolder
+    public DitchLayersCacheHolder(GeometryModelsCacheBuilder cacheBuilder, ICreatableDitchLayer ditchLayer)
+    public virtual Boolean GetElementAndMatrix(Boolean simplified, ImElement element, Matrix matrix)
+
+public class MassiveModelsCacheHolder : ModelCacheHolder
+    public MassiveModelsCacheHolder(MassiveObject massive, GeometryModelsCacheBuilder cacheBuilder)
+    public virtual Boolean GetElementAndMatrix(Boolean simplified, ImElement element, Matrix matrix)
+    public static void GetModel(MassiveObject massive, ImElement element, Matrix matrix)
+
+public abstract class ModelCacheHolder
+    public ModelCacheHolder(GeometryModelsCacheBuilder cacheBuilder)
+    public abstract Boolean GetElementAndMatrix(Boolean simplified, ImElement element, Matrix matrix)
+    public Boolean TryGetGeometryModelsCache(Boolean simplified, GeometryModelsCache cache)
+    public Boolean TryGetGeometryModelsCache(GeometryModelsCache cache)
+    public Boolean TryGetModelAndMatrix(GeometryModel3D model, Matrix matrix)
+    protected virtual void OnInvalidate()
+    public void Invalidate()
+    public void Invalidate(GeometryModelsCacheBuilder cacheBuilder)
+    public void Dispose()
+
+public class NodeConstructionConnectionModelCache : ModelCacheHolder
+    public NodeConstructionConnectionModelCache(GeometryModelsCacheBuilder cacheBuilder, NodeConstructionConnectionParams connectionParams, NodeElevationsCache elevationsCache)
+    public virtual Boolean GetElementAndMatrix(Boolean simplified, ImElement element, Matrix matrix)
+
+public class NodeModelCacheHolder : ModelCacheHolder
+    public NodeModelCacheHolder(PnNode node, NodeElevationsCache elevationsCache, GeometryModelsCacheBuilder cacheBuilder)
+    protected virtual void OnInvalidate()
+    public virtual Boolean GetElementAndMatrix(Boolean simplified, ImElement element, Matrix matrix)
+    public static GeometryModel3D GetEmptySphere(PnNode node, Vector3D center)
+    public static GeometryModel3D CreateSphereNodeModel(Double r)
+
+public struct PointModelBuilder.PointChunkModelPosRotation
+    public Vector3D Vertex
+    public Double RotationOY
+    public Double RotationOZ
+
+public class PointModelBuilder
+    public PointModelBuilder()
+    public PointModelBuilder(ConstructionChunkPoint chunk)
+    public void SetProfileParams(List<Vector3D> baseProfile, Double stationStep, Boolean useProfileGrade, Boolean fromStart)
+    public void SetProfileParams(List<Vector3D> baseProfile, ConstructionChunkPoint pointChunk)
+    public void Set3dParams(Vector3D pivot, ImElement element, Vector3D rotation)
+    public static List<PointModelBuilder.PointChunkModelPosRotation> GetPointProfile(ConstructionChunkPoint pointChunk)
+    public Boolean TryGetPointProfile(List<PointModelBuilder.PointChunkModelPosRotation> profile)
+    public GeometryModel3D GetPointModel3d()
+    nested: PointChunkModelPosRotation
+
+public static class Segment3DModelsBuilder
+    public static Segment3DModelsBuilder.ChunkProfile GetChunkProfile(SegmentConstructionChunk chunk)
+    public static GeometryModel3D GetLongModel3d(Segment3DModelsBuilder.ChunkProfile profile, ConstructionChunkLong chunk, Boolean simplified)
+    public static GeometryModel3D GetShellModel3d(Segment3DModelsBuilder.ChunkProfile profile, ConstructionChunkShell chunk, Boolean simplified)
+    public static GeometryModel3D GetPointModel3d(List<Vector3D> baseProfile, ConstructionChunkPoint chunk, Vector3D pivot)
+    public static GeometryModel3D GetTLCModel3d(List<Vector3D> baseProfile, ImElement element, Double step, Boolean useProfileGrade, Vector3D pivot, Vector3D rotation, Boolean fromStart)
+    public static Vector3D GetSegmentPivot(PnSegment segment)
+    public static MeshGeometry3D CreateCircleMesh(Segment3DModelsBuilder.ChunkProfile chunkPrf, Double size)
+    public static MeshGeometry3D CreateRectangleMesh(Segment3DModelsBuilder.ChunkProfile chunkPrf, Double size)
+    public static MeshGeometry3D CreateDiamondMesh(Segment3DModelsBuilder.ChunkProfile chunkPrf, Double size)
+    public static MeshGeometry3D CreateMesh(Segment3DModelsBuilder.ChunkProfile chunkPrf, ISegmentProfileContainer profileCont, Boolean simplified)
+    public static MeshGeometry3D CreateMesh(Segment3DModelsBuilder.ChunkProfile chunkPrf, SegmentElementContainer obj)
+    public static MeshGeometry3D CreateMesh(Segment3DModelsBuilder.ChunkProfile chunkPrf, Int32 slices, Vector2D[] stack)
+    public static MeshGeometry3D CreateMesh(Segment3DModelsBuilder.ChunkProfile chunkPrf, Int32 slices, Vector2D[] stack, Vector2D[] innerStack)
+    public static void CreatePipeMaterial(GeometryModel3D model, MeshGeometry3D mesh)
+    public static void CreateShellMaterial(GeometryModel3D model, MeshGeometry3D mesh)
+    nested: ChunkProfile
+
+public class SegmentLongChunkCacheHolder : ModelCacheHolder
+    public SegmentLongChunkCacheHolder(ConstructionChunkLong chunk, GeometryModelsCacheBuilder cacheBuilder)
+    public virtual Boolean GetElementAndMatrix(Boolean simplified, ImElement element, Matrix matrix)
+
+public class SegmentPointChunkCacheHolder : ModelCacheHolder
+    public SegmentPointChunkCacheHolder(ConstructionChunkPoint chunk, GeometryModelsCacheBuilder cacheBuilder)
+    public virtual Boolean GetElementAndMatrix(Boolean simplified, ImElement element, Matrix matrix)
+
+public class SegmentShellChunkCacheHolder : ModelCacheHolder
+    public SegmentShellChunkCacheHolder(ConstructionChunkShell chunk, GeometryModelsCacheBuilder cacheBuilder)
+    public virtual Boolean GetElementAndMatrix(Boolean simplified, ImElement element, Matrix matrix)
+
+public class SegmentTLCChunkCacheHolder : ModelCacheHolder
+    public SegmentTLCChunkCacheHolder(ConstructionChunkTLCElement chunk, GeometryModelsCacheBuilder cacheBuilder)
+    public virtual Boolean GetElementAndMatrix(Boolean simplified, ImElement element, Matrix matrix)
+
+public class SegmentVertexModelCacheHolder : ModelCacheHolder
+    public SegmentVertexModelCacheHolder(LightweightLineVertex vertex, GeometryModelsCacheBuilder cacheBuilder)
+    protected virtual void OnInvalidate()
+    public virtual Boolean GetElementAndMatrix(Boolean simplified, ImElement element, Matrix matrix)
+    public static Vector3D GetVertexPosition(LightweightLineVertex vertex)
+    public static GeometryModel3D GetEmptySphere(LightweightLineVertex vertex, Vector3D center)
+    public static GeometryModel3D CreateSphereNodeModel(Double r)
+
+public class TechDuctModelsCacheHolder : ModelCacheHolder
+    public TechDuctModelsCacheHolder(SegmentPlanCache cache, GeometryModelsCacheBuilder cacheBuilder)
+    public virtual Boolean GetElementAndMatrix(Boolean simplified, ImElement element, Matrix matrix)
+    public static IEnumerable<KeyValuePair<PnCrsSectionItem, GeometryModel3D>> GenerateTechDuctModels(PnCrsMainSection section, SegmentPlanCache cache, Vector3D pivot)
+
+=== namespace Topomatic.Pipes.Layers.Caches.NodeElevations ===
+
+public class NodeElevationsCache
+    public NodeElevationsCache(PnNode node, LineSurfacesCacheDict lineSurfacesCaches, Func<Object, Vector2D, BasisPointInfo> getBasisInfo)
+    public PnNode Node { get; }
+    public Nullable<Double> EgElevation { get; }
+    public Nullable<Double> PgElevation { get; }
+    public Double PgThenEgElevation { get; }
+    public Double TopElevation { get; }
+    public Double BotElevation { get; }
+    public Double SegmentElevation { get; }
+    public Double SegmentMinBotInnerElevation { get; }
+    public Double SegmentMinBotOuterElevation { get; }
+    public Double SectionsEps { get; }
+    public Double ShaftHeight { get; }
+    public Double SurfaceSurplus { get; }
+    public Double ShaftDepth { get; }
+    public Double PipeSurplus { get; }
+    public String BasisStation { get; }
+    public Double BasisOffset { get; }
+    public Double BasisVerticalOffset { get; }
+    public PipeNetwork PipeNetwork { get; }
+    public void Invalidate()
+
+=== namespace Topomatic.Pipes.Layers.Caches.NodeFolder ===
+
+public class NodeConstructionConnectionCache
+    public NodeConstructionConnectionCache(GeometryModelsCacheBuilder cacheBuilder, NodeConstructionConnectionParams connectionParams, NodeElevationsCache elevationsCache)
+    public NodeConstructionConnectionModelCache Model3DCacheHolder { get; }
+    public void Invalidate(GeometryModelsCacheBuilder cacheBuilder)
+
+=== namespace Topomatic.Pipes.Layers.Caches.Plan ===
+
+public abstract class CacheDict
+    public readonly PlanLayerCacheContainer Caches
+    public CacheDict(PlanLayerCacheContainer container)
+    protected PipeNetwork PipeNetwork { get; }
+
+public class NodeBlockParser
+    public NodeBlockParser(PnNode node, NodeElevationsCache elevationsCache)
+    public String ParseTextString(String s)
+
+public class PlanCrossCacheData
+    public PlanCrossCacheData(String baseNetworkName, PnSegment basePipe, String crossNetworkName, PnSegment crossPipe, String distInLightPipe, String distInLightShell)
+    public String BaseNetworkName { get; }
+    public String BaseLineName { get; }
+    public String CrossNetworkName { get; }
+    public String CrossLineName { get; }
+    public String CrossNetworkType { get; }
+    public String CrossNetworkTypeDesignation { get; }
+    public String CrossPipeNetworkDescription { get; }
+    public String CrossStatus { get; }
+    public String DistInLightPipe { get; }
+    public String DistInLightShell { get; }
+    public Int32 Number { get; set; }
+    public String CrossName { get; }
+
+public class PlanCrossCacheDict
+    public PlanCrossCacheDict(ICrossingsContainer crossContainer)
+    public IEnumerable<CrossAtSegmentPlanKey> Keys { get; }
+    public PlanCrossCacheData Item { get; }
+    public void Invalidate()
+    public void RefreshCache()
+    public static Boolean TryGetDistanceInLight(PipesCrossing cross, Boolean withShells, Double distance)
+
+public class PlanLayerCacheContainer
+    public PipeNetwork m_PipeNetwork
+    public readonly Func<Boolean, List<PipeNetworkInfo>> GetPipeNetworks
+    public readonly Func<ReferenceNodeData, Object> GetNodeReference
+    public readonly Func<PipeNetwork, IList<String>, List<KeyValuePair<String, Surface>>> GetSurfaces
+    public readonly Func<Object, Vector2D, BasisPointInfo> GetBasisInfo
+    public readonly PnLineCrossCacheDict LineCrossCacheDict
+    public readonly LineSurfacesCacheDict SurfacesCaches
+    public readonly SegmentPlanCacheDict SegmentCaches
+    public readonly PlanNodeCacheDict NodeCaches
+    public readonly DitchLayersCacheDict DitchLayerCaches
+    public readonly PlanMassiveCacheDict MassiveCaches
+    public readonly SegmentVertexCacheDict SegmentVertexCaches
+    public readonly CacheDictionary<NodeConstructionConnectionParams, NodeConstructionConnectionCache> NodeConstructionConnectionsCache
+    public PlanLayerCacheContainer(PipeNetwork network, Func<Boolean, List<PipeNetworkInfo>> getPipeNetworks, Func<ReferenceNodeData, Object> getNodeReference, Func<PipeNetwork, IList<String>, List<KeyValuePair<String, Surface>>> getSurfaces, Func<Object, Vector2D, BasisPointInfo> getBasisInfo)
+    public PipeNetwork PipeNetwork { get; set; }
+    public BlobGeometryModelsCache LongsWholeSceneCache { get; }
+    public void ClearAllCaches(GeometryModelsCacheBuilder cacheBuilder)
+
+public class PlanMassiveBlockCache
+    public PlanMassiveBlockCache(MassiveObject massive)
+    public void Invalidate()
+
+public class PlanMassiveCache
+    public PlanMassiveCache(PlanMassiveCacheDict cacheDict, Func<PipeNetwork, IList<String>, List<KeyValuePair<String, Surface>>> getSurfaces, MassiveObject massive, GeometryModelsCacheBuilder cacheBuilder)
+    public MassiveObject MassiveObject { get; }
+    public MassiveElevationsCache ElevationsCache { get; }
+    public PlanMassiveBlockCache BlockCache { get; }
+    public MassiveModelsCacheHolder Model3DCacheHolder { get; }
+    public void Invalidate(GeometryModelsCacheBuilder cacheBuilder)
+
+public class PlanMassiveCacheDict
+    public PlanMassiveCacheDict(Func<PipeNetwork, IList<String>, List<KeyValuePair<String, Surface>>> getSurfaces, PipeNetwork pipeNetwork, GeometryModelsCacheBuilder modelsCacheBuilder)
+    public PipeNetwork PipeNetwork { get; set; }
+    public PlanMassiveCache Item { get; }
+    public PlanMassiveCache Item { get; }
+    public IEnumerable<GeometryModelsCache> Layer3DModelsCaches { get; }
+
+public class PlanNodeBlockCache
+    public Boolean DrawPlanAngle
+    public static LabelParams SchemeElevation
+    public PlanNodeBlockCache(PnNode node, NodeElevationsCache nodeElevationsCache, SegmentPlanCacheDict pipeCacheDict)
+    public List<DwgEntity> GetLabels(Double currentScale, Double annotationScale, TextStandard pipeTextStandard)
+    public List<DwgEntity> GetRegulars(Double annotationScale, TextStandard pipeTextStandard)
+    public List<DwgEntity> GetDismantle(Double annotationScale)
+    public List<DwgEntity> GetSchemeEntities(Double currentScale, Double annotationScale, TextStandard pipeTextStandard)
+    public List<DwgEntity> GetLabelsForScheme(Double currentScale, Double annotationScale, TextStandard pipeTextStandard)
+    public void Invalidate()
+
+public class PlanNodeCache
+    public PlanNodeCache(PnNode node, LineSurfacesCacheDict surfacesDictCache, Func<Object, Vector2D, BasisPointInfo> getBasisInfo, SegmentPlanCacheDict planPipeCacheDict, GeometryModelsCacheBuilder cacheBuilder)
+    public NodeElevationsCache ElevationsCache { get; }
+    public NodeModelCacheHolder Models3DCacheHolder { get; }
+    public PlanNodeBlockCache BlockCache { get; }
+    public void Invalidate(GeometryModelsCacheBuilder cacheBuilder)
+    public static PnLine GetAngleBaseLine(PnNode node, Int32 nodeIndex)
+
+public class PlanNodeCacheDict
+    public PlanNodeCacheDict(PipeNetwork pipeNetwork, LineSurfacesCacheDict lineSurfacesDict, SegmentPlanCacheDict pipeCacheDict, Func<Object, Vector2D, BasisPointInfo> getBasisInfo, GeometryModelsCacheBuilder cacheBuilder)
+    public PipeNetwork PipeNetwork { get; set; }
+    public PlanNodeCache Item { get; }
+    public PlanNodeCache Item { get; }
+    public IEnumerable<GeometryModelsCache> Layer3DModelsCaches { get; }
+    public void InvalideWholeScene()
+    public void InvalidateAll(GeometryModelsCacheBuilder models3DCacheBuilder)
+    public void InvalidateBlocksByLine(PnLine line)
+
+public class PlanRailContactNetworkCache
+    public PlanRailContactNetworkCache()
+
+public class PlanVertexLeaderParamsCacheDict
+    public PlanVertexLeaderParamsCacheDict(PnSegment segment)
+    public PlanVertexLeaderParamsCache Item { get; }
+    public void ClearAll()
+
+=== namespace Topomatic.Pipes.Layers.Caches.Plan.Segments ===
+
+public class SegmentPlanCache.DrawingData.ArrowData
+    public Vector2D Top
+    public Vector2D End
+    public Vector2D LeftBot
+    public Vector2D RightBot
+    public BoundingBox2D Bounds
+    public SegmentPlanCache.DrawingData.ArrowData(Vector2D midPos, Vector2D direction, Boolean isLine, Double annotationScale)
+
+public class AxisPlanCache
+    public readonly CacheDictionary<UInt32, LongChunkPlanCache> LongCaches
+    public readonly CacheDictionary<UInt32, ShellChunkPlanCache> ShellCaches
+    public readonly CacheDictionary<UInt32, PointChunkPlanCache> PointCaches
+    public readonly CacheDictionary<UInt32, TLCChunkPlanCache> TLCCaches
+    public AxisPlanCache(SegmentPlanCache segmentCache, ConstructionAxis axis)
+    public Object Owner { get; set; }
+
+public class SegmentPlanCache.DrawingData.BorderData
+    public Int32 Alpha
+    public CadColor Color
+    public Vector2F[] Strip
+    public SegmentPlanCache.DrawingData.BorderData()
+
+public class SegmentPlanCache.DrawingData
+    public Dictionary<UInt32, PlanVertexCache> PlanVertexesParams
+    public Dictionary<UInt32, ProfileVertexCache> ProfileVertexesParams
+    public List<LeaderParams> PipeSchemePipeLeaderParams
+    public SegmentPlanCache.DrawingData.ArrowData Arrow
+    public static Vector2D LeaderParamsTextOffset
+    public Double StartEntitiesMaxHeight { get; }
+    public List<DwgEntity> StartEntities { get; }
+    public Double EndEntitiesMaxHeight { get; }
+    public List<DwgEntity> EndEntities { get; }
+    public static void FillLeaderParams(SegmentPlanCache.DrawingData.LeaderCreatorArgs args, LineSurfacesCache lineSurfacesCache, List<LeaderParams> leaders)
+    nested: ArrowData
+    nested: BorderData
+    nested: DrawingDataArgs
+    nested: LeaderCreatorArgs
+
+public struct SegmentPlanCache.DrawingData.DrawingDataArgs
+    public PlanLayerCacheContainer Caches
+    public PnSegment Segment
+    public PlanVertexLeaderParamsCacheDict PlanPipeLeaderParamsCacheDict
+    public ProfileVertexLeaderParamsCacheDict ProfilePipeLeaderParamsCacheDict
+    public DrawingDataParams DrawingDataParams
+    public CadView CadView
+
+public struct SegmentPlanCache.DrawingData.LeaderCreatorArgs
+    public StoredLeaderParams StoredLp
+    public PnSegment Segment
+    public DwgStyle Style
+    public Func<IOwned, String> GetModelName
+    public Double AnnotationScale
+    public String TextString
+    public void Fill(PnSegment segment)
+    public void Fill(SegmentSchemeData schemeData, PnSegment segment)
+
+public class LongChunkPlanCache
+    public readonly SegmentLongChunkCacheHolder Model3DCacheHolder
+    public readonly Double CachedPlanLength
+    public LongChunkPlanCache(AxisPlanCache axisCache, ConstructionChunkLong chunk)
+    public ConstructionChunkLong LongChunk { get; }
+    public Object Owner { get; set; }
+    public PlanProfileCacheValue GetPlanProfile()
+
+public class PlanVertexCache
+    public PlanVertexCache()
+    public LeaderParams LeaderParams { get; set; }
+
+public class PointChunkPlanCache
+    public readonly ConstructionChunkPoint PointChunk
+    public readonly SegmentPointChunkCacheHolder Model3DCacheHolder
+    public PointChunkPlanCache(AxisPlanCache axisCache, ConstructionChunkPoint chunk)
+    public Object Owner { get; set; }
+    public List<DwgEntity> GetRegulars()
+
+public class ProfileVertexCache
+    public ProfileVertexCache()
+    public LeaderParams LeaderParams { get; set; }
+
+public class SegmentPlanCache
+    public readonly CacheDictionary<UInt32, AxisPlanCache> AxisCaches
+    public SegmentPlanCache(SegmentPlanCacheDict dict, PnSegment segment, GeometryModelsCacheBuilder cacheBuilder)
+    public SegmentPlanCacheDict ParentDictionary { get; }
+    public PnSegment Segment { get; }
+    public TechDuctModelsCacheHolder TechDuctCacheHolder { get; }
+    public GeometryModelsCacheBuilder GeometryModelsCacheBuilder { get; }
+    public void Dispose()
+    public SegmentPlanCache.DrawingData GetData(DrawingDataParams drawingDataParams, CadView cadView)
+    public SegmentPlanCache.DrawingData GetLastData()
+    nested: DrawingData
+
+public class SegmentPlanCacheDict : CacheDict
+    public SegmentPlanCacheDict(PlanLayerCacheContainer container, GeometryModelsCacheBuilder modelsCacheBuilder)
+    public GeometryModelsCacheBuilder Builder { get; }
+    public SegmentPlanCache Item { get; }
+    public void InvalidateAll(GeometryModelsCacheBuilder models3DCacheBuilder)
+    public void ClearSegment(PnSegment segment)
+    public void ClearLine(PnLine line)
+    public LongChunkPlanCache GetLongCache(ConstructionChunkLong chunk)
+    public ShellChunkPlanCache GetShellCache(ConstructionChunkShell chunk)
+    public TLCChunkPlanCache GetTLCCache(ConstructionChunkTLCElement chunk)
+
+public class ShellChunkPlanCache
+    public readonly SegmentShellChunkCacheHolder Model3DCacheHolder
+    public readonly Double CachedPlanLength
+    public ShellChunkPlanCache(AxisPlanCache axisCache, ConstructionChunkShell chunk)
+    public ConstructionChunkShell ShellChunk { get; }
+    public Object Owner { get; set; }
+    public ShellChunkPlanDrawingData GetDrawingData(DrawingDataParams drawingDataParams, LineSurfacesCache lineSurfacesCache, Boolean calcShellLp, Boolean calcStationingLp)
+    public PlanProfileCacheValue GetPlanProfile()
+
+public class TLCChunkPlanCache
+    public readonly ConstructionChunkTLCElement TLC
+    public readonly SegmentTLCChunkCacheHolder Model3DCacheHolder
+    public TLCChunkPlanCache(AxisPlanCache axisCache, ConstructionChunkTLCElement tlc)
+    public DwgEntities EntitiesLongitudinal { get; }
+    public Object Owner { get; set; }
+    public AxisPlanCache AxisPlanCache { get; }
+    public void Dispose()
+
+=== namespace Topomatic.Pipes.Layers.Caches.Plan.SegmentVertices ===
+
+public class PlanVertexLeaderParamsCache
+    public PlanVertexLeaderParamsCache(PnSegment pipe, UInt32 vertexId)
+    public void Invalidate()
+    public static LeaderParams GetLeaderParams(DwgStyle style, PnSegment segment, Int32 index)
+
+public class ProfileVertexLeaderParamsCache
+    public ProfileVertexLeaderParamsCache(PnSegment segment, UInt32 vertexId)
+    public static LeaderParams GetLeaderParams(DwgStyle style, PnSegment segment, Int32 vertexIndex)
+
+public class ProfileVertexLeaderParamsCacheDict
+    public ProfileVertexLeaderParamsCacheDict(PnSegment segment)
+    public ProfileVertexLeaderParamsCache Item { get; }
+    public void ClearAll()
+
+public class SegmentPlanVertexCache : SegmentVertexCache
+    public SegmentPlanVertexCache(PlanVertex vertex, GeometryModelsCacheBuilder cacheBuilder)
+    public PlanVertex Vertex { get; }
+    protected virtual void OnRefreshCache()
+
+public class SegmentProfileVertexCache : SegmentVertexCache
+    public SegmentProfileVertexCache(ProfileVertex vertex, GeometryModelsCacheBuilder cacheBuilder)
+    public ProfileVertex Vertex { get; }
+    protected virtual void OnRefreshCache()
+
+public abstract class SegmentVertexCache
+    public SegmentVertexCache(LightweightLineVertex vertex, GeometryModelsCacheBuilder cacheBuilder)
+    public LightweightLineVertex BaseVertex { get; }
+    public SegmentVertexModelCacheHolder Models3DCacheHolder { get; }
+    public void Dispose()
+    protected virtual void OnRefreshCache()
+    public List<DwgEntity> GetRegulars()
+
+public class SegmentVertexCacheDict : CacheDict
+    public readonly CacheDictionary<PlanVertex, SegmentPlanVertexCache> PlanVerticesCache
+    public readonly CacheDictionary<ProfileVertex, SegmentProfileVertexCache> ProfileVerticesCache
+    public SegmentVertexCacheDict(PlanLayerCacheContainer container, GeometryModelsCacheBuilder modelsCacheBuilder)
+    public IEnumerable<GeometryModelsCache> Layer3DPlanModelsCaches { get; }
+    public IEnumerable<GeometryModelsCache> Layer3DProfileModelsCaches { get; }
+    public void InvalidateAll(GeometryModelsCacheBuilder models3DCacheBuilder)
+
+=== namespace Topomatic.Pipes.Layers.Caches.Profile ===
+
+public class LineProfileCache
+    public LineProfileCache(PnLine line)
+    public GridStationProfile GetStationProfile(ProfileCompoundLayer profileLayer, Guid id, Double lineStartStation)
+    public List<LineProfileCache.SegmentTypeArgs> GetSegmentTypes(ProfileCompoundLayer profileLayer, Double lineStartStation)
+    nested: SegmentTypeArgs
+
+public class LineProfileCacheDict
+    public LineProfileCacheDict(ProfileNetworkCaches caches, PipeNetwork pipeNetwork)
+    public ProfileNetworkCaches NetworkCaches { get; }
+    public LineProfileCache Item { get; }
+    public void Clear(PnLine line)
+    public void ClearAll()
+    public void Invalidate(PnLine line)
+
+public class ProfileNodeBlockCache.ParseOrdinateBlockResult
+    public Boolean DrawDepthHeader
+    public Boolean DrawDepthHeaderExtended
+    public Boolean DrawTemplateMarkHeader
+    public List<DwgEntity> OrdinateBlock
+    public ProfileNodeBlockCache.ParseOrdinateBlockResult(Func<String, String> parseTextString)
+
+public class ProfileElementNodeCache
+    public ProfileElementNodeCache(ProfileNodeCache cache, ProfileNodeCacheKey key)
+    public List<List<Vector2D>> LeftSegments { get; }
+    public List<List<Vector2D>> RightSegments { get; }
+    public void Invalidate()
+    public void Refresh()
+
+public class ProfileNetworkCaches
+    public ProfileNetworkCachesDictionary Dictionary
+    public PnLineCrossCacheDict LineCrossCacheDict
+    public LineSurfacesCacheDict SurfacesCacheDict
+    public ProfileNodeCacheDict NodeCacheDict
+    public ProfilePlanVertexCacheDict PlanVertexCacheDict
+    public ProfileProfileVertexCacheDict ProfileVertexCacheDict
+    public LineProfileCacheDict LineCacheDict
+    public Func<List<KeyValuePair<String, PipeNetwork>>> GetPipeNetworks
+    public ProfileNetworkCaches(ProfileNetworkCachesDictionary dictionary, PipeNetwork pipeNetwork)
+    public Func<PipeNetwork, IList<String>, List<KeyValuePair<String, Surface>>> GetSurfaces { get; }
+    public Func<Object, Vector2D, BasisPointInfo> GetBasisInfo { get; }
+
+public class ProfileNetworkCachesDictionary
+    public readonly Func<Boolean, List<PipeNetworkInfo>> GetPipeNetworks
+    public readonly Func<ReferenceNodeData, Object> GetNodeReference
+    public readonly Func<PipeNetwork, IList<String>, List<KeyValuePair<String, Surface>>> GetSurfaces
+    public readonly Func<Object, Vector2D, BasisPointInfo> GetBasisInfo
+    public ProfileNetworkCachesDictionary(Func<Boolean, List<PipeNetworkInfo>> getPipeNetworks, Func<ReferenceNodeData, Object> getNodeReference, Func<PipeNetwork, IList<String>, List<KeyValuePair<String, Surface>>> getSurfaces, Func<Object, Vector2D, BasisPointInfo> getBasisInfo)
+    public ProfileNetworkCaches Item { get; }
+    public void Clear()
+
+public class ProfileNodeBlockCache
+    public ProfileNodeBlockCache(PnNode node, NodeElevationsCache elevationsCache)
+    public static void ParseOrdinateBlock(CadView cadView, PipeNetwork network, String blockName, TextStyle tagStyle, ProfileNodeBlockCache.ParseOrdinateBlockResult result)
+    public void Invalidate()
+    public List<DwgEntity> OrdinateBlock(CadView cadView, TextStyle tagStyle)
+    public List<DwgEntity> ProfileSignBlock(CadView cadView, TextStyle tagStyle)
+    public Boolean DrawDepthHeader(CadView cadView, TextStyle tagStyle)
+    public Boolean DrawDepthHeaderExtended(CadView cadView, TextStyle tagStyle)
+    public Boolean DrawTemplateMarkHeader(CadView cadView, TextStyle tagStyle)
+    nested: ParseOrdinateBlockResult
+
+public class ProfileNodeCache
+    public LineSurfacesCacheDict SurfacesCaches
+    public ProfileNodeBlockCache BlockCache
+    public ProfileElementNodeCache ElementCache
+    public readonly NodeElevationsCache ElevationsCache
+    public ProfileNodeCache(Func<PipeNetwork, IList<String>, List<KeyValuePair<String, Surface>>> getSurfaces, PnLine line, Int32 nodeIndex, LineSurfacesCacheDict surfacesDictCache, PnNode referenceNode, NodeElevationsCache refNodeElevationsCache)
+    public PnLine Line { get; }
+    public Int32 NodeIndex { get; }
+    public PnNode Node { get; }
+    public Double NodeStation { get; }
+    public Double FullStation { get; }
+    public void Invalidate()
+
+public class ProfileNodeCacheDict
+    public ProfileNodeCacheDict(ProfileNetworkCaches caches, PipeNetwork pipeNetwork)
+    public PipeNetwork PipeNetwork { get; set; }
+    public ProfileNodeCache Item { get; }
+    public void Clear(UInt32 nodeId)
+    public void ClearLine(PnLine line)
+    public void ClearAll()
+
+public class ProfileNodeCacheKey
+    public ProfileNodeCacheKey(PnLine line, Int32 nodeIndex)
+    public PnLine Line { get; }
+    public Int32 NodeIndex { get; }
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public struct LineProfileCache.SegmentTypeArgs
+    public String TypeName
+    public Double StartSta
+    public Double EndSta
+
+public class ShellChunkProfileCache
+    public ShellChunkProfileCache(AxisProfileCache axisCache, ConstructionChunkShell chunk)
+    public List<DwgEntity> OrdinateBlock { get; }
+    public DrawingDataParams DrawingDataParams { get; }
+    public LineSurfacesCache SfcCache { get; }
+    public Object Owner { get; set; }
+    public ShellChunkDrawingData GetData()
+
+=== namespace Topomatic.Pipes.Layers.Caches.Profile.Segments ===
+
+public class AxisProfileCache
+    public readonly CacheDictionary<UInt32, LongChunkProfileCache> LongCaches
+    public readonly CacheDictionary<UInt32, ShellChunkProfileCache> ShellCaches
+    public readonly CacheDictionary<UInt32, TLCChunkProfileCache> TLCCaches
+    public AxisProfileCache(SegmentProfileCache segmentCache, ConstructionAxis axis)
+    public Object Owner { get; set; }
+
+public struct SegmentProfileCache.DrawingData
+    public List<SegmentProfileCache.DrawingData.PipeProfile> PipeProfiles
+    public DeterminationType DeterminationType
+    public TechDuctSegmentData TechDuct
+    public Boolean DrawTechDuctAxis
+    public List<Vector2D[]> DismantleCrosses
+    public List<List<Vector2D>> TechDuctFarms
+    public OutputData HydraulicsData
+    nested: PipeProfile
+
+public class LongChunkProfileCache
+    public LongChunkProfileCache(AxisProfileCache axisCache, ConstructionChunkLong chunk)
+    public DrawingDataParams DrawingDataParams { get; }
+    public Object Owner { get; set; }
+    public LongChunkDrawingData GetData()
+
+public struct SegmentProfileCache.DrawingData.PipeProfile
+    public Vector2D LeftInnerBot
+    public Vector2D RightInnerBot
+    public Polyline3D TopOuterLine
+    public Polyline3D TopInnerLine
+    public Polyline3D MiddleLine
+    public Polyline3D BotInnerLine
+    public Polyline3D BotOuterLine
+    public Polyline3D WaterLine
+    public Polyline3D VertexLine
+    public DwgHatch Hatch
+
+public class SegmentProfileCache
+    public readonly CacheDictionary<UInt32, AxisProfileCache> AxisCaches
+    public DrawingDataParams DrawingDataParams { get; }
+    public PnSegment Segment { get; }
+    public ProfileNodeCache GetNodeCache(Int32 nodeIndex)
+    public void Invalidate(DrawingDataParams drawingDataParams)
+    public Nullable<KeyValuePair<Double, Double>> GetElevation(Double station, PipeCharacterPoint cp)
+    public SegmentProfileCache.DrawingData GetData(DrawingDataParams drawingDataParams)
+    public PnSegment GetSegment()
+    nested: DrawingData
+
+public class SegmentProfileCacheDict
+    public SegmentProfileCacheDict(ProfileNetworkCachesDictionary caches)
+    public void ClearLine(UInt32 lineId)
+    public SegmentProfileCache GetSegmentCache(DrawingDataParams drawingDataParams, PnSegment segment)
+    public ProfileNodeCache GetNodeCache(CadView cadView, PnSegment segment, Int32 index)
+
+public class TLCChunkProfileCache
+    public TLCChunkProfileCache(AxisProfileCache axisCache, ConstructionChunkTLCElement tlc)
+    public EntityCollection<DwgEntity> EntitiesLongitudinal { get; }
+    public AxisProfileCache AxisProfileCache { get; }
+    public void Dispose()
+    public EntityCollection<DwgEntity> GetCrossSectionEntities(Double crossSectionStation)
+
+=== namespace Topomatic.Pipes.Layers.Caches.Profile.Segments.Vertexes ===
+
+public class ProfileCommonVertexOrdinateCache
+    public ProfileCommonVertexOrdinateCache(LightweightLineVertex vertex)
+    public List<DwgEntity> OrdinateBlock(CadView cadView, TextStyle tagStyle)
+
+public class ProfilePlanVertexCache
+    public readonly LineSurfacesCacheDict SurfacesCaches
+    public readonly Double Station
+    public readonly Double StartElevation
+    public readonly Double EndElevation
+    public ProfilePlanVertexCache(PlanVertex vertex, LineSurfacesCacheDict surfacesDictCache)
+    public PlanVertex Vertex { get; }
+    public void GetVertexParams(Double station, Double startElev, Double endElev)
+    public List<DwgEntity> OrdinateBlock(CadView cadView, TextStyle tagStyle)
+
+public class ProfilePlanVertexCacheDict
+    public ProfilePlanVertexCacheDict(ProfileNetworkCaches caches, PipeNetwork pipeNetwork)
+    public PipeNetwork PipeNetwork { get; set; }
+    public ProfilePlanVertexCache Item { get; }
+    public void ClearLine(PnLine line)
+    public void ClearAll()
+
+public class ProfilePlanVertexCacheKey
+    public ProfilePlanVertexCacheKey(PlanVertex vertex)
+    public UInt32 LineId { get; }
+    public UInt32 SegmentId { get; }
+    public UInt32 VertexId { get; }
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class ProfileProfileVertexCache
+    public readonly LineSurfacesCacheDict SurfacesCaches
+    public readonly Double Station
+    public readonly Double StartElevation
+    public readonly Double EndElevation
+    public ProfileProfileVertexCache(ProfileVertex vertex, LineSurfacesCacheDict surfacesDictCache)
+    public ProfileVertex Vertex { get; }
+    public void GetVertexParams(Double station, Double startElev, Double endElev)
+    public List<DwgEntity> OrdinateBlock(CadView cadView, TextStyle tagStyle)
+
+public class ProfileProfileVertexCacheDict
+    public ProfileProfileVertexCacheDict(ProfileNetworkCaches caches, PipeNetwork pipeNetwork)
+    public PipeNetwork PipeNetwork { get; set; }
+    public ProfileProfileVertexCache Item { get; }
+    public void Invalidate(ProfileProfileVertexCacheKey key)
+    public void ClearLine(PnLine line)
+    public void ClearAll()
+
+public class ProfileProfileVertexCacheKey
+    public ProfileProfileVertexCacheKey(ProfileVertex vertex)
+    public UInt32 LineId { get; }
+    public UInt32 SegmentId { get; }
+    public UInt32 VertexId { get; }
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+=== namespace Topomatic.Pipes.Layers.Common ===
+
+public struct CommonDrawer.CadViewParams
+    public Double AnnotationScale
+    public Double ScreenRatio
+
+public static class CommonDrawer
+    public static PipeNetworkCustomFrameLayer GetLayer(CadView cadview, Guid guid)
+    public static PipeNetworkCustomFrameLayer GetLayer(CadView cadview, Guid guid, Boolean readOnly)
+    public static TextAlignment TextAlignment(TextJustify tj)
+    public static AttachmentPoint TextAttachment(TextJustify tj)
+    public static void DrawText(CadPen pen, TextStandard textStandard, CommonDrawer.CadViewParams cadViewParams, CommonDrawer.TextParams textParams)
+    public static void DrawText(CadPen pen, TextStandard standard, Double annotationScale, Double screenRatio, String text, Vector2D pos, Double angle, TextJustify tj, Boolean mask)
+    public static void DrawText(CadPen pen, TextStandard standard, Double height, Double ratio, Double oblique, Double annotationScale, Double screenRatio, String text, Vector2D pos, Double angle, TextJustify tj, Boolean mask)
+    public static void DrawText(CadPen pen, DwgStyle style, Double annotationScale, Double screenRatio, String text, Vector2D pos, Double angle, TextJustify tj, Boolean mask)
+    public static void DrawText(CadPen pen, DwgStyle style, Double height, Double annotationScale, Double screenRatio, String text, Vector2D pos, Double angle, TextJustify tj, Boolean mask)
+    public static void DrawText(CadPen pen, CadFont font, Double height, Double ratio, Double oblique, Double annotationScale, Double screenRatio, String text, Vector2D pos, Double angle, TextJustify tj, Boolean mask)
+    public static Double GetTextLength(DwgStyle style, Double height, Double annotationScale, Double screenRatio, String text)
+    public static Boolean SkipText(Double scale, Double height)
+    public static DwgText GenerateDwgText(TextStyle style, String content, Vector2D pos, TextJustify tj)
+    public static DwgText GenerateDwgText(TextStyle style, String content, Vector2D pos, Double rotation, TextJustify tj)
+    public static DwgMText GenerateDwgText(TextStyle style, String content, Vector2D pos, TextJustify tj, Boolean mask)
+    public static DwgMText GenerateDwgText(TextStyle style, String content, Vector2D pos, Double rotation, TextJustify tj, Boolean mask, Boolean mirror)
+    public static DwgText GenerateDwgText(Drawing drawing, TextStandard textStd, Double scale, String content, Vector2D pos, Double rotation, TextJustify tj, CadColor color)
+    public static DwgMText GenerateDwgText(Drawing drawing, TextStandard textStandard, Double scale, CommonDrawer.TextParams textParams, CadColor color)
+    public static DwgMText GenerateDwgText(Drawing drawing, TextStandard textStd, Double scale, String s, Vector2D pos, Double rotation, TextJustify tj, Boolean mask, CadColor color)
+    public static Boolean LeaderTextIsEmpty(LeaderParams leader)
+    public static Boolean LeaderTextNotEmpty(LeaderParams leader)
+    nested: CadViewParams
+    nested: TextParams
+
+public sealed class DisplaySettingsExtendWrapper : PipeNetworkExtendWrapper
+    public DisplaySettingsExtendWrapper(Object wrappedObject, CadView cadView, Boolean readOnly)
+    public String SegmentLabelOnPlan { get; set; }
+    public String LongLabelOnPlan { get; set; }
+    public String ShellLabelOnPlan { get; set; }
+    public String ShellFullPlanLabel { get; set; }
+    public String SegmentLabelOnProfle { get; set; }
+    public String LongLabelOnProfle { get; set; }
+    public String ShellLabelOnProfle { get; set; }
+    public Boolean HidePlanLeader { get; set; }
+    public Boolean HideProfileLeader { get; set; }
+    public Boolean ShowOnPlan { get; set; }
+    public PlanRealSizeDrawingType PlanRealSizeDrawingType { get; set; }
+    public Boolean ShowOnProfile { get; set; }
+    public Boolean ShowOnProfileCrossing { get; set; }
+    public Double LeaderAngle { get; set; }
+    public Boolean FlipText { get; set; }
+    protected Boolean IsReadOnly { get; }
+    Boolean ShowShowOnPlan { }
+    Boolean ShowPlanRealSizeDrawingType { }
+    Boolean ShowSegmentLabelOnPlan { }
+    Boolean ShowLongLabelOnPlan { }
+    Boolean ShowShellLabelOnPlan { }
+    Boolean ShowSegmentLabelOnProfile { }
+    Boolean ShowLongLabelOnProfile { }
+    Boolean ShowShellLabelOnProfile { }
+    Boolean ShowShowOnProfile { }
+    Boolean ShowShowOnProfileCrossing { }
+    Boolean IsSegment { }
+    Boolean IsShellChunk { }
+    Boolean IsLongChunk { }
+
+public interface IMassiveObjectWrapper
+    public MassiveObject Massive { get; }
+
+public interface INodeWrapper
+    public PnNode Node { get; }
+    public CadView CadView { get; }
+    public abstract void InvalidateCadView()
+
+public interface ISegmentConstructionAxisContainer
+    public ConstructionAxis Axis { get; }
+
+public interface ISegmentWrapper
+    public PnSegment Segment { get; }
+    public CadView CadView { get; }
+
+public interface IShellWrapper
+    public Shell Shell { get; }
+
+public sealed class LayerCategoryPlanExtendWrapper : PipeNetworkExtendWrapper
+    public LayerCategoryPlanExtendWrapper(PlanSubLayer layer, Boolean readOnly, Object obj)
+    public ILayer Layer { get; }
+    public String LayerName { get; }
+    public CadColor Color { get; set; }
+    public DwgLinetype Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Lineweight Lineweight { get; set; }
+    protected Boolean IsReadOnly { get; }
+    Boolean ShowColor { }
+    Boolean ShowLinetype { }
+
+public class NodeConstructionElementTypedObjectWrapper : TransactableTypedObjectWrapper
+    public NodeConstructionElementTypedObjectWrapper(ISmdxTypeContainer tlcElement, CadView cadView)
+    protected virtual TypedObject GetTypedObject()
+    protected virtual void OnBeginUpdate()
+    protected virtual void OnEndUpdate()
+
+public abstract class PnEiPipeWrapper : EditableItemsWrapper
+    public PnEiPipeWrapper(CadView cadView, SegmentConstructionChunk chunk, EditableItemsController controller, EditableItemsKey key)
+    public StationsExtendWrapper StationsWrapper { get; }
+    public PipeNetwork PipeNetwork { get; }
+    public CadColor ProfileColor { get; set; }
+    public String LayerName { get; }
+    public String PipeNetworkName { get; }
+    public ConstructionChunkExtendWrapper ChunkExtendWrapper { get; }
+    public StationsExtendWrapper StationsExtendWrapper { get; }
+    public ParametersByCatalogueWrapper ParametersByCatalogue { get; }
+    public ProfileUserValuesExtendWrapper ProfileUserValuesWrapper { get; }
+    public DisplaySettingsExtendWrapper DisplaySettingsWrapper { get; }
+    protected Boolean IsReadOnly { get; }
+    public PnSegment Segment { get; }
+    public CadView CadView { get; }
+    protected Boolean IsNotTlcChunk { get; }
+    public virtual String ToString()

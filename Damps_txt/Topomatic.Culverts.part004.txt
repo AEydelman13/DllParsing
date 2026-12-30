@@ -1,0 +1,499 @@
+﻿// Topomatic.Culverts.part004.txt (часть 4)
+    public String Hole { get; set; }
+    public String Material { get; set; }
+    public String Volume { get; set; }
+    public String Weight { get; set; }
+    public String Count { get; set; }
+    public static SpecificationData Create(ComponentSpecification spec)
+
+public struct TableInfo
+    public String TableId
+    public List<ColumnInfo> Columns
+    public static TableInfo LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct VariableInfo
+    public String TableId
+    public String Name
+    public String Description
+    public String Value
+    public static VariableInfo LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public virtual String ToString()
+
+=== namespace Topomatic.Culverts.Specifications ===
+
+public struct ComponentSpecification
+    public SpecificationType Type
+    public String PropertyKey
+    public Int32 Count
+    public Dictionary<String, String> Values
+    public static ComponentSpecification LoadFromStg(StgNode node)
+    public static void SaveToStg(ComponentSpecification value, StgNode node)
+
+public enum SpecificationType
+    NewConstruction = 0
+    LeftDismantle = 1
+    RightDismantle = 2
+
+=== namespace Topomatic.Culverts.Strengthening ===
+
+public sealed class MonolithicStrengthening : StrengtheningBase
+    public const String MONIKER = MonolithicStrengthening
+    public MonolithicStrengthening()
+    public MonolithicStrengthening(Boolean isInputHeader, Boolean isLeftHeader)
+    protected String Moniker { get; }
+    public Boolean HasPortal { get; set; }
+    public Boolean CreateCards { get; set; }
+    public Double CardLength { get; set; }
+    public StrenLayerInfo FirstLayer { get; set; }
+    public List<StrenLayerInfo> BaseLayers { get; }
+    public Double TopWidth { get; set; }
+    public Double TopInnerWidth { get; set; }
+    public Vector2D LeftLowerStripInnerEnd { get; set; }
+    public Vector2D LeftLowerStripInnerStart { get; set; }
+    public Vector2D LeftLowerStripOuterStart { get; set; }
+    public Vector2D RightLowerStripInnerEnd { get; set; }
+    public Vector2D RightLowerStripInnerStart { get; set; }
+    public Vector2D RightLowerStripOuterStart { get; set; }
+    public Int32 HoleCount { get; set; }
+    public Double Diameter { get; set; }
+    public Double HoleBotZOffset { get; set; }
+    public Double LinkThickness { get; set; }
+    public Double DistBtwAxes { get; set; }
+    public Double CuttingShellWidth { get; set; }
+    public Boolean CreateContinuousAliformLayer { get; set; }
+    public IList<StaOffs> AttachedPlanLeaderBasePositions { get; set; }
+    public IList<StaOffs> AttachedProfileLeaderBasePositions { get; set; }
+    public IList<StaOffs> AttachedPlanksPlanLeaderBasePositions { get; set; }
+    public Shell CuttingShell { get; set; }
+    public String PlankName { get; set; }
+    public Double PlankThickness { get; set; }
+    public String PlankMaterialName { get; set; }
+    public Boolean CreatePlanks { get; set; }
+    public Color PlankColor { get; set; }
+    public IList<String> PlankTags { get; set; }
+    public Double OutputStartingWidth { get; set; }
+    public List<ClvElement> Elements { get; }
+    public List<DwgEntity> ProfileEntities { get; }
+    public List<DwgEntity> PlanEntities { get; }
+    public List<DynamicComponent> PlanComponents { get; }
+    public List<DwgComponent> PlanDwgComponents { get; }
+    public List<DwgComponent> ProfileDwgComponents { get; }
+    public List<Vector2D> ProfileContour { get; }
+    public static List<MultilineLeaderTextEntry> CreateLayersLeaderText(IList<String> layerNames, IList<Double> layerThicknesses)
+    public static MultilineLeaderTextEntry CreatePlanksPlanLeaderText(String plankName, Double thickness)
+    public virtual void Refresh(Culvert culvert, DataContext context)
+    public virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class P1Strengthening : StrengtheningBase
+    public const String MONIKER = P1Strengthening
+    public P1Strengthening()
+    public P1Strengthening(Boolean isInputHeader, Boolean isLeftHeader)
+    public ImElement P1PlateModel { get; }
+    protected String Moniker { get; }
+    public Boolean HasPortal { get; set; }
+    public Int32 CardLength { get; set; }
+    public Int32 CardWidth { get; set; }
+    public StrenLayerInfo TopLayer { get; set; }
+    public String PlankName { get; set; }
+    public String PlankMaterialName { get; set; }
+    public Double PlankThickness { get; set; }
+    public Color PlankColor { get; set; }
+    public AreaSign PlankAreaSign { get; set; }
+    public String MonolithicInsertionName { get; set; }
+    public String MonolithicInsertionMaterialName { get; set; }
+    public Color MonolithicInsertionColor { get; set; }
+    public AreaSign MonolithicInsertionAreaSign { get; set; }
+    public StrenLayerInfo BottomLayer { get; set; }
+    public Double TopWidth { get; set; }
+    public Double TopInnerWidth { get; set; }
+    public Vector2D LeftLowerStripInnerEnd { get; set; }
+    public Vector2D LeftLowerStripInnerStart { get; set; }
+    public Vector2D RightLowerStripInnerEnd { get; set; }
+    public Vector2D RightLowerStripInnerStart { get; set; }
+    public Int32 HoleCount { get; set; }
+    public Double Diameter { get; set; }
+    public Double HoleBotZOffset { get; set; }
+    public Double LinkThickness { get; set; }
+    public Double DistBtwAxes { get; set; }
+    public Double CuttingShellWidth { get; set; }
+    public Int32 LowerStripPlateCount { get; set; }
+    public Int32 UpperStripPlateCount { get; set; }
+    public Boolean CreateIntermediateCard { get; set; }
+    public Boolean CreateContinuousAliformLayer { get; set; }
+    public IList<Vector2D> FoundationBlockProfileContour { get; set; }
+    public List<ClvElement> Elements { get; }
+    public List<DwgEntity> ProfileEntities { get; }
+    public List<DwgEntity> PlanEntities { get; }
+    public List<DynamicComponent> PlanComponents { get; }
+    public List<DwgComponent> PlanDwgComponents { get; }
+    public List<DwgComponent> ProfileDwgComponents { get; }
+    public List<Vector2D> ProfileContour { get; }
+    public virtual void Refresh(Culvert culvert, DataContext context)
+    public virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public abstract class StrengtheningBase
+    protected StrengtheningBase()
+    protected String Moniker { get; }
+    public List<ClvElement> Elements { get; }
+    public List<DwgEntity> ProfileEntities { get; }
+    public List<DwgEntity> PlanEntities { get; }
+    public List<DynamicComponent> PlanComponents { get; }
+    public List<DwgComponent> PlanDwgComponents { get; }
+    public List<DwgComponent> ProfileDwgComponents { get; }
+    public List<Vector2D> ProfileContour { get; }
+    public static Boolean TryLoadFromStg(StgNode node, StrengtheningBase strengthening)
+    protected static void CreateContour(List<DwgEntity> entities, Boolean closed, CadColor color, IEnumerable<Vector2D> points)
+    protected static void CreateContour(List<DwgEntity> entities, Boolean closed, CadColor color, Vector2D[] points)
+    protected static void CreateHatch(List<DwgEntity> entities, AreaSign areaSign, ICollection<Vector2D> points)
+    protected static void CreateHatch(List<DwgEntity> entities, AreaSign areaSign, Vector2D[] points)
+    public abstract void Refresh(Culvert culvert, DataContext context)
+    public abstract void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected abstract void OnLoadFromStg(StgNode node)
+    protected abstract void OnSaveToStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct StrenLayerInfo
+    public String Name { get; set; }
+    public String MaterialName { get; set; }
+    public Double Thickness { get; set; }
+    public Color Color { get; set; }
+    public AreaSign AreaSign { get; set; }
+    public IList<String> Tags { get; set; }
+    public static StrenLayerInfo LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Culverts.Style ===
+
+public class PrecisionStyle : UndoObject
+    public PrecisionStyle(Culvert owner)
+    public Int32 CoordinateDigits { get; set; }
+    public Int32 ElevationDigits { get; set; }
+    public Int32 LengthDigits { get; set; }
+    public Int32 GradeDigits { get; set; }
+    public Int32 GeneralDigits { get; set; }
+    public Boolean ShowEndZeroFeet { get; set; }
+    public Culvert Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public void CopyProperties(PrecisionStyle style)
+    public String CoordinateToStr(Double value)
+    public String ElevationToStr(Double value)
+    public String LengthToStr(Double value)
+    public String GradeToStr(Double value)
+    public String FloatToStr(Double value)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Culverts.Utils ===
+
+public static class ClvConverter
+    public static String DoubleToString(Double value)
+    public static String DoubleToString(Double value, Int32 digits)
+    public static String DoubleToString(Double value, Int32 digits, Boolean showZeroFeet)
+    public static String DoubleStrToDisplayStr(String value)
+
+public static class ColorUtils
+    public static Color LoadFromStg(StgNode node)
+    public static void SaveToStg(Color color, StgNode node)
+
+public sealed class CulvertCommunicationBody
+    public CulvertCommunicationBody(Vector3D pos, Vector3D dir, Double h, Double w, Double l, Double t)
+    public Vector3D Position { get; }
+    public Vector3D Direction { get; }
+    public Double Height { get; }
+    public Double Width { get; }
+    public Double Length { get; }
+    public Double WallThickness { get; }
+    public CulvertCommunicationBody.Rect3D OuterStart { get; }
+    public CulvertCommunicationBody.Rect3D OuterEnd { get; }
+    public CulvertCommunicationBody.Rect3D InnerStart { get; }
+    public CulvertCommunicationBody.Rect3D InnerEnd { get; }
+    public static List<CulvertCommunicationBody> Create(Culvert culvert)
+    public Boolean Instersects(Vector2D sectionStart, Vector2D sectionEnd)
+    public List<List<KeyValuePair<CulvertCommunicationBody.PointCode, Vector3D>>> CreateSection(Plane sectionPlane)
+    nested: Rect3D
+    nested: PointCode
+
+public static class GeometryTools
+    public static void CreateAlgCrsSection(Culvert culvert, Plane sectionPlane, Boolean strenOnly, List<KeyValuePair<ClvElement, List<List<Vector3D>>>> resultContours)
+    public static void CreateSection(List<ClvElement> elements, Plane sectionPlane, Matrix transform, List<KeyValuePair<ClvElement, List<List<Vector3D>>>> resultContours)
+    public static Double OrientedArea(IList<Vector2D> vertices)
+    public static Boolean IsConvex(Vector2D prev, Vector2D curr, Vector2D next, Boolean ccw)
+    public static Vector2D FindInteriorPoint(List<Vector2D> polygon)
+    public static Boolean PolygonIntersects(List<Vector2D> a, List<Vector2D> b)
+    public static List<List<Vector2D>> MergeContours(List<List<Vector2D>> contours)
+    public static void FixContour(List<Vector2D> contour)
+    public static List<Face> Triangulate(IList<Vector2D> vertices)
+    public static Vector3D Normal(IList<Vector3D> vertices)
+    public static List<Vector2D> ProjectVertices(IList<Vector3D> vertices, Vector3D normal)
+    public static List<Face> Triangulate(IList<Vector3D> vertices)
+    public static Double Polygon3DArea(IList<Vector3D> vertices)
+    public static List<Vector2D> FlattenContour(IList<Vector3D> contour, Vector3D pivot, Double[,] m)
+    public static Boolean TryClipSolidByPlane(IList<IList<Vector3D>> faces, Plane plane, Double eps, List<List<Vector3D>> result)
+    public static Boolean TryClipSolidByPlane(GeometryModel3D geometryModel, Matrix transform, Plane plane, Double eps, List<List<Vector3D>> result)
+    public static Boolean TryClipSolidByPlane(Shell solid, Plane plane, Double eps, List<List<Vector3D>> result)
+
+public enum CulvertCommunicationBody.PointCode
+    OuterStartBotLeft = 0
+    OuterStartTopLeft = 1
+    OuterStartTopRight = 2
+    OuterStartBotRight = 3
+    OuterEndBotLeft = 4
+    OuterEndTopLeft = 5
+    OuterEndTopRight = 6
+    OuterEndBotRight = 7
+    InnerStartBotLeft = 8
+    InnerStartTopLeft = 9
+    InnerStartTopRight = 10
+    InnerStartBotRight = 11
+    InnerEndBotLeft = 12
+    InnerEndTopLeft = 13
+    InnerEndTopRight = 14
+    InnerEndBotRight = 15
+    BotStartLeftEdge = 16
+    BotStartInnerEdge = 17
+    BotStartRightEdge = 18
+    BotStartOuterEdge = 19
+    BotEndLeftEdge = 20
+    BotEndInnerEdge = 21
+    BotEndRightEdge = 22
+    BotEndOuterEdge = 23
+    BotOuterLeftEdge = 24
+    BotInnerLeftEdge = 25
+    BotInnerRightEdge = 26
+    BotOuterRightEdge = 27
+    TopStartLeftEdge = 28
+    TopStartOuterEdge = 29
+    TopStartRightEdge = 30
+    TopStartInnerEdge = 31
+    TopEndLeftEdge = 32
+    TopEndOuterEdge = 33
+    TopEndRightEdge = 34
+    TopEndInnerEdge = 35
+    TopInnerLeftEdge = 36
+    TopOuterLeftEdge = 37
+    TopOuterRightEdge = 38
+    TopInnerRightEdge = 39
+
+public struct CulvertCommunicationBody.Rect3D
+    public Vector3D LeftBot
+    public Vector3D LeftTop
+    public Vector3D RightTop
+    public Vector3D RightBot
+
+public static class ShellExtensions
+    public const Double TOLERANCE = 0.001
+    public const Double MIN_THICKNESS = 0.00101
+    public static Double Thickness(Double thickness)
+    public static Shell Clone(Shell shell)
+    public static BoundingBox3D CalcBounds(Shell shell)
+    public static Double CalcVolume(Shell shell)
+    public static Double CalcArea(Shell shell)
+    public static Shell AddFace(Shell shell, IList<Vector3D> positions)
+    public static Shell CreateFromSections(List<List<Vector3D>> startSection, List<List<Vector3D>> endSection)
+    public static Shell CreateFromSections(IList<Vector3D> startSection, IList<Vector3D> endSection, IList<UInt16> edgeCodes)
+    public static Shell CreateFromSections(IList<Vector3D> startSection, IList<Vector3D> endSection)
+    public static void SetCode(Edge edge, UInt16 code)
+    public static UInt16 GetCode(Edge edge)
+    public static Shell CreateFrustrum(Double leftRadius, Double rightRadius, Double length, Int32 resolution)
+    public static Shell Extrude(List<List<Vector3D>> section, Double length, Double width, Double height)
+    public static Shell Extrude(Shell section, Double length, Double width, Double height)
+    public static Shell CreateShell(GeometryModel3D geometryModel)
+    public static Shell MirrorX(Shell shell)
+    public static Shell MirrorY(Shell shell)
+    public static Shell Rotate(Shell shell, Double ox, Double oy, Double oz)
+    public static Shell Rotate(Shell shell, Vector3D ox, Vector3D oy)
+    public static Shell RotateAt(Shell shell, Vector3D point, Double ox, Double oy, Double oz)
+    public static Shell Translate(Shell shell, Double x, Double y, Double z)
+    public static Shell Translate(Shell shell, Vector3D offset)
+    public static Shell Transform(Shell shell, Matrix matrix)
+    public static Shell Flip(Shell shell)
+    public static Shell SimplifyEdges(Shell shell)
+    public static Shell SimplifyFaces(Shell shell)
+    public static Shell Simplify(Shell shell)
+    public static Boolean IsSolid(Shell shell)
+    public static Boolean IsSolidContainer(ImElement element)
+    public static Shell Difference(Shell shell, Shell other)
+    public static Shell Union(Shell shell, Shell other)
+    public static Shell Intersection(Shell shell, Shell other)
+    public static void LoadFromStg(Shell shell, StgNode node)
+    public static void SaveToStg(Shell shell, StgNode node)
+    public static Shell CreateSectionShell(Shell solidShell, Plane plane)
+    public static Boolean TryClip(Shell shell, Plane sectionPlane, List<List<Vector3D>> sectionContours)
+
+public static class SmdxExtensions
+    public static Color GetMaterialColor(ImTypeDescriptor material)
+    public static AreaSign GetAreaSign(ImTypeDescriptor material)
+    public static String GetTitle(ImTypeDescriptor material)
+    public static AreaSign CreateAreaSign(String hatchPatternName, Single hatchScale, Single hatchRotation)
+    public static ImTypeDescriptor LoadSmdxTypeFromStg(StgNode node, ISerializationContext context)
+    public static void SaveSmdxTypeToStg(ImTypeDescriptor smdxType, StgNode node, ISerializationContext context)
+
+public static class Triangulator
+    public static List<Vector3D> Triangulate(List<List<Vector3D>> contours)
+
+=== namespace Topomatic.Culverts.Visualization ===
+
+public sealed class Custom3DModel : Dynamic3DElement
+    public Custom3DModel(String typeId, String name)
+    public String Name { get; }
+    public ImProperties Properties { get; }
+    public Boolean AllowGeometryView { get; set; }
+    public void AddViewBlock(Model3DView view, Action<DwgBlock> action)
+    public void AddStaticModel(GeometryModel3D model, Matrix matrix)
+    public void AddShell(Shell shell, Color color)
+    public virtual ImDocument GetDocument(String name)
+    public virtual IEnumerable<String> GetDocuments()
+    public virtual Boolean GetView(Model3DView view, DwgBlock block, Matrix transform, Double mapscale)
+    public virtual void Prepare(Construction construction)
+    public virtual GeometryModel3D GetModel()
+    public virtual Shell GetBrep()
+    public virtual ImTypeDescriptor GetObjectType()
+    public virtual void SetObjectType(ImTypeDescriptor type)
+    public virtual ImProperties GetProperties()
+    public virtual ImProperties GetAllProperties()
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public abstract class Dynamic3DElement : ImViewElement
+    protected Dynamic3DElement()
+    public abstract void Prepare(Construction construction)
+
+public sealed class Element3DWrapper : ImElementWrapper
+    public Element3DWrapper(ImElement element)
+    public ImElement Element { get; }
+    public ImProperties Properties { get; }
+    public String Name { get; }
+    public Double Top { get; }
+    public Double Bottom { get; }
+    public Double Height { get; }
+    public Double ProfileLeft { get; }
+    public Double ProfileRight { get; }
+    public Double ProfileLength { get; }
+    public Double SectionLeft { get; }
+    public Double SectionRight { get; }
+    public Double SectionWidth { get; }
+    public virtual ImProperties GetProperties()
+    public virtual ImProperties GetAllProperties()
+    public void AddViewBlock(Model3DView view, Action<DwgBlock> action)
+    public void ClearViewBlocks()
+    public Boolean LoadSystemBlock(String blockName, Matrix transform, DwgBlock result)
+    public virtual Boolean GetView(Model3DView view, DwgBlock block, Matrix transform, Double mapscale)
+    public void LoadSectionLeftBlock(DwgBlock block, Matrix transform)
+    public void LoadSectionRightBlock(DwgBlock block, Matrix transform)
+    public void LoadSectionBlock(DwgBlock block, Matrix transform)
+    public void LoadFacadeBlock(DwgBlock block, Matrix transform)
+    public virtual GeometryModel3D GetModel()
+    public List<Vector2D> GetSectionContourRight()
+    public List<Vector2D> GetSectionContourLeft()
+    public Double CalcBaseProfileLength()
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public virtual ImElement Clone()
+    public void UseName(String name)
+    public void UseBoundsPlanView()
+    public void UseBoundsProfileView(String hatchPatternName, Double hatchPatternScale)
+    public void UseSystemProfileBlock()
+    public void UseElementProfileView()
+    public void UseSystemProfileBlock(Double planAngle)
+    public void UseSystemPlanBlock()
+    public void DisableProfileView()
+    public void DisablePlanView()
+    public void UseProfileGeometryOverlay()
+    public void UsePlanGeometryOverlay()
+    public void DisableGeometryView()
+    public void RotateProfileToSection()
+    public void RotateSectionClockwise()
+    public void UseMirror()
+    public virtual Shell GetBrep()
+    public virtual void SetObjectType(ImTypeDescriptor type)
+    public virtual ImTypeDescriptor GetObjectType()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class Model3DElementClip : Model3DElementView
+    public Model3DElementClip()
+    public Model3DElementClip(ImElement item, Plane plane)
+    public virtual Boolean GetView(Model3DView view, DwgBlock block, Matrix transform, Double mapscale)
+    public virtual GeometryModel3D GetModel()
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+
+public class Model3DElementView : ImElementWrapper
+    public Model3DElementView()
+    public Model3DElementView(ImElement item)
+    public ImElement Element { get; }
+    protected ImElement Item { get; set; }
+    public virtual IEnumerable<String> GetDocuments()
+    public virtual Boolean GetView(Model3DView view, DwgBlock block, Matrix transform, Double mapscale)
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public virtual GeometryModel3D GetModel()
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    public void RotateProfileToSection()
+
+public sealed class Solid3DModel : Dynamic3DElement
+    public Solid3DModel(String typeId, String name)
+    public String Name { get; }
+    public List<SolidPositionInfo> Positions { get; }
+    public List<Face> Faces { get; }
+    public Color Color { get; set; }
+    public ImProperties Properties { get; }
+    public static Solid3DModel CreateOXModel(String typeId, String name, Double length, IList<Vector3D> positions, IList<Face> faces, Int32[] profileIndices)
+    public static Solid3DModel CreateConcreteOXModel(String typeId, String name, Double length, IList<Vector2D> sectionContour, IList<Face> faces)
+    public static Solid3DModel CreateOYModel(String typeId, String name, Double width, IList<Vector3D> positions, IList<Face> faces, Int32[] profileIndices)
+    public static Solid3DModel CreateConcreteOYModel(String typeId, String name, Double width, IList<Vector2D> profileContour, IList<Face> faces)
+    public static Solid3DModel CreateOZModel(String typeId, String name, Double height, IList<Vector3D> positions, IList<Face> faces, Int32[] profileIndices)
+    public void AddViewContour(SolidContourInfo contour)
+    public void AddViewContour(Model3DView view, SolidContourInfo contour)
+    public virtual ImDocument GetDocument(String name)
+    public virtual IEnumerable<String> GetDocuments()
+    public virtual Boolean GetView(Model3DView view, DwgBlock block, Matrix transform, Double mapscale)
+    public virtual void Prepare(Construction construction)
+    public virtual GeometryModel3D GetModel()
+    public virtual Shell GetBrep()
+    public virtual ImTypeDescriptor GetObjectType()
+    public virtual void SetObjectType(ImTypeDescriptor type)
+    public virtual ImProperties GetProperties()
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public struct SolidContourInfo
+    public Int32[] Indices
+    public Boolean UseOppositeFaces
+    public Boolean Closed
+    public AreaSign AreaSign
+    public static SolidContourInfo LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public struct SolidPositionInfo
+    public String BindingTagX1
+    public String BindingTagY1
+    public String BindingTagZ1
+    public Double DeltaX1
+    public Double DeltaY1
+    public Double DeltaZ1
+    public String BindingTagX2
+    public String BindingTagY2
+    public String BindingTagZ2
+    public Double DeltaX2
+    public Double DeltaY2
+    public Double DeltaZ2
+    public Boolean SkipSideFace
+    public Boolean ContourBreak
+    public static SolidPositionInfo LoadFromStg(StgNode node)
+    public static void SaveToStg(SolidPositionInfo value, StgNode node)

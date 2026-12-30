@@ -1,0 +1,597 @@
+﻿// Topomatic.Dwg.UI.txt (часть 1)
+// Topomatic.Dwg.UI, версия 16.0.67.40
+
+=== namespace Topomatic.Dwg.Smt.UI.Design ===
+
+public class SmdxAreaSignEditor : PropertyEditor
+    public SmdxAreaSignEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public sealed class SmdxAreaSignEditorAttribute : PropertyEditorAttribute
+    public SmdxAreaSignEditorAttribute()
+
+public class SmdxAreaSignWrapper
+    public SmdxAreaSignWrapper(SmdxAreaSign areaSign)
+    public SmdxAreaSign AreaSign { get; }
+    public virtual String ToString()
+
+=== namespace Topomatic.Dwg.UI ===
+
+public class AcVarOptionPanel : FieldOptionPanel
+    public AcVarOptionPanel()
+    public String FieldCode { get; set; }
+    public virtual void OnInit(IFieldDlgController controller)
+    public virtual Boolean OnCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class AreaSignCustomControl : UserControl
+    public AreaSignCustomControl(AreaSignxLibraryNode node, Func<Size, AreaSign, Image> onThumbnail, MethodInvoker onRefresh, Boolean readOnly)
+    protected virtual void CreateHandle()
+    protected virtual void Dispose(Boolean disposing)
+
+public sealed class AreaSignLibraryDlg : xLibrayDlg
+    public AreaSignLibraryDlg()
+    protected Image ItemImage { get; }
+    protected Size DefaultImageSize { get; }
+    protected virtual Boolean IsSupportClipboard()
+    protected virtual Boolean InitializeClipboard(xLibraryNode source, xLibraryNode destination)
+    public static void Execute()
+    public static Boolean SelectNode(Nullable<Guid> guid)
+    protected virtual Boolean InitializeItem(xLibraryNode node)
+    protected virtual Image GetThumbnail(xLibraryNode node, Size size)
+    protected virtual Control CreateCustomControl(xLibraryNode node, Boolean readOnly)
+
+public struct CellStyle
+    public CadColor BackColor { get; set; }
+    public TextJustify Justify { get; set; }
+    public String FontName { get; set; }
+    public Double TextHeight { get; set; }
+    public Double Oblique { get; set; }
+    public Double Ratio { get; set; }
+    public CadColor TextColor { get; set; }
+    public Lineweight Lineweight { get; set; }
+    public CadColor GridColor { get; set; }
+    public CadFont Font { get; }
+    public Double VerticalOffset { get; set; }
+    public Double HorizontalOffset { get; set; }
+    public static CellStyle Create()
+
+public class DisplayStylesEditor : Control
+    public DisplayStylesEditor()
+    public Boolean DisplayLayers { get; set; }
+    public Boolean DisplayVisibility { get; set; }
+    public Boolean DisplayLinetype { get; set; }
+    public void SetDisplayStyles(IEnumerable<KeyValuePair<String, DisplayStyle>> styles)
+    protected virtual void OnMouseDown(MouseEventArgs e)
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected virtual void SetBoundsCore(Int32 x, Int32 y, Int32 width, Int32 height, BoundsSpecified specified)
+    protected virtual void OnPaint(PaintEventArgs e)
+
+public class DwgLayoutEditor : SimpleDlg
+    public DwgLayoutEditor()
+    public static void Execute(DwgLayout layout)
+    protected virtual void Dispose(Boolean disposing)
+
+public class FieldOptionPanel : UserControl
+    public FieldOptionPanel()
+    public String FieldCode { get; set; }
+    public IFieldDlgController FieldDlg { get; }
+    public virtual void OnInit(IFieldDlgController controller)
+    public virtual Boolean OnCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public abstract class FieldOptionPanelCreator
+    protected FieldOptionPanelCreator()
+    public abstract FieldOptionPanel Create()
+    public static void Register(String id, FieldOptionPanelCreator creator)
+    public static Boolean TryGetObject(String id, FieldOptionPanelCreator obj)
+
+public class FormatPanel : UserControl
+    public FormatPanel()
+    public String FormatCode { get; set; }
+    public event EventHandler FormatChanged
+    public void UpdateFormats(Object value, Object[] attributes)
+    protected virtual void Dispose(Boolean disposing)
+
+public interface IFieldDlgController
+    public DwgField Field { get; }
+    public String EvaluatorId { get; }
+    public String Option { get; }
+    public Object[] Attributes { get; }
+    public DrawingLayer Layer { get; }
+    public abstract void UpdatePreview()
+    public abstract void UpdateFieldCode()
+
+public class InputDlg : SimpleDlg
+    public static Boolean Show(String caption, String question, String value)
+    protected virtual void Dispose(Boolean disposing)
+
+public class LayoutsOrderDlg : SimpleDlg
+    public static Boolean Execute(List<String> names, String selectedName)
+    protected virtual void Dispose(Boolean disposing)
+
+public class LinearSignCustomControl : UserControl
+    public LinearSignCustomControl(LinearSignxLibraryNode node, Func<Size, LinearSign, Image> onThumbnail, MethodInvoker onRefresh, Boolean readOnly)
+    protected virtual void CreateHandle()
+    protected virtual void Dispose(Boolean disposing)
+
+public class LinearSignEditorDlg : SimpleDlg
+    public LinearSignEditorDlg()
+    protected virtual void DoInit()
+    public static Boolean Execute(LinearSign pattern, Double scale)
+    protected virtual void Dispose(Boolean disposing)
+
+public class LinearSignLibraryDlg : xLibrayDlg
+    public LinearSignLibraryDlg()
+    protected Image ItemImage { get; }
+    protected Size DefaultImageSize { get; }
+    protected virtual Boolean IsSupportClipboard()
+    protected virtual Boolean InitializeClipboard(xLibraryNode source, xLibraryNode destination)
+    public static void Execute()
+    public static Boolean SelectNode(Nullable<Guid> guid)
+    protected virtual Boolean InitializeItem(xLibraryNode node)
+    protected virtual Image GetThumbnail(xLibraryNode node, Size size)
+    protected virtual Control CreateCustomControl(xLibraryNode node, Boolean readOnly)
+    protected virtual void Dispose(Boolean disposing)
+
+public sealed class LinReader.LinetypeInfo
+    public LinReader.LinetypeInfo()
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public LinetypePattern LinetypePattern { get; }
+
+public class LinetypeLoadDlg : StoredDlg
+    public LinetypeLoadDlg(Boolean displaySystem)
+    public static Boolean Execute(Drawing drawing)
+    public static LinetypePattern Execute()
+    public static LinetypePattern Execute(String name, String description)
+    public static LinetypePattern Execute(String name, String description, Boolean displaySystem)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class LineweightComboBox : ComboBox
+    public LineweightComboBox()
+    public LineweightComboBox(IContainer container)
+    public Lineweight CurrentLineweight { get; set; }
+    public Boolean SupportByLayerByBlockLineweight { get; set; }
+    public Boolean SupportByDefaultLineweight { get; set; }
+    public ComboBox.ObjectCollection Items { get; }
+    protected virtual void OnDrawItem(DrawItemEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class LineweightsBrowserDlg : StoredDlg
+    public static Boolean Execute(Lineweight weight, Boolean showReferenceValues)
+    public static Boolean Execute(Lineweight weight, Boolean showReferenceValues, Nullable<Boolean> displayLinewight)
+    protected virtual void Dispose(Boolean disposing)
+
+public static class LinReader
+    public static IList<LinReader.LinetypeInfo> LoadFromFile(String path)
+    public static IList<LinReader.LinetypeInfo> LoadFromStream(Stream stream)
+    public static void LoadLinetypes(Drawing drawing, String path, String[] names)
+    nested: LinetypeInfo
+
+public class NamedCollectionInspectorDlg<T> : SimpleDlg
+    public NamedCollectionInspectorDlg()
+    public static Boolean Execute(DwgNamedCollection<T> collection, String caption, T selected)
+    public static Boolean Execute(DwgNamedCollection<T> collection, String caption, T selected, T defaultValue)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class PointSignLibraryDlg : xLibrayDlg
+    protected Image ItemImage { get; }
+    protected virtual Boolean IsSupportClipboard()
+    protected virtual Boolean InitializeClipboard(xLibraryNode source, xLibraryNode destination)
+    public static void Execute()
+    public static Boolean SelectNode(Nullable<Guid> guid)
+    protected virtual void DoInit()
+    protected virtual void OnContextMenuOpening(Object sender, ContextMenuEx contextMenu)
+    protected virtual Boolean InitializeItem(xLibraryNode node)
+    protected virtual Image GetThumbnail(xLibraryNode node, Size size)
+    protected virtual Control CreateCustomControl(xLibraryNode node, Boolean readOnly)
+    protected virtual void Dispose(Boolean disposing)
+
+public sealed class PropertyGridDrawingExportService : PropertyGridExportService
+    public PropertyGridDrawingExportService()
+    public Boolean IsExportToFile { get; }
+    public Boolean IsEnhancementSettings { get; }
+    protected String DefaultFileName { get; }
+    protected String FileFilter { get; }
+    protected Boolean TextOnly { get; }
+    public TableStyle Style { get; }
+    protected virtual SizeF GetHeaderSize(String s)
+    protected virtual SizeF GetDataSize(String s)
+    protected virtual void ShowEnhancementSettings()
+    protected virtual void OnExport(PropertyGridHeader header)
+    public virtual String ToString()
+    public static SizeF CalcHeaderSize(String s)
+    public static SizeF CalcDataSize(String s)
+    public static void Export(Drawing drawing, PropertyGridHeader header, TableStyle style, Vector3D insPoint, String caption)
+    public static void ShowSettingsDlg(TableStyle style)
+
+public sealed class PropertyGridRtfExportService : PropertyGridExportService
+    public PropertyGridRtfExportService()
+    protected String FileFilter { get; }
+    public Boolean IsEnhancementSettings { get; }
+    public Boolean IsExportToFile { get; }
+    protected Boolean TextOnly { get; }
+    protected String DefaultFileName { get; }
+    protected virtual SizeF GetHeaderSize(String s)
+    protected virtual SizeF GetDataSize(String s)
+    protected virtual void OnExport(PropertyGridHeader header)
+    public virtual String ToString()
+
+public sealed class SelectBlockDlg : StoredDlg
+    public Drawing Drawing { get; set; }
+    public static DwgBlock Execute(Drawing drawing)
+    public static Boolean Execute(Drawing drawing, Boolean forceCreate, String name)
+    protected virtual void Dispose(Boolean disposing)
+
+public sealed class TableStyle
+    public TableStyle()
+    public CellStyle HeaderStyle { get; set; }
+    public CellStyle DataStyle { get; set; }
+    public Boolean TableDirrectionDown { get; set; }
+    public Single TableMaxHeight { get; set; }
+
+public class MTextFormatDlg.
+ : ToolStripControlHost
+    public MTextFormatDlg.
+()
+    public CadColor 
+ { get; set; }
+    public event EventHandler 
+
+    public void 
+(EventHandler )
+    public void 
+(EventHandler )
+    public CadColor 
+()
+    public void 
+(CadColor )
+
+public class MTextFormatDlg.
+ : ToolStripControlHost
+    public MTextFormatDlg.
+()
+    public event EventHandler 
+
+    public void 
+(EventHandler )
+    public void 
+(EventHandler )
+    public String 
+()
+    public void 
+(String )
+
+public class MTextFormatDlg.
+ : ToolStripControlHost
+    public MTextFormatDlg.
+()
+    NumericUpDown 
+ { }
+    public event EventHandler 
+
+    public virtual Size GetPreferredSize(Size )
+    public Int32 
+()
+    public void 
+(Int32 )
+    public Decimal 
+()
+    public void 
+(Decimal )
+    public Decimal 
+()
+    public void 
+(Decimal )
+    public Decimal 
+()
+    public void 
+(Decimal )
+    public Decimal 
+()
+    public void 
+(Decimal )
+    public void 
+(EventHandler )
+    public void 
+(EventHandler )
+
+=== namespace Topomatic.Dwg.UI.Design ===
+
+public class AreaSignEditor : PropertyEditor
+    public AreaSignEditor()
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+
+public class AreaSignNameConverter : PropertyTypeConverter
+    public AreaSignNameConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class AreaSignSemanticDataStyleProvider : SemanticDataStyleProvider
+    public AreaSignSemanticDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+public sealed class ArrowBodyInfoEditor : StandardValueEditor
+    public ArrowBodyInfoEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+
+public sealed class ArrowheadInfoEditor : StandardValueEditor
+    public ArrowheadInfoEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+
+public sealed class BlockNameEditor : PropertyEditor
+    public BlockNameEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+
+public class CadColorClickEditor : PropertyEditor
+    public CadColorClickEditor()
+    public virtual Object ClickEdit(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Boolean GetPaintValueSupported(IPropertyTypeDescriptorContext context)
+    public virtual Int32 GetPreferedPaintWidth(Int32 height)
+    public virtual void PaintValue(Rectangle bounds, Graphics g, IPropertyTypeDescriptorContext context)
+
+public class DependentEntityProvider.DependentEntityEditor : PropertyEditor
+    public DependentEntityProvider.DependentEntityEditor(DependentEntityProvider.DependentEntityProperty property)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public class DependentEntityProvider.DependentEntityProperty : SimpleProperty
+    public DependentEntityProvider.DependentEntityProperty(DependentEntityProvider provider, PropertyInfo property, Object instance, Object[] attributes)
+    public PropertyTypeConverter Converter { get; }
+    public Boolean IsEditable { get; }
+    public PropertyEditor Editor { get; }
+    public DependentEntityProvider Provider { get; }
+    public Boolean IsMatch(DwgEntity entity)
+    public virtual void SetValue(Object value)
+    public virtual Object GetValue()
+
+public sealed class DependentEntityProvider : CadViewPropertyProvider
+    public DependentEntityProvider()
+    public Boolean InstanceDependence { get; }
+    public DependentEntityProvider.DependentEntityEditor GetEditor(DependentEntityProvider.DependentEntityProperty property)
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+    nested: DependentEntityEditor
+    nested: DependentEntityTypeConverter
+    nested: DependentEntityProperty
+
+public class DependentEntityProvider.DependentEntityTypeConverter : PropertyTypeConverter
+    public DependentEntityProvider.DependentEntityTypeConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class EmptyConverter : PropertyTypeConverter
+    public EmptyConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class ImElementConverter : PropertyTypeConverter
+    public ImElementConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class ImElementEditor : PropertyEditor
+    public ImElementEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public enum LayerStatus
+    Explotable = 0
+    Idle = 1
+    Active = 2
+
+public class LinearSignEditor : PropertyEditor
+    public LinearSignEditor()
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+
+public class LinearSignNameConverter : PropertyTypeConverter
+    public LinearSignNameConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class LinearSignSemanticDataStyleProvider : SemanticDataStyleProvider
+    public LinearSignSemanticDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+public sealed class LinetypeEditor : StandardValueEditor
+    public LinetypeEditor()
+    public Boolean IsDropDownResizable { get; }
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+    public virtual Boolean GetPaintValueSupported(IPropertyTypeDescriptorContext context)
+    public virtual Int32 GetPreferedPaintWidth(Int32 height)
+    public virtual void PaintValue(Rectangle bounds, Graphics g, IPropertyTypeDescriptorContext context)
+
+public sealed class OffsetPropertyEditor : PropertyEditor
+    public OffsetPropertyEditor()
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+
+public sealed class OffsetPropertyTypeConverter : PropertyTypeConverter
+    public OffsetPropertyTypeConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class PointSignEditor : PropertyEditor
+    public PointSignEditor()
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+
+public class PointSignNameConverter : PropertyTypeConverter
+    public PointSignNameConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class PointSignSemanticDataStyleProvider : SemanticDataStyleProvider
+    public PointSignSemanticDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+public class SmdxTypeAttribute : Attribute
+    public SmdxTypeAttribute(String typeId)
+    public String TypeId { get; }
+
+=== namespace Topomatic.Dwg.UI.Hints ===
+
+public sealed class MTextCursor : CadCursor
+    public virtual void OnDraw(DeviceContext dc, Vector3D pos)
+    protected virtual void CreateCadControls()
+    public static Boolean GetText(CadView cadview, Vector3D location, String text, CadFont font, Double height, Double ratio, Double oblique, AttachmentPoint attachmentPoint, CadColor color, Double userWidth, Double userHeight, Double linespacing)
+
+=== namespace 
+ ===
+
+public interface 
+.
+
+    public abstract void Undo()
+    public abstract void Redo()
+
+public sealed class 
+.
+ : List<
+.
+>
+    public 
+.
+()
+    public void Undo()
+    public void Redo()
+
+public sealed class 
+.
+
+    public 
+.
+(Int32 )
+    public event EventHandler 
+
+    public void 
+()
+    public void 
+()
+    public Int32 
+()
+    public Int32 
+()
+    public Int32 
+()
+    public void 
+(
+.
+ )
+    public void 
+()
+    public void Undo()
+    public void Redo()
+    public void 
+(EventHandler )
+    public void 
+(EventHandler )
+
+public struct 
+.
+
+    public static 
+.
+ 
+(CadColor , Double , Double , Double , CadFont )
+    public virtual Boolean Equals(Object )
+    public virtual Int32 GetHashCode()
+    public static Boolean op_Equality(
+.
+ , 
+.
+ )
+    public static Boolean op_Inequality(
+.
+ , 
+.
+ )
+    public Boolean 
+()
+    public Boolean 
+()
+    public CadColor 
+()
+    public Single 
+()
+    public Single 
+()
+    public Single 
+()
+    public Int32 
+()
+    public Single 
+()
+    public CadFont 
+()
+
+public sealed class 
+.
+
+    public 
+.
+()
+    public static 
+.
+ 
+()
+    public TextJustify 
+()
+    public 
+.
+ 
+()
+    public String 
+()
+    public String 
+()
+    public Single 
+()
+    public Char 
+()
+    public Vector2D 
+()
+    public virtual String ToString()
+    public SizeF 
+()
+    public Boolean 
+()
+    public Boolean 
+()
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Boolean 
+()
+    public void 
+(Boolean )

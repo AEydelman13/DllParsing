@@ -1,0 +1,1000 @@
+﻿// Topomatic.Alg.part002.txt (часть 2)
+    public AgProfileNode Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    Alignment Topomatic.Alg.IAlignmentContainer.Alignment { }
+    public Object Owner { get; set; }
+    public Transition Transition { get; }
+    public IEnumerable<Int32> FindNodes(Double station)
+    public Int32 FindFirstNode(Double station)
+    public Int32 FindLastNode(Double station)
+    public Boolean GetY(Double station, List<AgProfile.Value> values)
+    public Boolean GetY(Double station, List<KeyValuePair<Int32, AgProfile.Value>> values)
+    public Boolean GetY(Double station, AgProfile.Value value)
+    public Int32 IndexOf(AgProfileNode item)
+    public void Insert(Int32 index, AgProfileNode item)
+    public void RemoveAt(Int32 index)
+    public void Add(AgProfileNode item)
+    public void Clear()
+    public Boolean Contains(AgProfileNode item)
+    public void CopyTo(AgProfileNode[] array, Int32 arrayIndex)
+    public Boolean Remove(AgProfileNode item)
+    public IEnumerator<AgProfileNode> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: Value
+
+public struct AgProfileNode
+    public Double Station
+    public Double AgElevation
+    public Double EgElevation
+    public Double LeftOffset
+    public Double RightOffset
+    public Double Grade
+    public AgProfileNode(AgProfileNode node)
+    public Double Elevation { get; }
+    public Boolean HasPositions { get; }
+    public Vector2D LeftPos { get; }
+    public Vector2D RightPos { get; }
+    public static AgProfileNode LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+    public Boolean Equals(AgProfileNode other)
+
+public enum BuildProfileFlags
+    WholeStations = 1
+    StepStations = 2
+    PlanVertexes = 4
+    Ribs = 8
+    Sections = 16
+    LinearCommunications = 32
+    AdditionalStations = 64
+    UseCMMElevationsInsteadSections = 128
+
+public class DynamicProfile : Profile
+    public DynamicProfile(Object parent)
+    public Double Step { get; set; }
+    public IList<Double> AdditionalStations { get; }
+    public Boolean Enabled { get; set; }
+    public Int32 Count { get; }
+    public Double MinStation { get; }
+    public Double MaxStation { get; }
+    public BuildProfileFlags BuildFlags { get; set; }
+    public event EventHandler<DynamicProfileUpdateEventArgs> UpdateDynamicProfile
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    protected virtual ProfileNode GetAt(Int32 index)
+    protected virtual Boolean GetYValue(Int32 index, Double station, Double value)
+    protected virtual List<Int32> InternalFindNodes(Double station)
+    public void Invalidate()
+    public void InvalidateAndRefresh()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class DynamicProfileUpdateEventArgs : EventArgs
+    public DynamicProfileUpdateEventArgs(Alignment alignment, BuildProfileFlags buildFlags, Double step, IEnumerable<Double> additionalStations, IList<ProfileNode> nodes, IOffset offset)
+    public IEnumerable<Double> AdditionalStation { get; }
+    public IOffset Offset { get; }
+    public IList<ProfileNode> Nodes { get; }
+    public Alignment Alignment { get; }
+    public BuildProfileFlags BuildFlags { get; }
+    public Double Step { get; }
+
+public struct FixedPointNode
+    public Double Station
+    public Double Elevation
+    public String Description
+    public FixedPointsFlags Flags
+    public FixedPointNode(Double station, Double elevation, String descritpion, FixedPointsFlags flags)
+    public FixedPointNode(FixedPointNode node)
+    public static FixedPointNode LoadFromStg(StgNode stgNode)
+    public static FixedPointNode LoadFromStg(StgNode stgNode, FixedPointNode defaultValue)
+    public static void SaveToStg(FixedPointNode node, StgNode stgNode)
+    public static void SaveToStg(FixedPointNode node, StgNode stgNode, FixedPointNode defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, FixedPointNode defaultValue)
+    public Boolean Equals(FixedPointNode other)
+
+public class FixedPoints : UpdatableObject
+    public FixedPoints(Object owner)
+    public FixedPointNode Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Alignment Alignment { get; }
+    public Transition Transition { get; }
+    public Object Owner { get; set; }
+    public Int32 IndexOf(FixedPointNode item)
+    public void Insert(Int32 index, FixedPointNode item)
+    public void RemoveAt(Int32 index)
+    public void Add(FixedPointNode item)
+    public void Clear()
+    public Boolean Contains(FixedPointNode item)
+    public void CopyTo(FixedPointNode[] array, Int32 arrayIndex)
+    public Boolean Remove(FixedPointNode item)
+    public IEnumerator<FixedPointNode> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum FixedPointsFlags
+    None = 0
+    DrawDistance = 1
+
+public interface IProfile
+    public abstract Boolean GetY(Double station, Double value)
+    public abstract IEnumerable<Double> GetStations(Boolean onlyMarked)
+
+public interface ITransitionContainer
+    public Transition Transition { get; }
+
+public interface ITransitions
+    public Transition Item { get; }
+    public Int32 Count { get; }
+    public event EventHandler Changed
+    public event EventHandler Undo
+    public abstract void Clear()
+    public abstract Int32 IndexOf(Transition item)
+    public abstract Int32 GetPrevious(Int32 index)
+    public abstract Int32 GetNext(Int32 index)
+
+public interface ITransitionViolations
+    public IEnumerable<TransitionViolation> Violations { get; }
+
+public abstract class Profile : UndoObject
+    public Profile(Object owner)
+    public ProfileNode Item { get; }
+    public Int32 Count { get; }
+    public Double MinStation { get; }
+    public Double MaxStation { get; }
+    public Alignment Alignment { get; }
+    public Transition Transition { get; }
+    public Object Owner { get; set; }
+    protected abstract ProfileNode GetAt(Int32 index)
+    protected abstract Boolean GetYValue(Int32 index, Double station, Double value)
+    protected abstract List<Int32> InternalFindNodes(Double station)
+    public IEnumerable<Int32> FindNodes(Double station)
+    public Int32 FindFirstNode(Double station)
+    public Int32 FindLastNode(Double station)
+    public Boolean GetY(Double station, List<Double> values)
+    public Boolean GetY(Double station, List<KeyValuePair<Int32, Double>> values)
+    public Boolean GetY(Double station, Double value)
+    public IEnumerable<Double> GetStations(Boolean onlyMarked)
+
+public static class ProfileExtensions
+    public static void Split(StaticProfile current, Double station, StaticProfile before, StaticProfile after)
+    public static void Split(AgProfile current, Double station, AgProfile before, AgProfile after)
+    public static void Split(FixedPoints current, Double station, FixedPoints before, FixedPoints after)
+    public static void Split(SplineProfile current, Double station, SplineProfile before, SplineProfile after)
+    public static void Split(ProjectProfile current, Double station, ProjectProfile before, ProjectProfile after)
+    public static void Join(StaticProfile current, AlignmentJoinType joinType, StaticProfile first, Double firstLength, StaticProfile second, Double secondLength)
+    public static void Join(AgProfile current, AlignmentJoinType joinType, AgProfile first, Double firstLength, AgProfile second, Double secondLength)
+    public static void Join(FixedPoints current, AlignmentJoinType joinType, FixedPoints first, Double firstLength, FixedPoints second, Double secondLength)
+    public static void Join(SplineProfile current, AlignmentJoinType joinType, SplineProfile first, Double firstLength, SplineProfile second, Double secondLength)
+    public static void Join(ProjectProfile current, AlignmentJoinType joinType, ProjectProfile first, Double firstLength, ProjectProfile second, Double secondLength)
+    public static void Invert(ProjectProfile profile)
+    public static Boolean EqualsWith(DynamicProfile current, DynamicProfile profile)
+    public static Boolean EqualsWith(StaticProfile current, StaticProfile profile, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static Boolean EqualsWith(AgProfile current, AgProfile profile, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static Boolean EqualsWith(SplineProfile current, SplineProfile profile, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static Boolean EqualsWith(ProjectProfile current, ProjectProfile profile, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static Boolean EqualsWith(FixedPoints current, FixedPoints points, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static Boolean EqualsWith(StaticProfile current, StaticProfile profile, Double station)
+    public static Boolean EqualsWith(AgProfile current, AgProfile profile, Double station)
+    public static Boolean EqualsWith(SplineProfile current, SplineProfile profile, Double station)
+    public static Boolean EqualsWith(ProjectProfile current, ProjectProfile profile, Double station)
+    public static Boolean EqualsWith(FixedPoints current, FixedPoints points, Double station)
+    public static void CopyFrom(SplineProfile to, SplineProfile from, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static void CopyFrom(ProjectProfile to, ProjectProfile from, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static void CopyFrom(FixedPoints to, FixedPoints from, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static void CopyFrom(StaticProfile to, StaticProfile from, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static void CopyFrom(DynamicProfile to, DynamicProfile from)
+    public static void CopyFrom(AgProfile to, AgProfile from, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static Double GetSegmentGrade(ProjectProfile profile, ProfileExtensions.SegmentGradePosition position, Int32 startIndex)
+    public static Boolean SetSegmentGrade(ProjectProfile profile, ProfileExtensions.SegmentGradePosition position, Int32 startIndex, Double grade, Double distance, Boolean keepGrades)
+    public static Boolean CanSetSegmentGrade(ProjectProfile profile, ProfileExtensions.SegmentGradePosition position, Int32 startIndex, Double grade, Double distance, Boolean keepGrades)
+    public static Boolean GetFakeElevation(ProjectProfile profile, Double station, Double value)
+    public static void SafeInsertNodes(ProjectProfile profile, IList<ProjectNode> nodes)
+    public static void CalculateArea(SplineProfile spline, Profile eg, BridgesCollection bridges, Double fill, Double cut)
+    public static Boolean NodesChangeValid(ProjectProfile profile, IList<KeyValuePair<Int32, ProjectNode>> nodes)
+    public static Boolean RemoveStraightFixRight(ProjectProfile profile, Int32 change, ProjectNode node)
+    public static Boolean RemoveStraightFixLeft(ProjectProfile profile, Int32 change, ProjectNode node)
+    nested: SegmentGradePosition
+
+public struct ProfileNode
+    public Double Station
+    public Double Elevation
+    public Int32 Code
+    public UInt32 DisplayFlags
+    public const UInt32 HIDE_ELEVATION = 0
+    public const UInt32 DISPLAY_ELEVATION = 1
+    public const UInt32 DEFAULT = 1
+    public ProfileNode(Double station, Double elevation)
+    public ProfileNode(Double station, Double elevation, Int32 code, UInt32 displayFlags)
+    public ProfileNode(ProfileNode node)
+    public static ProfileNode LoadFromStg(StgNode stgNode)
+    public static ProfileNode LoadFromStg(StgNode stgNode, ProfileNode defaultValue)
+    public static void SaveToStg(ProfileNode prfNode, StgNode stgNode)
+    public static void SaveToStg(ProfileNode prfNode, StgNode stgNode, ProfileNode defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, ProfileNode defaultValue)
+    public Boolean Equals(ProfileNode other)
+
+public struct ProjectNode
+    public Double Station
+    public Double Elevation
+    public Double Length
+    public Double Radius
+    public ProjectNodeFlags Flags
+    public ProjectNode(Double x, Double y, Double length, Double radius, ProjectNodeFlags flags)
+    public ProjectNode(ProjectNode node)
+    public Vector2D Position { get; set; }
+    public Boolean HasCurve { get; }
+    public static ProjectNode LoadFromStg(StgNode stgNode)
+    public static ProjectNode LoadFromStg(StgNode stgNode, ProjectNode defaultValue)
+    public static void SaveToStg(ProjectNode prfNode, StgNode stgNode)
+    public static void SaveToStg(ProjectNode prfNode, StgNode stgNode, ProjectNode defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, ProjectNode defaultValue)
+    public Boolean Equals(ProjectNode other)
+    public static Boolean TryCalculateGrade(ProjectNode first, ProjectNode second, Double grade)
+    public static Double LengthByRadius(Double g1, Double g2, Double radius)
+    public static Double RadiusByLength(Double g1, Double g2, Double length)
+
+public enum ProjectNodeFlags
+    UseLength = 0
+    UseRadius = 1
+
+public class ProjectProfile : UndoObject
+    public ProjectProfile(Object owner)
+    public ProjectProfile(Object owner, ProjectProfile profile)
+    public Double FirstGrade { get; set; }
+    public Double LastGrade { get; set; }
+    public Boolean SplineMode { get; set; }
+    public SplineProfile SplineProfile { get; }
+    public ProjectNode Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Alignment Alignment { get; }
+    public Transition Transition { get; }
+    public Object Owner { get; set; }
+    public event IndexerEventHandler AfterInsert
+    public event IndexerEventHandler AfterModify
+    public event IndexerEventHandler BeforeRemove
+    public void CalculateGrade(Int32 index, ProjectNode node, Double g1, Double g2)
+    public Double CalculateLengthByRadius(Int32 index, ProjectNode node)
+    public Double CalculateRadiusByLength(Int32 index, ProjectNode node)
+    public Double CalculateNodeLength(Int32 index, ProjectNode node)
+    public Double CalculateNodeRadius(Int32 index, ProjectNode node)
+    public Boolean ChangesInterval(Int32 index, ProjectNode node, Double left, Double right)
+    public Boolean InsertInterval(Int32 index, ProjectNode node, Double left, Double right)
+    public Boolean RemoveInterval(Int32 index, Double left, Double right)
+    public void Assign(ProjectProfile profile)
+    protected void GetDeltaYG(Double x, Double delta, Double y, Double g)
+    protected void SolveCoeff(Double x1, Double x2, Double a, Double b, Double c)
+    public Boolean NodeChangeValid(Int32 index, ProjectNode node)
+    public Boolean NodeInsertValid(Int32 index, ProjectNode node)
+    public Boolean NodeRemoveValid(Int32 index)
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public Int32 Search(Double x)
+    public Boolean Search(Double x, Int32 index)
+    public Boolean SetYG(Int32 index, Double y, Double g)
+    public Boolean GetYG(Int32 index, Double y, Double g)
+    public Boolean TryInsertNode(ProjectNode item, Boolean hard)
+    public Boolean GetSum(Int32 index, Double station, Double elevation)
+    public Int32 IndexOf(ProjectNode item)
+    public void Insert(Int32 index, ProjectNode item)
+    public void RemoveAt(Int32 index)
+    public void Add(ProjectNode item)
+    public void Clear()
+    public Boolean Contains(ProjectNode item)
+    public void CopyTo(ProjectNode[] array, Int32 arrayIndex)
+    public Boolean Remove(ProjectNode item)
+    public IEnumerator<ProjectNode> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean GetY(Double station, Double value)
+    public IEnumerable<Double> GetStations(Boolean onlyMarked)
+
+public enum ProfileExtensions.SegmentGradePosition
+    Left = 0
+    Middle = 1
+    Right = 2
+
+public struct SplineNode
+    public Double Station
+    public Double Grade
+    public Double Elevation
+    public Double Radius
+    public Double Curvature
+    public SplineNode(Double station, Double elevation)
+    public SplineNode(SplineNode node)
+    public Double A { get; }
+    public Double B { get; }
+    public Double C { get; }
+    public Double D { get; }
+    public Boolean GetSum(Double station, Double elevation)
+    public static SplineNode LoadFromStg(StgNode stgNode)
+    public static SplineNode LoadFromStg(StgNode stgNode, SplineNode defaultValue)
+    public static void SaveToStg(SplineNode prfNode, StgNode stgNode)
+    public static void SaveToStg(SplineNode prfNode, StgNode stgNode, SplineNode defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, SplineNode defaultValue)
+    public Boolean Equals(SplineNode other)
+
+public class SplineProfile : UpdatableObject
+    public SplineProfile(ProjectProfile projectProfile)
+    public ITransactionManager TransactionManager { get; }
+    public Double InnerMinRadius { get; }
+    public Double InnerMaxRadius { get; }
+    public Double OuterMinRadius { get; }
+    public Double OuterMaxRadius { get; }
+    public Double MinLength { get; }
+    public Double MaxLength { get; }
+    public Double MinGrade { get; }
+    public Double MaxGrade { get; }
+    public SplineNode Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public static void SolveSplineCoeff(Double dx, Double dy, Double g1, Double g2, Double a, Double b)
+    public Boolean GetYG(Double station, Double value, Double grade)
+    public Boolean GetY(Double station, Double value)
+    public Boolean Search(Double station, Int32 index)
+    public static Boolean SolveRadius(SplineNode node1, SplineNode node2, Double radius1, Double radius2)
+    public Boolean SolveRadius(Double station, Double radius)
+    public static void SolveCoeff(Double x1, Double x2, Double y1, Double y2, Double g1, Double g2, Double a, Double b, Double c, Double d)
+    public static Boolean CalcSplineNode(SplineNode nextNode, SplineNode node)
+    public Boolean CanSafeChangeNode(Int32 index, SplineNode node)
+    public Boolean CanSafeInsertNode(Int32 index, SplineNode node)
+    public Boolean TrySafeChangeNode(Int32 index, SplineNode node)
+    public Boolean TrySafeInsertNode(Int32 index, SplineNode node)
+    public static Double[] SolveSquare(Double a, Double b, Double c)
+    public static Double[] SolveCubic(Double a, Double b, Double c, Double d)
+    public Boolean SolveExtremum(Double startStation, Double endStation, Double minimum, Double maximum)
+    public void SafeRemoveAt(Int32 index)
+    public Int32 IndexOf(SplineNode item)
+    public void Insert(Int32 index, SplineNode item)
+    public void RemoveAt(Int32 index)
+    public void Add(SplineNode item)
+    public void Clear()
+    public Boolean Contains(SplineNode item)
+    public void CopyTo(SplineNode[] array, Int32 arrayIndex)
+    public Boolean Remove(SplineNode item)
+    public IEnumerator<SplineNode> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class StaticProfile : Profile
+    public StaticProfile(Object parent)
+    public StaticProfile(Object parent, StaticProfile profile)
+    public Double MinStation { get; }
+    public Double MaxStation { get; }
+    public ProfileNode Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    protected virtual Boolean GetYValue(Int32 index, Double station, Double value)
+    protected virtual List<Int32> InternalFindNodes(Double station)
+    public Int32 IndexOf(ProfileNode item)
+    public void Insert(Int32 index, ProfileNode item)
+    public void RemoveAt(Int32 index)
+    protected virtual ProfileNode GetAt(Int32 index)
+    public void Add(ProfileNode item)
+    public void Clear()
+    public Boolean Contains(ProfileNode item)
+    public void CopyTo(ProfileNode[] array, Int32 arrayIndex)
+    public Boolean Remove(ProfileNode item)
+    public IEnumerator<ProfileNode> GetEnumerator()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public abstract class Transition : UpdatableObject
+    public Transition(Object parent)
+    public AgProfile AgProfile { get; }
+    public IOffset Offset { get; }
+    public GapsCollection Gaps { get; }
+    public FixedPoints FixedPoints { get; }
+    public ProjectProfile RedProfile { get; }
+    public DynamicProfile DynamicEg { get; }
+    public StaticProfile StaticEg { get; }
+    public Profile EgProfile { get; }
+    public UserProfiles UserProfiles { get; }
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public Boolean IsDynamicEarth { get; }
+    public Drawing Underlay { get; set; }
+    public Vector2D UnderlayStart { get; set; }
+    public Vector2D UnderlayEnd { get; set; }
+    public Double FillArea { get; }
+    public Double CutArea { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    Transition Topomatic.Alg.Prf.ITransitionContainer.Transition { }
+    protected abstract DynamicProfile CreateDynamicEgProfile()
+    protected abstract ProjectProfile CreateProjectProfile()
+    protected abstract AgProfile CreateAgProfile()
+    protected abstract GapsCollection CreateGaps()
+    protected abstract FixedPoints CreateFixedPoints()
+    protected abstract IOffset CreateOffset()
+    public virtual void Clear()
+    public virtual String ToString()
+    public virtual void Split(Double station, Transition before, Transition after)
+    public virtual KeyValuePair<Boolean, String> CanSplit(Double station, Transition before, Transition after)
+    public virtual void Join(AlignmentJoinType joinType, Transition first, Double firstLength, Transition second, Double secondLength)
+    public virtual KeyValuePair<Boolean, String> CanJoin(AlignmentJoinType joinType, Transition first, Double firstLength, Transition second, Double secondLength)
+    public virtual Boolean EqualsWith(Transition transition, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public virtual Boolean EqualsWith(Transition transition, Double station)
+    public virtual void CopyFrom(Transition transition, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class TransitionViolation
+    public TransitionViolation(Double station)
+    public Double Station { get; }
+    public Int32 Count { get; }
+    public TransitionViolation.Violation Item { get; }
+    public void Add(String description, TransitionViolationType type)
+    public IEnumerator<TransitionViolation.Violation> GetEnumerator()
+    public Int32 CompareTo(TransitionViolation other)
+    nested: Violation
+
+public enum TransitionViolationType
+    Geometry = 0
+    DeltaGrade = 1
+    Radius = 2
+    Grade = 3
+    Length = 4
+
+public class UserProfile : StaticProfile
+    public UserProfile(Object parent)
+    public UserProfile(Object parent, String name, String description, CadColor color, Boolean showDifference)
+    public UserProfile(Object parent, UserProfile profile)
+    public String Name { get; }
+    public String Description { get; set; }
+    public CadColor Color { get; set; }
+    public Boolean ShowDifference { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class UserProfiles : UndoObject
+    public UserProfiles(Object owner)
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public Transition Transition { get; }
+    public void Clear()
+    public Boolean ContainsKey(String key)
+    public Boolean TryGetValue(String key, UserProfile profile)
+    public void Add(UserProfile profile)
+    public void Remove(UserProfile profile)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerator<UserProfile> GetEnumerator()
+
+public struct AgProfile.Value
+    public Double Elevation
+    public Double Ag
+    public Double Eg
+
+public struct TransitionViolation.Violation
+    public TransitionViolationType Type
+    public String Description
+
+=== namespace Topomatic.Alg.ServiceClasses ===
+
+public class EditableItemsStationKey : EditableItemsKey
+    public EditableItemsStationKey(Double station, Int32 stepIndex)
+    public Double Station { get; set; }
+    public Int32 StepIndex { get; set; }
+    protected virtual Int32 ResolveHashCode()
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public Object Clone()
+
+public sealed class InterpolateSectionParametersBuilder
+    public InterpolateSectionParametersBuilder(Alignment alignment, Double from, Double to)
+    public void Interpolate(Double station, Predicate<ISectionParameter> match)
+
+public class IntervalSearcher
+    public IntervalSearcher()
+    public IEnumerable<KeyValuePair<Double, Double>> Intevals { get; }
+    public void Clear()
+    public void Add(Double start, Double end)
+    public Boolean Contains(Double station)
+    public Boolean Contains(Double station, Double start, Double end)
+    public Boolean Intersect(Double start, Double end, IEnumerable<KeyValuePair<Double, Double>> pairs)
+    public Boolean Contains(Double start, Double end, IEnumerable<KeyValuePair<Double, Double>> pairs)
+
+public struct MaskedStation
+    public Double Station
+    public Int32 Mask
+
+public class MaskedStationComparer
+    public MaskedStationComparer()
+    public MaskedStationComparer Comparer { get; }
+    public Int32 Compare(MaskedStation x, MaskedStation y)
+
+public class MaskedStationsListWithDuplicated : SortedDoubleListWithDuplicated
+    public MaskedStationsListWithDuplicated()
+    public MaskedStationsListWithDuplicated(Int32 capacity)
+    protected virtual SortedDoubleListWithDuplicated.InnerValue CreateValue()
+    public virtual void Clear()
+    public Int32 Add(Double station, Int32 flag)
+    public void UnsetDuplicated(Int32 flags)
+    public void Convert(List<MaskedStation> markedStations, Double beforeEps, Double afterEps, Predicate<Double> canSplit)
+
+public class SortedDoubleListWithDuplicated
+    public SortedDoubleListWithDuplicated()
+    public SortedDoubleListWithDuplicated(Int32 capacity)
+    protected List<SortedDoubleListWithDuplicated.InnerValue> Values { get; }
+    protected virtual SortedDoubleListWithDuplicated.InnerValue CreateValue()
+    public Int32 Add(Double value)
+    public Boolean Contains(Double value)
+    public Boolean IsDuplicated(Double value)
+    public virtual void Clear()
+    public void Convert(List<Double> stations, Double duplicatedEps, Predicate<Double> canSplit)
+
+public sealed class StoreSectionParametersBuilder
+    public StoreSectionParametersBuilder(Alignment alignment)
+    public void Store(Double station)
+    public void Restore(Double station)
+
+=== namespace Topomatic.Alg.Signs ===
+
+public class ConventionalSign : UpdatableObject
+    public ConventionalSign(Object owner, Int32 semanticCode)
+    public ConventionalSign(Object owner, ConventionalSign sign)
+    public SemanticDataHolder DataHolder { get; }
+    public SemanticDataSet DataSet { get; }
+    public Double Station { get; set; }
+    public Double Elevation { get; set; }
+    public Int32 SemanticCode { get; set; }
+    public String Description { get; set; }
+    public String Name { get; }
+    public Boolean IsExist { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class ConventionalSigns : UpdatableObject
+    public ConventionalSigns(Object owner)
+    public Object Owner { get; set; }
+    public ConventionalSign Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public IEnumerator<ConventionalSign> GetEnumerator()
+    public Int32 IndexOf(ConventionalSign item)
+    public void Insert(Int32 index, ConventionalSign item)
+    public void RemoveAt(Int32 index)
+    public void Add(ConventionalSign item)
+    public void Clear()
+    public Boolean Contains(ConventionalSign item)
+    public void CopyTo(ConventionalSign[] array, Int32 arrayIndex)
+    public Boolean Remove(ConventionalSign item)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Solvers ===
+
+public static class SplineProfileConverter
+    public static void SplineExplodeToProjectProfile(SplineProfile splineProfile, ProjectProfile projectProfile)
+
+=== namespace Topomatic.Alg.Stationing ===
+
+public abstract class AlgBaseStationing : Stationing
+    public AlgBaseStationing(Object owner)
+    public AlgBaseStationing(Object owner, AlgBaseStationing stationing)
+    public IEnumerable<Double> Stations { get; }
+    public Double StationLength { get; set; }
+    public Boolean CanMakeDefault { get; }
+    public Boolean Empty { get; }
+    public BasicEditedItemsTable EditedItems { get; }
+    public abstract String CanJoin(AlignmentJoinType joinType, AlgBaseStationing firstStationing, AlgBaseStationing secondStationing)
+    public abstract String CanSplit(Double station, AlgBaseStationing beforeSection, AlgBaseStationing afterSection)
+    public void Join(AlignmentJoinType joinType, AlgBaseStationing firstStationing, AlgBaseStationing secondStationing, Double firstLen, Double secondLen)
+    public void Split(Double station, AlgBaseStationing beforeSection, AlgBaseStationing afterSection)
+    protected virtual void OnAssign(AlgBaseStationing stationing)
+    public void Assign(IAlgStationing stationing)
+    public void StationToString(Double station, String pk, String plus)
+    public void StationToString(Double station, Int32 digits, Boolean showZeroFeet, String pk, String plus)
+    public String StationToString(Double station)
+    public String StationToString(Double sta1, Double sta2)
+    public Boolean StationToPk(Double station, Int32 number, Nullable<Char> index, Double plus)
+    public Boolean StationToPkDecimal(Double station, Int32 number, Nullable<Char> index, Double plus)
+    public Double PkToStation(Int32 number, Nullable<Char> index, Double plus)
+    public Double StringToStation(String value)
+    public Boolean TryStringToStation(String value, Double station)
+    public Boolean TryStringToStation(String pk, String plus, Double station)
+    public Boolean TryStringToStation(String value, Double sta1, Double sta2)
+    public Double StringToStation(String pk, String plus)
+    public void StringToStation(String value, Double sta1, Double sta2)
+    public Boolean StationToPk(Double station, Int32 number, Nullable<Char> index, Double plus, Boolean forward)
+    public Boolean StationToPkDecimal(Double station, Int32 number, Nullable<Char> index, Double plus, Boolean forward)
+    public Boolean TryPkToStation(Int32 number, Nullable<Char> index, Double plus, Double station)
+    public abstract void MakeDefault(Int32 startPk, Double startPlus, Double traceLength)
+    public Boolean ContainsWhole(Double station)
+    public virtual Boolean Equals(IAlgStationing other)
+
+public class AlgStationing : AlgBaseStationing
+    public AlgStationing(Alignment alignment)
+    public AlgStationing(Alignment alignment, AlgStationing stationing)
+    protected Double StartTrace { get; }
+    protected Double EndTrace { get; }
+    public Boolean CanMakeDefault { get; }
+    public Boolean Empty { get; }
+    public BasicEditedItemsTable EditedItems { get; }
+    public Alignment Alignment { get; }
+    public virtual void MakeDefault(Int32 startPk, Double startPlus, Double traceLength)
+    public virtual String CanJoin(AlignmentJoinType joinType, AlgBaseStationing firstStationing, AlgBaseStationing secondStationing)
+    public virtual String CanSplit(Double station, AlgBaseStationing beforeSection, AlgBaseStationing afterSection)
+    protected virtual Boolean SectLinked(Vector3D pt, Vector3D tg, Double u)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public interface IAlgStationing
+    public Double StationLength { get; set; }
+    public Boolean CanMakeDefault { get; }
+    public Boolean Empty { get; }
+    public IEnumerable<Double> Stations { get; }
+    public BasicEditedItemsTable EditedItems { get; }
+    public abstract String StationToString(Double station)
+    public abstract String StationToString(Double sta1, Double sta2)
+    public abstract void StationToString(Double station, String pk, String plus)
+    public abstract void StationToString(Double station, Int32 digits, Boolean showZeroFeet, String pk, String plus)
+    public abstract Boolean StationToPk(Double station, Int32 number, Nullable<Char> index, Double plus)
+    public abstract Boolean StationToPkDecimal(Double station, Int32 number, Nullable<Char> index, Double plus)
+    public abstract Double PkToStation(Int32 number, Nullable<Char> index, Double plus)
+    public abstract Boolean TryPkToStation(Int32 number, Nullable<Char> index, Double plus, Double station)
+    public abstract Boolean TryStringToStation(String value, Double station)
+    public abstract Boolean TryStringToStation(String pk, String plus, Double station)
+    public abstract Boolean TryStringToStation(String value, Double sta1, Double sta2)
+    public abstract Double StringToStation(String value)
+    public abstract Double StringToStation(String pk, String plus)
+    public abstract void StringToStation(String value, Double sta1, Double sta2)
+    public abstract void MakeDefault(Int32 startPk, Double startPlus, Double traceLength)
+    public abstract void Clear()
+    public abstract void Assign(IAlgStationing stationing)
+    public abstract Boolean ContainsWhole(Double station)
+
+public sealed class StaticStationing : AlgBaseStationing
+    public StaticStationing(Object owner)
+    public StaticStationing(Object owner, AlgStationing stationing)
+    public Double TraceLength { get; set; }
+    public Boolean CanMakeDefault { get; }
+    public Boolean Empty { get; }
+    public BasicEditedItemsTable EditedItems { get; }
+    protected virtual Boolean SectLinked(Vector3D pt, Vector3D tg, Double u)
+    protected virtual IStationingCurve FindLinkedCurve()
+    protected virtual void OnAssign(AlgBaseStationing stationing)
+    public virtual void MakeDefault(Int32 startPk, Double startPlus, Double traceLength)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual String CanJoin(AlignmentJoinType joinType, AlgBaseStationing firstStationing, AlgBaseStationing secondStationing)
+    public virtual String CanSplit(Double station, AlgBaseStationing beforeSection, AlgBaseStationing afterSection)
+
+public class StationingEditableItem : EditableItem
+    public StationingEditableItem(Object parent)
+    public Vector2D TextOffset { get; set; }
+    public Boolean Flipped { get; set; }
+    public StationingItemStyle ItemStyle { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum StationingItemStyle
+    Default = 0
+    Full = 1
+    Decimal = 2
+
+=== namespace Topomatic.Alg.Strips ===
+
+public class Strip
+    public Strip(StripExtension length)
+    public Strip(Int32 capacity, StripExtension length)
+    public Strip(IEnumerable<StripNode> collection, StripExtension length)
+    public StripExtension Extension { get; set; }
+    public StripNode Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean TryGetValue(Double station, Double firstValue, Double lastValue)
+    public Boolean TryGetValue(Double station, Double firstValue, Boolean isFirstValue, Double lastValue, Boolean isLastValue)
+    public Boolean Search(Double station, Int32 index, Int32 count)
+    public Int32 IndexOf(StripNode item)
+    public void Insert(Int32 index, StripNode item)
+    public void RemoveAt(Int32 index)
+    public Strip RemoveDuplicated()
+    public void Add(StripNode item)
+    public void Clear()
+    public Boolean Contains(StripNode item)
+    public void CopyTo(StripNode[] array, Int32 arrayIndex)
+    public Boolean Remove(StripNode item)
+    public IEnumerator<StripNode> GetEnumerator()
+
+public enum StripExtension
+    Infinite = 0
+    Final = 1
+
+public struct StripNode
+    public Double Station
+    public Double Value
+    public StripNode(Double station, Double value)
+    public Boolean IsAlone { get; }
+
+=== namespace Topomatic.Alg.Style ===
+
+public enum AlignmentGripStyle
+    SimpleGrips = 0
+    ExtendedGrips = 1
+
+public abstract class AlignmentLayerStyleItem : AlignmentStyleItem
+    public AlignmentLayerStyleItem(Object parent)
+    public String StandardName { get; }
+    public Boolean DefaultVisibleValue { get; }
+    public Boolean DefaultEnableValue { get; }
+    public DwgLayer GetDwgLayer()
+    public Boolean GetDwgVisible()
+    public Boolean GetDwgEnable()
+    public void SetDwgVisible(Boolean value)
+    public void SetDwgEnable(Boolean value)
+    public CadColor GetDwgColor()
+
+public class AlignmentStyle
+    public AlignmentStyle(Alignment owner)
+    public RegionStyles RegionStyles { get; }
+    public Regions Regions { get; }
+    public KilometresStyle KilometresStyle { get; }
+    public StationingStyle StationingStyle { get; }
+    public VertexesStyle VertexesStyle { get; }
+    public PlanStyle PlanStyle { get; }
+    public LineSegmentsStyle LineSegmentsStyle { get; }
+    public ProfileStyle ProfileStyle { get; }
+    public CrossSectionStyle CrossSectionStyle { get; }
+    public PrecisionStyle PrecisionStyle { get; }
+    public ElementsStyle ElementsStyle { get; }
+    public PipesStyle PipesStyle { get; }
+    public PerspectiveStyle PerspectiveStyle { get; }
+    public CuttingSurfacesStyle CuttingSurfaceStyle { get; }
+    public BridgesStyle BridgesStyle { get; }
+    public ProfileVisibleStyle ProfileVisibleStyle { get; }
+    public CurrentCrossSectionStyle CurrentCrossSectionStyle { get; }
+    public ProfileDiscreteGripMoveStyle ProfileDiscreteGripMoveStyle { get; }
+    public IEnumerable<AlignmentLayerStyleItem> LayerStyles { get; }
+    public Alignment Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public virtual void CopyProperties(AlignmentStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual IEnumerable<AlignmentStyleItem> GetStyles()
+    public IEnumerator<AlignmentStyleItem> GetEnumerator()
+    public Boolean GetCustomVisibleState(String key, Boolean defaultValue)
+    public void SetCustomVisibleState(String key, Boolean visible)
+    public Int32 GetCustomColor(String key, Int32 defaultColor)
+    public void SetCustomColor(String key, Int32 color, Int32 defaultColor)
+
+public abstract class AlignmentStyleItem
+    public AlignmentStyleItem(Object owner)
+    public Object Owner { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class BridgesStyle : AlignmentLayerStyleItem
+    public BridgesStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+    public void CopyProperties(BridgesStyle style)
+
+public class CrossSectionStyle : AlignmentLayerStyleItem
+    public CrossSectionStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+    public Single ProjectLineWidth { get; set; }
+    public String TextStandard { get; }
+    public CadColor Color { get; set; }
+    public Boolean ShowCl { get; set; }
+    public Boolean UseGradeInceptionOnPanel { get; set; }
+    public Double GradeInceptionValue { get; set; }
+    public Double ElevationTextSize { get; set; }
+    public Single HighlightPointsSize { get; set; }
+    public Boolean WithGrades { get; set; }
+    public Boolean ShowErhElevation { get; set; }
+    public Boolean ShowPkt { get; set; }
+    public String ElevationFormat { get; set; }
+    public String ElevationFont { get; set; }
+    public CadColor ElevationColor { get; set; }
+    public Double LeftLineLength { get; set; }
+    public Double RightLineLength { get; set; }
+    public Boolean DefaultVisibleValue { get; }
+    public void CopyProperties(CrossSectionStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public sealed class CurrentCrossSectionStyle : AlignmentStyleItem
+    public CurrentCrossSectionStyle(Object parent)
+    public Single TextHeight { get; set; }
+    public CadColor Color { get; set; }
+    public Single LeftLineLength { get; set; }
+    public Single RightLineLength { get; set; }
+    public void CopyProperties(CurrentCrossSectionStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public sealed class CuttingSurfacesStyle : AlignmentLayerStyleItem
+    public CuttingSurfacesStyle(AlignmentStyle owner)
+    public Boolean DrawGabarits { get; set; }
+    public String Codes { get; set; }
+    public String StandardName { get; }
+    public void CopyProperties(CuttingSurfacesStyle style)
+    public Boolean IsInCodes(Int32 code)
+    public static Boolean IsValidCodesString(String codes)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class ElementsStyle : AlignmentLayerStyleItem
+    public ElementsStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+    public String ElementsTextStandardName { get; }
+    public Boolean WipeoutEntities { get; set; }
+    public Boolean ShowAngle { get; set; }
+    public Boolean ShowRadius { get; set; }
+    public Boolean ShowTangents { get; set; }
+    public Boolean ShowCurveLength { get; set; }
+    public Boolean ShowClothoidLength { get; set; }
+    public Boolean ShowPluses { get; set; }
+    public Boolean DefaultVisibleValue { get; }
+    public Boolean ShowCircularCurveLength { get; set; }
+    public virtual void CopyProperties(ElementsStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public sealed class KilometresStyle : AlignmentLayerStyleItem
+    public KilometresStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public CadColor Color { get; set; }
+    public void CopyProperties(KilometresStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class LineSegmentsStyle : AlignmentLayerStyleItem
+    public const Double c_OldLineSegmentTextSize = 2
+    public LineSegmentsStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public Boolean DefaultVisibleValue { get; }
+    public void CopyProperties(LineSegmentsStyle style)
+
+public class PerspectiveStyle : AlignmentStyleItem
+    public PerspectiveStyle(AlignmentStyle owner)
+    public Double Length { get; set; }
+    public Boolean WireFrame { get; set; }
+    public void CopyProperties(PerspectiveStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PipesStyle : AlignmentLayerStyleItem
+    public PipesStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public void CopyProperties(PipesStyle style)
+
+public sealed class PlanStyle : AlignmentLayerStyleItem
+    public PlanStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+    public CadColor StraightColor { get; set; }
+    public CadColor ArcColor { get; set; }
+    public CadColor ClothColor { get; set; }
+    public AlignmentGripStyle GripStyle { get; set; }
+    public CadColor GripCurveColor { get; set; }
+    public CadColor GripLineColor { get; set; }
+    public Boolean ShowCurrentCross { get; set; }
+    public Boolean FlippedText { get; set; }
+    public Boolean AllowGabarit { get; set; }
+    public CadColor BordersColor { get; set; }
+    public void CopyProperties(PlanStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PrecisionStyle : AlignmentStyleItem
+    public PrecisionStyle(AlignmentStyle owner)
+    public Int32 CoordinateDigits { get; set; }
+    public Int32 ElevationDigits { get; set; }
+    public Int32 LengthDigits { get; set; }
+    public Int32 GradeDigits { get; set; }
+    public Int32 RadiusDigits { get; set; }
+    public Boolean RoundGrades { get; set; }
+    public Boolean RoundValues { get; set; }
+    public void CopyProperties(PrecisionStyle style)
+    public String CoordinateToStr(Double value)
+    public String ElevationToStr(Double value)
+    public String LengthToStr(Double value)
+    public String GradeToStr(Double value)
+    public String RadiusToStr(Double value)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ProfileDiscreteGripMoveStyle : AlignmentStyleItem
+    public ProfileDiscreteGripMoveStyle(AlignmentStyle owner)
+    public Boolean DiscreteGripMoveHorizontal { get; set; }
+    public Double DiscreteGripMoveHorizontalStep { get; set; }
+    public Boolean DiscreteGripMoveVertical { get; set; }
+    public Boolean DiscreteGripMoveVerticalGrade { get; set; }
+    public Double DiscreteGripMoveVerticalGradeStep { get; set; }
+    public Double DiscreteGripMoveVerticalStep { get; set; }
+    public Boolean DiscreteGripRoundOxy { get; set; }
+    public void CopyProperties(ProfileDiscreteGripMoveStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum ProfileDisplayStyle
+    SingleLine = 0
+    DoubleLine = 1
+    SingleLineWithBasement = 2
+
+public class ProfileStyle : AlignmentStyleItem
+    public ProfileStyle(AlignmentStyle owner)
+    public ProfileDisplayStyle ProfileDisplayStyle { get; set; }
+    public AlignmentGripStyle GripStyle { get; set; }
+    public Double ElevationTextSize { get; set; }
+    public Double CurrentCrossTextSize { get; set; }
+    public Boolean ShowCurrentCross { get; set; }
+    public ProjectNodeFlags DefaultProjectNodeFlag { get; set; }
+    public CadColor GripCurveColor { get; set; }
+    public CadColor GripLineColor { get; set; }
+    public CadColor AgColor { get; set; }
+    public Boolean ProfileCommunicationVisible { get; set; }
+    public Boolean ProfileLineVisible { get; set; }
+    public Boolean AgProfileLineVisible { get; set; }
+    public Boolean UserProfilesLineVisible { get; set; }
+    public Boolean HatchProfile { get; set; }
+    public Boolean CurveStations { get; set; }
+    public void CopyProperties(ProfileStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ProfileVisibleStyle : AlignmentStyleItem
+    public const Int32 FIRST = 0
+    public const Int32 SECOND = 1
+    public const Int32 THIRD = 2
+    public ProfileVisibleStyle(AlignmentStyle owner)
+    public Double VisibleUserHeight { get; set; }
+    public Double VisibleObjectHeight { get; set; }
+    public Double VisibleStep { get; set; }
+    public Double VisibleMaxSight { get; set; }
+    public Int32 VisibleImageIndex { get; set; }
+    public Image VisibleImage { get; }
+    public Image[] Images { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public void CopyProperties(ProfileVisibleStyle style)
+
+public class Regions : AlignmentStyleItem
+    public Regions(AlignmentStyle owner)
+    public List<KeyValuePair<Double, Int32>> Styles { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class RegionStyle : AlignmentStyleItem
+    public RegionStyle(Object parent)
+    public CadColor Color { get; set; }
+    public Boolean Dismantle { get; set; }
+    public LinetypePattern Linetype { get; set; }
+    public Int32 Lineweight { get; set; }
+    public String Name { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class RegionStyles : AlignmentStyleItem
+    public RegionStyles(Object parent)
+    public Int32 Count { get; }
+    public Int32 Add()
+    public RegionStyle Get(Int32 id)
+    public IEnumerator<KeyValuePair<Int32, RegionStyle>> GetEnumerator()
+    public virtual void LoadFromStg(StgNode node)
+    public Boolean Remove(Int32 id)
+    public virtual void SaveToStg(StgNode node)
+
+public sealed class StationingStyle : AlignmentLayerStyleItem
+    public StationingStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+    public Boolean ShowDecimal { get; set; }
+    public Boolean ShowPrefix { get; set; }
+    public Boolean ShowNotch { get; set; }
+    public Boolean ShowChopPickets { get; set; }
+    public Single NotchSizeLeft { get; set; }
+    public Single NotchSizeRight { get; set; }

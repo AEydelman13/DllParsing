@@ -1,0 +1,490 @@
+﻿// Topomatic.Rsf.txt (часть 1)
+// Topomatic.Rsf, версия 16.0.67.40
+
+=== namespace Topomatic.Rsf ===
+
+public class AlignmentRsf : UndoObject
+    public AlignmentRsf(Object owner)
+    public AlignmentRsfStyle Style { get; }
+    public FenceTable ManuallyFences { get; }
+    public FenceTable PreliminaryFences { get; }
+    public FenceTable RoundedFences { get; }
+    public Object Owner { get; set; }
+    AlignmentRsf Topomatic.Rsf.IAlignmentRsfContainer.Rsf { }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class Fence : UpdatableObject
+    public Fence(Object owner)
+    public Double PkS { get; set; }
+    public Double PkE { get; set; }
+    public String Location { get; set; }
+    public Double Offs { get; set; }
+    public String SFL { get; set; }
+    public String Mark { get; set; }
+    public Double BeamLen { get; set; }
+    public Double PostStep { get; set; }
+    public String Note { get; set; }
+    public Guid BeamModel { get; set; }
+    public Guid BearingModel { get; set; }
+    public Boolean UseVis { get; set; }
+    public RsfSegmentType FenceType { get; set; }
+    public RsfObjectType ObjectType { get; set; }
+    public RsfVisFencePosition VisFenceSide { get; set; }
+    public RsfVisPostPosition VisSignalPostSide { get; set; }
+    public RsfVisFenceTexture VisFenceTexture { get; set; }
+    public RsfFlag Flag { get; set; }
+    public TypedObject TypedObject { get; }
+    public Object Owner { get; set; }
+    public Double Length { get; }
+    public Boolean Closed { get; set; }
+    public BugleVector3D Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public AlignmentRsf Rsf { get; }
+    public void AssignPoly(IPolyline3D poly)
+    public void Assign(Fence source)
+    public void CopyProperties(Fence source)
+    public BoundingBox2D GetBounds(Double width)
+    public Boolean IntersectWith(BoundingBox2D box, Double width)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void GetPolyline(IPolyline3D polyline)
+    public Int32 IndexOf(BugleVector3D item)
+    public void Insert(Int32 index, BugleVector3D item)
+    public void RemoveAt(Int32 index)
+    public void Add(BugleVector3D item)
+    public void Clear()
+    public Boolean Contains(BugleVector3D item)
+    public void CopyTo(BugleVector3D[] array, Int32 arrayIndex)
+    public Boolean Remove(BugleVector3D item)
+    public IEnumerator<BugleVector3D> GetEnumerator()
+
+public class FenceTable : UndoObject
+    public FenceTable(Object owner)
+    public Fence Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public Guid Id { get; set; }
+    public AlignmentRsf Rsf { get; }
+    public ImElementCollection ImCollection { get; }
+    public Int32 IndexOf(Fence item)
+    public void Insert(Int32 index, Fence item)
+    public void RemoveAt(Int32 index)
+    public void Add(Fence item)
+    public void Clear()
+    public Boolean Contains(Fence item)
+    public void CopyTo(Fence[] array, Int32 arrayIndex)
+    public Boolean Remove(Fence item)
+    public IEnumerator<Fence> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public virtual String ToString()
+
+public interface IAlignmentRsfContainer
+    public AlignmentRsf Rsf { get; }
+
+public enum PipeHeadSide
+    Left = -1
+    Right = 1
+    LeftAndRight = 0
+
+public sealed class PipeHeadSideConverter : BaseEnumConverter
+    public PipeHeadSideConverter()
+
+public static class RsfConsts
+    public static String FenceLayerName
+    public static String PostLayerName
+    public static String FencePrevLayerName
+    public static String PostPrevLayerName
+    public static String NonAssigned
+    public static String SaveForceLevel
+    public static String DoubleFaced
+    public static String StepMain
+    public static String LevelValueKJ
+    public static String GabHeigth
+    public static String СaptionPipes
+    public static String CaptionBridges
+    public static String CaptionIntensities
+    public static String Section
+    public static String SectionStart
+    public static String SectionEnd
+    public static String PostStep
+    public static String Loc_Line
+    public static String Loc_Offs
+    public static String Mark_or_Posts
+    public static String NotaBene
+    public static String RsfPipeSideLeft
+    public static String RsfPipeSideRight
+    public static String RsfPipeSideLeftAndRight
+    public static String RsfBridgeBanquetteYes
+    public static String RsfBridgeBanquetteNo
+    public const String DEFAULT_MODEL_UID = {00000000-0000-0000-0000-000000000000}
+    public const String PluginUID = Rsf
+    public const Int32 CurveSideIn = -1
+    public const Int32 CurveSideOut = 1
+    public const Int32 CurveSideNone = 0
+    public const Double Infinity = 1.7E+308
+    public const Int32 LeftLoc = -1
+    public const Int32 RightLoc = 1
+    public const Int32 DivLoc = 0
+    public const Int32 FreeLoc = 2
+    public static Int32 TruncEx(Double x)
+
+public enum RsfFlag
+    Project = 0
+    Exist = 1
+
+public sealed class RsfFlagConverter : BaseEnumConverter
+    public RsfFlagConverter()
+
+public enum RsfLocation
+    TraceLine = 0
+    LeftEdgeOut = 1
+    RightEdgeOut = 2
+    LeftEdgeIn = 3
+    RightEdgeIn = 4
+    LeftEdgeInCenterMall = 5
+    RightEdgeInCenterMall = 6
+
+public sealed class RsfLocationConverter : BaseEnumConverter
+    public RsfLocationConverter()
+
+public class RsfMarkTable
+    public RsfMarkTable()
+    public RsfMarkTable(IEnumerable<RsfMarkRec> records)
+    public RsfMarkRec Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Guid Id { get; set; }
+    public void Assign(RsfMarkTable source)
+    public Int32 Search(String mark)
+    public Int32 IndexOf(RsfMarkRec item)
+    public void Insert(Int32 index, RsfMarkRec item)
+    public void RemoveAt(Int32 index)
+    public void Add(RsfMarkRec item)
+    public void Clear()
+    public Boolean Contains(RsfMarkRec item)
+    public void CopyTo(RsfMarkRec[] array, Int32 arrayIndex)
+    public Boolean Remove(RsfMarkRec item)
+    public IEnumerator<RsfMarkRec> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum RsfObjectType
+    RoadFence = 0
+    RoadPost = 1
+
+public sealed class RsfObjectTypeConverter : BaseEnumConverter
+    public RsfObjectTypeConverter()
+
+public enum RsfSegmentType
+    Work = 0
+    Open = 1
+    Fin = 2
+    Conn = 3
+    Bridge = 4
+
+public sealed class RsfSegmentTypeConverter : BaseEnumConverter
+    public RsfSegmentTypeConverter()
+
+public enum RsfSFL
+    U1 = 0
+    U2 = 1
+    U3 = 2
+    U4 = 3
+    U5 = 4
+    U6 = 5
+    U7 = 6
+    U8 = 7
+    U9 = 8
+    U10 = 9
+
+public sealed class RsfSFLConverter : BaseEnumConverter
+    public RsfSFLConverter()
+
+public enum RsfVisFencePosition
+    Left = 0
+    Right = 1
+    Both = 2
+
+public sealed class RsfVisFencePositionConverter : BaseEnumConverter
+    public RsfVisFencePositionConverter()
+
+public enum RsfVisFenceTexture
+    Blank = 0
+    Danger = 1
+    Standard = 2
+
+public sealed class RsfVisFenceTextureConverter : BaseEnumConverter
+    public RsfVisFenceTextureConverter()
+
+public enum RsfVisPostPosition
+    Left = 0
+    Right = 1
+
+public sealed class RsfVisPostPositionConverter : BaseEnumConverter
+    public RsfVisPostPositionConverter()
+
+=== namespace Topomatic.Rsf.FillTables ===
+
+public class RsfBridgeRec : UpdatableObject
+    public RsfBridgeRec(Object owner)
+    public Double PkS { get; set; }
+    public Double PkE { get; set; }
+    public String Banquette { get; set; }
+    public String ModelUid { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(RsfBridgeRec source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class RsfFillRec : UpdatableObject
+    public RsfFillRec(Object owner)
+    public Double PkS { get; set; }
+    public Double PkE { get; set; }
+    public String Location { get; set; }
+    public Double Offs { get; set; }
+    public String SFL { get; set; }
+    public String Mark { get; set; }
+    public Guid BeamModel { get; set; }
+    public Guid BearingModel { get; set; }
+    public Double BeamLen { get; set; }
+    public Double PostStep { get; set; }
+    public String Note { get; set; }
+    public String ModelUid { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(RsfFillRec source)
+    public Boolean EqualsRec(RsfFillRec other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class RsfIntensityRec : UpdatableObject
+    public RsfIntensityRec(Object owner)
+    public Double Sta { get; set; }
+    public Int32 Intensity { get; set; }
+    public String ModelUid { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(RsfIntensityRec source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class RsfPipeRec : UpdatableObject
+    public RsfPipeRec(Object owner)
+    public Double Sta { get; set; }
+    public PipeHeadSide Side { get; set; }
+    public String ModelUid { get; set; }
+    public Object Owner { get; set; }
+    public void Assign(RsfPipeRec source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class RsfSFLFillRec
+    public Double Station
+    public String Left
+    public String Right
+    public RsfSFLFillRec(Object owner)
+    public Object Owner { get; set; }
+    public void Assign(RsfSFLFillRec source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class RsfTable<T> : UndoObject
+    public RsfTable(Object owner)
+    public T Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public Guid Id { get; set; }
+    public Int32 IndexOf(T item)
+    public void Insert(Int32 index, T item)
+    public void RemoveAt(Int32 index)
+    public void Add(T item)
+    public void Clear()
+    public Boolean Contains(T item)
+    public void CopyTo(T[] array, Int32 arrayIndex)
+    public Boolean Remove(T item)
+    public IEnumerator<T> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Rsf.Marks ===
+
+public class RsfMarkRec
+    public String Descr
+    public String SFL
+    public Int32 DoubleFace
+    public String Mark
+    public Guid BeamModel
+    public Guid BearingModel
+    public Double Step_Main
+    public Double LevelV_KJ
+    public Double Height
+    public String Mark_Beg
+    public Double Len_Beg
+    public String Mark_End
+    public Double Len_End
+    public String Mark_Conn
+    public Double Len_Conn
+    public RsfMarkRec()
+    public void Assign(RsfMarkRec source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Rsf.Solve ===
+
+public class RsfSlpDataRec
+    public Double Sta
+    public Double Radius
+    public Double PrfGrade
+    public Double SideLeft
+    public Double SideRight
+    public Double OnVognPrf
+    public Double NumStrips
+    public Double HnLeft
+    public Double HnRight
+    public Double LandGrade
+    public Double SlopeLeft
+    public Double SlopeRight
+    public RsfSlpDataRec()
+    public void Assign(RsfSlpDataRec source)
+
+public class RsfSolveOptions
+    public Double MaxSlopeKoeff
+    public Double MinPrfGrade
+    public Double CriticalPrfGrade
+    public Double ZoneLenForGradesFromMinToCritical
+    public Double ZoneLenForGradesMoreThanCritical
+    public Double MaxRadiusForConcaveCurveInPrf
+    public RsfSolveOptions()
+    public void Assign(RsfSolveOptions source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class RsfSolveOptionsBankHeight
+    public Boolean UseReconstruct
+    public Boolean UseKosogornost
+    public Double MaxGrade
+    public Double MaxOffset
+    public RsfSolveOptionsBankHeight()
+    public void Assign(RsfSolveOptionsBankHeight source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class RsfSolveOptionsOther
+    public Boolean UseSnipSignalPostsMethod
+    public RsfSolveOptionsOther()
+    public void Assign(RsfSolveOptionsOther source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class RsfSolveOptionsRound
+    public Double CenterLineIndent
+    public Double LeftInEdgeIndent
+    public Double RightInEdgeIndent
+    public Double LeftOutEdgeIndent
+    public Double RightOutEdgeIndent
+    public Double LeftDivIndent
+    public Double RightDivIndent
+    public Double MinInterval
+    public RsfSolveOptionsRound()
+    public void Assign(RsfSolveOptionsRound source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class RsfSolveOptionsTable13
+    public Double More600_Less600DownCurveInSideAndAfter_Less40_Hn_100
+    public Double More600_Less600DownCurveInSideAndAfter_Less40_Hn_1000
+    public Double More600_Less600DownCurveInSideAndAfter_Less40_Hn_2000
+    public Double More600_Less600DownCurveInSideAndAfter_More40_Hn_100
+    public Double More600_Less600DownCurveInSideAndAfter_More40_Hn_1000
+    public Double More600_Less600DownCurveInSideAndAfter_More40_Hn_2000
+    public Double Less600DownCurveOutSideAndAfter_Less40_Hn_100
+    public Double Less600DownCurveOutSideAndAfter_Less40_Hn_1000
+    public Double Less600DownCurveOutSideAndAfter_Less40_Hn_2000
+    public Double Less600DownCurveOutSideAndAfter_More40_Hn_100
+    public Double Less600DownCurveOutSideAndAfter_More40_Hn_1000
+    public Double Less600DownCurveOutSideAndAfter_More40_Hn_2000
+    public Double ConcaveCurveInPrfAbsDiffGradesMore50_Hn_100
+    public Double ConcaveCurveInPrfAbsDiffGradesMore50_Hn_1000
+    public Double ConcaveCurveInPrfAbsDiffGradesMore50_Hn_2000
+    public RsfSolveOptionsTable13()
+    public void Assign(RsfSolveOptionsTable13 source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Rsf.Style ===
+
+public class AlignmentRsfStyle : RsfStyle
+    public AlignmentRsfStyle(Object owner)
+    public IEnumerable<RsfLayerStyleItem> LayerStyles { get; }
+    public RsfCommonPlanStyle CommonPlanStyle { get; }
+    public ManuallyFencesPlanStyle ManuallyFencesPlanStyle { get; }
+    public PreliminaryAutoFencesPlanStyle PreliminaryAutoFencesPlanStyle { get; }
+    public RoundedAutoFencesPlanStyle RoundedAutoFencesPlanStyle { get; }
+    public PreliminaryAutoPostsPlanStyle PreliminaryAutoPostsPlanStyle { get; }
+    public RoundedAutoPostsPlanStyle RoundedAutoPostsPlanStyle { get; }
+    public void CopyProperties(AlignmentRsfStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual IEnumerable<RsfStyleItem> GetStyles()
+
+public class ManuallyFencesPlanStyle : RsfPlanStyle
+    public ManuallyFencesPlanStyle(RsfStyle owner)
+    public String StandardName { get; }
+
+public class PreliminaryAutoFencesPlanStyle : RsfPlanStyle
+    public PreliminaryAutoFencesPlanStyle(RsfStyle owner)
+    public String StandardName { get; }
+    public Boolean DefaultVisible { get; }
+
+public class PreliminaryAutoPostsPlanStyle : RsfPlanStyle
+    public PreliminaryAutoPostsPlanStyle(RsfStyle owner)
+    public String StandardName { get; }
+    public Boolean DefaultVisible { get; }
+
+public class RoundedAutoFencesPlanStyle : RsfPlanStyle
+    public RoundedAutoFencesPlanStyle(RsfStyle owner)
+    public String StandardName { get; }
+
+public class RoundedAutoPostsPlanStyle : RsfPlanStyle
+    public RoundedAutoPostsPlanStyle(RsfStyle owner)
+    public String StandardName { get; }
+
+public class RsfCommonPlanStyle : RsfStyleItem
+    public RsfCommonPlanStyle(RsfStyle owner)
+    public Boolean UseFixDrawStep { get; set; }
+    public Boolean OneWay { get; set; }
+    public Boolean Reverse { get; set; }
+    public void CopyProperties(RsfCommonPlanStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public abstract class RsfLayerStyleItem : RsfStyleItem
+    public RsfLayerStyleItem(RsfStyle owner)
+    public String StandardName { get; }
+    public Boolean DefaultVisible { get; }
+
+public abstract class RsfPlanStyle : RsfLayerStyleItem
+    public RsfPlanStyle(RsfStyle owner)
+    public CadColor Color { get; set; }
+    public void CopyProperties(RsfPlanStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public abstract class RsfStyle
+    public RsfStyle(Object owner)
+    public IEnumerable<RsfLayerStyleItem> LayerStyles { get; }
+    public Object Owner { get; set; }
+    public abstract void LoadFromStg(StgNode node)
+    public abstract void SaveToStg(StgNode node)
+    protected abstract IEnumerable<RsfStyleItem> GetStyles()
+    public IEnumerator<RsfStyleItem> GetEnumerator()
+
+public abstract class RsfStyleItem
+    public RsfStyleItem(RsfStyle owner)
+    public RsfStyle Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)

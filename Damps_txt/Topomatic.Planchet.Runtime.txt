@@ -1,0 +1,42 @@
+﻿// Topomatic.Planchet.Runtime.txt (часть 1)
+// Topomatic.Planchet.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.Planchet.Runtime ===
+
+public class GeneratePlanchetEventArgs : EventArgs
+    public GeneratePlanchetEventArgs(CadViewLayer layer, String path, GeneratePlanchetParams sheets)
+    public DwgBlock Model { get; }
+    public CadViewLayer Layer { get; }
+    public Boolean SaveFullPath { get; }
+    public String Path { get; }
+    public Boolean Handled { get; set; }
+    public Boolean RotateSigns { get; set; }
+    public Int32 Count { get; }
+    public IDictionary<String, Object> Params { get; }
+    public KeyValuePair<DwgLayout, IDwgSheet> Item { get; }
+    public ContainmentType Contains(BoundingBox2D box)
+    public ContainmentType Contains(Vector2D v)
+    public IDwgSheet GetSheetAtPoint(Vector2D v)
+    public IEnumerator<KeyValuePair<DwgLayout, IDwgSheet>> GetEnumerator()
+    public void RefreshSourceStyles(Drawing source)
+    public void BeginObject(String id)
+    public void EndObject()
+
+public class GeneratePlanchetParams
+    public GeneratePlanchetParams(KeyValuePair<DwgLayout, IDwgSheet>[] sheets, Drawing existing)
+    public Int32 Count { get; }
+    public KeyValuePair<DwgLayout, IDwgSheet> Item { get; }
+    public void RefreshSourceStyles(Drawing source)
+    public IEnumerator<KeyValuePair<DwgLayout, IDwgSheet>> GetEnumerator()
+    public void BeginObject(String id)
+    public void EndObject()
+    public void ApplayObjectsMockups()
+    public void RestoreEditedObjects()
+
+public static class PlanDwlStyleUpdater
+    public static Boolean Synchronize(Drawing destination, Drawing source, ReferencesContext context, Boolean apply)
+    public static DwgBlock CopyUserBlock(Drawing destination, DwgBlock source)
+
+public static class ProjectConfigurationExtension
+    public static ProjectStateConfiguration LoadProjectConfiguration(DwgObject obj)
+    public static void SaveProjectConfiguration(DwgObject obj, ProjectStateConfiguration configuration)

@@ -1,0 +1,440 @@
+﻿// Topomatic.Planchet.txt (часть 1)
+// Topomatic.Planchet, версия 16.0.67.40
+
+=== namespace Topomatic.Planchet ===
+
+public enum Format
+    A0 = 0
+    A1 = 1
+    A2 = 2
+    A3 = 3
+    A4 = 4
+    A5 = 5
+    A6 = 6
+
+public interface IDwgSheet
+    public BoundingBox2D WorkingArea { get; }
+    public BoundingBox2D Bounds { get; }
+    public String Nomenclature { get; }
+    public String Number { get; }
+    public Vector2D InsertionPoint { get; set; }
+    public Double Scale { get; set; }
+    public Double Rotation { get; set; }
+    public Matrix Matrix { get; }
+    public abstract void FormatLayout(DwgLayout layout)
+    public abstract Boolean IntersectWith(BoundingBox2D box, Double scale)
+
+public abstract class SheetSettings
+    public SheetSettings()
+    public Single BorderThickness { get; set; }
+    public String TextFont { get; set; }
+    public Single TextHeight { get; set; }
+    public Single TextRatio { get; set; }
+    public Single TextOblique { get; set; }
+    public String CaptionTextFont { get; set; }
+    public Single CaptionTextHeight { get; set; }
+    public Single CaptionTextRatio { get; set; }
+    public Single CaptionTextOblique { get; set; }
+    public String LargeCaptionTextFont { get; set; }
+    public Single LargeCaptionTextHeight { get; set; }
+    public Single LargeCaptionTextRatio { get; set; }
+    public Single LargeCaptionTextOblique { get; set; }
+    public String DefaultLayer { get; set; }
+    public String VPortLayer { get; set; }
+    public String Nomenclature { get; }
+    public String NomenclaturePattern { get; set; }
+    public void Assign(SheetSettings settings)
+    public Object Clone()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum SignAlignment
+    TopLeft = 1
+    BottomLeft = 2
+    BottomRight = 4
+    TopRight = 8
+
+public static class StandardSheetDrawer
+    public static void DrawSheet(DwgBlock space, SheetSettings settings)
+    public static void DrawSheet(DwgBlock space, SheetSettings settings, Boolean vport)
+    public static BoundingBox2D GetWorkingArea(SheetSettings settings)
+
+public sealed class StandardSheetSettings : SheetSettings
+    public StandardSheetSettings()
+    public String Nomenclature { get; }
+    public Int32 Order { get; set; }
+    public Format Format { get; set; }
+    public StandardStamp Stamp { get; set; }
+    public String Stage { get; set; }
+    public DateTime GipDate { get; set; }
+    public DateTime ControledByDate { get; set; }
+    public DateTime GeologistHeadDate { get; set; }
+    public DateTime DetachmentHeadDate { get; set; }
+    public DateTime CheckedByDate { get; set; }
+    public DateTime DevelopedByDate { get; set; }
+    public Int32 SheetNumber { get; set; }
+    public Int32 SheetsCount { get; set; }
+    public String Gip { get; set; }
+    public String ControledBy { get; set; }
+    public String GeologistHead { get; set; }
+    public String DetachmentHead { get; set; }
+    public String CheckedBy { get; set; }
+    public String DevelopedBy { get; set; }
+    public String ProjectDescription { get; set; }
+    public String TradeDescription { get; set; }
+    public String ImageDescription { get; set; }
+    public void MatchFormat(Double width, Double height)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum StandardStamp
+    None = 0
+    Small = 1
+    Large = 2
+
+public sealed class TopographicPlanchetSettings : SheetSettings
+    public TopographicPlanchetSettings()
+    public String Nomenclature { get; }
+    public Single MappingScale { get; set; }
+    public String HorizonalStep { get; set; }
+    public String ElevationSystem { get; set; }
+    public String CoordinateSystem { get; set; }
+    public String Region { get; set; }
+    public String District { get; set; }
+    public String Organization1 { get; set; }
+    public String Permissions1 { get; set; }
+    public String Leader1 { get; set; }
+    public String Organization2 { get; set; }
+    public String Permissions2 { get; set; }
+    public String Leader2 { get; set; }
+    public String Organization3 { get; set; }
+    public String Permissions3 { get; set; }
+    public String Leader3 { get; set; }
+    public Single Width { get; set; }
+    public Single Height { get; set; }
+    public String NumberX { get; set; }
+    public String NumberY { get; set; }
+    public String Confirmed { get; set; }
+    public static String ConvertNumberLetter(UInt32 number)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Planchet.Entities ===
+
+public class DwgTemplateSheet.Attribute
+    public String description
+    public String value
+    public DwgTemplateSheet.Attribute()
+
+public abstract class DwgSheet : DwgEntity
+    public DwgSheet()
+    protected SheetSettings Settings { get; }
+    public Vector2D InsertionPoint { get; set; }
+    public Double Rotation { get; set; }
+    public Double Scale { get; set; }
+    public Double BorderThickness { get; set; }
+    public DwgStyle TextStyle { get; set; }
+    public DwgStyle CaptionStyle { get; set; }
+    public DwgStyle LargeCaptionStyle { get; set; }
+    public String NomenclaturePattern { get; set; }
+    public String Nomenclature { get; }
+    public String Number { get; }
+    public Drawing Sign { get; }
+    public BoundingBox2D WorkingArea { get; }
+    public Matrix InvertMatrix { get; }
+    public Matrix Matrix { get; }
+    public Boolean IsBreakable { get; }
+    public String EntityName { get; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    protected abstract SheetSettings CreateSettings()
+    public virtual void FormatLayout(DwgLayout layout)
+    public virtual Boolean IntersectWith(BoundingBox2D box, Double scale)
+    protected virtual void GenerateDrawing(Drawing sign)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    public virtual Boolean UseReference(DwgObject obj)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public sealed class DwgSheetController : DwgEntityController
+    public DwgSheetController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public class DwgSheetLine : DwgComplexEntity
+    public DwgSheetLine()
+    public UInt32 SheetHandle1 { get; set; }
+    public UInt32 SheetHandle2 { get; set; }
+    public Vector2D StartPoint { get; set; }
+    public Vector2D EndPoint { get; set; }
+    public DwgStyle TextStyle { get; set; }
+    public String Content { get; set; }
+    public String EntityName { get; }
+    public virtual String ToString()
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void Recreate()
+    protected virtual Boolean OnIsUseReference(Object item)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+
+public sealed class DwgSlope : DwgEntity
+    public DwgSlope()
+    public Polyline3D SourcePolyline { get; }
+    public Polyline3D DestPolyline { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    ManagedBuffer<Vector2F> 
+ { }
+    DwgWipeout 
+ { }
+    Vector3D 
+ { }
+    public Double Scale { get; set; }
+    public Boolean DisplaySourceLinetype { get; set; }
+    public DwgLinetype SourceLinetype { get; set; }
+    public Boolean DisplayDestinationLinetype { get; set; }
+    public DwgLinetype DestinationLinetype { get; set; }
+    public SlopeType SlopeType { get; set; }
+    public SlopeBuildingTechnique BuildingTechnique { get; set; }
+    public Double Step { get; set; }
+    public StrokeSizeType LongStrokeSizeType { get; set; }
+    public Double LongStrokeSize { get; set; }
+    public StrokeSizeType ShortStrokeSizeType { get; set; }
+    public Double ShortStrokeSize { get; set; }
+    public Boolean HideBackground { get; set; }
+    public String EntityName { get; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    public virtual Boolean UseReference(DwgObject obj)
+    public void AssignSourcePolyline(IPolyline3D polyline)
+    public void AssignDestPolyline(IPolyline3D polyline)
+    protected virtual void OnRegen(EventArgs e)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnMirror(Vector2D a, Vector2D b)
+    protected virtual void OnRotate(Vector2D basePoint, Double rotationAngle)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public static void PrepareSlopePolylines(Polyline3D source, Polyline3D dest)
+    public IEnumerable<DwgSlope> BreakedAt(Vector2D pt)
+    public virtual String ToString()
+
+public sealed class DwgSlopeController : DwgEntityController
+    public DwgSlopeController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public class DwgStandardSheet : DwgSheet
+    public DwgStandardSheet()
+    public String ProjectDescription { get; set; }
+    public String TradeDescription { get; set; }
+    public String ImageDescription { get; set; }
+    public Format Format { get; set; }
+    public Int32 Order { get; set; }
+    public StandardStamp Stamp { get; set; }
+    public String Stage { get; set; }
+    public Int32 SheetNumber { get; set; }
+    public Int32 SheetsCount { get; set; }
+    public String Number { get; }
+    public String Gip { get; set; }
+    public String ControledBy { get; set; }
+    public String GeologistHead { get; set; }
+    public String DetachmentHead { get; set; }
+    public String CheckedBy { get; set; }
+    public String DevelopedBy { get; set; }
+    public DateTime GipDate { get; set; }
+    public DateTime ControledByDate { get; set; }
+    public DateTime GeologistHeadDate { get; set; }
+    public DateTime DetachmentHeadDate { get; set; }
+    public DateTime CheckedByDate { get; set; }
+    public DateTime DevelopedByDate { get; set; }
+    protected virtual SheetSettings CreateSettings()
+    public virtual String ToString()
+
+public class DwgTemplateSheet : DwgEntity
+    public DwgTemplateSheet()
+    public BoundingBox2D WorkingArea { get; }
+    public String Nomenclature { get; }
+    public Vector2D InsertionPoint { get; set; }
+    public Double Rotation { get; set; }
+    public Double Scale { get; set; }
+    public String Number { get; }
+    public Matrix InvertMatrix { get; }
+    public Matrix Matrix { get; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public Int32 Order { get; set; }
+    public CadColor Color { get; set; }
+    public Vector3D BasePoint { get; }
+    public Drawing Sign { get; }
+    public Dictionary<String, DwgTemplateSheet.Attribute> Attributes { get; }
+    public BoundingBox2D Paddings { get; set; }
+    public String EntityName { get; }
+    public Boolean IsBreakable { get; }
+    public void FormatLayout(DwgLayout layout)
+    public void LoadTemplate(String filename)
+    protected virtual void OnPrepare(Drawing drawing)
+    public virtual String ToString()
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual Boolean IntersectWith(BoundingBox2D box, Double scale)
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    nested: Attribute
+
+public sealed class DwgTemplateSheetController : DwgEntityController
+    public DwgTemplateSheetController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public sealed class DwgTopographicPlanchet : DwgSheet
+    public DwgTopographicPlanchet()
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public String Confirmed { get; set; }
+    public String NumberX { get; set; }
+    public String NumberY { get; set; }
+    public String HorizonalStep { get; set; }
+    public String ElevationSystem { get; set; }
+    public String CoordinateSystem { get; set; }
+    public String Region { get; set; }
+    public String District { get; set; }
+    public String Organization1 { get; set; }
+    public String Organization2 { get; set; }
+    public String Organization3 { get; set; }
+    public String Leader1 { get; set; }
+    public String Leader2 { get; set; }
+    public String Leader3 { get; set; }
+    public String Permissions1 { get; set; }
+    public String Permissions2 { get; set; }
+    public String Permissions3 { get; set; }
+    public String Number { get; }
+    protected virtual SheetSettings CreateSettings()
+    protected virtual void GenerateDrawing(Drawing sign)
+    public virtual void FormatLayout(DwgLayout layout)
+    public virtual String ToString()
+    protected virtual void OnPrepare(Drawing drawing)
+
+public enum SlopeBuildingTechnique
+    EqualApportionment = 0
+    Perpendicular = 1
+    PerpendicularToDest = 2
+
+public enum SlopeType
+    Unfortified = 0
+    Fortified = 1
+    Winning = 2
+    Cutting = 3
+
+public enum StrokeSizeType
+    Fixed = 0
+    Persent = 1
+
+=== namespace Topomatic.Planchet.Leader ===
+
+public static class DynamicLeader
+    public static String CircleTag
+    public const String CircleOpenTag = <cat>
+    public const String CircleCloseTag = </cat>
+    public static void Draw(CadPen pen, CadView cadView, LeaderParams lp)
+    public static void Draw(CadPen pen, Double annotationScale, Double screenRatio, LeaderParams lp)
+    public static void AddEntities(Drawing drawing, CadColor color, Double annotationScale, Double screenRatio, LeaderParams lp, List<DwgEntity> list)
+    public static Boolean TryGetBounds(CadView cadView, LeaderParams lp, BoundingBox2D bounds)
+    public static Boolean TryGetBounds(Double annotationScale, Double screenRatio, LeaderParams lp, BoundingBox2D bounds)
+
+public abstract class LeaderAngleGrip : LeaderGrip
+    public LeaderAngleGrip(CadView cadView, LeaderParams leaderParams, CadColor color)
+    public abstract void ResetAngle()
+    public void OnMove(Vector3D vertex)
+    public abstract void SetAngle(Vector3D vertex)
+    public virtual void BeforeDynamicDraw()
+    public void OnDynamicRender(DeviceContext dc, Vector3D position)
+
+public abstract class LeaderClickGrip : ClickGrip
+    protected readonly CadView CadView
+    protected readonly LeaderParams LeaderParams
+    public LeaderClickGrip(CadView cadView, LeaderParams leaderParams)
+
+public abstract class LeaderFlipTextGrip : LeaderClickGrip
+    public LeaderFlipTextGrip(CadView cadView, LeaderParams leaderParams)
+    public abstract void SetFlip()
+    public virtual Boolean OnClick(EventArgs e)
+    public virtual void OnPaint(PaintGripEventArgs e)
+
+public abstract class LeaderGrip : Grip
+    protected readonly LeaderParams LeaderParams
+    protected readonly CadColor Color
+    public LeaderGrip(CadView cadview, LeaderParams leaderParams, CadColor color)
+
+public abstract class LeaderMirrorGrip : LeaderClickGrip
+    public LeaderMirrorGrip(CadView cadView, LeaderParams leaderParams)
+    public abstract void SetMirror()
+    public Boolean OnClick(EventArgs e)
+    public void OnPaint(PaintGripEventArgs e)
+
+public class LeaderParams
+    public LeaderType LeaderType
+    public LeaderTextAlignment TextAlignment
+    public String[] TopText
+    public String[] BotText
+    public Vector2D BasePos
+    public Vector2D TextPos
+    public Double AdditionalTextOffset
+    public Double Angle
+    public Boolean FlipText
+    public readonly DwgStyle Style
+    public Nullable<Double> OverrideHeight
+    public Boolean Wipeout
+    public LeaderParams(DwgStyle style)
+    public Double Height { get; }
+    public static LeaderParams Clone(LeaderParams other)
+    public void InvalidateDrawingData()
+
+public abstract class LeaderPositionGrip : LeaderGrip
+    public LeaderPositionGrip(CadView cadView, LeaderParams leaderParams, CadColor color)
+    public abstract void ResetPosition()
+    public void OnMove(Vector3D vertex)
+    public abstract void SetPosition(Vector3D vertex)
+    public virtual void BeforeDynamicDraw()
+    public void OnDynamicRender(DeviceContext dc, Vector3D position)
+
+public enum LeaderTextAlignment
+    Left = 0
+    Middle = 1
+    Right = 2
+
+public enum LeaderType
+    NoLine = -1
+    Line = 0
+    Arrow = 1

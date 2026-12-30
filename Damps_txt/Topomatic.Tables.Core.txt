@@ -1,0 +1,659 @@
+﻿// Topomatic.Tables.Core.txt (часть 1)
+// Topomatic.Tables.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Cad.View.Hints ===
+
+public class InsertTableCursor : MessageCursor
+    public InsertTableCursor(CadView cadView, String message, String[] args)
+    public AngleHint AngleHint { get; }
+    protected virtual void OnKeyPress(Object sender, KeyPressEventArgs e)
+    protected virtual void CreateCadControls()
+    public virtual void OnDraw(DeviceContext dc, Vector3D position)
+    protected GetPointResult OnGetAngle(Double angle)
+    public GetPointResult GetAngle(DwgTable dwgTable, Double angle)
+    public virtual String ToString()
+
+=== namespace Topomatic.Dwg.Layer ===
+
+public sealed class DwgTableController : DwgEntityController
+    public DwgTableController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+=== namespace Topomatic.Tables.Core ===
+
+public class DwpEditorControl : UserControl
+    public DwpEditorControl()
+    public Int32 SheetsCount { get; }
+    public DwgTable Item { get; }
+    public DwgTable SelectedTable { get; }
+    public void SetData(IEnumerable<DwgTable> dwgTables, Boolean readOnly)
+    public void RefreshPropertyInspector()
+    public Single GetScaleForSheet(Int32 index)
+    public void SaveTemplates()
+    public void AutoScale()
+    protected virtual void OnInvalidated(InvalidateEventArgs e)
+    public void Changed(Object sender, EventArgs e)
+    public void Undo(Object sender, EventArgs e)
+    public void ApplyUserSettings(DwpEditorUserSettings userSettings)
+    public DwpEditorUserSettings GetUserSettings()
+    protected virtual void Dispose(Boolean disposing)
+
+public class DwpEditorUserSettings
+    public Int32 m_SelectedTable
+    public DwpEditorUserSettings()
+    public Int32 Count { get; }
+    public SheetEditorUserSettings GetSetting(Int32 index)
+    public void AddSetting(SheetEditorUserSettings sheetEditorUserSettings)
+    public void SaveToStg(StgNode stgNode)
+    public void LoadFromStg(StgNode stgNode)
+
+public class DwpTemplateEditor : Form
+    protected List<DwpTemplateEditor.TemplateSheetWrapper> m_TemplateSheets
+    protected const Int32 m_DefaultHeight = 300
+    public DwpTemplateEditor()
+    public ContextTagList ContextTagList { set; }
+    public ContextFunctionsList ContextFunctionsList { set; }
+    public Int32 Count { get; }
+    public ColumnContextTemplate[] ColumnTemplates { get; }
+    protected void RefreshPanels()
+    public void AddTemplates(List<DwpTemplateEditor.TemplateSheetWrapper> templates, ColumnContextTemplate[] columnTemplates, Drawing srcDrawing)
+    public void GetTemplate(Int32 n, String id, String name, Table subTable, Boolean included, Boolean breaking, String[] breakingExcludes)
+    protected virtual void Dispose(Boolean disposing)
+    nested: TemplateSheetWrapper
+
+public class DwpTemplateSheetEditorFrame : SheetEditorFrame
+    public DwpTemplateSheetEditorFrame()
+    public Int32 ToolBarHeight { get; }
+    protected virtual void InitSheetEditor()
+    protected virtual void Initialize()
+    protected virtual void OnRefreshToolBar()
+    protected virtual void Dispose(Boolean disposing)
+
+public static class ISheetEditorExtensions
+    public static Boolean Merged(ISheetEditorCell cell)
+    public static Int32 MergedRows(ISheetEditorCell cell)
+    public static Int32 MergedColumns(ISheetEditorCell cell)
+
+public static class ShtExporter
+    public static Boolean ExportWithDialog(Drawing drawing, StgDocumentOperationEventHandler additionalSettings, Boolean useDrawingExportProviders, String defaultFilename)
+
+public sealed class TablesCorePluginHost : PluginHostInitializator
+    public TablesCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public class DwpTemplateEditor.TemplateSheetWrapper
+    public DwpTemplateEditor.TemplateSheetWrapper(String id, String name, Table table, Boolean included, Boolean breakBefore, String[] breakingExcludes)
+    public String Id { get; }
+    public String Name { get; }
+    public Table Table { get; }
+    public Boolean Included { get; set; }
+    public Boolean BreakBefore { get; }
+    public String[] BreakingExcludes { get; }
+
+=== namespace Topomatic.Tables.Core.CreationWizard ===
+
+public class CSVParamsWizardFrame : WizardFrame
+    public CSVParamsWizardFrame()
+    public virtual Boolean OnInitialize(Object arg)
+    public virtual void OnFinallize(Object arg)
+    protected virtual void Dispose(Boolean disposing)
+
+public class ParamsWizardFrame : WizardFrame
+    public ParamsWizardFrame()
+    public virtual Boolean OnInitialize(Object arg)
+    public virtual void OnFinallize(Object arg)
+    protected virtual void Dispose(Boolean disposing)
+
+public class PreViewWizardFrame : WizardFrame
+    public PreViewWizardFrame()
+    public virtual Boolean OnInitialize(Object arg)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SelectListWizardFrame : WizardFrame
+    public SelectListWizardFrame()
+    public virtual Boolean OnInitialize(Object arg)
+    public virtual void OnFinallize(Object arg)
+    protected virtual void Dispose(Boolean disposing)
+
+public class XLSParamsWizardFrame : ParamsWizardFrame
+    public XLSParamsWizardFrame()
+    public virtual Boolean OnInitialize(Object arg)
+    public virtual void OnFinallize(Object arg)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Tables.Core.Design ===
+
+public enum DwgTableCellsMergeType
+    ByRows = 0
+    ByColumns = 1
+    All = 2
+
+public class DwgTableCellsMergeTypeEnumConverter : BaseEnumConverter
+    public DwgTableCellsMergeTypeEnumConverter()
+
+public class DwgTableFillColorWrapper
+    public DwgTableFillColorWrapper(Object value)
+    public CadColor Color { get; }
+    public Boolean DifferrentColors { get; }
+    public Boolean Selector { get; }
+    public virtual String ToString()
+
+public class MathOperatorEnumConverter : BaseEnumConverter
+    public MathOperatorEnumConverter()
+
+=== namespace Topomatic.Tables.Core.DwgTableControls ===
+
+public class DwgTableFormatDlg : Form
+    protected DwgTableInputControl m_DwgTableInputControl
+    public const Int32 DistanceToTable = 10
+    public DwgTableFormatDlg()
+    public DwgTableFormatDlg(DwgTableInputControl dwgTableInputControl)
+    protected ToolTip ToolTip { get; }
+    public virtual void SetButtonsBySelectionArea()
+    protected virtual void Dispose(Boolean disposing)
+
+public abstract class DwgTableInputControl : CadControl
+    protected DwgTableInputControl.SelectionArea m_SelectionArea
+    protected DwgTableFormatDlg m_Dlg
+    protected Boolean m_Changed
+    protected Boolean m_SelectOperandsMode
+    protected Int32 m_SelectedOperandCellIdex
+    protected MathOperator m_CurrentMatOperator
+    protected static Boolean m_RulerVisible
+    protected const Double m_RulerWidth = 3
+    public DwgTableInputControl(CadView cadView)
+    public AttachmentPoint AttachmentPoint { get; set; }
+    public Vector3D Position { get; set; }
+    public Double UserWidth { get; set; }
+    public Double UserHeight { get; set; }
+    public DwgTable SelectedDwgTable { get; set; }
+    public DwgTableInputControl.SelectionArea SlctArea { get; }
+    public DwgTableFormatDlg Dlg { get; }
+    public Boolean RulerVisible { get; set; }
+    public Boolean CadFocused { get; }
+    public Boolean Changed { get; }
+    public Boolean AllowMathOperation { get; }
+    public Boolean AllowLinkCellData { get; }
+    public Boolean AllowEditLinkData { get; }
+    public Boolean AllowLoadFromSource { get; }
+    protected List<DwgTableCellLinkedDataBlock> SelectedLinkedDataBlocks { get; }
+    public Boolean CanModal { get; }
+    protected virtual void OnPaint(DeviceContext dc)
+    protected abstract void InternalPaint(DeviceContext dc, Vector3D point)
+    protected void UpdateCursor(Point point)
+    public virtual Boolean AllowChangeCellsCount()
+    public Boolean AllowRowsRemove()
+    public Boolean AllowColumnsRemove()
+    public Boolean AllowColumnInsertLeft()
+    public Boolean AllowColumnInsertRight()
+    public Boolean AllowRowInsertTop()
+    public Boolean AllowRowInsertBottom()
+    public Boolean AllowUnmerge()
+    public Boolean AllowMerge()
+    protected void OnMathOperation(Object sender, MenuActionEventArgs e)
+    public void MathOperation(MathOperator mathOperator)
+    protected Boolean IsInSelectedArea(Int32 row, Int32 column)
+    public static String ColumnNumberToString(Int32 columnNumber)
+    public void RefreshCadView()
+    protected void OnMerge(Object sender, MenuActionEventArgs e)
+    protected void OnMergeRows(Object sender, MenuActionEventArgs e)
+    protected void OnMergeColumns(Object sender, MenuActionEventArgs e)
+    protected void OnUnMerge(Object sender, MenuActionEventArgs e)
+    protected void OnRowInsertTop(Object sender, MenuActionEventArgs e)
+    protected void OnRowInsertBottom(Object sender, MenuActionEventArgs e)
+    protected void OnRowsRemove(Object sender, MenuActionEventArgs e)
+    protected void OnColumnInsertLeft(Object sender, MenuActionEventArgs e)
+    protected void OnColumnInsertRight(Object sender, MenuActionEventArgs e)
+    protected void OnColumnsRemove(Object sender, MenuActionEventArgs e)
+    protected void OnDataLink(Object sender, MenuActionEventArgs e)
+    protected void OnDataLinkEdit(Object sender, MenuActionEventArgs e)
+    protected void OnDataLinkRefreshData(Object sender, MenuActionEventArgs e)
+    public void DataLinkEdit()
+    public void DataLinkRefreshData()
+    public void Merge()
+    public void MergeByRows()
+    public void MergeByColumns()
+    public virtual void UnMerge()
+    protected virtual void OnCellsCountChanged()
+    public virtual void RowInsertTop()
+    public virtual void RowInsertBottom()
+    public virtual void RowsRemove()
+    public virtual void ColumnInsertLeft()
+    public virtual void ColumnInsertRight()
+    public virtual void ColumnsRemove()
+    public void DataLink()
+    protected void OnCancel(Object sender, MenuActionEventArgs e)
+    public void Cancel()
+    public void Accept()
+    public void RefreshPropertyInspector()
+    protected void SelectedAreaAnalyze()
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected virtual void OnKeyPress(CadKeyPressEventArgs e)
+    protected virtual void OnPreviewKeyDown(CadPreviewKeyDownEventArgs e)
+    public virtual void Dispose()
+    protected virtual Boolean OnValidate()
+    nested: MenuItem
+    nested: SelectionArea
+
+public struct DwgTableInputControl.MenuItem
+    public String m_Text
+    public Object m_Tag
+    public List<DwgTableInputControl.MenuItem> m_Children
+    public Image m_Image
+    public DwgTableInputControl.MenuItem(String text, Object tag)
+    public DwgTableInputControl.MenuItem(String text, Object tag, Image image)
+    public void Sort()
+    public Boolean Contains(String value)
+
+public class DwgTableInputControl.SelectionArea
+    public Int32 X1
+    public Int32 X2
+    public Int32 Y1
+    public Int32 Y2
+    public DwgTableInputControl.SelectionArea()
+    public Int32 Width { get; }
+    public Int32 Heigth { get; }
+    public virtual void Reset()
+    public Boolean IsEmpty()
+
+=== namespace Topomatic.Tables.Core.SheetEditor ===
+
+public enum SheetEditorCellStyleExtended.Changed
+    None = 0
+    Top = 1
+    Bottom = 2
+    Left = 4
+    Right = 8
+    Hor = 16
+    Vert = 32
+    In = 48
+    Out = 15
+    All = 63
+
+public class DwpSheetEditorFrame : SheetEditorFrame
+    public DwpSheetEditorFrame()
+    protected virtual void InitSheetEditor()
+    protected virtual void Initialize()
+    protected virtual void OnRefreshToolBar()
+    protected virtual void Dispose(Boolean disposing)
+
+public class SheetEditor.SelectionArea : Area
+    public SheetEditor.SelectionArea()
+    public Int32 Width { get; }
+    public Int32 Heigth { get; }
+    public Boolean FullRows { get; set; }
+    public Boolean FullColumns { get; set; }
+    public virtual void Reset()
+    public Boolean IsEmpty()
+
+public class SheetEditor : UserControl
+    protected Dictionary<Int32, Single> m_ColumnWidths
+    protected Dictionary<Int32, Single> m_RowHeights
+    protected Dictionary<Int32, Boolean> m_ColumnAutoWidths
+    protected Dictionary<Int32, Boolean> m_RowAutoHeights
+    protected Boolean m_SelectOperandsMode
+    protected MathOperator m_CurrentMatOperator
+    protected Int32 m_SelectedOperandCellIndex
+    protected Int32 m_UpdatesCnt
+    protected Boolean m_Editing
+    protected Point m_LastLeftClickPos
+    protected DateTime m_LastLeftClickTime
+    protected Boolean m_ReadOnly
+    protected ISheetEditorModel m_Table
+    protected TextBox m_TextBox
+    protected SheetEditor.SelectionArea m_SelectionArea
+    protected Int32 m_FirstRow
+    protected Int32 m_FirstColumn
+    protected Int32 m_LastRow
+    protected Int32 m_LastColumn
+    protected Single m_Scale
+    protected Int32 m_TopRulerSelectedColumn
+    protected Int32 m_LeftRulerSelectedRow
+    protected Point m_ScrollingPosition
+    protected Boolean m_ResizingColumnMode
+    protected Boolean m_ResizingRowMode
+    protected Boolean m_SelectColumnsMode
+    protected Boolean m_SelectRowsMode
+    protected Boolean m_ScrollingMode
+    protected Boolean m_HighlightHandledCells
+    protected Boolean m_AutoScaling
+    protected Int32 m_TopRulerHeigth
+    protected Int32 m_LeftRulerWidth
+    protected Int32 m_CursorX
+    protected Int32 m_CursorY
+    public const Int32 MaxRowsCount = 2097152
+    public const Int32 MaxColumnsCount = 16384
+    protected const Single m_DefaultRowHeight = 5
+    protected const Single m_DefaultColumnWidth = 10
+    protected const Single RulerWidth = 3
+    public SheetEditor()
+    public Boolean ReadOnly { get; set; }
+    protected Point CursorPosition { get; }
+    public Boolean SelectOperandsMode { get; }
+    public Boolean AutoScaling { get; set; }
+    protected Boolean ContextMenuCancelMode { get; }
+    public Boolean RowRemovingAllowed { get; }
+    public Boolean ColumnRemovingAllowed { get; }
+    public Boolean RowInsertionTopAllowed { get; }
+    public Boolean RowInsertionBottomAllowed { get; }
+    public Boolean ColumnInsertionLeftAllowed { get; }
+    public Boolean ColumnInsertionRightAllowed { get; }
+    protected TablePaintArea TableArea { get; }
+    public ISheetEditorModel Table { get; set; }
+    public Single Scale { get; set; }
+    public Int32 FirstColumn { get; set; }
+    public Int32 FirstRow { get; set; }
+    public Int32 LastColumn { get; }
+    public Int32 LastRow { get; }
+    public Single TableAreaWidth { get; }
+    public Single TableAreaHeight { get; }
+    public SheetEditor.SelectionArea SlctArea { get; }
+    public Boolean UnmergeAllowed { get; }
+    public Boolean MergeAllowed { get; }
+    protected Single DefaultRowHeight { get; }
+    Single DefaultColumnWidth { }
+    public Single TableHeight { get; }
+    public Single TableWidth { get; }
+    public Int32 ColumnsCount { get; }
+    public Int32 RowsCount { get; }
+    protected Single XOffset { get; }
+    protected Single YOffset { get; }
+    public event EventHandler Changed
+    public event EventHandler<SheetEditorPropertyRefreshEventArgs> RefreshPropertyInspector
+    public void SetBold(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Boolean value)
+    public Boolean GetBold()
+    public Boolean GetBold(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2)
+    public void SetHideZeroValues(Boolean value)
+    public void SetHideZeroValues(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Boolean value)
+    public Boolean GetHideZeroValues()
+    public Boolean GetHideZeroValues(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2)
+    protected Boolean IsSheetPoint(Point point)
+    protected Boolean IsTopRulerPoint(Point point)
+    protected Boolean IsLeftRulerPoint(Point point)
+    protected virtual void MergeCells(Int32 Y1, Int32 X1, Int32 Y2, Int32 X2)
+    public void MergeCells()
+    public void MergeCellsByRows()
+    public void MergeCellsByColumns()
+    protected virtual void UnmergeCells(Int32 X1, Int32 Y1, Int32 X2, Int32 Y2)
+    public virtual void UnmergeByRows()
+    public virtual void UnmergeByColumns()
+    public void UnmergeCells()
+    public void SetBorderStyles(SheetEditorCellStyleExtended rowStyle, Int32 Y1, Int32 X1, Int32 Y2, Int32 X2)
+    protected void OnRefreshPropertyInspector()
+    public Boolean GetTextJustify(TextJustify textJustify)
+    public Boolean GetTextJustify(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, TextJustify textJustify)
+    public Boolean GetPreferableDisplayStyle(TableCellPreferableDisplayStyle preferableDisplayStyle)
+    public Boolean GetPreferableDisplayStyle(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, TableCellPreferableDisplayStyle preferableDisplayStyle)
+    public Boolean GetPreferableDisplayStyleDigits(Int32 preferableDisplayStyleDigits)
+    public Boolean GetPreferableDisplayStyleDigits(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Int32 preferableDisplayStyleDigits)
+    public Boolean GetTextHeight(Double textHeight)
+    public Boolean GetTextHeight(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double textHeight)
+    public Boolean GetContent(String content)
+    public Boolean GetContent(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, String value)
+    public Boolean GetTextAngle(Double textAngle)
+    public Boolean GetTextAngle(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double textAngle)
+    public Boolean GetTextStyleName(String textStyleName)
+    public Boolean GetTextStyleName(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, String textStyleName)
+    public Boolean GetHorizontalField(Double horField)
+    public Boolean GetHorizontalField(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double field)
+    public Boolean GetVerticalField(Double vertField)
+    public Boolean GetVerticalField(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double field)
+    public Boolean GetCellWidth(Double cellWidth)
+    public Boolean GetCellWidth(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double width)
+    public virtual Boolean GetRealCellHeight(Double cellHeight)
+    public Boolean GetCellHeight(Double cellHeight)
+    public Boolean GetCellHeight(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double height)
+    protected virtual void GetSelectedRange(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2)
+    public void SetTextJustify(TextJustify textJustify)
+    public void SetTextJustify(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, TextJustify textJustify)
+    public void SetPreferableDisplayStyle(TableCellPreferableDisplayStyle preferableDisplayStyle)
+    public void SetPreferableDisplayStyle(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, TableCellPreferableDisplayStyle preferableDisplayStyle)
+    public void SetFloatDisplayStyleDigits(Int32 digits)
+    public void SetFloatDisplayStyleDigits(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Int32 digits)
+    public void SetContent(String content)
+    public void SetContent(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, String content)
+    public void SetTextStyle(String textStyle)
+    public void SetTextStyle(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, String textStyle)
+    public void SetTextHeight(Double height)
+    public void SetTextHeight(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double height)
+    public void SetCellHeight(Double height)
+    public void SetCellHeight(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double height)
+    public void SetCellWidth(Double width)
+    public void SetCellWidth(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double width)
+    public void SetTextAngle(Double textAngle)
+    public void SetTextAngle(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double textAngle)
+    public void SetHorizontalField(Double value)
+    public void SetHorizontalField(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double horField)
+    public void SetVerticalField(Double value)
+    public void SetVerticalField(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double vertField)
+    public Boolean GetFillColor(CadColor fillColor)
+    public Boolean GetFillColor(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, CadColor fillColor)
+    public Boolean GetTextColor(CadColor textColor)
+    public Boolean GetTextColor(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, CadColor textColor)
+    public void SetTextColor(CadColor color)
+    public void SetTextColor(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, CadColor color)
+    public void SetFillColor(CadColor color)
+    public void SetFillColor(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, CadColor color)
+    protected void FocusTableArea()
+    public void MathOperation(MathOperator mathOperator)
+    protected virtual void SelectOperand(Int32 rowIndex, Int32 columnIndex)
+    protected void ReplaceColumnCodesInExpression(String expression, Int32 dX, Int32 dY, Int32 row, Int32 column)
+    protected virtual void ReplaceColumnCodesInTableExpressions(Int32 rowIndex, Int32 columnIndex, Int32 dX, Int32 dY)
+    protected virtual Boolean IsCorrectSelectedOperand(Int32 rowIndex, Int32 columnIndex)
+    public void BeginUpdate()
+    public void EndUpdate()
+    public virtual void Modified()
+    public void EditBorders()
+    public void ApplyUserSettings(SheetEditorUserSettings userSettings)
+    public SheetEditorUserSettings GetUserSettings()
+    protected virtual void Dispose(Boolean disposing)
+    public void AutoScale()
+    protected virtual void CreateContextMenu()
+    protected virtual void OnCancel(Object sender, EventArgs e)
+    protected virtual void OnRowsRemove(Object sender, EventArgs e)
+    protected virtual void OnRowInsertBottom(Object sender, EventArgs e)
+    protected virtual void OnRowInsertTop(Object sender, EventArgs e)
+    protected virtual void OnColumnInsertRight(Object sender, EventArgs e)
+    protected virtual void OnColumnsRemove(Object sender, EventArgs e)
+    protected virtual void OnColumnInsertLeft(Object sender, EventArgs e)
+    protected virtual void OnMerge(Object sender, EventArgs e)
+    protected virtual void OnMergeByRows(Object sender, EventArgs e)
+    protected virtual void OnMergeByColumns(Object sender, EventArgs e)
+    protected virtual void OnUnmerge(Object sender, EventArgs e)
+    protected void OnUnmergeByRows(Object sender, EventArgs e)
+    protected void OnUnmergeByColumns(Object sender, EventArgs e)
+    protected void OnSetColumnWidth(Object sender, EventArgs e)
+    protected void OnCut(Object sender, EventArgs e)
+    protected void OnCopy(Object sender, EventArgs e)
+    protected void OnPaste(Object sender, EventArgs e)
+    protected void OnHideColumns(Object sender, EventArgs e)
+    protected void OnShowColumns(Object sender, EventArgs e)
+    protected virtual void OnSetRowHeight(Object sender, EventArgs e)
+    public void RowInsert(Int32 rowIndex)
+    public void RowInsertBottom()
+    public void RowInsertTop()
+    public void ColumnInsert(Int32 columnIndex)
+    public void ColumnInsertRight()
+    public void ColumnInsertLeft()
+    public void RowRemoveAt(Int32 rowIndex)
+    public void RowsRemove()
+    public void ColumnsRemove()
+    protected virtual void Init()
+    public virtual Single GetRowHeight(Int32 rowIndex)
+    protected Boolean IsRowHidden(Int32 rowIndex)
+    public Boolean GetRowAutoHeight(Int32 rowIndex)
+    public Single GetColumnWidth(Int32 columnIndex)
+    protected Boolean IsColumnHidden(Int32 columnIndex)
+    public Boolean GetColumnAutoWidth(Int32 columnIndex)
+    public virtual Single GetRowOffset(Int32 rowIndex)
+    public Int32 GetRowPosition(Int32 rowIndex)
+    public Single GetColumnPosition(Int32 columnIndex)
+    public Single GetColumnOffset(Int32 columnIndex)
+    public virtual void SetRowHeight(Int32 rowIndex, Single value)
+    public void SetColumnWidth(Int32 columnIndex, Single value)
+    public void SetRowAutoHeight(Int32 rowIndex, Boolean value)
+    public void SetColumnAutoWidth(Int32 columnIndex, Boolean value)
+    public Int32 GetRowByY(Single y)
+    public Int32 GetColumnByX(Single x)
+    protected PointF CutPointF(PointF pointF)
+    protected PointF TransformPointF(PointF pointF)
+    public Single GetCellHeight(Int32 rowIndex, Int32 columnIndex)
+    public Single GetCellWidth(Int32 rowIndex, Int32 columnIndex)
+    protected virtual void RecalcCellsBounds(Graphics graphics)
+    protected virtual void DrawTable(Graphics graphics)
+    protected static String ColumnNumberToString(Int32 columnNumber)
+    public Boolean IsExistedCell(Int32 rowIndex, Int32 columnIndex)
+    protected virtual void CellsCalculations()
+    protected virtual void ChangeText(String value, Int32 rowIndex, Int32 columnIndex)
+    protected virtual void CellTextChanging(String value)
+    protected virtual void SelectedAreaAnalyze()
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected Boolean IsShiftPressed()
+    protected Boolean IsControlPressed()
+    protected void ResizeTopRuler()
+    protected void ResizeLeftRuler()
+    protected virtual void SelectCells()
+    protected void MiddleButtonScroll()
+    protected virtual void OnMouseDown(MouseEventArgs e)
+    protected virtual void OnMouseUp(MouseEventArgs e)
+    public void SetItalic(Boolean value)
+    public void SetItalic(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Boolean value)
+    public Boolean GetItalic()
+    public Boolean GetItalic(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2)
+    public void SetBold(Boolean value)
+    nested: SelectionArea
+
+public class SheetEditorBordersLineweightWrapper
+    public SheetEditorBordersLineweightWrapper(SheetEditorCellStyleExtended rowStyle)
+    public SheetEditorBordersLineweightWrapper(SheetEditorLineweight lineweight)
+    public SheetEditorBordersLineweightWrapper(String value)
+    public SheetEditorCellStyleExtended Style { get; }
+    public SheetEditorLineweight Lineweight { get; }
+    public virtual String ToString()
+
+public class SheetEditorBordersWrapper
+    public SheetEditorBordersWrapper(SheetEditorCellStyleExtended rowStyle)
+    public SheetEditorBordersWrapper(CadColor color)
+    public SheetEditorBordersWrapper(String value)
+    public SheetEditorCellStyleExtended Style { get; }
+    public CadColor Color { get; }
+    public String Value { get; }
+    public virtual String ToString()
+
+public class SheetEditorCellStyle
+    public SheetEditorCellStyle()
+    public TableCellPreferableDisplayStyle PreferableDisplayStyle { get; set; }
+    public Int32 FloatDisplayStyleDigits { get; set; }
+    public Boolean HideZeroValues { get; set; }
+    public Double TextHeight { get; set; }
+    public String TextStyleName { get; set; }
+    public Double TextAngle { get; set; }
+    public TextJustify TextJustify { get; set; }
+    public CadColor TextColor { get; set; }
+    public CadColor FillColor { get; set; }
+    public Double VerticalField { get; set; }
+    public Double HorizontalField { get; set; }
+    public Boolean Bold { get; set; }
+    public Boolean Italic { get; set; }
+    public ISheetEditorCellBorderStyle BorderStyleTop { get; }
+    public ISheetEditorCellBorderStyle BorderStyleBottom { get; }
+    public ISheetEditorCellBorderStyle BorderStyleLeft { get; }
+    public ISheetEditorCellBorderStyle BorderStyleRight { get; }
+
+public class SheetEditorCellStyleExtended : SheetEditorCellStyle
+    public SheetEditorCellStyleExtended()
+    public ISheetEditorCellBorderStyle BorderStyleVerticalInside { get; }
+    public ISheetEditorCellBorderStyle BorderStyleHorizontalInside { get; }
+    public SheetEditorCellStyleExtended.Changed ChangedFlags { get; set; }
+    nested: Changed
+
+public class SheetEditorFrame : UserControl
+    protected SheetEditor sheetEditor
+    public ToolStrip toolStrip
+    public SheetEditorFrame()
+    public Boolean IsRefreshing { get; }
+    protected virtual void InitSheetEditor()
+    protected virtual void Initialize()
+    protected virtual void RefreshToolBar()
+    protected virtual void OnRefreshToolBar()
+    public void tsmAlignment_CheckedChanged(Object sender, EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SheetEditorPropertyRefreshEventArgs : EventArgs
+    public SheetEditorPropertyRefreshEventArgs(SheetEditorSelectedBlock block)
+    public SheetEditorSelectedBlock Block { get; }
+
+public class SheetEditorSelectedBlock
+    protected SheetEditor m_SheetEditor
+    public SheetEditorSelectedBlock(SheetEditor dwgTableInputControl)
+    public Int32 X1 { get; set; }
+    public Int32 X2 { get; set; }
+    public Int32 Y1 { get; set; }
+    public Int32 Y2 { get; set; }
+    protected ISheetEditorModel Table { get; }
+    public String CellWidth { get; set; }
+    public String CellHeight { get; set; }
+    public String TextJustify { get; set; }
+    public DwgTableFillColorWrapper FillColor { get; set; }
+    public SheetEditorBordersWrapper BordersColor { get; set; }
+    public SheetEditorBordersLineweightWrapper BorderLineweight { get; set; }
+    public String HorizontalField { get; set; }
+    public String VerticalField { get; set; }
+    public String Content { get; set; }
+    public String TextHeight { get; set; }
+    public String TextAngle { get; set; }
+    public DwgTableFillColorWrapper TextColor { get; set; }
+    public String PreferableDisplayStyle { get; set; }
+    Boolean NotFloatStyle { }
+    Boolean TextStyle { }
+    public String FloatDisplayStyleDigits { get; set; }
+    public Boolean HideZeroValues { get; set; }
+    public virtual String ToString()
+    protected void SetBorderStyles(SheetEditorCellStyleExtended rowStyle)
+    protected virtual void Refresh()
+
+public class SheetEditorUserSettings
+    public Single m_Scale
+    public Int32 m_X
+    public Int32 m_Y
+    public SheetEditorUserSettings()
+    public void SaveToStg(StgNode stgNode)
+    public void LoadFromStg(StgNode stgNode)
+
+public class TablePaintArea : Panel
+    public TablePaintArea()
+    protected Boolean DoubleBuffered { get; set; }
+    public event KeyPressEventHandler KeyPressed
+    protected virtual void OnKeyPress(KeyPressEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class Thumb : Panel
+    public Thumb()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace 
+ ===
+
+public class 
+.
+ : DwgTableInputControl.SelectionArea
+    public Int32 
+
+    public 
+.
+()
+    public virtual void Reset()
+
+=== namespace 
+ ===
+
+public class 
+.
+ : DrawingModel
+    public 
+.
+()
+    public virtual void LoadFromFile(String )
+    public virtual void SaveToFile(String )

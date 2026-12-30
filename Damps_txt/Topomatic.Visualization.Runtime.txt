@@ -1,0 +1,390 @@
+﻿// Topomatic.Visualization.Runtime.txt (часть 1)
+// Topomatic.Visualization.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.Visualization.Runtime ===
+
+public static class Assembly3dExtension
+    public static String PointObjectDescription(Object obj, String name, Vector2D position)
+    public static String LinearObjectDescription(Object obj, String name, Vector2D a, Vector2D b)
+    public static List<Vector3D> CreateStationOffsetedPolyline(ICurve curve, IList<KeyValuePair<Double, Double>> so)
+    public static List<Vector3D> CreateProfilePolyline(List<Vector3D> polyline, IElevationProvider surface)
+    public static Object CreateSmdxPolyline(List<Vector3D> polyline, Vector3D pivot)
+    public static String PositionPkDescription(Object obj, String name, Vector2D position)
+    public static String PositionPkDescription(Object obj, Vector2D position)
+    public static ImAggregates PositionPkValue(Object obj, Vector2D position)
+    public static ImAggregates PositionPkValue(Object obj, Double station)
+    public static String PositionPkPointDescription(Object obj, String name, Vector2D position)
+    public static ImAggregates PositionPkPointValue(Object obj, Vector2D position, Nullable<Double> z)
+    public static String PositionPkLengthDescription(Object obj, String name, Vector2D a, Vector2D b)
+    public static String PositionPkLengthDescription(Object obj, Vector2D a, Vector2D b)
+    public static ImAggregates PositionPkLengthValue(Object obj, Vector2D a, Vector2D b)
+    public static ImAggregates PositionPkLengthValue(Object obj, Double station, Double length)
+
+public class CreateSurfaceEventArgs : EventArgs
+    public CreateSurfaceEventArgs(ISurfaceCreator creator, ILayer layer)
+    public ISurfaceCreator Creator { get; }
+    public Boolean Handled { get; set; }
+    public ILayer Layer { get; }
+
+public class CreateVisualizationEventArgs : EventArgs
+    public CreateVisualizationEventArgs(VisualizationMap map, BoundingBox2D bounds, IDictionary<String, Object> parameters, ILayer layer, IDictionary<VisualizationGroup, String> documents)
+    public Boolean Handled { get; set; }
+    public VisualizationMap Map { get; }
+    public BoundingBox2D Bounds { get; }
+    public IDictionary<String, Object> Parameters { get; }
+    public IDictionary<VisualizationGroup, String> Documents { get; }
+    public ILayer Layer { get; }
+    public ISurface FetchSurfaces(Object container)
+
+public sealed class CustomVisualisationNodeProperties
+    public CustomVisualisationNodeProperties()
+    public void RegisterFactory(ImTypeDescriptor type, ICustomVisualisationNodePropertyFactory factory)
+    public ICustomVisualisationNodePropertyFactory GetFactory(ImTypeDescriptor type)
+
+public sealed class Dwg3dsCurveBuilder
+    public static Int32[] FillPattern(Vector2D[] section)
+    public GeometryModel3D ApplyCurve(CadColor color, Vector2D[] section, Int32[] fillPattern, Double from, Double to, Vector3D pivot)
+    public GeometryModel3D ApplyCurve(CadColor color, Double from, Double to, Vector3D pivot)
+    public static void ApplyFace(GeometryModel3D model, String meshName, String materialName, MeshGeometry3D mesh, MaterialGroup group, Vector3F a, Vector3F b, Vector3F c, Vector3F d)
+    public static Dwg3dsCurveBuilder Create(ICurve curve)
+
+public class Dwg3dsModel : DwgEntity
+    public Dwg3dsModel()
+    public String EntityName { get; }
+    public Boolean IsBreakable { get; }
+    public Boolean IsPurged { get; }
+    public Vector3D Position { get; set; }
+    public Vector3D Scale { get; set; }
+    public Double Rotation { get; set; }
+    public IEnumerable<String> Properties { get; }
+    public GeometryModelsCache Cache { get; set; }
+    public GeometryModel3D Mesh { get; set; }
+    public BoundingBox3D Bounds3d { get; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    public ImElement Element { get; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    public virtual DwgEntity Depricate()
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public String GetProperty(String key)
+    public void SetProperty(String key, String value)
+    public Boolean RemoveProperty(String key)
+    public virtual String ToString()
+    public Nullable<Double> Fire(Ray3D ray)
+    public Nullable<Double> GetElevation(Vector2D p)
+
+public sealed class Dwg3dsTextBuilder
+    public Double ApplyString(Compound3DElement element, CadColor color, String value, Double height, Boolean flat)
+    public static Dwg3dsTextBuilder Create()
+
+public class DwgEmbedHandler : DirectoryIncludeHandler
+    public DwgEmbedHandler(Drawing drawing, String directory, Boolean makeTransparentBg)
+    public virtual Stream Open(IncludeHandlerType includeType, String filename)
+    public virtual String Rename(IncludeHandlerType includeType, String filename, Byte[] data)
+
+public class DwgModel3DElement : DwgEntity
+    public const String PARENT_SMDX = SmdxElement
+    public const String UPDATE_Z = update_z
+    public const String UPDATE_FROM_PK = update_from_pk
+    public DwgModel3DElement()
+    public String EntityName { get; }
+    public Boolean IsBreakable { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsProxyGraphics { get; }
+    public Matrix Matrix { get; }
+    public Vector3D Position { get; set; }
+    public Vector3D Scale { get; set; }
+    public Double Rotation { get; set; }
+    public Double Angle { get; set; }
+    public Double RelativeElevation { get; set; }
+    public Boolean HasRelativeElevation { get; }
+    public Vector3D Normal { get; set; }
+    public Boolean HasCache3D { get; }
+    public DwgModel3DElementPlanDisplay PlanDisplay { get; set; }
+    public Boolean SectionDisplay { get; set; }
+    public Boolean IsSolid { get; }
+    public Double Volume { get; }
+    public Double AreaTop { get; }
+    public Double AreaBottom { get; }
+    public Double AreaSide { get; }
+    public GeometryModelsCache Cache { get; }
+    public ImElement Element { get; set; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public BoundingBox3D Bounds3d { get; }
+    IImPropertyFilter Topomatic.Visualization.IImPropertyFilterContainer.FilterValue { }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    public DwgBlock GetPlan(Double mapscale)
+    public virtual String ToString()
+    public Nullable<Double> Fire(Ray3D ray)
+    public Nullable<Double> GetElevation(Vector2D p)
+    public void BeginChange()
+    public void EndChange()
+    public void Downgrade()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public enum DwgModel3DElementPlanDisplay
+    k2D = 0
+    k3D = 1
+
+public class DwgModel3DElementPlanDisplayConverter : BaseEnumConverter
+    public DwgModel3DElementPlanDisplayConverter()
+
+public class GuidEventArgs : EventArgs
+    public GuidEventArgs(Guid id)
+    public Guid Guid { get; }
+
+public interface ICustomVisualisationNodePropertyFactory
+    public abstract IList<ModelPropertyItem> CreateDefault()
+    public abstract VisualisationNodeProperty CreateProperty(String tag, PropertyInfo property, Object instance, Object[] attributes, IList<ModelPropertyItem> items, Int32 index, Boolean readOnly)
+
+public interface ISurface
+    public abstract void CreateSection(IPolyline3D pline, IPolyline3D section)
+    public abstract void GetTriangles(BoundingBox2D box, List<Vector3D> positions, List<Int32> indexes)
+
+public interface ISurfaceCreator
+    public abstract void Add(Object surface)
+
+public class SingleSurfaceElevationWrapper
+    public SingleSurfaceElevationWrapper(IElevationProvider surface, Drawing situation, Nullable<BoundingBox2D> bounds)
+    public Surface Surface { get; }
+    public static SingleSurfaceElevationWrapper CreateStateControllerWrapper(Object obj)
+    public void CreateSection(IPolyline3D pline, IPolyline3D section)
+    public Nullable<Double> GetElevation(Vector2D p)
+    public void GetTriangles(BoundingBox2D box, List<Vector3D> positions, List<Int32> indexes)
+
+public class StateControllerElevationProvider
+    public StateControllerElevationProvider(StateControllerObject owner)
+    public Object Owner { get; set; }
+    public virtual Nullable<Double> GetElevation(Vector2D p)
+
+public class StateElevationWrapper
+    public StateElevationWrapper(StateElevationProvider provider, Nullable<BoundingBox2D> bounds)
+    public Surface Surface { get; }
+    public static StateElevationWrapper CreateWrapper(Object obj)
+    public void CreateSection(IPolyline3D pline, IPolyline3D section)
+    public Nullable<Double> GetElevation(Vector2D p)
+    public void GetTriangles(BoundingBox2D box, List<Vector3D> positions, List<Int32> indexes)
+
+public class UidSurfaceElevationProvider : StateControllerElevationProvider
+    public UidSurfaceElevationProvider(StateControllerObject owner, String modelUid)
+    public Surface Surface { get; }
+    public virtual Nullable<Double> GetElevation(Vector2D p)
+
+public class VisualisationNodeProperty : SimpleProperty
+    public const Char DELIMETER = |
+    public VisualisationNodeProperty(PropertyInfo property, Object instance, Object[] attributes, IList<ModelPropertyItem> items, Int32 index)
+    public VisualisationNodeProperty(PropertyInfo property, Object instance, Object[] attributes, IList<ModelPropertyItem> items, Int32 index, Boolean readOnly)
+    protected IList<ModelPropertyItem> Items { get; }
+    protected ModelPropertyItem Item { get; set; }
+    public PropertyTypeConverter Converter { get; }
+    public String DisplayName { get; }
+    public String Category { get; set; }
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+    public String Description { get; }
+    public virtual Boolean IsCompatablePropertysDesctiptor(CustomProperty other)
+    public virtual Object GetValue()
+    public virtual void SetValue(Object value)
+
+public sealed class VisualisationNodePropertyProvider : PropertyProvider
+    public VisualisationNodePropertyProvider()
+    public Boolean InstanceDependence { get; }
+    public static String GetName(MultiProperty property)
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public enum VisualizationMode
+    InformationModel = 0
+    VisualizationModel = 1
+
+=== namespace Topomatic.Visualization.Runtime.Controls ===
+
+public class OpenGlPanel : Panel3d
+    public OpenGlPanel()
+    public GeometryModel3D Model { get; set; }
+    public Matrix World { get; set; }
+    public Matrix Home { get; set; }
+    public virtual BoundingBox3D GetBounds()
+    protected virtual void DynamicPaint3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual void HighlightObject3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    public void SolveLimmits()
+    public void GoHome()
+    protected virtual void OnResize(EventArgs e)
+    protected virtual void Paint3d(DeviceContext dc)
+
+=== namespace Topomatic.Visualization.Runtime.Design ===
+
+public class VisualisationNodeValuesListProperty : VisualisationNodeProperty
+    public VisualisationNodeValuesListProperty(PropertyInfo property, Object instance, Object[] attributes, IList<ModelPropertyItem> items, Int32 index, String values, String defaultValue, Boolean isEditable, Boolean readOnly)
+    public Boolean IsEditable { get; }
+    public PropertyEditor Editor { get; }
+    public PropertyTypeConverter Converter { get; }
+
+=== namespace Topomatic.Visualization.Runtime.Dialogs ===
+
+public class ComponentsDlg : SimpleDlg
+    public ComponentsDlg()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(IComponentContainer container, Object owner, List<ModelComponent> components)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Visualization.Runtime.Rail ===
+
+public class RailwayTools.ProfileElevationProvider
+    public RailwayTools.ProfileElevationProvider(Alignment alignment)
+    public Nullable<Double> GetElevation(Vector2D p)
+
+public struct RailwayTools.RailSleeperGratingInc
+    public Double L1
+    public Double L2
+    public Double Turn1
+    public Double Turn2
+    public Int32 SleeperType
+    public RailwayTools.RailSleeperGratingInc(Int32 sleeperType, Double l1, Double l2, Double turn1, Double turn2)
+    public Boolean Straight { get; }
+    public Double Length { get; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+
+public static class RailwayTools
+    public const Int32 SLEEPER_TYPE_RAIL_CONCRETE = 0
+    public const Int32 SLEEPER_TYPE_WOOD = 1
+    public const Int32 SLEEPER_TYPE_TURNOUT_CONCRETE = 2
+    public const Double DISTANCE_BOTTOM_TRACK = 1.611
+    public const Int32 SLEEPER_STEP = 100
+    public const Double SLEEPER_ELEVATION_OFFSET = 0.055
+    public const Double TRACK_JOINT_SIZE = 0.21
+    public const Int32 STRAIGHT_CURVE = 1840
+    public const Int32 ROUND_CURVE = 2000
+    public const Double TRACK_CURVE_EPS = 0.01
+    public static void CopyGeometry(GeometryModel3D destination, GeometryModel3D source, Matrix transform)
+    public static void CreateStraightProfile(GeometryModel3D model, RailwayTools.RailSleeperGratingInc grating, Boolean fillside)
+    public static GeometryModel3D CreateSleeper(Int32 sleeperType)
+    public static GeometryModel3D CreateStraightRailSleeperGrating(RailwayTools.RailSleeperGratingInc grating, Int32 curve)
+    public static String CreateStraightRailSleeperGrating(VisualizationMap map, IncludeHandler defaultHandler, String name, RailwayTools.RailSleeperGratingInc grating, Int32 curve)
+    public static GeometryModel3D CreateRoundRailSleeperGrating(RailwayTools.RailSleeperGratingInc grating, Int32 curve)
+    public static String CreateRoundRailSleeperGrating(VisualizationMap map, IncludeHandler defaultHandler, String name, RailwayTools.RailSleeperGratingInc grating, Int32 curve)
+    public static void CreateLiningRailSleeperGrating(Matrix transform, RailwayTools.RailSleeperGratingInc grating, Action<Matrix> createLining)
+    public static GeometryModel3D CreateLiningModel()
+    public static GeometryModel3D CreateStrap()
+    public static String CreatLodLining(VisualizationMap map)
+    public static String CreateLodStrap(VisualizationMap map)
+    nested: ProfileElevationProvider
+    nested: RailSleeperGratingInc
+
+=== namespace Topomatic.Visualization.Runtime.Tools ===
+
+public class ChordPolylineManager : TypedPropertyManager
+    public ChordPolylineManager()
+    public String Name { get; }
+    public virtual ImAggregates Initialize(Object obj, TypedObject tobj, TypedPropertyManager[] allowed, String title, Nullable<Matrix> pivot)
+    public virtual ImAggregates Update(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual IEnumerable<Grip> GetGrips(CadView cadView, Object obj, UpdatableTypedObjectWrapper wrapper, ImProperty property, Matrix pivot)
+    public virtual Boolean CanApply(Object obj, TypedObject tobj)
+    public virtual ImAggregates Downgrade(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual ImTypeDescriptor DowngradeType(Object obj, TypedObject tobj)
+    public virtual IObjectDisjoiner GetObjectDisjoiner(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+
+public class SmdxAxesPolylineManager : TypedPropertyManager
+    public SmdxAxesPolylineManager()
+    public String Name { get; }
+    public Int32 Order { get; }
+    public virtual ImAggregates Initialize(Object obj, TypedObject tobj, TypedPropertyManager[] allowed, String title, Nullable<Matrix> pivot)
+    public virtual ImAggregates Update(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual IEnumerable<Grip> GetGrips(CadView cadView, Object obj, UpdatableTypedObjectWrapper wrapper, ImProperty property, Matrix pivot)
+    public virtual Boolean CanApply(Object obj, TypedObject tobj)
+    public virtual ImAggregates Downgrade(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual ImTypeDescriptor DowngradeType(Object obj, TypedObject tobj)
+    public virtual IObjectDisjoiner GetObjectDisjoiner(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+
+public class SmdxChordPointManager : TypedPropertyManager
+    public SmdxChordPointManager()
+    public String Name { get; }
+    public virtual ImAggregates Initialize(Object obj, TypedObject tobj, TypedPropertyManager[] allowed, String title, Nullable<Matrix> pivot)
+    public virtual ImAggregates Update(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual IEnumerable<Grip> GetGrips(CadView cadView, Object obj, UpdatableTypedObjectWrapper wrapper, ImProperty property, Matrix pivot)
+    public virtual Boolean CanApply(Object obj, TypedObject tobj)
+    public virtual ImAggregates Downgrade(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual ImTypeDescriptor DowngradeType(Object obj, TypedObject tobj)
+
+public class SmdxLinearObjectPolylineManager : SmdxManualPolylineManager
+    public SmdxLinearObjectPolylineManager()
+    public String Name { get; }
+    public virtual ImAggregates Initialize(Object obj, TypedObject tobj, TypedPropertyManager[] allowed, String title, Nullable<Matrix> pivot)
+    protected virtual ImAggregates Apply(CadView cadView, Object obj, TypedObject tobj, IPolyline3D poly, Nullable<Matrix> pivot)
+
+public class SmdxManualPolylineManager : CombineTypedPropertyManager
+    public SmdxManualPolylineManager()
+    public String Name { get; }
+    public static List<Vector3D> CreateReliefArray(Object obj, IPolyline3D polyline, Matrix pivot)
+    public virtual ImAggregates Initialize(Object obj, TypedObject tobj, TypedPropertyManager[] allowed, String title, Nullable<Matrix> pivot)
+    public virtual IEnumerable<Grip> GetGrips(CadView cadView, Object obj, UpdatableTypedObjectWrapper wrapper, ImProperty property, Matrix pivot)
+    public virtual ImAggregates Update(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual ImAggregates Downgrade(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual ImTypeDescriptor DowngradeType(Object obj, TypedObject tobj)
+    public virtual Boolean Join(Object obj, TypedObject tobj, ImAggregates value1, ImAggregates value2, Matrix pivot1, Matrix pivot2, Nullable<Matrix> pivot, ImAggregates value)
+    public virtual Boolean Split(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot, Vector3D position, Nullable<Matrix> pivot1, Nullable<Matrix> pivot2, ImAggregates value1, ImAggregates value2)
+    public virtual IObjectDisjoiner GetObjectDisjoiner(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+
+public class SmdxOffsetLinearObjectPolylineManager : SmdxLinearObjectPolylineManager
+    public SmdxOffsetLinearObjectPolylineManager()
+    public String Name { get; }
+    protected virtual ImAggregates Apply(CadView cadView, Object obj, TypedObject tobj, IPolyline3D poly, Nullable<Matrix> pivot)
+    public virtual Boolean CanApply(Object obj, TypedObject tobj)
+
+public class SmdxPointManager : TypedPropertyManager
+    public SmdxPointManager()
+    public String Name { get; }
+    public virtual ImAggregates Initialize(Object obj, TypedObject tobj, TypedPropertyManager[] allowed, String title, Nullable<Matrix> pivot)
+    public virtual IEnumerable<Grip> GetGrips(CadView cadView, Object obj, UpdatableTypedObjectWrapper wrapper, ImProperty property, Matrix pivot)
+    public virtual ImAggregates Update(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual ImAggregates Downgrade(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual ImTypeDescriptor DowngradeType(Object obj, TypedObject tobj)
+
+public class SmdxPolylineManager : TypedPropertyManager
+    public SmdxPolylineManager()
+    public String Name { get; }
+    public virtual ImAggregates Initialize(Object obj, TypedObject tobj, TypedPropertyManager[] allowed, String title, Nullable<Matrix> pivot)
+    public virtual IEnumerable<Grip> GetGrips(CadView cadView, Object obj, UpdatableTypedObjectWrapper wrapper, ImProperty property, Matrix pivot)
+    public virtual ImAggregates Update(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual ImAggregates Downgrade(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual ImTypeDescriptor DowngradeType(Object obj, TypedObject tobj)
+
+public class SmdxStationPointManager : TypedPropertyManager
+    public SmdxStationPointManager()
+    public String Name { get; }
+    public virtual ImAggregates Initialize(Object obj, TypedObject tobj, TypedPropertyManager[] allowed, String title, Nullable<Matrix> pivot)
+    public virtual ImAggregates Update(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual IEnumerable<Grip> GetGrips(CadView cadView, Object obj, UpdatableTypedObjectWrapper wrapper, ImProperty property, Matrix pivot)
+    public virtual Boolean CanApply(Object obj, TypedObject tobj)
+    public virtual ImAggregates Downgrade(Object obj, TypedObject tobj, ImAggregates value, Matrix pivot)
+    public virtual ImTypeDescriptor DowngradeType(Object obj, TypedObject tobj)
+
+=== namespace Topomatic.Visualization.Tools ===
+
+public static class VisualizationUIUtils
+    public static String CreateElementsByRuleRootSettingsPath
+    public static void FillComboBox<...>(ComboBox box, PropertyTypeConverter converter, IEnumerable<T> values, Predicate<T> match)
+    public static String GetTitle(TypedObject obj)
+    public static T GetComboBoxValue<...>(ComboBox box)
+    public static void FillTypeObjectComboBox(ComboBox box, String parentId, TypedObject selected)
+    public static TypedObject GetObjectValue(ComboBox box)

@@ -1,0 +1,669 @@
+﻿// Topomatic.Glg.Runtime.txt (часть 1)
+// Topomatic.Glg.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.Glg.Runtime ===
+
+public sealed class ActiveGeologyReceiver : ActiveModelReceiver
+    public GeologyModel Geology { get; }
+    public static ActiveGeologyReceiver CreateReciver(Boolean readOnly)
+    public static ActiveGeologyReceiver CreateReciver(Boolean readOnly, Boolean mustExists)
+    public virtual void Dispose()
+
+public static class AlignmentGeologyReceiver
+    public static ActiveAlignmentReciver<Alignment> CreateReceiver(Boolean readOnly)
+    public static ActiveAlignmentReciver<Alignment> CreateReceiver(Boolean readOnly)
+    public static AlignmentGeology GetGeology(ActiveAlignmentReciver<Alignment> receiver)
+    public static GeologyCrossSection CurrentSection(ActiveAlignmentReciver<Alignment> receiver)
+    public static CrsContour CurrentCrsLine(ActiveAlignmentReciver<Alignment> receiver)
+    public static Profile CurrentProfile(ActiveAlignmentReciver<Alignment> receiver)
+    public static Section Current_Section(ActiveAlignmentReciver<Alignment> receiver)
+    public static Section End_Section(ActiveAlignmentReciver<Alignment> receiver)
+
+public static class CorridorExtension
+    public static CrsContour GetEgContour(Corridor corridor, Int32 index)
+    public static CrsContour GetAgContour(Corridor corridor, Int32 index)
+    public static Int32 GetSectionIndexFromAlignmentLink(Alignment alignment, Double station, UInt32 id)
+
+public class GeologyModelReceiver : ModelReceiver
+    public GeologyModelReceiver(String pathId, Boolean locked)
+    public GeologyModel Geology { get; }
+    public static GeologyModelReceiver CreateReciver(String pathId, Boolean readOnly)
+    public virtual void Dispose()
+
+public static class GeologyOldBinarySerializer
+    public static String EncodeBadXmlString(String xml)
+    public static void SaveToStream(Stream stream, AlignmentGeology geology, Alignment alignment)
+    public static void LoadFromStream(Stream stream, Alignment alignment, AlignmentGeology geology, IGeologyReference reference)
+    public static void SaveToXmlDocument(XmlDocument doc, AlignmentGeology geology, Alignment alignment)
+    public static void LoadFromXmlDocument(XmlDocument doc, Alignment alignment, AlignmentGeology geology, IGeologyReference reference)
+    public static void LoadGroundsFromXmlDocument(XmlDocument doc, ImpGroundTable groundTable)
+    public static void SaveGroundsToXmlDocument(XmlDocument doc, GroundTable groundTable)
+    public static void LoadGlobalBoreholesFromXmlDocument(XmlDocument doc, ImpGroundTable groundTable, BoreholeTable boreholeTable)
+    public static void LoadBoreholeReferencesFromXmlDocument(XmlDocument doc, ImpGroundTable groundTable, BoreholeTable table, BoreholeCollection collection)
+    public static void SaveBoreholeReferencesAndGroundsToXmlDocument(XmlDocument doc, AlignmentGeology geology, Alignment alignment)
+
+public sealed class ImpGroundTable
+    public ImpGroundTable(GroundTable table, GroundRemoveValidator validator)
+    public GroundTable GroundTable { get; }
+    public Ground Item { get; }
+    public void Clear()
+    public void Clear(Predicate<Guid> match)
+    public Ground Add(Ground ground)
+    public IEnumerable<Ground> GetAddedGrounds()
+
+public sealed class ReferenceUpdateLoop
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public void Dispose()
+    public void BeginUpdate(String caption)
+    public void BeginUpdate()
+    public void EndUpdate()
+    public static ReferenceUpdateLoop Create(IGeologyReference reference)
+    public static ReferenceUpdateLoop Create(ReferenceValue reference)
+
+=== namespace Topomatic.Glg.Runtime.Controls ===
+
+public class AutoCompleteTextBox : TextBox
+    public Boolean HandleNextKeyPress
+    public AutoCompleteTextBox()
+    public IAutoCompleteTextBoxSelector Selector { get; set; }
+    protected virtual Point GetSelectorLocation(Int32 index)
+    public void ResetSearch()
+    protected virtual Boolean IsInputKey(Keys keyData)
+    protected virtual void Dispose(Boolean disposing)
+    protected virtual void OnMouseClick(MouseEventArgs e)
+    protected virtual void OnKeyPress(KeyPressEventArgs e)
+    protected virtual void OnKeyUp(KeyEventArgs e)
+
+public class AutoCompleteTextBoxEventArgs : EventArgs
+    public AutoCompleteTextBoxEventArgs(String value)
+    public String Value { get; }
+
+public class BoreholeSettingsComboBox : ComboBox
+    public BoreholeSettingsComboBox()
+    public event EventHandler StyleChanged
+    public void Init(GeologySectionStyle style, CadView cadView, Boolean conePenetrationTestsSettings)
+    protected virtual void Dispose(Boolean disposing)
+
+public class CaptionConstructor : UserControl
+    public CaptionConstructor()
+    public String Text { get; set; }
+    public IImPropertyFilter IImPropertyFilter { get; set; }
+    protected virtual void Dispose(Boolean disposing)
+
+public class DialogValues<T>
+    public DialogValues()
+    public T[] HighlightedValues { get; set; }
+    public T SelectedValue { get; set; }
+    public Boolean IsEmpty { get; }
+    public IProjectModel ActivateReference { get; set; }
+    public Boolean Init(PropertyGrid grid, Func<T, Int32> indexOf)
+    public void Commit(PropertyGrid grid, Func<Int32, T> getValue)
+    public void Assign(DialogValues<...> values)
+    public void ConvertFrom<...>(IEnumerable<U> highlighted, U selected)
+    public DialogValues<U> ConvertTo<...>()
+    public IEnumerable<T> GetValues()
+
+public class GeologyGroundsSectionWedgingPanel : GeologyGroundsWedgingPanel
+    public GeologyGroundsSectionWedgingPanel()
+    public GeologyStructureLine Line { get; set; }
+    protected IEnumerable<Borehole> Boreholes { get; }
+    public GeologyGroundsSectionWedgingPanel Current { get; }
+    protected virtual void Dispose(Boolean disposing)
+
+public class GeologyGroundsWedgingPanel : UserControl
+    protected GeologyModel m_Model
+    public GeologyGroundsWedgingPanel()
+    public GeologyModel Model { get; set; }
+    public Boolean ShowExtendedProperties { get; set; }
+    public Boolean ReadOnly { get; set; }
+    public BulkGround SelectedValue { get; }
+    public IEnumerable<BulkGround> SelectedValues { get; }
+    public BulkGround SelectedGround { get; }
+    protected IEnumerable<Borehole> Boreholes { get; }
+    public event EventHandler SelectedRowChanged
+    public void RefreshGrounds()
+    public void SelectLayer(BulkGround bulkGround)
+    protected virtual void Dispose(Boolean disposing)
+
+public interface IAutoCompleteTextBoxSelector
+    public Control Control { get; }
+    public event EventHandler<AutoCompleteTextBoxEventArgs> SelectedValueCommited
+    public abstract Boolean Refresh(String currentValue)
+
+public class LabQuestionBox : Form
+    public LabQuestionBox()
+    public String LabelText { get; set; }
+    public LabQuestionBoxResult Result { get; set; }
+    public static LabQuestionBoxResult ShowQuestionDialog(String label, String title, String bhNum, String depth, AssayType assayType, Int32 fromInd, Int32 toInd)
+    protected virtual void Dispose(Boolean disposing)
+
+public enum LabQuestionBoxResult
+    Replace = 0
+    ReplaceToAll = 1
+    Skip = 2
+    SkipToAll = 3
+    Copy = 4
+    CopyToAll = 5
+
+public class ReferenceViewCollectionFrame : SimpleFrame
+    public ReferenceViewCollectionFrame()
+    public Alignment Alignment { get; }
+    public IGeologyReference Reference { get; }
+    public DialogValues<ReferenceValue> Values { get; }
+    public Boolean ReadOnly { get; set; }
+    public Boolean AllowActivateReference { get; set; }
+    protected void ActivateReference()
+    protected virtual void Dispose(Boolean disposing)
+
+public class ReferenceViewDlg : SimpleDlg
+    public ReferenceViewDlg()
+    protected Single ReferenceSplitterVerticalRatio { get; set; }
+    public Boolean SelectedNeeded { get; set; }
+    public Boolean ReadOnly { get; set; }
+    public Boolean AllowActivateReference { get; set; }
+    public Boolean HideOldReference { get; set; }
+    public DialogValues<ReferenceValue> Values { get; }
+    public Alignment Alignment { get; set; }
+    public GeologyRelativeReferences References { get; set; }
+    protected virtual ReferenceViewCollectionFrame CreateFrame()
+    protected virtual void ItemChanged()
+    protected virtual void UpdateControls()
+    protected virtual Boolean IsEmpty(IGeologyReference reference)
+    protected ReferenceViewCollectionFrame GetCurrentFrame()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual Boolean DoGetModifiedWarning()
+    protected virtual void Dispose(Boolean disposing)
+
+public class TagSelector : SimpleDlg
+    public static Boolean Execute(IImPropertyFilter iImPropertyFilter, String tag)
+    protected virtual void DoInit()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Glg.Runtime.Cursors ===
+
+public class GeologyReferenceCorridorBoreholeCursor : GeologyReferenceCorridorCursor
+    public GeologyReferenceCorridorBoreholeCursor(IGeologyReference geologyRelativeReference, CadView cadView, String message, String[] args)
+    public virtual void OnDraw(DeviceContext dc, Vector3D position)
+    public GetPointResult GetBoreholes(Borehole[] boreholes)
+    public GetPointResult GetOffset(Double offset)
+
+public class GeologyReferenceCorridorCptCursor : GeologyReferenceCorridorCursor
+    public GeologyReferenceCorridorCptCursor(IGeologyReference geologyRelativeReference, CadView cadView, String message, String[] args)
+    public virtual void OnDraw(DeviceContext dc, Vector3D position)
+    public GetPointResult GetConePenetrationTests(ConePenetrationTest[] cpts)
+    public GetPointResult GetOffset(Double offset)
+
+public abstract class GeologyReferenceCorridorCursor : MessageCursor
+    public GeologyReferenceCorridorCursor(IGeologyReference geologyRelativeReference, CadView cadView, String message, String[] args)
+    protected GeologyModel GeologyModel { get; }
+    protected Alignment Alignment { get; }
+    protected Double Width { get; }
+    protected virtual void OnKeyPress(Object sender, KeyPressEventArgs e)
+    protected virtual void CreateCadControls()
+    public virtual void OnDraw(DeviceContext dc, Vector3D position)
+
+public class GeologyReferenceCorridorImpellerTestCursor : GeologyReferenceCorridorCursor
+    public GeologyReferenceCorridorImpellerTestCursor(IGeologyReference geologyRelativeReference, CadView cadView, String message, String[] args)
+    public virtual void OnDraw(DeviceContext dc, Vector3D position)
+    public GetPointResult GetImpellerTests(ImpellerTest[] impellerTests)
+    public GetPointResult GetOffset(Double offset)
+
+=== namespace Topomatic.Glg.Runtime.Design ===
+
+public class DigitsAfterPointPropertyProvider : PropertyProvider
+    public DigitsAfterPointPropertyProvider()
+    protected Byte MinDigits { get; }
+    protected Byte MaxDigits { get; }
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class DigitsAfterPointPropertyProviderShort : DigitsAfterPointPropertyProvider
+    public DigitsAfterPointPropertyProviderShort()
+    protected Byte MinDigits { get; }
+    protected Byte MaxDigits { get; }
+
+public class ScaleWrapper
+    public ScaleWrapper(Double scale)
+    public Double Scale { get; }
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public static IEnumerable<ScaleWrapper> GetDefaultValues()
+
+=== namespace Topomatic.Glg.Runtime.Plt ===
+
+public class GlgPltVariableProvider : PltVariableProvider
+    public GlgPltVariableProvider()
+    public virtual void Provide(PltVariables variables)
+
+public abstract class GlgTemplateDwgGenerator : TemplateDwgGenerator
+    protected DwgTemplateSheet m_Sheet
+    protected Int32 m_StampHeight
+    protected Int32 m_MarginLeft
+    protected Int32 m_MarginRight
+    protected Int32 m_MarginTop
+    protected Int32 m_MarginBottom
+    protected Int32 m_PaddingLeft
+    protected Int32 m_PaddingRight
+    protected Int32 m_PaddingTop
+    protected Int32 m_PaddingBottom
+    public const Int32 TASK_BOREHOLE = 4
+    public const Int32 TASK_CONE_PENETRATION_TEST = 8
+    public const Int32 TASK_SECTION = 16
+    public GlgTemplateDwgGenerator()
+    protected Double MarginTop { get; }
+    protected Double MarginBottom { get; }
+    protected Double MarginLeft { get; }
+    protected Double MarginRight { get; }
+    protected void BeforeProcessTemplate()
+    protected BoundingBox2D GetBounds(Int32 startIndex, Int32 endIndex)
+    protected DwgTemplateSheet Sheet(Boolean secondSheet)
+    protected String SheetTemplateTest(Boolean secondSheet)
+    protected Double SheetWidth(Boolean secondSheet)
+    protected Double SheetHeight(Boolean secondSheet)
+    protected void AddDrawingPolyline(IEntityFactory factory, List<Vector2D> vectors, Boolean closed)
+    protected void SetViewportLayer(DwgViewport viewport)
+    protected BoundingBox2D GetFormatBounds(BoundingBox2D bounds, Boolean secondSheet)
+
+public class PltGlgConsts
+    public static String TITLE_NAME
+    public static String NUM0
+    public static String TEXT_HEIGHT_SCALE
+    public static String TemplateFirst
+    public static String SheetWidthFirst
+    public static String SheetHeightFirst
+    public static String TemplateSecond
+    public static String SheetWidthSecond
+    public static String SheetHeightSecond
+    public static String Geology
+    public static String ProfileLine
+    public static String GeologyStyles
+    public static String SG
+    public static String GeologyScaleDistortion
+    public static String Assays
+    public static String AbsElevations
+    public static String BoreholeGroundDepthsAlign
+    public static String BoreholesNumbers
+    public static String BoreholeGroundNotes
+    public static String GroundNotes
+    public static String LegendGroundNotes
+    public static String GroundsLegendType
+    public static String LegendGroundNameType
+    public static String GroundCipherEdging
+    public static String GroundHatchColor
+    public static String GroundCodeWithAssaySign
+    public static String GeologyDashLinetypeName
+    public static String GroundsBottomBorderHiding
+    public static String FatLineBetweenDifferentGenesises
+    public static String LinkedTestsOffsetFromBorehole
+    public PltGlgConsts()
+
+=== namespace Topomatic.Glg.Runtime.Plt.BoreholePlt ===
+
+public class BoreholeFieldProvider : TemplateFieldProvider
+    public BoreholeFieldProvider()
+    public virtual void Provide(TemplateProcessor templateProcessor)
+
+public static class BoreholePltConsts
+    public static String DESCRIPTION_HEIGHT
+    public static String LAYERS_HEIGHT
+    public static String ALIGNMENT
+    public static String BOREHOLE
+    public static String BOREHOLE_STATIONING_VALUE
+    public static String BOREHOLE_WRAPPERS
+    public static String CONE_PENETRATION_TEST
+    public static String CONE_PENETRATION_TEST_STATIONING_VALUE
+    public static String CONE_PENETRATION_WRAPPERS
+    public static String ASSAAYS
+    public static String COLUMN_SCALE
+    public static String BOREHOLE_ON_SHEET
+    public static String STYLE_OPTIONS
+    public static String PaddingLeft
+    public static String PaddingRight
+    public static String PaddingTop
+    public static String PaddingBottom
+
+public sealed class BoreholeTemplateDwgGenerator : GlgTemplateDwgGenerator
+    public const UInt32 ID_BOREHOLE = 2097156
+    public BoreholeTemplateDwgGenerator()
+    public UInt32 Id { get; }
+    public Alignment Alignment { get; set; }
+    public BoreholeTemplateDwgGenerator.BoreholeWrapper[] BoreholeWrappers { get; set; }
+    public StyleOptions StyleOptions { get; set; }
+    protected virtual Boolean OnGenerateDrawing()
+    nested: BoreholeWrapper
+
+public class BoreholeVariablesProvider : GlgPltVariableProvider
+    public BoreholeVariablesProvider()
+    public virtual void Provide(PltVariables variables)
+
+public struct BoreholeTemplateDwgGenerator.BoreholeWrapper
+    public String Id
+    public Borehole Borehole
+    public Nullable<Vector3D> StationValue
+    public Boolean IsValid
+
+=== namespace Topomatic.Glg.Runtime.Plt.BoreholePlt.Mockup ===
+
+public class BoreholeAlgMockupLayer : MockupLayer
+    public BoreholeAlgMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public static String ConvertToUidKey(GuidReference value)
+    public static BoreholeReference ConvertFromUidString(IGeologyReferences references, String key)
+    public virtual void Invalidate()
+    protected virtual Boolean DoRefresh()
+    protected virtual void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+public class BoreholeGlobalMockupLayer : MockupLayer
+    public BoreholeGlobalMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public virtual void Invalidate()
+    protected virtual Boolean DoRefresh()
+    protected virtual void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+public class ConePenetrationTestAlgMockupLayer : MockupLayer
+    public ConePenetrationTestAlgMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public static String ConvertToUidKey(StationedReference reference, Int32 indexInBorehole)
+    public static StationedReference ConvertFromUidString(IGeologyReferences references, String key, Int32 indexInBorehole)
+    public virtual void Invalidate()
+    protected virtual Boolean DoRefresh()
+    protected virtual void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+public class SectionMockupLayer : MockupLayer
+    public SectionMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public virtual void Invalidate()
+    protected virtual Boolean DoRefresh()
+    protected virtual void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+=== namespace Topomatic.Glg.Runtime.Plt.BoreholePlt.Trash ===
+
+public struct StyleOptions
+    public Int32 ElevDigits
+    public Int32 DepthDigits
+    public Int32 PowerDigits
+    public Int32 WaterDigits
+    public Boolean ShowEndZeroFeet
+
+=== namespace Topomatic.Glg.Runtime.Plt.ConePenetrationTestPlt ===
+
+public class ConePenetrationTestFieldProvider : TemplateFieldProvider
+    public ConePenetrationTestFieldProvider()
+    public virtual void Provide(TemplateProcessor templateProcessor)
+
+public class ConePenetrationTestTemplateDwgGenerator : GlgTemplateDwgGenerator
+    public const UInt32 ID_CONE_PENETRATION_TEST = 4194306
+    public ConePenetrationTestTemplateDwgGenerator()
+    public UInt32 Id { get; }
+    public Alignment Alignment { get; set; }
+    public ConePenetrationTestTemplateDwgGenerator.Wrapper[] ConePenetrationTests { get; set; }
+    public StyleOptions StyleOptions { get; set; }
+    protected virtual Boolean OnGenerateDrawing()
+    nested: Wrapper
+
+public class ConePenetrationTestVariablesProvider : GlgPltVariableProvider
+    public ConePenetrationTestVariablesProvider()
+    public virtual void Provide(PltVariables variables)
+
+public struct ConePenetrationTestTemplateDwgGenerator.Wrapper
+    public String Id
+    public ConePenetrationTest Data
+    public Borehole Borehole
+    public Nullable<Vector3D> StationValue
+    public Boolean IsValid
+
+=== namespace Topomatic.Glg.Runtime.Plt.SectionsPlt ===
+
+public class SectionPltConsts
+    public static String HO
+    public static String SPACE_BETWEEN_PROFILES
+    public static String SH
+    public static String SV
+    public static String LINE
+    public static String LINES
+    public static String BOUND_CONTOUR
+    public static String EARTH_LINE
+    public SectionPltConsts()
+
+public class SectionTemplateDwgGenerator : GlgTemplateDwgGenerator
+    public const UInt32 ID_SECTION = 2097168
+    public SectionTemplateDwgGenerator()
+    public UInt32 Id { get; }
+    public GeologyStructureLine[][] Lines { get; set; }
+    protected virtual Boolean OnGenerateDrawing()
+
+public class SectionVariablesProvider : GlgPltVariableProvider
+    public SectionVariablesProvider()
+    public virtual void Provide(PltVariables variables)
+
+=== namespace Topomatic.Glg.Runtime.Settings ===
+
+public class GeologyRelativeReferencesSettings : UserSettingsPanel
+    public GeologyRelativeReferencesSettings(GeologyRelativeReferences references, URI folderUri)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class GlgSectionSettings
+    public static GlgSectionSettings m_Instance
+    public GlgSectionSettings()
+    public GlgSectionSettings Instance { get; }
+    public Boolean ShowLayersPanel { get; set; }
+    public static void Init()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Glg.Runtime.Tools ===
+
+public enum GroundParamsEqualityChecker.BgParamType
+    ExcavationCategory = 0
+    Genesis = 1
+    Description = 2
+
+public abstract class BoreholeConverter<T, U>
+    public BoreholeConverter(GroundTable groundTable)
+    protected Dictionary<Guid, Ground> GroundAliaces { get; }
+    protected GroundTable GroundTable { get; }
+    protected virtual Dictionary<Guid, Ground> PrepareAliaces(T from)
+    protected virtual void DoConvert(T from, U to)
+    protected abstract Boolean CanConvert(T from, U to)
+    public Boolean Convert(T from, U to)
+
+public class BoreholeNumberValidator : NumberValidator<Borehole>
+    public BoreholeNumberValidator()
+    public BoreholeNumberValidator(IEnumerable<Borehole> boreholes)
+
+public class BoreholesGroundRemoveValidator : GroundRemoveValidator
+    public BoreholesGroundRemoveValidator(BoreholeTable table)
+    protected virtual Dictionary<Guid, GroundRemoveValidator.UsedInformation> PrepareCache()
+
+public class ConePenetrationTestNumberValidator : NumberValidator<ConePenetrationTest>
+    public ConePenetrationTestNumberValidator()
+    public ConePenetrationTestNumberValidator(IEnumerable<ConePenetrationTest> boreholes)
+
+public static class GeologyVcsTools
+    public const String BOREHOLES_ALIACES = BOREHOLES_ALIACES
+    public const String GROUND_ALIACES = GROUND_ALIACES
+    public String LabTableTemplatesPath { get; }
+    public static Ground GetOrCreateGround(Dictionary<Guid, Guid> aliaces, GroundTable table, Ground ground)
+
+public class GeologyVolumeModifier
+    public GeologyVolumeModifier()
+    public static void Modify(List<CrsModifiedVolume> volumes, GeologyContour boundContour)
+
+public class GlgCrsSectionMaker
+    public GlgCrsSectionMaker()
+    public Alignment Alignment { get; set; }
+    public Boolean SectContour(GeologyContour contour, Double sta, IList<GlgCrsSectionMakerElement> list)
+    public void Execute(GeologySection aCrsSection, Double crsSectionStation, CrsContour eg, GeologySection aPrfSection, Alignment aAlignment, Boolean allowInterp, Nullable<GlgCrsSectionMaker.GrassAndSpecialGround> grass, Double depth)
+    public static List<CrsContour> BreakLine(CrsContour line, Double h)
+    public static Boolean MakeInterpLine(CrsContour eg, CrsContour ag, List<Vector2D> line)
+    public static void SectionMakerElementToSortedSegmentsList(GlgCrsSectionMakerElement element, List<GlgCrsSectionMaker.GlgSectionElement> list)
+    nested: GrassAndSpecialGround
+    nested: GlgSectionElement
+
+public class GlgCrsSectionMakerElement
+    public GlgCrsSectionMakerElement()
+    public Int32 Count { get; }
+    public GroundReference Ground { get; set; }
+    public Double MinElev { get; set; }
+    public Double MaxElev { get; set; }
+    public Double Scale { get; set; }
+    public List<GlgCrsSectionMakerElement> Items { get; }
+    public GlgCrsSectionMakerElement Item { get; }
+    public Int32 Add(GlgCrsSectionMakerElement element)
+
+public static class GlgCrsSectionManager
+    public static Boolean CreateGlgCrsSection(AlignmentGeology geology, Corridor corridor, Int32 index)
+    public static Boolean CreateGlgCrsSection(AlignmentGeology geology, Corridor corridor, Double station)
+    public static Boolean ClearGlgCrsSection(AlignmentGeology geology, Corridor corridor, Int32 index)
+    public static Boolean DeleteGlgCrsSection(AlignmentGeology geology, Corridor corridor, Int32 index)
+
+public class GlgCrsSectionMaker.GlgSectionElement
+    public GlgCrsSectionMaker.GlgSectionElement(Double min, Double max, Ground ground)
+    public Ground Ground { get; set; }
+    public Double MinElev { get; set; }
+    public Double MaxElev { get; set; }
+
+public struct GlgCrsSectionMaker.GrassAndSpecialGround
+    public Double GrassValue
+    public GroundReference GrassGround
+    public Int32 GrassCode
+    public GroundReference AgGround
+
+public class GroundUtils.GroundMd5Validator
+    public GroundUtils.GroundMd5Validator(IEnumerable<Ground> table)
+    public GroundUtils.GroundMd5Validator(IEnumerable<GroundReference> groundRefernces)
+    public GroundUtils.GroundMd5Validator(IEnumerable<Ground> table, Predicate<String> match)
+    public Ground Item { get; }
+    public Boolean IsExist(Guid md5)
+    public Boolean IsExist(Ground ground)
+    public Boolean TryGetGround(Guid md5, Ground ground)
+    public void Update(Guid md5, Ground ground)
+    public Guid GenerateGroundMd5(Ground ground)
+    public void Invalidate()
+
+public class GroundParamsEqualityChecker
+    public GroundParamsEqualityChecker(BoreholeTable boreholes)
+    public void Invalidate()
+    public Boolean PossibleReplace(Ground ground, String oldValue, GroundParamsEqualityChecker.BgParamType param)
+    public Int32 ReplaceParam(Ground ground, String oldValue, GroundParamsEqualityChecker.BgParamType param, String newValue)
+    nested: BgParamType
+
+public class GroundReferenceRemoveValidator : GroundRemoveValidator
+    public GroundReferenceRemoveValidator(AlignmentGeology geology)
+    protected virtual Dictionary<Guid, GroundRemoveValidator.UsedInformation> PrepareCache()
+
+public abstract class GroundRemoveValidator
+    protected GroundRemoveValidator()
+    protected abstract Dictionary<Guid, GroundRemoveValidator.UsedInformation> PrepareCache()
+    public Boolean CanRemove(Guid id)
+    public Boolean CanRemove(Ground ground)
+    public Nullable<GroundRemoveValidator.UsedInformation> FindInformaton(Guid id)
+    public void Invalidate()
+    nested: UsedInformation
+
+public static class GroundUtils
+    public Predicate<String> Match { get; }
+    public static Guid GenerateGroundMd5(Ground ground, Predicate<String> fieldMatch)
+    public static Guid GenerateGroundMd5(Ground ground)
+    public static Boolean ExcludeImProperty(String tag)
+    nested: GroundMd5Validator
+
+public class ImpellerConstKeyNumberValidator : NumberValidator<ImpellerConstKeyRec>
+    public ImpellerConstKeyNumberValidator()
+    public ImpellerConstKeyNumberValidator(IEnumerable<ImpellerConstKeyRec> tests)
+
+public class ImpellerConstRemoveValidator
+    public ImpellerConstRemoveValidator(ImpellerTestTable table)
+    protected Dictionary<Guid, ImpellerConstRemoveValidator.UsedInformation> PrepareCache()
+    public Boolean CanRemove(Guid id)
+    public Boolean CanRemove(Ground ground)
+    public Nullable<ImpellerConstRemoveValidator.UsedInformation> FindInformaton(Guid id)
+    public void Invalidate()
+    nested: UsedInformation
+
+public class ImpellerTestNumberValidator : NumberValidator<ImpellerTest>
+    public ImpellerTestNumberValidator()
+    public ImpellerTestNumberValidator(IEnumerable<ImpellerTest> tests)
+
+public class NumberValidator<T>
+    public NumberValidator(Func<T, String> getNumber)
+    public NumberValidator(IEnumerable<T> boreholes, Func<T, String> getNumber)
+    public static String GenerateValidDummyNumber(NumberValidator<...> validator, String number)
+    protected virtual void PrepareCache(Dictionary<String, T> cache)
+    public Boolean IsExist(String number)
+    public Boolean TryGetValue(String number, T borehole)
+    public String GenerateValidNumber(String number)
+    public void Invalidate()
+
+public sealed class TransactableUpdateLoop
+    public Boolean Commit { get; set; }
+    public static TransactableUpdateLoop CreateProjectLoop()
+    public static TransactableUpdateLoop CreateOwnerLoop<...>(Object value)
+    public void Dispose()
+
+public sealed class TransactionRenamer
+    public TransactionRenamer(ITransactionManager tm, String caption)
+    public TransactionRenamer(ITransactable transactable, String caption)
+    public static TransactionRenamer Create(ITransactable transactable, String caption)
+    public static TransactionRenamer Create(ITransactionManager transactionManager, String caption)
+    public void Dispose()
+
+public struct GroundRemoveValidator.UsedInformation
+    public Int32 BoreholesCount
+    public Int32 GroundsCount
+    public String UsedBoreholes
+    public String UsedSections
+
+public struct ImpellerConstRemoveValidator.UsedInformation
+    public Int32 ImpellerTestsCount
+    public String UsedImpellerTests
+
+=== namespace Topomatic.Glg.Runtime.Wrappers ===
+
+public class GeologySectionSettingsComboBoxWrapper
+    public GeologySectionSettingsComboBoxWrapper(String name, GeologySectionSettingsComboBoxWrapper parent, GeologySectionStyle style, CadView cadView)
+    public void DrawItem(ComboItemDrawEventArgs e)
+    public void MouseDown(ComboItemMouseEventArgs e)
+    public void SetVisibility()
+    public static IEnumerable<GeologySectionSettingsComboBoxWrapper> GetList(GeologySectionStyle style, CadView cadView, Boolean contoursStyle, Boolean cptStyle)
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(BulkGround , Boolean )
+    public BulkGround 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public String 
+ { get; }
+    public Int32 
+ { get; }
+    public String 
+ { get; }
+    public UInt32 CuttingIndex { get; }
+    public UInt32 
+ { get; }
+    public BulkGround 
+()
+    public String 
+()
+    public String 
+()
+    public String 
+()
+    public Int32 
+()
+    public String 
+()
+    public UInt32 
+()
+    public Boolean 
+()

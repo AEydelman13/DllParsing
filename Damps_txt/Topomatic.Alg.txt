@@ -1,0 +1,1000 @@
+﻿// Topomatic.Alg.txt (часть 1)
+// Topomatic.Alg, версия 16.0.67.40
+
+=== namespace Topomatic.Alg ===
+
+public static class AlgConsts
+    public const String PLAN_UID = Plan
+    public const String PROFILE_UID = Profile
+    public const String SECTION_UID = Section
+    public const String SURVEY_ALIAS = Survey
+    public const String ROAD_ALIAS = Road
+    public const String RAIL_ALIAS = Rail
+    public const String METRO_ALIAS = Metro
+    public const Int32 EG_LINE = 510
+    public const Int32 COORDINATE_MOVE_ALL = 0
+    public const Int32 COORDINATE_MOVE_LEFT_TANGENT = 1
+    public const Int32 COORDINATE_MOVE_RIGHT_TANGENT = 2
+    public const Double ZERO_GRADE_THRESHOLD = 0.09
+    public const Double LIGHT_DYNAMIC_SURFACE_FACTOR = 0.1
+    public const Double MEDIUM_DYNAMIC_SURFACE_FACTOR = 0.01
+    public const Double HARD_DYNAMIC_SURFACE_FACTOR = 0.001
+    public const String BASE_VALUE = BASE_VALUE
+    public const String OUR_VALUE = OUR_VALUE
+    public const String THEIR_VALUE = THEIR_VALUE
+    public const String SECTION_AUTOFIT = SECTION_AUTOFIT
+    public const Int32 SECTION_AUTO_FIT_EMPTY = 0
+    public const Int32 SECTION_AUTO_FIT_PLAN = 16777216
+
+public abstract class Alignment : UndoObject
+    public Alignment(Object owner)
+    public SelectedSectionsCollection SelectedSections { get; }
+    public String Alias { get; }
+    public AlignmentStyle Style { get; set; }
+    public PlanLine Plan { get; }
+    public AlgBaseStationing Stationing { get; }
+    public AlgAlignmentKilometres Kilometres { get; }
+    public IList<String> EgSurfaceRelativePaths { get; }
+    public AlignmentPlugins Plugins { get; }
+    public IList<String> ProfileCuttingSurfacesRelativePaths { get; }
+    public IList<String> SectionCuttingSurfacesRelativePaths { get; }
+    public IList<String> AlignmentIntersectionsRelativePaths { get; }
+    public Double DtmSizeLeft { get; set; }
+    public Double DtmSizeRight { get; set; }
+    public String Description { get; set; }
+    public Corridor Corridor { get; }
+    public ITransitions Transitions { get; }
+    public AlignmentParameters Parameters { get; }
+    public BridgesCollection Bridges { get; }
+    public PipesCollection Pipes { get; }
+    public ConventionalSigns Signs { get; }
+    public Boolean FilterCrossPoint { get; set; }
+    public Double FilterCrossPointFactor { get; set; }
+    public Boolean IsLimitedChange { get; set; }
+    public Double MinChangeStation { get; set; }
+    public Double MaxChangeStation { get; set; }
+    public Boolean HasSynchronizedAlignment { get; set; }
+    public String SynchronizedAlignmentIdRelativePath { get; set; }
+    public ConstructionTemplates ConstructionTemplates { get; }
+    public BasicEditedItemsTable PlanVertexEditedItems { get; }
+    public BasicEditedItemsTable PlanVertexElementsEditedItems { get; }
+    public BasicEditedItemsTable PlanLineSegmentsEditedItems { get; }
+    Alignment Topomatic.Alg.IAlignmentContainer.Alignment { }
+    public Object Owner { get; set; }
+    public Double StartStation { get; set; }
+    IAlgStationing Topomatic.Alg.IStationingContainer.Stationing { }
+    public event EventHandler SettingsChanged
+    protected abstract AlgAlignmentKilometres CreateKilometres()
+    protected abstract AlgBaseStationing CreateStationing()
+    protected abstract AlignmentStyle CreateStyle()
+    protected abstract ITransitions CreateTransitions()
+    protected virtual PlanLine CreatePlan()
+    protected virtual Corridor CreateCorridor()
+    protected void OnSettingsChanged(Object sender, EventArgs args)
+    public virtual void Clear()
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    protected void RefreshCorridorInterval(ProjectProfile profile, Int32 index)
+    protected virtual Boolean RebuildSectionAfterInvalidate(Int32 sectionIndex)
+    public virtual void EndUpdate()
+
+public enum AlignmentJoinType
+    JoinEndToBegin = 0
+    JoinEndToEnd = 1
+    JoinBeginToBegin = 2
+    JoinBeginToEnd = 3
+
+public static class AlignmentValueConverter
+    public static String CoordinateToStr(Alignment alignment, Double value)
+    public static String ElevationToStr(Alignment alignment, Double value)
+    public static String LengthToStr(Alignment alignment, Double value)
+    public static String GradeToStr(Alignment alignment, Double value)
+    public static String RadiusToStr(Alignment alignment, Double value)
+    public static Double AngleToPosOY(Vector2D pos1, Vector2D pos2)
+    public static Boolean StationInLimits(Double station, Double minStation, Double maxStation, Boolean includeStart, Boolean includeEnd)
+    public static Boolean StationInLimits(Alignment alignment, Double station, Boolean includeStart, Boolean includeEnd)
+    public static String RumbString(Vector2D pos1, Vector2D pos2)
+    public static void AngleToGMS(Double radiansValue, Int32 grad, Int32 minutes, Double seconds)
+    public static void AngleToGMS(Double radiansValue, Int32 grad, Double minutes)
+    public static Guid GetId(Alignment alignment)
+    public static Boolean TryStringToStationSorted(IAlgStationing stationing, String value, Double min, Double max)
+    public static void StringToStationSorted(IAlgStationing stationing, String value, Double min, Double max)
+    public static String StationToStringSorted(IAlgStationing stationing, Double sta1, Double sta2)
+    public static Double RoundByWholeStation(IAlgStationing stationing, Double station, Double step)
+    public static CrsDesignContext FindOrCreateContext(Corridor corridor, Double station, BuildMode mode)
+    public static CrsDesignContext FindOrCreateContext(Corridor corridor, Double station)
+    public static List<Double> StringToStations(Alignment alignment, String value)
+    public static String StationsToString(Alignment alignment, IList<Double> stations)
+    public static void RefreshSections(Alignment alignment, List<MaskedStation> maskedStations, Int32[] usedFlags, Double from, Double to, Boolean append, Boolean interpolate, Boolean mark)
+
+public enum DesignStatus
+    Existing = 0
+    Designing = 1
+    Dismantling = 2
+
+public interface IAlignmentContainer
+    public Alignment Alignment { get; }
+
+public interface IStationingContainer
+    public IAlgStationing Stationing { get; }
+
+=== namespace Topomatic.Alg.Bridges ===
+
+public class Bridge : UpdatableObject
+    public Bridge(BridgesCollection owned)
+    public Object Owner { get; set; }
+    public String Name { get; set; }
+    public String Documents { get; set; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public Double StartSlope { get; set; }
+    public Double EndSlope { get; set; }
+    public Double SectAngle { get; set; }
+    public Double WaterElevation { get; set; }
+    public DateTime MeasurementDate { get; set; }
+    public BridgeMaterial Material { get; set; }
+    public BridgeType Type { get; set; }
+    public BridgeBase Base { get; set; }
+    public Double Width { get; set; }
+    public void Assign(Bridge bridge)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum BridgeBase
+    Conic = 0
+    Straight = 1
+
+public enum BridgeMaterial
+    Metal = 0
+    Concrete = 1
+    Wood = 2
+
+public class BridgesCollection : UndoObject
+    public BridgesCollection(Alignment alignment)
+    public Alignment Alignment { get; }
+    public Int32 Count { get; }
+    public Bridge Item { get; }
+    public Object Owner { get; set; }
+    public void Clear()
+    public Bridge Add()
+    public void RemoveAt(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum BridgeType
+    Small = 0
+    Medium = 1
+    Big = 2
+
+=== namespace Topomatic.Alg.Crs ===
+
+public class Construction : UpdatableObject
+    public UInt32 Id { get; }
+    public String Name { get; set; }
+    public ActConstruction ActConstruction { get; set; }
+    public Boolean UserDefined { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public virtual void BeginUpdate()
+    public virtual void BeginUpdate(String caption)
+    public virtual void EndUpdate()
+    public static Boolean ConstructionCopyOnChange(Alignment alignment, Int32 sectionIndex)
+
+public class ConstructionDictionary : UpdatableObject
+    public const UInt32 EmptyConstructionId = 0
+    public ConstructionDictionary(Object parent)
+    public Construction Item { get; set; }
+    public Object Owner { get; set; }
+    public Construction Add(String name, Boolean userDefined, ActConstruction actConstruction)
+    public Construction CloneAndReplace(Construction construction)
+    public void Remove(UInt32 id)
+    public void Clear()
+    public Boolean Contains(UInt32 id)
+    public Boolean ContainsConstruction(UInt32 id)
+    public IEnumerator<KeyValuePair<UInt32, Construction>> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct ConstructionTemplate
+    public Double Station
+    public UInt32 ConstructionId
+    public String Description
+    public static ConstructionTemplate Empty
+    public static ConstructionTemplate LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class ConstructionTemplates : UpdatableObject
+    public ConstructionTemplates(Object owner)
+    public ConstructionTemplate Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public Boolean Add(ConstructionTemplate template)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public Boolean TryGetValue(Double station, ConstructionTemplate template)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerator<ConstructionTemplate> GetEnumerator()
+
+public class Corridor : UndoObject
+    public Corridor(ICrsBuilder builder, Object owner)
+    public SectionList Sections { get; }
+    public ConstructionDictionary Constructions { get; }
+    public CrsDesignContext Item { get; }
+    public CrsDesignContext Item { get; }
+    public ICrsBuilderListener Listener { get; set; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public CrsDesignContext CreateDesignContext(Double station)
+    public CrsDesignContext CreateDesignContext(Double station, BuildMode mode)
+    public CrsDesignContext CreateDesignContext(Double station, BuildMode mode, ICrsBuilderListener listener)
+    public CrsDesignContext CreateDesignContext(Double station, BuildMode mode, Boolean clipContours, ICrsBuilderListener listener)
+    public void RemoveUnusedConstructions()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class Section : UpdatableObject
+    public UInt32 Id { get; }
+    public UInt32 ConstructionId { get; set; }
+    public Double Station { get; }
+    public Boolean Selected { get; set; }
+    public CrsLine StaticEg { get; set; }
+    public CrsLine SectionLine { get; set; }
+    public Boolean IsProject { get; }
+    public Drawing Underlay { get; set; }
+    public Vector2D UnderlayStart { get; set; }
+    public Vector2D UnderlayEnd { get; set; }
+    public String Name { get; set; }
+    public ConventionalSigns Signs { get; }
+    public Object Owner { get; set; }
+    public void Invalidate()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public void CopyParameters(Section section)
+    public Boolean Equals(Section other)
+
+public class SectionList : UndoObject
+    public SectionList(Corridor owner)
+    public Section Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public event IndexerEventHandler AfterInsert
+    public event IndexerEventHandler BeforeRemove
+    public Int32 Add(Double station)
+    public Boolean IsExist(Double station)
+    public void Remove(Int32 index)
+    public void Clear()
+    public Int32 GetIndex(Double station)
+    public Int32 GetIndexLess(Double station)
+    public Int32 GetIndexMore(Double station)
+    public void Invalidate()
+    public void Move(Double station, Double delta)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public Boolean TryGetSections(Double station, Section first, Section last)
+
+public class SelectedSections : UpdatableObject
+    public SelectedSections(Object owner)
+    public Boolean Item { get; set; }
+    public Double Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public void Clear()
+    public void AddSection(Double station)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class SelectedSectionsCollection : UpdatableObject
+    public SelectedSectionsCollection(Object owner)
+    public SelectedSections Item { get; }
+    public Object Owner { get; set; }
+    public IEnumerable<KeyValuePair<String, SelectedSections>> Items { get; }
+    public SelectedSections Add(String name)
+    public void Clear()
+    public Boolean Remove(String name)
+    public void Rename(String oldName, String newName)
+    public Boolean IsExist(String name)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.ExcludedVolumes ===
+
+public class ExcludedVolume
+    public ExcludedVolume()
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class ExcludedVolumesCollection
+    public ExcludedVolumesCollection()
+    public Int32 Count { get; }
+    public ExcludedVolume Item { get; }
+    public void Clear()
+    public ExcludedVolume Add()
+    public void RemoveAt(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Gaps ===
+
+public struct Gap
+    public Double StartStation
+    public Double EndStation
+    public Gap(Double startStation, Double endStation)
+    public Gap(Gap gap)
+    public Double Length { get; }
+    public Boolean StationInside(Double station)
+    public static Gap LoadFromStg(StgNode stgNode)
+    public static Gap LoadFromStg(StgNode stgNode, Gap defaultValue)
+    public static void SaveToStg(Gap gap, StgNode stgNode)
+    public static void SaveToStg(Gap gap, StgNode stgNode, Gap defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, Gap defaultValue)
+    public Boolean Equals(Gap other)
+
+public static class GapExtensions
+    public static void Split(GapsCollection current, Double station, GapsCollection before, GapsCollection after)
+    public static void Join(GapsCollection current, AlignmentJoinType joinType, GapsCollection first, Double firstLength, GapsCollection second, Double secondLength)
+    public static Boolean EqualsWith(GapsCollection current, GapsCollection gaps, Double station)
+    public static Boolean EqualsWith(GapsCollection current, GapsCollection gaps, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static void CopyFrom(GapsCollection to, GapsCollection from, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+
+public class GapsCollection : UndoObject
+    public GapsCollection(Object owner)
+    public Gap Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public virtual Boolean ContainStation(Double station)
+    public Boolean ContainStation(Double station, Boolean includeStart, Boolean includeEnd)
+    public virtual Boolean ContainStation(Double station, Double start, Double end)
+    public virtual Boolean IntersectSegment(Double startStation, Double endStation, IEnumerable<KeyValuePair<Double, Double>> pairs)
+    public virtual IEnumerable<GapSegment> GetSegments()
+    public Int32 IndexOf(Gap item)
+    public void Insert(Int32 index, Gap item)
+    public void RemoveAt(Int32 index)
+    public void Add(Gap item)
+    public void Clear()
+    public Boolean Contains(Gap item)
+    public void CopyTo(Gap[] array, Int32 arrayIndex)
+    public Boolean Remove(Gap item)
+    public IEnumerator<Gap> GetEnumerator()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public struct GapSegment
+    public Double Start
+    public Double End
+    public String Description
+
+=== namespace Topomatic.Alg.Kilometres ===
+
+public class AlgAlignmentKilometres : AlgExtendedKilometres
+    public AlgAlignmentKilometres(Object parent)
+    public AlgAlignmentKilometres(Object parent, Kilometers kilometres)
+    public Alignment Alignment { get; }
+    protected virtual Boolean SectLinked(Vector3D pt, Vector3D tg, Double u)
+
+public class AlgExtendedKilometres : Kilometers
+    public AlgExtendedKilometres(Object owner)
+    public AlgExtendedKilometres(Object owner, Kilometers kilometres)
+    public Boolean CanMakeDefault { get; }
+    public Boolean Empty { get; }
+    protected virtual Boolean SectLinked(Vector3D pt, Vector3D tg, Double u)
+    public void Assign(AlgExtendedKilometres kilometres)
+    public Double KilometreToStation(Int32 kilometre, Double plus)
+    public Boolean TryKilometreToStation(Int32 kilometre, Double station)
+    public Boolean TryStationToKilometre(Double station, Int32 kilometre)
+    public void MakeDefault(Double startStation, Double traceLength)
+    public String CanJoin(AlignmentJoinType joinType, AlgExtendedKilometres firstKilometres, AlgExtendedKilometres secondKilometres)
+    public String CanSplit(Double station, AlgExtendedKilometres beforeSection, AlgExtendedKilometres afterSection)
+    public void Join(AlignmentJoinType joinType, AlgExtendedKilometres firstKilometres, AlgExtendedKilometres secondKilometres, Double firstLen, Double secondLen)
+    public void Split(Double station, AlgExtendedKilometres beforeSection, AlgExtendedKilometres afterSection)
+
+=== namespace Topomatic.Alg.LinearObjects ===
+
+public abstract class CrsLinearObject : UndoObject
+    public CrsLinearObject(Object owner, String uid)
+    public String Description { get; set; }
+    public String Uid { get; }
+    public Object Owner { get; set; }
+    protected internal abstract void RemoveParameters(AlignmentParameters prms)
+    protected internal abstract void RegisterParameters(AlignmentParameters prms)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public abstract class CrsLinearObjects<T> : UndoObject
+    public CrsLinearObjects(Alignment owner)
+    public T Item { get; }
+    public T Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    protected void AddItem(T item)
+    protected abstract T LoadItem(StgNode node)
+    protected abstract void SaveItem(T item, StgNode node)
+    public Boolean IsExists(String uid)
+    public void RemoveAt(Int32 index)
+    public Boolean Remove(T value)
+    public void Remove(String uid)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+=== namespace Topomatic.Alg.Offsets ===
+
+public interface IOffset
+    public Double[] Stations { get; }
+    public Boolean IsEmpty { get; }
+    public abstract Boolean TryGetValue(Double station, Double firstValue, Double lastValue)
+
+public class Offset : UndoObject
+    public Offset(Object owner)
+    public Double[] Stations { get; }
+    public Boolean IsEmpty { get; }
+    public Offset.OffsetItem Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public virtual void RefreshPoly(Polyline3D polyline)
+    public virtual Boolean TryGetValue(Double station, Double firstValue, Double lastValue)
+    public Boolean Search(Double station, Int32 index)
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public virtual void MakeEditable()
+    public void Invalidate()
+    public Int32 IndexOf(Offset.OffsetItem item)
+    public void Insert(Int32 index, Offset.OffsetItem item)
+    public void RemoveAt(Int32 index)
+    public void Add(Offset.OffsetItem item)
+    public void Clear()
+    public Boolean Contains(Offset.OffsetItem item)
+    public void CopyTo(Offset.OffsetItem[] array, Int32 arrayIndex)
+    public Boolean Remove(Offset.OffsetItem item)
+    public IEnumerator<Offset.OffsetItem> GetEnumerator()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public void GetPolyline(IPolyline3D polyline)
+    nested: OffsetItem
+
+public static class OffsetExtensions
+    public static void Split(Offset current, Double station, Offset before, Offset after)
+    public static void Join(Offset current, AlignmentJoinType joinType, Offset first, Double firstLength, Offset second, Double secondLength)
+    public static Boolean EqualsWith(Offset current, Offset offset, Double station)
+    public static Boolean EqualsWith(Offset current, Offset offset, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public static void CopyFrom(Offset to, Offset from, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+
+public struct Offset.OffsetItem
+    public Double Station
+    public Double Offset
+    public Offset.OffsetItem(Double station, Double offset)
+    public Offset.OffsetItem(Offset.OffsetItem item)
+    public static Offset.OffsetItem LoadFromStg(StgNode stgNode)
+    public static Offset.OffsetItem LoadFromStg(StgNode stgNode, Offset.OffsetItem defaultValue)
+    public static void SaveToStg(Offset.OffsetItem node, StgNode stgNode)
+    public static void SaveToStg(Offset.OffsetItem node, StgNode stgNode, Offset.OffsetItem defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, Offset.OffsetItem defaultValue)
+    public Boolean Equals(Offset.OffsetItem other)
+
+public class ZeroOffset
+    public ZeroOffset(Object owner)
+    public Double[] Stations { get; }
+    public Boolean IsEmpty { get; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public Boolean TryGetValue(Double station, Double firstValue, Double lastValue)
+
+=== namespace Topomatic.Alg.Parameters ===
+
+public class AlignmentParameters : UndoObject
+    public AlignmentParameters(Alignment owner)
+    public Object Owner { get; set; }
+    public event EventHandler QuantityChanged
+    public Boolean Contains(String variable)
+    public IParameter<T> DefineParameterTable<...>(String variable, String caption, BehaviorType behaviorType, T defaultValue, Boolean overrideExisting, Boolean isSystem)
+    public IParameter<T> DefineComputedParameter<...>(String variable, String caption, Func<Alignment, Double, T> getValue, Action<Alignment, Double, T> setValue, Boolean overrideExisting)
+    public IParameter<T> DefineComputedParameter<...>(U sender, String variable, String caption, Func<U, Double, T> getValue, Action<U, Double, T> setValue, Boolean overrideExisting)
+    public IParameter<T> DefineSectionParameter<...>(String variable, String caption, BehaviorType behaviorType, T defaultValue, Boolean overrideExisting, SectionParameterAffect affect, Boolean canCopy)
+    public Boolean TryGetValue<...>(String key, IParameter<T> parameter)
+    public Boolean TryGetValue(String key, IParameter parameter)
+    public Boolean TryGetTableValue(String key, IParameter parameter)
+    public Boolean TryGetTableValue<...>(String key, IParameter<T> parameter)
+    public Boolean Remove(String key)
+    public IDictionary<String, T> GetStationParams<...>(Double station)
+    public IEnumerable<KeyValuePair<String, IParameter>> GetTableParameters()
+    public IEnumerable<KeyValuePair<String, IParameter>> GetComputedParameters()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum BehaviorType
+    Discrete = 0
+    Interpolate = 1
+    Default = 2
+
+public class BooleanParameter : ParameterTable<Boolean>
+    public BooleanParameter(Object parent, String caption, BehaviorType behavoirType)
+    public BooleanParameter(Object parent, String caption, BehaviorType behavoirType, Boolean defaultValue)
+    public BooleanParameter(Object parent, String caption, BehaviorType behavoirType, Boolean defaultValue, Boolean isSystem)
+    public Boolean Item { get; set; }
+    Object Topomatic.Alg.Parameters.IParameter.Item { }
+    public String Caption { get; }
+    public ParameterType ParameterType { get; }
+    protected virtual Boolean Clone(Double station)
+    protected virtual Boolean Clone(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class DoubleParameter : ParameterTable<Double>
+    public DoubleParameter(Object parent, String caption, BehaviorType behavoirType)
+    public DoubleParameter(Object parent, String caption, BehaviorType behavoirType, Double defaultValue)
+    public DoubleParameter(Object parent, String caption, BehaviorType behavoirType, Double defaultValue, Boolean isSystem)
+    public Double Item { get; set; }
+    Object Topomatic.Alg.Parameters.IParameter.Item { }
+    public String Caption { get; }
+    public ParameterType ParameterType { get; }
+    protected virtual Double Clone(Int32 index)
+    protected virtual Double Clone(Double station)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class IntegerParameter : ParameterTable<Int32>
+    public IntegerParameter(Object parent, String caption, BehaviorType behavoirType)
+    public IntegerParameter(Object parent, String caption, BehaviorType behavoirType, Int32 defaultValue)
+    public IntegerParameter(Object parent, String caption, BehaviorType behavoirType, Int32 defaultValue, Boolean isSystem)
+    public Int32 Item { get; set; }
+    Object Topomatic.Alg.Parameters.IParameter.Item { }
+    public String Caption { get; }
+    public ParameterType ParameterType { get; }
+    protected virtual Int32 Clone(Int32 index)
+    protected virtual Int32 Clone(Double station)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public interface IParameter
+    public Object Item { get; set; }
+    public String Caption { get; }
+    public ParameterType ParameterType { get; }
+
+public interface IParameterTable
+    public BehaviorType BehaviorType { get; }
+    public Boolean IsSystem { get; }
+    public Int32 Count { get; }
+    public abstract Boolean Add(Double station, Object obj)
+    public abstract void SetValue(Int32 index, Object obj)
+    public abstract void Remove(Double station)
+    public abstract void RemoveAt(Int32 index)
+    public abstract Object GetValue(Int32 index)
+    public abstract Object CloneValue(Int32 index)
+    public abstract Object CloneValue(Double station)
+    public abstract Double GetStation(Int32 index)
+    public abstract Int32 GetIndex(Double station)
+    public abstract void Clear()
+
+public interface IParameterTable<T>
+    public T DefaultValue { get; }
+    public abstract void SetValue(Int32 index, T obj)
+    public abstract T GetValue(Int32 index)
+    public abstract T CloneValue(Int32 index)
+    public abstract T CloneValue(Double station)
+
+public interface IParameter<T>
+    public T Item { get; set; }
+
+public interface ISectionParameter
+    public SectionParameterAffect Affect { get; }
+    public Boolean CanCopy { get; }
+
+public abstract class ParameterTable<T> : UpdatableObject
+    public ParameterTable(Object owner, BehaviorType behaviorType)
+    public ParameterTable(Object owner, BehaviorType behaviorType, T defaultValue)
+    public ParameterTable(Object owner, BehaviorType behaviorType, T defaultValue, Boolean isSystem)
+    protected TransactableList<KeyValuePair<Double, T>> InnerValues { get; }
+    public BehaviorType BehaviorType { get; }
+    public Boolean IsSystem { get; }
+    public Int32 Count { get; }
+    public T DefaultValue { get; }
+    public Object Owner { get; set; }
+    protected Int32 Search(Double station)
+    protected abstract T Clone(Int32 index)
+    protected abstract T Clone(Double station)
+    public Boolean Add(Double station, Object obj)
+    public void SetValue(Int32 index, T obj)
+    public void Remove(Double station)
+    public void RemoveAt(Int32 index)
+    public T GetValue(Int32 index)
+    public T CloneValue(Int32 index)
+    public T CloneValue(Double station)
+    public Double GetStation(Int32 index)
+    public Int32 GetIndex(Double station)
+    public void Clear()
+
+public enum ParameterType
+    Computed = 0
+    Integer = 1
+    Double = 2
+    Boolean = 3
+    String = 4
+
+public enum SectionParameterAffect
+    None = 0
+    Left = 1
+    Right = 2
+
+public class StringParameter : ParameterTable<String>
+    public StringParameter(Object parent, String caption, BehaviorType behavoirType)
+    public StringParameter(Object parent, String caption, BehaviorType behavoirType, String defaultValue)
+    public StringParameter(Object parent, String caption, BehaviorType behavoirType, String defaultValue, Boolean isSystem)
+    public String Item { get; set; }
+    Object Topomatic.Alg.Parameters.IParameter.Item { }
+    public String Caption { get; }
+    public ParameterType ParameterType { get; }
+    protected virtual String Clone(Double station)
+    protected virtual String Clone(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Pipes ===
+
+public interface IPipeContainer
+    public Pipe Pipe { get; }
+
+public class Pipe : UpdatableObject
+    public Pipe(Object owner)
+    public Object Owner { get; set; }
+    public Double Station { get; set; }
+    public Double Angle { get; set; }
+    public Double LengthToStart { get; set; }
+    public Double LengthToEnd { get; set; }
+    public Double ElevationStart { get; set; }
+    public Double ElevationEnd { get; set; }
+    public Double Diameter { get; set; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public PipeSection Section { get; set; }
+    public Int32 HoleCount { get; set; }
+    public PipeMaterial Material { get; set; }
+    public PipeType Type { get; set; }
+    public PipeMode Mode { get; set; }
+    public Boolean LeaderVisible { get; set; }
+    public Boolean LeaderFromStart { get; set; }
+    public Boolean LeaderInverted { get; set; }
+    public Vector2D LeaderPosition { get; set; }
+    public Double LeaderRotation { get; set; }
+    Pipe Topomatic.Alg.Pipes.IPipeContainer.Pipe { }
+    public String Documents { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Assign(Pipe other)
+    public Boolean IsEquals(Pipe other)
+
+public static class PipeExtensions
+    public static Boolean GetStartHeadPos(Pipe pipe, Alignment alg, Vector2D pos)
+    public static Boolean GetEndHeadPos(Pipe pipe, Alignment alg, Vector2D pos)
+    public static String LeaderText1(Pipe pipe)
+    public static String LeaderText2(Pipe pipe)
+
+public enum PipeMaterial
+    Concrete = 0
+    Metal = 1
+    Corrugate = 2
+    Spiral = 3
+
+public enum PipeMode
+    Bottom = 0
+    Top = 1
+
+public class PipesCollection : UpdatableObject
+    public PipesCollection(Alignment alignment)
+    public Alignment Alignment { get; }
+    public Int32 Count { get; }
+    public Pipe Item { get; }
+    public Object Owner { get; set; }
+    public void Clear()
+    public Pipe Add()
+    public void RemoveAt(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum PipeSection
+    Circular = 0
+    Rectangular = 1
+
+public enum PipeType
+    Existing = 0
+    Project = 1
+    Reconstructed = 2
+
+=== namespace Topomatic.Alg.Plan ===
+
+public struct PlanLine.MultiPlanData.DataItem
+    public Double T1
+    public Double T2
+    public Double P1
+    public Double P2
+    public Double M1
+    public Double M2
+    public Double Alpha
+    public Double CurveStart
+    public Double RadialCurveStart
+    public Double RadialCurveEnd
+    public Double CurveEnd
+    public Double CurveLength
+    public Double D { get; }
+    public Double Station { get; }
+
+public class PlanLine.MultiPlanData : PlanLine.PlanData
+    public PlanLine.MultiPlanData.DataItem Item { get; }
+    public Int32 Count { get; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public IEnumerator<PlanLine.MultiPlanData.DataItem> GetEnumerator()
+    nested: DataItem
+
+public abstract class PlanLine.PlanData
+    public Double P { get; }
+    public Double Beta { get; }
+    public Double K { get; }
+    public Double T1 { get; }
+    public Double T2 { get; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+
+public class PlanLineSolver.PlanDataSolver
+    public PlanLineSolver.PlanDataSolver()
+    public PlanLine.PlanData PlanData { get; }
+    public PlanLineSolver.PlanDataSolver.SolverItem Item { get; }
+    public Boolean Execute(IList<PlanLine.Vertex.VertexItem> items, Double beta, Double summKoeff, Double station, Boolean multiRadiusExtendedPCalculation)
+    nested: SolverItem
+
+public class PlanLine : UndoObject
+    public PlanLine(Object owner)
+    public CompoundLine CompoundLine { get; }
+    public PlanLine.Vertex Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public Double MaxRadius { get; }
+    public Double MinRadius { get; }
+    public Double MinLength { get; }
+    public Double MaxLength { get; }
+    public Boolean MultiRadius { get; }
+    public Boolean MultiRadiusExtendedPCalculation { get; set; }
+    public Boolean AutomaticNames { get; set; }
+    protected List<Vector2D> IntermediateTops(PlanLine.Vertex vertex)
+    protected void Refresh()
+    protected void Invalidate()
+    public void Invert()
+    public void Assign(PlanLine planLine)
+    protected virtual void OnRefreshCompoundLine()
+    protected virtual PlanLine.VertexValidation VertexValid(Int32 index, PlanLine.Vertex vertex)
+    public PlanLine.VertexValidation VertexChangeValid(Int32 index, PlanLine.Vertex vertex)
+    public PlanLine.VertexValidation VertexRemoveValid(Int32 index)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public Int32 IndexOf(PlanLine.Vertex item)
+    public void Insert(Int32 index, PlanLine.Vertex item)
+    public void RemoveAt(Int32 index)
+    public void Add(PlanLine.Vertex item)
+    public void Clear()
+    public Boolean Contains(PlanLine.Vertex item)
+    public void CopyTo(PlanLine.Vertex[] array, Int32 arrayIndex)
+    public Boolean Remove(PlanLine.Vertex item)
+    public IEnumerator<PlanLine.Vertex> GetEnumerator()
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public Boolean SearchNearest(Double station, Int32 index)
+    public PlanLine.Vertex SearchNearest(Double station)
+    public Boolean Equals(PlanLine other)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    nested: Vertex
+    nested: VertexValidation
+    nested: PlanData
+    nested: SinglePlanData
+    nested: MultiPlanData
+
+public class PlanLineSegmentEditableItem : EditableItem
+    public PlanLineSegmentEditableItem(Object parent)
+    public Vector2D TextOffset { get; set; }
+    public Double AdditionalAngle { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanLineSegmentEditableItemsKey : EditableItemsKey
+    public PlanLineSegmentEditableItemsKey(Int32 firstVertexIndex, UInt32 firstVertexId, Int32 secondVertexIndex, UInt32 secondVertexId)
+    public Int32 FirstVertexIndex { get; }
+    public UInt32 FirstVertexId { get; }
+    public Int32 SecondVertexIndex { get; }
+    public UInt32 SecondVertexId { get; }
+    protected virtual Int32 ResolveHashCode()
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public static class PlanLineSolver
+    public static Boolean SolvekXY(Vector2D pos1, Vector2D pos2, Double kX, Double kY)
+    public static PlanLine.PlanData SolvePlanData(IList<PlanLine.Vertex.VertexItem> items, Double station, Double beta, Double summKoeff, Boolean multiRadiusExtendedPCalculation)
+    public static void PlanVertexesToCompoundLine(IList<PlanLine.Vertex> vertexes, CompoundLine compoundLine)
+    public static void CompoundLineToPlanVertexes(PlanLine planLine, CompoundLine compoundLine)
+    public static Boolean PlanVertexesValid(IList<PlanLine.Vertex> vertexes)
+    public static KeyValuePair<Int32, PlanLine.VertexValidation>[] PlanLineValid(PlanLine planLine)
+    public static Boolean GetVertexTopList(PlanLine.Vertex vertex, List<Vector2D> tops, Boolean multiRadiusExtendedPCalculation)
+    public static void Split(PlanLine current, Double station, PlanLine before, PlanLine after)
+    public static void Join(PlanLine current, AlignmentJoinType joinType, PlanLine first, PlanLine second)
+    public static Boolean JoinVertexes(PlanLine current, Int32 index1, Int32 index2)
+    nested: PlanDataSolver
+
+public class PlanVertexEditableItem : EditableItem
+    public PlanVertexEditableItem(Object parent)
+    public Vector2D TextOffset { get; set; }
+    public Double AdditionalAngle { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanVertexEditableItemsKey : EditableItemsKey
+    public PlanVertexEditableItemsKey(Int32 vertexIndex, UInt32 id, Int32 dataIndex)
+    public Int32 VertexIndex { get; }
+    public UInt32 ID { get; }
+    public Int32 DataIndex { get; }
+    protected virtual Int32 ResolveHashCode()
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanVertexElementEditableItem : EditableItem
+    public PlanVertexElementEditableItem(Object parent)
+    public Vector2D TextOffset { get; set; }
+    public Double AdditionalAngle { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanVertexElementEditableItemsKey : EditableItemsKey
+    public PlanVertexElementEditableItemsKey(Int32 vertexIndex, UInt32 id, Int32 dataType, Int32 dataIndex)
+    public Int32 VertexIndex { get; }
+    public UInt32 ID { get; }
+    public Int32 DataType { get; }
+    public Int32 DataIndex { get; }
+    protected virtual Int32 ResolveHashCode()
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanLine.SinglePlanData : PlanLine.PlanData
+    public Double D { get; }
+    public Double B { get; }
+    public Double BTC { get; }
+    public Double BCC { get; }
+    public Double ETC { get; }
+    public Double ECC { get; }
+    public Double P1 { get; }
+    public Double P2 { get; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+
+public struct PlanLineSolver.PlanDataSolver.SolverItem
+    public Vector2D StartPos
+    public Vector2D EndPos
+    public Vector2D CenterPos
+    public Double Radius
+    public Double Angle
+    public Double P1
+    public Double P2
+    public Double L1
+    public Double L2
+    public Double LeftAngle
+    public Double RightAngle
+    public Vector2D CurveStartPos { get; }
+    public Vector2D CurveEndPos { get; }
+    public Double CurveAngle { get; }
+    public Double CurveLength { get; }
+
+public class PlanLine.Vertex : UpdatableObject
+    public PlanLine.Vertex()
+    public PlanLine.Vertex(PlanLine.Vertex vertex)
+    public UInt32 ID { get; }
+    public String Name { get; set; }
+    public Vector2D Position { get; set; }
+    public Double P { get; }
+    public Double Beta { get; }
+    public Double MinLineLength { get; set; }
+    public PlanLine PlanLine { get; }
+    public Double SummKoeff { get; }
+    public PlanLine.PlanData PlanData { get; }
+    public IList<Vector2D> IntermediateTops { get; }
+    public PlanLine.Vertex.VertexItem Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public virtual void Assign(PlanLine.Vertex item)
+    public Boolean Valid()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public Int32 IndexOf(PlanLine.Vertex.VertexItem item)
+    public void Insert(Int32 index, PlanLine.Vertex.VertexItem item)
+    public void RemoveAt(Int32 index)
+    public void Add(PlanLine.Vertex.VertexItem item)
+    public void Clear()
+    public Boolean Contains(PlanLine.Vertex.VertexItem item)
+    public void CopyTo(PlanLine.Vertex.VertexItem[] array, Int32 arrayIndex)
+    public Boolean Remove(PlanLine.Vertex.VertexItem item)
+    public IEnumerator<PlanLine.Vertex.VertexItem> GetEnumerator()
+    public Boolean Equals(PlanLine.Vertex other)
+    nested: VertexItem
+
+public struct PlanLine.Vertex.VertexItem
+    public Double L1
+    public Double R
+    public Double K
+    public Double L2
+    public Boolean Equals(PlanLine.Vertex.VertexItem other)
+
+public enum PlanLine.VertexValidation
+    Valid = 0
+    FirstVertexNotEmpty = 1
+    LastVertexNotEmpty = 2
+    WrongClothLength = 3
+    CurvesSects = 4
+    PositionsEquals = 5
+    ElementsListWrong = 6
+
+=== namespace Topomatic.Alg.Plugins ===
+
+public abstract class AlignmentPlugin : UndoObject
+    public AlignmentPlugin(Object owner)
+    public Boolean VisualEmpty { get; }
+    public Object Owner { get; set; }
+    public virtual void ModifyVolumes(List<CrsModifiedVolume> volumes, Section section)
+    protected abstract void OnLoadFromStg(StgNode node)
+    protected abstract void OnSaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class AlignmentPlugins
+    public AlignmentPlugins(Object owner)
+    public AlignmentPlugin Item { get; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public void Add(String uid, AlignmentPlugin plugin)
+    public Boolean Contains(String uid)
+    public Boolean TryGetValue(String uid, AlignmentPlugin value)
+    public Boolean IsVisualEmpty(String uid)
+    public void ModifyVolumes(List<CrsModifiedVolume> volumes, Section section)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerator<KeyValuePair<String, AlignmentPlugin>> GetEnumerator()
+
+public interface IAlignmentPluginInitializator
+    public abstract void CreatePlugins(Alignment alignment)
+    public abstract void ChangeAlignment(Alignment alignment)
+    public abstract void ClosePlugins(Alignment alignment)
+    public abstract Boolean MergePlugins(Alignment origin, Alignment local, Alignment remote, Alignment result, VcsContext context)
+
+public interface IAlignmentPluginRelativePathsContainer
+    public abstract void RefreshRelativePath(Alignment alignment, URI folderUri)
+    public abstract void GetRelativePaths(Alignment alignment, IList<String> paths)
+    public abstract void ReplaceRelativePath(Alignment alignment, String oldValue, String newValue)
+
+=== namespace Topomatic.Alg.Prf ===
+
+public class AgProfile : UndoObject
+    public AgProfile(Object owner)
+    public Double MinStation { get; }
+    public Double MaxStation { get; }

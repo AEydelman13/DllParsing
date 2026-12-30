@@ -1,0 +1,82 @@
+﻿// Topomatic.Alg.part003.txt (часть 3)
+    public Double NotchStep { get; set; }
+    public String TextStandardName { get; }
+    public String StepTextStandardName { get; }
+    public Boolean DefaultShowDecimal { get; set; }
+    public Double Step { get; set; }
+    public Boolean ShowStep { get; set; }
+    public Boolean RoundStep { get; set; }
+    public Boolean Top { get; set; }
+    public Boolean Rotated90 { get; set; }
+    public Single SizeRight { get; set; }
+    public Single SizeLeft { get; set; }
+    public void CopyProperties(StationingStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public sealed class VertexesStyle : AlignmentLayerStyleItem
+    public VertexesStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public void CopyProperties(VertexesStyle style)
+
+=== namespace Topomatic.Alg.SystemClasses ===
+
+public sealed class DesignStatusFemalePropertyTypeConverter : BaseEnumConverter
+    public DesignStatusFemalePropertyTypeConverter()
+
+public sealed class DesignStatusMalePropertyTypeConverter : BaseEnumConverter
+    public DesignStatusMalePropertyTypeConverter()
+
+=== namespace Topomatic.Alg.Vcs ===
+
+public class AlgConflictResolver
+    public const String MERGE_PLAN_ALIACES = MERGE_PLAN_ALIACES
+    public const String MERGE_CONSTRUCTION_ALIACES = MERGE_CONSTRUCTION_ALIACES
+    public const String MERGE_SECTIONS = MERGE_SECTIONS
+    public AlgConflictResolver()
+    public static Boolean MergePlanLine(VcsContext context, PlanLine origin, PlanLine local, PlanLine remote, PlanLine result)
+    public static Section Find(SectionList sections, Double station)
+    protected virtual Boolean ResolveTransition(Transition origin, Transition local, Transition remote, Transition result, VcsContext context)
+    public virtual Boolean ResolveConflict(Alignment origin, Alignment local, Alignment remote, Alignment result, VcsContext context)
+    nested: MergedPlanVertexAlias
+    nested: MergedSectionTuple
+    nested: BoundedObject
+    nested: ProfileBoundedObject
+    nested: SectionBoundedObject
+    nested: WindowBoundedObject
+
+public class AlgConflictResolver.BoundedObject
+    public AlgConflictResolver.BoundedObject(BoundingBox2D bounds)
+    public AlgConflictResolver.BoundedObject(Vector2D pos)
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+
+public struct AlgConflictResolver.MergedPlanVertexAlias
+    public UInt32 UID
+    public Int32 Index
+
+public struct AlgConflictResolver.MergedSectionTuple
+    public Double Station
+    public UInt32 Result
+    public Nullable<UInt32> Origin
+    public Nullable<UInt32> Local
+    public Nullable<UInt32> Remote
+
+public class AlgConflictResolver.ProfileBoundedObject : AlgConflictResolver.BoundedObject
+    public AlgConflictResolver.ProfileBoundedObject(Vector2D pos, Int32 transitionIndex)
+    public AlgConflictResolver.ProfileBoundedObject(BoundingBox2D bounds, Int32 transitionIndex)
+    public Int32 TransitionIndex { get; }
+
+public class AlgConflictResolver.SectionBoundedObject : AlgConflictResolver.BoundedObject
+    public AlgConflictResolver.SectionBoundedObject(BoundingBox2D bounds, Double startStation, Double endStation)
+    public AlgConflictResolver.SectionBoundedObject(Vector2D pos, Double startStation, Double endStation)
+    public AlgConflictResolver.SectionBoundedObject(BoundingBox2D bounds, Double station)
+    public AlgConflictResolver.SectionBoundedObject(Vector2D pos, Double station)
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+
+public class AlgConflictResolver.WindowBoundedObject : AlgConflictResolver.BoundedObject
+    public AlgConflictResolver.WindowBoundedObject(Vector2D pos, String windowUID)
+    public AlgConflictResolver.WindowBoundedObject(BoundingBox2D bounds, String windowUID)
+    public String WindowUID { get; }

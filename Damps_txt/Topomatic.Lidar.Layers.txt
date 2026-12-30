@@ -1,0 +1,46 @@
+﻿// Topomatic.Lidar.Layers.txt (часть 1)
+// Topomatic.Lidar.Layers, версия 1.0.0.0
+
+=== namespace Topomatic.Lidar.Layers ===
+
+public class LidarCrossSectionLayer : LidarSectionLayer
+    public LidarCrossSectionLayer()
+    public AlignmentModel Model { get; }
+    public virtual LidarBuffer GetBuffer()
+    public virtual Boolean GetSection(Vector2D a, Vector2D b, Surface surface)
+
+public class LidarCustomSectionLayer : LidarSectionLayer
+    public LidarCustomSectionLayer(Surface surface, LidarBuffer buffer, Vector2D a, Vector2D b, Double width)
+    public virtual LidarBuffer GetBuffer()
+    public virtual Boolean GetSection(Vector2D a, Vector2D b, Surface surface)
+
+public class LidarPlanLayer : CadViewLayer
+    public static Guid Guid
+    public LidarPlanLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public Surface Surface { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual Boolean OnGetLimits3d(BoundingBox3D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnPaint3d(DeviceContext dc)
+
+public class LidarRenderer
+    public LidarRenderer()
+    public static void Render2d(DeviceContext dc, LidarBuffer buffer, Single thickness)
+    public static void Render3d(DeviceContext dc, LidarBuffer buffer, Single thickness)
+
+public abstract class LidarSectionLayer : CadViewLayer
+    public static Guid Guid
+    public LidarSectionLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    protected ILidarSettings LidarSettings { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public abstract LidarBuffer GetBuffer()
+    public abstract Boolean GetSection(Vector2D a, Vector2D b, Surface surface)

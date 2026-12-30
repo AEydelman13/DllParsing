@@ -1,0 +1,17 @@
+﻿// Topomatic.Srv.Sheets.txt (часть 1)
+// Topomatic.Srv.Sheets, версия 16.0.67.40
+
+=== namespace Topomatic.Srv.Sheets ===
+
+public sealed class SrvSheetsPluginHost : PluginHostInitializator
+    public SrvSheetsPluginHost()
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.Srv.Sheets.Sheets ===
+
+public class SelectRepersWizardPage : UserSheetWizardFrame
+    public SelectRepersWizardPage()
+    public String Title { get; }
+    public virtual void OnInitialize(UserSheet sheet)
+    public virtual Boolean OnFinallize(UserSheet sheet)
+    protected virtual void Dispose(Boolean disposing)

@@ -1,0 +1,1000 @@
+﻿// Topomatic.Crs.txt (часть 1)
+// Topomatic.Crs, версия 16.0.67.40
+
+=== namespace Topomatic.Crs ===
+
+public class ActConstructionManager
+    public ActConstructionManager Instance { get; }
+    public ActConstruction Load(String name)
+
+public class ActPythonManager
+    public ActPythonManager Instance { get; }
+    public ScriptScope LoadModule(String module)
+    public Object CreateInstance(Object ptype)
+    public void SetProperty(Object instance, String name, Object value)
+    public Object GetProperty(Object instance, String name)
+    public Object CallMethod(Object instance, String name, Object[] args)
+
+public enum BuildMode
+    Existing = 1
+    Project = 3
+    Volume = 7
+    ModifyParameters = 14
+
+public class CrsLine : UpdatableObject
+    public CrsLine()
+    public CrsLine(IEnumerable<CrsLineNode> nodes)
+    public CrsLine(IEnumerable<Vector2D> nodes)
+    public Double MinOffset { get; }
+    public Double MaxOffset { get; }
+    public Boolean Closed { get; set; }
+    public CrsLineNode Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public void Append(IEnumerable<CrsLineNode> nodes)
+    public IEnumerable<Int32> FindNodes(Double offset)
+    public Boolean GetY(Double offset, List<Double> values)
+    public Boolean GetY(Double offset, List<KeyValuePair<Int32, Double>> values)
+    public Boolean GetY(Double offset, Double value)
+    public IList<Vector2D> ConvertToVectorList()
+    public Int32 IndexOf(CrsLineNode item)
+    public void Insert(Int32 index, CrsLineNode item)
+    public void RemoveAt(Int32 index)
+    public void Add(CrsLineNode item)
+    public void Clear()
+    public Boolean Contains(CrsLineNode item)
+    public void CopyTo(CrsLineNode[] array, Int32 arrayIndex)
+    public Boolean Remove(CrsLineNode item)
+    public IEnumerator<CrsLineNode> GetEnumerator()
+    public Object Clone()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public Boolean Equals(CrsLine other)
+
+public struct CrsLineNode
+    public Double Offset
+    public Double Elevation
+    public Int32 Code
+    public CrsLineNode(Double offset, Double elevation)
+    public CrsLineNode(Double offset, Double elevation, Int32 code)
+    public static CrsLineNode LoadFromStg(StgNode stgNode)
+    public static CrsLineNode LoadFromStg(StgNode stgNode, CrsLineNode defaultValue)
+    public static void SaveToStg(CrsLineNode prfNode, StgNode stgNode)
+    public static void SaveToStg(CrsLineNode prfNode, StgNode stgNode, CrsLineNode defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, CrsLineNode defaultValue)
+    public Boolean Equals(CrsLineNode other)
+
+public struct CrsModifiedVolume
+    public CrsVolume Volume
+    public String GeologyGroundId
+
+public interface ICrsBuilder
+    public abstract CrsDesignContext BuildTemplate(Double station, CrsLine staticEg, CrsLine sectionLine, ActConstruction construction, BuildMode mode, Boolean clipContours, ICrsBuilderListener listener)
+
+public interface ICrsBuilderListener
+    public Double Station { get; set; }
+    public abstract void Error(String text)
+    public abstract void Warning(String text)
+    public abstract void Message(String text)
+    public abstract void Clear()
+
+public interface ICrsDesignContextBuilder
+    public abstract void Build(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+
+=== namespace Topomatic.Crs.Ast ===
+
+public abstract class ActBaseComponent : ActStatement
+    public ActBaseComponent()
+    public String Name { get; set; }
+    public Boolean Visible { get; set; }
+    public Object Owner { get; set; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public virtual void BeginUpdate()
+    public virtual void EndUpdate()
+
+public enum ActBuildStatus
+    Success = 0
+    Error = 1
+    None = 2
+
+public class ActComponent : ActBaseComponent
+    public ActComponent()
+    public ComponentType Type { get; }
+    public String TypeName { get; }
+    public String AllowedComponentTypes { get; }
+    public PropertyList Properties { get; }
+    public SemanticList Semantic { get; }
+    public ActBaseComponent Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public static ActSimpleNode CreateNode(String name, AstExpression x, AstExpression y)
+    public static ActRelativeNode CreateNode(String name, AstExpression node, AstExpression x, AstExpression y)
+    public static ActTwoRayNode CreateNodeRays(String name, AstExpression ray1, AstExpression ray2)
+    public static ActRayContainerNode CreateNodeConstruction(String name, AstExpression ray, AstExpression container, Int32 index)
+    public static ActRayContainerNode CreateNodeConstruction(String name, AstExpression ray, AstExpression container)
+    public static ActRayContourNode CreateNodeContour(String name, AstExpression ray, AstExpression contour, Int32 index)
+    public static ActRayContourNode CreateNodeContour(String name, AstExpression ray, AstExpression contour)
+    public static ActSimpleNode CreateNode(String name, Double x, Double y)
+    public static ActSimpleNode CreateNode(String name, Double x, Double y, Int32 code)
+    public static ActRelativeNode CreateNode(String name, String node, Double x, Double y)
+    public static ActTwoRayNode CreateNodeRays(String name, String ray1, String ray2)
+    public static ActRayContourNode CreateNodeContour(String name, String ray, String contour)
+    public static ActSimpleRay CreateRay(String name, AstExpression node, AstExpression x, AstExpression y)
+    public static ActSimpleRay CreateRay(String name, String node, Double x, Double y)
+    public static ActTwoNodeRay CreateRayNodes(String name, AstExpression node1, AstExpression node2)
+    public static ActSimpleContour CreateContour(String name, IEnumerable<AstExpression> nodes)
+    public static ActSegmentContour CreateContourSegment(String name, AstExpression contour, AstExpression node1, AstExpression node2)
+    public static ActUnionContour CreateContourUnion(String name, IEnumerable<AstExpression> contours)
+    public static ActSimpleVolume CreateVolume(String name, AstExpression contour)
+    public static ActSegmentVolume CreateVolume(String name, AstExpression contour, AstExpression node1, AstExpression node2)
+    public static ActSectVolume CreateVolume(String name, AstExpression contour1, AstExpression contour2, Boolean firstUp)
+    public static ActSimpleVolume CreateVolume(String name, String contourName)
+    public static ActComponent CreateConstruction(String name, String typeName, ComponentType type, String allowedComponentTypes)
+    public static ActComponent CreateConstruction(String name, String typeName, ComponentType type)
+    public static ActComponent CreateConstruction(String name, String typeName)
+    public static ActComponent CreatePythonConstruction(String name, String typeName)
+    public static ActBaseComponent CreateCopy(ActBaseComponent component)
+    public void Add(ActBaseComponent item)
+    public void Clear()
+    public Boolean Contains(ActBaseComponent item)
+    public void CopyTo(ActBaseComponent[] array, Int32 arrayIndex)
+    public IEnumerator<ActBaseComponent> GetEnumerator()
+    public Int32 IndexOf(ActBaseComponent item)
+    public void Insert(Int32 index, ActBaseComponent item)
+    public Boolean Remove(ActBaseComponent item)
+    public void RemoveAt(Int32 index)
+    public virtual void Walk(AstWalker walker)
+    public virtual String ToString()
+
+public class ActCondition : ActBaseComponent
+    public ActCondition()
+    public AstExpression Expression { get; set; }
+    public ActSequence True { get; }
+    public ActSequence False { get; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public ActBaseComponent Item { get; set; }
+    public virtual void Walk(AstWalker walker)
+    public Int32 IndexOf(ActBaseComponent item)
+    public void Insert(Int32 index, ActBaseComponent item)
+    public void RemoveAt(Int32 index)
+    public void Add(ActBaseComponent item)
+    public void Clear()
+    public Boolean Contains(ActBaseComponent item)
+    public void CopyTo(ActBaseComponent[] array, Int32 arrayIndex)
+    public Boolean Remove(ActBaseComponent item)
+    public IEnumerator<ActBaseComponent> GetEnumerator()
+
+public class ActConstruction : ActSequence
+    public ActConstruction()
+    public ActConstruction(Object owner)
+    public ActConstructionProperties Properties { get; }
+    public ActConstructionSemantics Semantics { get; }
+    public event EventHandler Changed
+    public event EventHandler NameChanged
+    public event EventHandler VisibleChanged
+    public event IndexerEventHandler AfterInsert
+    public event IndexerEventHandler AfterRemove
+    public ActConstruction Assign(ActConstruction source)
+    public Boolean Equals(ActConstruction construction)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    protected internal virtual void OnChanged(Object sender, EventArgs e)
+    protected internal virtual void OnNameChanged(Object sender, EventArgs e)
+    protected internal virtual void OnVisibleChanged(Object sender, EventArgs e)
+    protected internal virtual void OnAfterInsert(Object sender, IndexerEventArgs e)
+    protected internal virtual void OnAfterRemove(Object sender, IndexerEventArgs e)
+    public static void LoadConstruction(XmlReader reader, ActConstruction construction)
+    public static void LoadConstruction(XmlReader reader, ActConstruction construction, CrsContour eg, ActConstruction.AdditionalInfo info, List<CrsNode> crossing, IDictionary<String, Object> variables)
+    public static void SaveConstruction(XmlWriter writer, ActConstruction construction)
+    public static void SaveConstruction(XmlWriter writer, ActConstruction construction, CrsContour eg, ActConstruction.AdditionalInfo info, List<CrsNode> crossing, IDictionary<String, Object> variables)
+    public static void DefineComponentSemantic(ActComponent component)
+    nested: AdditionalInfo
+
+public class ActConstructionProperties
+    public ActConstructionProperties(Object owner)
+    public Object Owner { get; set; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public void Add(ActConstructionProperty property)
+    public void Clear()
+    public void BeginUpdate()
+    public void EndUpdate()
+    public IEnumerator<ActConstructionProperty> GetEnumerator()
+
+public class ActConstructionProperty
+    public ActConstructionProperty()
+    public String Name { get; set; }
+    public ActPropertyType Type { get; set; }
+    public String SmdxType { get; set; }
+    public Object DefaultValue { get; set; }
+    public String DisplayName { get; set; }
+    public String Category { get; set; }
+    public String Description { get; set; }
+
+public class ActConstructionSemantic
+    public ActConstructionSemantic()
+    public Int32 Code { get; set; }
+    public String Category { get; set; }
+    public String Volumes { get; set; }
+
+public class ActConstructionSemantics
+    public ActConstructionSemantics(Object owner)
+    public Object Owner { get; set; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public void Add(ActConstructionSemantic property)
+    public void Clear()
+    public void BeginUpdate()
+    public void EndUpdate()
+    public IEnumerator<ActConstructionSemantic> GetEnumerator()
+
+public abstract class ActContour : ActBaseComponent
+    public ActContour()
+    public Int32 Code { get; set; }
+    public Boolean IsRedLinePart { get; set; }
+    public Boolean IsFilling { get; set; }
+    public virtual String ToString()
+
+public abstract class ActNode : ActBaseComponent
+    public ActNode()
+    public Int32 Code { get; set; }
+    public virtual String ToString()
+
+public class ActProperty
+    public String Name { get; set; }
+    public AstExpression Value { get; set; }
+    public Object Owner { get; set; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public Boolean LoadFromStg(StgNode node, String typeName, Boolean semantic)
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public enum ActPropertyType
+    Integer = 0
+    Double = 1
+    String = 2
+    Boolean = 3
+    Side = 4
+    Node = 5
+    Contour = 6
+    Container = 7
+
+public abstract class ActRay : ActBaseComponent
+    public ActRay()
+    public Boolean Bidirectional { get; set; }
+    public virtual String ToString()
+
+public class ActRayContainerNode : ActNode
+    public ActRayContainerNode()
+    public AstExpression Ray { get; set; }
+    public AstExpression Container { get; set; }
+    public Int32 Index { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class ActRayContourNode : ActNode
+    public ActRayContourNode()
+    public AstExpression Ray { get; set; }
+    public AstExpression Contour { get; set; }
+    public Int32 Index { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class ActRelativeNode : ActNode
+    public ActRelativeNode()
+    public AstExpression Node { get; set; }
+    public AstExpression X { get; set; }
+    public AstExpression Y { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class ActReport : ActBaseComponent
+    public ActReport()
+    public String Message { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class ActSectVolume : ActVolume
+    public ActSectVolume()
+    public AstExpression Contour1 { get; set; }
+    public AstExpression Contour2 { get; set; }
+    public Boolean FirstUp { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class ActSegmentContour : ActContour
+    public ActSegmentContour()
+    public AstExpression Contour { get; set; }
+    public AstExpression Node1 { get; set; }
+    public AstExpression Node2 { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class ActSegmentVolume : ActVolume
+    public ActSegmentVolume()
+    public AstExpression Contour { get; set; }
+    public AstExpression Node1 { get; set; }
+    public AstExpression Node2 { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class ActSequence : ActBaseComponent
+    public ActSequence()
+    public ActBaseComponent Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual void Walk(AstWalker walker)
+    public void Add(ActBaseComponent component)
+    public void Insert(Int32 index, ActBaseComponent component)
+    public void RemoveAt(Int32 index)
+    public Boolean Remove(ActBaseComponent item)
+    public Int32 IndexOf(ActBaseComponent component)
+    public Boolean Contains(ActBaseComponent item)
+    public void CopyTo(ActBaseComponent[] array, Int32 arrayIndex)
+    public void Clear()
+    public IEnumerator<ActBaseComponent> GetEnumerator()
+    public ActBaseComponent FindByName(String name)
+
+public enum ActSide
+    Left = -1
+    Right = 1
+
+public class ActSimpleContour : ActContour
+    public ActSimpleContour()
+    public IEnumerable<AstExpression> Nodes { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class ActSimpleNode : ActNode
+    public ActSimpleNode()
+    public AstExpression X { get; set; }
+    public AstExpression Y { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class ActSimpleRay : ActRay
+    public ActSimpleRay()
+    public AstExpression Node { get; set; }
+    public AstExpression X { get; set; }
+    public AstExpression Y { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class ActSimpleVolume : ActVolume
+    public ActSimpleVolume()
+    public AstExpression Contour { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public abstract class ActStatement : AstStatement
+    protected ActStatement()
+
+public class ActSwitch : ActBaseComponent
+    public ActSwitch()
+    public AstExpression Expression { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public ActBaseComponent Item { get; set; }
+    public virtual void Walk(AstWalker walker)
+    public Int32 IndexOf(ActBaseComponent item)
+    public void Insert(Int32 index, ActBaseComponent item)
+    public void RemoveAt(Int32 index)
+    public void Add(ActBaseComponent item)
+    public void Clear()
+    public Boolean Contains(ActBaseComponent item)
+    public void CopyTo(ActBaseComponent[] array, Int32 arrayIndex)
+    public Boolean Remove(ActBaseComponent item)
+    public IEnumerator<ActBaseComponent> GetEnumerator()
+
+public class ActTwoNodeRay : ActRay
+    public ActTwoNodeRay()
+    public AstExpression Node1 { get; set; }
+    public AstExpression Node2 { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class ActTwoRayNode : ActNode
+    public ActTwoRayNode()
+    public AstExpression Ray1 { get; set; }
+    public AstExpression Ray2 { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class ActUnionContour : ActContour
+    public ActUnionContour()
+    public IEnumerable<AstExpression> Contours { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public abstract class ActVolume : ActBaseComponent
+    public ActVolume()
+    public CrsVolumeMode Mode { get; set; }
+    public Int32 Code { get; set; }
+    public SemanticDataSet Semantic { get; }
+    public Double Factor { get; set; }
+    public SemanticDataHolder Holder { get; }
+    public PropertyList SemanticEx { get; }
+    public virtual String ToString()
+
+public struct ActConstruction.AdditionalInfo
+    public Double ClElevation
+    public Double EgElevation
+    public Double EgInclination
+    public Double AgElevation
+    public Double AgLeftOffset
+    public Double AgRightOffset
+    public Double AgGrade
+
+public class AstAndExpression : AstExpression
+    public AstAndExpression()
+    public AstAndExpression(AstExpression left, AstExpression right)
+    public AstExpression Left { get; set; }
+    public AstExpression Right { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstArg : AstExpression
+    public AstArg(String name, AstExpression expression)
+    public AstArg(AstExpression expression)
+    public AstArg()
+    public String Name { get; set; }
+    public AstExpression Expression { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstAssertStatement : AstStatement
+    public AstAssertStatement()
+    public AstAssertStatement(AstExpression test, AstExpression message)
+    public AstExpression Test { get; set; }
+    public AstExpression Message { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstAssignmentStatement : AstStatement
+    public AstAssignmentStatement()
+    public AstAssignmentStatement(AstExpression left, AstExpression right)
+    public AstAssignmentStatement(AstExpression[] left, AstExpression right)
+    public AstExpressionCollection Left { get; }
+    public AstExpression Right { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstAugmentedAssignStatement : AstStatement
+    public AstAugmentedAssignStatement()
+    public AstAugmentedAssignStatement(AstOperator op, AstExpression left, AstExpression right)
+    public AstOperator Operator { get; set; }
+    public AstExpression Left { get; set; }
+    public AstExpression Right { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstBackQuoteExpression : AstExpression
+    public AstBackQuoteExpression()
+    public AstBackQuoteExpression(AstExpression expression)
+    public AstExpression Expression { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstBinaryExpression : AstExpression
+    public AstBinaryExpression()
+    public AstBinaryExpression(AstOperator op, AstExpression left, AstExpression right)
+    public AstExpression Left { get; set; }
+    public AstExpression Right { get; set; }
+    public AstOperator Operator { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstBreakStatement : AstStatement
+    public AstBreakStatement()
+    public virtual void Walk(AstWalker walker)
+
+public class AstCallExpression : AstExpression
+    public AstCallExpression()
+    public AstCallExpression(AstExpression target, AstArg[] args)
+    public AstExpression Target { get; set; }
+    public AstObjectCollection<AstArg> Args { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstClassDefinition : AstStatement
+    public AstClassDefinition()
+    public String Name { get; set; }
+    public AstExpressionCollection Bases { get; }
+    public AstStatementCollection Body { get; }
+    public AstExpressionCollection Decorators { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstCommentStatement : AstStatement
+    public AstCommentStatement()
+    public AstCommentStatement(String comment)
+    public String Comment { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstConditionalExpression : AstExpression
+    public AstConditionalExpression()
+    public AstConditionalExpression(AstExpression testExpression, AstExpression trueExpression, AstExpression falseExpression)
+    public AstExpression FalseExpression { get; set; }
+    public AstExpression Test { get; set; }
+    public AstExpression TrueExpression { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstConstantExpression : AstExpression
+    public AstConstantExpression()
+    public AstConstantExpression(Object value)
+    public Object Value { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstContinueStatement : AstStatement
+    public AstContinueStatement()
+    public virtual void Walk(AstWalker walker)
+
+public class AstDelStatement : AstStatement
+    public AstDelStatement()
+    public AstDelStatement(AstExpression[] expressions)
+    public AstExpressionCollection Expressions { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstDictionaryExpression : AstExpression
+    public AstDictionaryExpression()
+    public AstDictionaryExpression(AstSliceExpression[] expressions)
+    public AstObjectCollection<AstSliceExpression> Expressions { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstDottedName : AstObject
+    public AstDottedName(String[] names)
+    public List<String> Names { get; }
+    public String MakeString()
+    public virtual void Walk(AstWalker walker)
+
+public class AstErrorExpression : AstExpression
+    public AstErrorExpression()
+    public virtual void Walk(AstWalker walker)
+
+public class AstExecStatement : AstStatement
+    public AstExecStatement()
+    public AstExecStatement(AstExpression code, AstExpression locals, AstExpression globals)
+    public AstExpression Code { get; set; }
+    public AstExpression Locals { get; set; }
+    public AstExpression Globals { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public abstract class AstExpression : AstObject
+    protected AstExpression()
+
+public class AstExpressionCollection : AstObjectCollection<AstExpression>
+    public AstExpressionCollection()
+
+public class AstExpressionStatement : AstStatement
+    public AstExpressionStatement()
+    public AstExpressionStatement(AstExpression expression)
+    public AstExpression Expression { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstForStatement : AstStatement
+    public AstForStatement()
+    public AstForStatement(AstExpression left, AstExpression list, IEnumerable<AstStatement> body, IEnumerable<AstStatement> else_)
+    public AstExpression Left { get; set; }
+    public AstStatementCollection Body { get; }
+    public AstExpression List { get; set; }
+    public AstStatementCollection Else { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstFromImportStatement : AstStatement
+    public AstFromImportStatement()
+    public AstFromImportStatement(AstDottedName root, String[] names, String[] asNames)
+    public AstDottedName Root { get; set; }
+    public List<String> Names { get; }
+    public List<String> AsNames { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstFunctionDefinition : AstStatement
+    protected AstStatementCollection m_Body
+    public AstFunctionDefinition()
+    public AstFunctionDefinition(String name, AstParameter[] parameters)
+    public AstFunctionDefinition(String name, AstParameter[] parameters, AstStatement[] body)
+    public String Name { get; set; }
+    public Boolean IsLambda { get; set; }
+    public AstObjectCollection<AstParameter> Parameters { get; }
+    public AstStatementCollection Body { get; }
+    public AstExpressionCollection Decorators { get; }
+    public Boolean IsGenerator { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstGenerator
+    public AstGenerator()
+    public void Generate(AstObject ast, TextWriter writer)
+
+public class AstGeneratorExpression : AstExpression
+    public AstGeneratorExpression()
+    public AstGeneratorExpression(AstFunctionDefinition function, AstExpression iterable)
+    public AstFunctionDefinition Function { get; set; }
+    public AstExpression Iterable { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstGlobalStatement : AstStatement
+    public AstGlobalStatement(String[] names)
+    public List<String> Names { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstIfStatement : AstStatement
+    public AstIfStatement()
+    public AstIfStatement(AstIfStatementTest[] tests, AstStatement[] else_)
+    public AstObjectCollection<AstIfStatementTest> Tests { get; }
+    public AstStatementCollection ElseStatement { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstIfStatementTest : AstObject
+    public AstIfStatementTest()
+    public AstExpression Test { get; set; }
+    public AstStatementCollection Body { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstImportStatement : AstStatement
+    public AstImportStatement()
+    public AstImportStatement(AstDottedName[] names, String[] asNames)
+    public AstObjectCollection<AstDottedName> Names { get; }
+    public List<String> AsNames { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstIndexExpression : AstExpression
+    public AstIndexExpression()
+    public AstIndexExpression(AstExpression target, AstExpression index)
+    public AstExpression Target { get; set; }
+    public AstExpression Index { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstLambdaExpression : AstExpression
+    public AstLambdaExpression()
+    public AstLambdaExpression(AstFunctionDefinition function)
+    public AstFunctionDefinition Function { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstListComprehension : AstObject
+    public AstListComprehension()
+    public AstListComprehension(AstExpression item, AstListComprehensionIterator[] iterators)
+    public AstExpression Item { get; set; }
+    public AstObjectCollection<AstListComprehensionIterator> Iterators { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstListComprehensionFor : AstListComprehensionIterator
+    public AstListComprehensionFor()
+    public AstListComprehensionFor(AstExpression left, AstExpression list)
+    public AstExpression Left { get; set; }
+    public AstExpression List { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstListComprehensionIf : AstListComprehensionIterator
+    public AstListComprehensionIf()
+    public AstListComprehensionIf(AstExpression test)
+    public AstExpression Test { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public abstract class AstListComprehensionIterator : AstObject
+    protected AstListComprehensionIterator()
+
+public class AstListExpression : AstExpression
+    public AstListExpression(AstExpression[] items)
+    public AstExpressionCollection Expressions { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstMemberExpression : AstExpression
+    public AstMemberExpression()
+    public AstMemberExpression(AstExpression target, String name)
+    public AstExpression Target { get; set; }
+    public String Name { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstNameExpression : AstExpression
+    public AstNameExpression()
+    public AstNameExpression(String name)
+    public String Name { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public abstract class AstObject
+    protected AstObject()
+    public Location Start { get; set; }
+    public Location End { get; set; }
+    public LocationSpan Span { get; }
+    public abstract void Walk(AstWalker walker)
+    public virtual String ToString()
+
+public class AstObjectCollection<T> : AstObject
+    public AstObjectCollection()
+    public T Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Int32 IndexOf(T item)
+    public void Insert(Int32 index, T item)
+    public void RemoveAt(Int32 index)
+    public void Add(T item)
+    public void Clear()
+    public Boolean Contains(T item)
+    public void CopyTo(T[] array, Int32 arrayIndex)
+    public Boolean Remove(T item)
+    public void RemoveRange(Int32 index, Int32 count)
+    public void AddRange(IEnumerable<T> collection)
+    public IEnumerator<T> GetEnumerator()
+    public virtual void Walk(AstWalker walker)
+
+public enum AstOperator
+    None = 0
+    Not = 1
+    Pos = 2
+    Invert = 3
+    Negate = 4
+    Add = 5
+    Subtract = 6
+    Multiply = 7
+    Divide = 8
+    TrueDivide = 9
+    Mod = 10
+    BitwiseAnd = 11
+    BitwiseOr = 12
+    Xor = 13
+    LeftShift = 14
+    RightShift = 15
+    Power = 16
+    FloorDivide = 17
+    LessThan = 18
+    LessThanOrEqual = 19
+    GreaterThan = 20
+    GreaterThanOrEqual = 21
+    Equal = 22
+    NotEqual = 23
+    In = 24
+    NotIn = 25
+    IsNot = 26
+    Is = 27
+    ExclusiveOr = 13
+    Equals = 22
+    NotEquals = 23
+
+public class AstOrExpression : AstExpression
+    public AstOrExpression()
+    public AstOrExpression(AstExpression left, AstExpression right)
+    public AstExpression Left { get; set; }
+    public AstExpression Right { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstParameter : AstObject
+    public AstParameter(String name)
+    public AstParameter(String name, AstParameterKind kind)
+    public String Name { get; set; }
+    public AstExpression DefaultValue { get; set; }
+    public Boolean IsList { get; set; }
+    public Boolean IsDictionary { get; set; }
+    public AstParameterKind Kind { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public enum AstParameterKind
+    Normal = 0
+    List = 1
+    Dictionary = 2
+
+public class AstParenthesisExpression : AstExpression
+    public AstParenthesisExpression()
+    public AstParenthesisExpression(AstExpression expression)
+    public AstExpression Expression { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstParser
+    public AstParser()
+    public AstUnit Parse(TextReader codeStream, LanguageContext language)
+    public AstUnit Parse(TextReader codeStream, LanguageContext language, ErrorSink errorSink)
+
+public class AstPrintStatement : AstStatement
+    public AstPrintStatement(AstExpression destination, AstExpression[] expressions, Boolean trailingComma)
+    public AstExpression Destination { get; set; }
+    public AstExpressionCollection Expressions { get; }
+    public Boolean TrailingComma { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstRaiseStatement : AstStatement
+    public AstRaiseStatement()
+    public AstRaiseStatement(AstExpression type)
+    public AstExpression Type { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstReturnStatement : AstStatement
+    public AstReturnStatement()
+    public AstReturnStatement(AstExpression expression)
+    public AstExpression Expression { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstSliceExpression : AstExpression
+    public AstSliceExpression()
+    public AstSliceExpression(AstExpression start, AstExpression stop, AstExpression step, Boolean stepProvided)
+    public AstExpression SliceStart { get; set; }
+    public AstExpression SliceStop { get; set; }
+    public AstExpression SliceStep { get; set; }
+    public Boolean StepProvided { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public abstract class AstStatement : AstObject
+    protected AstStatement()
+    public String Documentation { get; set; }
+
+public class AstStatementCollection : AstObjectCollection<AstStatement>
+    public AstStatementCollection()
+
+public class AstSublistParameter : AstParameter
+    public AstSublistParameter(Int32 position, AstTupleExpression tuple)
+    public AstSublistParameter(String name, AstTupleExpression tuple)
+    public AstTupleExpression Tuple { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstTryStatement : AstStatement
+    public AstTryStatement()
+    public AstStatementCollection Body { get; }
+    public AstStatementCollection Else { get; }
+    public AstStatementCollection Finally { get; }
+    public AstObjectCollection<AstTryStatementHandler> Handlers { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstTryStatementHandler : AstObject
+    public AstTryStatementHandler()
+    public AstExpression Test { get; set; }
+    public AstExpression Target { get; set; }
+    public AstStatementCollection Body { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstTupleExpression : AstExpression
+    public AstTupleExpression()
+    public AstTupleExpression(Boolean expandable, AstExpression[] items)
+    public AstExpressionCollection Expressions { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstUnaryExpression : AstExpression
+    public AstUnaryExpression()
+    public AstUnaryExpression(AstOperator op, AstExpression expression)
+    public AstExpression Expression { get; set; }
+    public AstOperator Operator { get; set; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstUnit : AstStatement
+    public AstUnit()
+    public AstStatementCollection Body { get; }
+    public virtual void Walk(AstWalker walker)
+
+public class AstWalker
+    public AstWalker()
+    public virtual Boolean Walk(AstAndExpression node)
+    public virtual void PostWalk(AstAndExpression node)
+    public virtual Boolean Walk(AstBackQuoteExpression node)
+    public virtual void PostWalk(AstBackQuoteExpression node)
+    public virtual Boolean Walk(AstBinaryExpression node)
+    public virtual void PostWalk(AstBinaryExpression node)
+    public virtual Boolean Walk(AstCallExpression node)
+    public virtual void PostWalk(AstCallExpression node)
+    public virtual Boolean Walk(AstConditionalExpression node)
+    public virtual void PostWalk(AstConditionalExpression node)
+    public virtual Boolean Walk(AstConstantExpression node)
+    public virtual void PostWalk(AstConstantExpression node)
+    public virtual Boolean Walk(AstDictionaryExpression node)
+    public virtual void PostWalk(AstDictionaryExpression node)
+    public virtual Boolean Walk(AstErrorExpression node)
+    public virtual void PostWalk(AstErrorExpression node)
+    public virtual Boolean Walk(AstGeneratorExpression node)
+    public virtual void PostWalk(AstGeneratorExpression node)
+    public virtual Boolean Walk(AstIndexExpression node)
+    public virtual void PostWalk(AstIndexExpression node)
+    public virtual Boolean Walk(AstLambdaExpression node)
+    public virtual void PostWalk(AstLambdaExpression node)
+    public virtual Boolean Walk(AstListComprehension node)
+    public virtual void PostWalk(AstListComprehension node)
+    public virtual Boolean Walk(AstListExpression node)
+    public virtual void PostWalk(AstListExpression node)
+    public virtual Boolean Walk(AstMemberExpression node)
+    public virtual void PostWalk(AstMemberExpression node)
+    public virtual Boolean Walk(AstNameExpression node)
+    public virtual void PostWalk(AstNameExpression node)
+    public virtual Boolean Walk(AstOrExpression node)
+    public virtual void PostWalk(AstOrExpression node)
+    public virtual Boolean Walk(AstParenthesisExpression node)
+    public virtual void PostWalk(AstParenthesisExpression node)
+    public virtual Boolean Walk(AstSliceExpression node)
+    public virtual void PostWalk(AstSliceExpression node)
+    public virtual Boolean Walk(AstTupleExpression node)
+    public virtual void PostWalk(AstTupleExpression node)
+    public virtual Boolean Walk(AstUnaryExpression node)
+    public virtual void PostWalk(AstUnaryExpression node)
+    public virtual Boolean Walk(AstYieldExpression node)
+    public virtual void PostWalk(AstYieldExpression node)
+    public virtual Boolean Walk(AstAssertStatement node)
+    public virtual void PostWalk(AstAssertStatement node)
+    public virtual Boolean Walk(AstAssignmentStatement node)
+    public virtual void PostWalk(AstAssignmentStatement node)
+    public virtual Boolean Walk(AstAugmentedAssignStatement node)
+    public virtual void PostWalk(AstAugmentedAssignStatement node)
+    public virtual Boolean Walk(AstBreakStatement node)
+    public virtual void PostWalk(AstBreakStatement node)
+    public virtual Boolean Walk(AstClassDefinition node)
+    public virtual void PostWalk(AstClassDefinition node)
+    public virtual Boolean Walk(AstContinueStatement node)
+    public virtual void PostWalk(AstContinueStatement node)
+    public virtual Boolean Walk(AstDelStatement node)
+    public virtual void PostWalk(AstDelStatement node)
+    public virtual Boolean Walk(AstExecStatement node)
+    public virtual void PostWalk(AstExecStatement node)
+    public virtual Boolean Walk(AstExpressionStatement node)
+    public virtual void PostWalk(AstExpressionStatement node)
+    public virtual Boolean Walk(AstForStatement node)
+    public virtual void PostWalk(AstForStatement node)
+    public virtual Boolean Walk(AstFromImportStatement node)
+    public virtual void PostWalk(AstFromImportStatement node)
+    public virtual Boolean Walk(AstFunctionDefinition node)
+    public virtual void PostWalk(AstFunctionDefinition node)
+    public virtual Boolean Walk(AstGlobalStatement node)
+    public virtual void PostWalk(AstGlobalStatement node)
+    public virtual Boolean Walk(AstIfStatement node)
+    public virtual void PostWalk(AstIfStatement node)
+    public virtual Boolean Walk(AstImportStatement node)
+    public virtual void PostWalk(AstImportStatement node)
+    public virtual Boolean Walk(AstPrintStatement node)
+    public virtual void PostWalk(AstPrintStatement node)
+    public virtual Boolean Walk(AstUnit node)
+    public virtual void PostWalk(AstUnit node)
+    public virtual Boolean Walk(AstRaiseStatement node)
+    public virtual void PostWalk(AstRaiseStatement node)
+    public virtual Boolean Walk(AstReturnStatement node)
+    public virtual void PostWalk(AstReturnStatement node)
+    public virtual Boolean Walk(AstTryStatement node)
+    public virtual void PostWalk(AstTryStatement node)
+    public virtual Boolean Walk(AstWhileStatement node)
+    public virtual void PostWalk(AstWhileStatement node)
+    public virtual Boolean Walk(AstWithStatement node)
+    public virtual void PostWalk(AstWithStatement node)
+    public virtual Boolean Walk(AstArg node)
+    public virtual void PostWalk(AstArg node)
+    public virtual Boolean Walk(AstDottedName node)
+    public virtual void PostWalk(AstDottedName node)
+    public virtual Boolean Walk(AstIfStatementTest node)
+    public virtual void PostWalk(AstIfStatementTest node)
+    public virtual Boolean Walk(AstListComprehensionFor node)
+    public virtual void PostWalk(AstListComprehensionFor node)
+    public virtual Boolean Walk(AstListComprehensionIf node)
+    public virtual void PostWalk(AstListComprehensionIf node)
+    public virtual Boolean Walk(AstParameter node)
+    public virtual void PostWalk(AstParameter node)
+    public virtual Boolean Walk(AstSublistParameter node)
+    public virtual void PostWalk(AstSublistParameter node)
+    public virtual Boolean Walk(AstTryStatementHandler node)
+    public virtual void PostWalk(AstTryStatementHandler node)
+    public virtual Boolean Walk(AstCommentStatement node)
+    public virtual void PostWalk(AstCommentStatement node)
+    public virtual Boolean Walk(ActSequence sequence)
+    public virtual void PostWalk(ActSequence sequence)
+    public virtual Boolean Walk(ActCondition condition)
+    public virtual void PostWalk(ActCondition condition)
+    public virtual Boolean Walk(ActSwitch aswitch)
+    public virtual void PostWalk(ActSwitch aswitch)
+    public virtual Boolean Walk(ActReport report)
+    public virtual void PostWalk(ActReport report)
+    public virtual Boolean Walk(ActComponent component)
+    public virtual void PostWalk(ActComponent component)
+    public virtual Boolean Walk(ActSimpleNode node)
+    public virtual void PostWalk(ActSimpleNode node)
+    public virtual Boolean Walk(ActRelativeNode node)
+    public virtual void PostWalk(ActRelativeNode node)
+    public virtual Boolean Walk(ActTwoRayNode node)
+    public virtual void PostWalk(ActTwoRayNode node)
+    public virtual Boolean Walk(ActRayContainerNode node)
+    public virtual void PostWalk(ActRayContainerNode node)
+    public virtual Boolean Walk(ActRayContourNode node)
+    public virtual void PostWalk(ActRayContourNode node)
+    public virtual Boolean Walk(ActSimpleRay ray)
+    public virtual void PostWalk(ActSimpleRay ray)
+    public virtual Boolean Walk(ActTwoNodeRay ray)
+    public virtual void PostWalk(ActTwoNodeRay ray)
+    public virtual Boolean Walk(ActSimpleContour contour)
+    public virtual void PostWalk(ActSimpleContour contour)
+    public virtual Boolean Walk(ActSegmentContour contour)
+    public virtual void PostWalk(ActSegmentContour contour)
+    public virtual Boolean Walk(ActUnionContour contour)
+    public virtual void PostWalk(ActUnionContour contour)
+    public virtual Boolean Walk(ActSimpleVolume volume)
+    public virtual void PostWalk(ActSimpleVolume volume)
+    public virtual Boolean Walk(ActSegmentVolume volume)
+    public virtual void PostWalk(ActSegmentVolume volume)
+    public virtual Boolean Walk(ActSectVolume volume)
+    public virtual void PostWalk(ActSectVolume volume)
+    protected virtual void DefaultPostWalk(ActBaseComponent component)
+
+public class AstWhileStatement : AstStatement
+    public AstWhileStatement()
+    public AstExpression Test { get; set; }
+    public AstStatementCollection Body { get; }
+    public AstStatementCollection ElseStatement { get; }
+    public virtual void Walk(AstWalker walker)

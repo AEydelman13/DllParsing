@@ -1,0 +1,63 @@
+﻿// Topomatic.Alg.Rail.Layers.txt (часть 1)
+// Topomatic.Alg.Rail.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Rail.Layers ===
+
+public class DrainagePlanLayer : AlgLayer
+    public static Guid Guid
+    public DrainagePlanLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+
+public class RailPlanLayer : AlgPlanLayer
+    public RailPlanLayer(String name)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual Boolean AddNewProjectNode(ProjectProfile profile, Int32 index, ProjectNode node)
+
+public class RailSectionLayer : BaseSectionLayer
+    public RailSectionLayer(String name)
+
+public class RailTransitionsLayer : ProjectTransitionsLayer
+    public RailTransitionsLayer(String name)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual Boolean AddNewProjectNode(ProjectProfile profile, Int32 index, ProjectNode node)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void DrawProjectTransition(CadPen pen)
+    protected virtual void DrawGripLine(CadPen pen, CadColor color, ProjectProfile profile, GapsCollection gaps)
+
+=== namespace Topomatic.Alg.Rail.Layers.Design ===
+
+public class CategoryEnumConverter : BaseEnumConverter
+    public CategoryEnumConverter()
+
+=== namespace Topomatic.CrsClearence.Controller ===
+
+public struct SurfaceClearenceLayer.ClearencePoint
+    public Int32 Code
+    public Vector2D Position
+    public Double Station
+    public Double Clearance
+    public Double Distance
+    public Boolean Valid
+
+public class SurfaceClearenceLayer : AlgLayer
+    public static Guid Guid
+    public SurfaceClearenceLayer()
+    public IEnumerable<SurfaceClearenceLayer.ClearencePoint> Points { get; }
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public static void FillPoints(RailAlignment alignment, IList<SurfaceClearenceLayer.ClearencePoint> points)
+    public void Invalidate()
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    nested: ClearencePoint

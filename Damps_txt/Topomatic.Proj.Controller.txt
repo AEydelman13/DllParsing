@@ -1,0 +1,48 @@
+﻿// Topomatic.Proj.Controller.txt (часть 1)
+// Topomatic.Proj.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Proj.Controller ===
+
+public class ProjControllerPluginHost : PluginHostInitializator
+    public ProjControllerPluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace Topomatic.Proj.Controller.Controls ===
+
+public class CRSTargetControl : UserControl
+    public CRSTargetControl(CRSTransformControl parent)
+    public CoordinateSystem SourceCRS { get; }
+    public event EventHandler ButtonRemoveClicked
+    public void Transform(Double x, Double y)
+    public void RefreshData()
+    protected virtual void Dispose(Boolean disposing)
+
+public class CRSTransformControl : UserControl
+    public CRSTransformControl()
+    public Boolean DecimalDegreesFormat { get; }
+    public void RefreshProjectCRS()
+    public void Transform(Double x, Double y)
+    public void AddTargetControl()
+    public void RefreshData()
+    protected virtual void Dispose(Boolean disposing)
+
+public class FilterCRSControl : UserControl
+    public FilterCRSControl()
+    public event EventHandler Changed
+    public ConversedCoordinateSystem[] Filter(ConversedCoordinateSystem[] source)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Proj.Controller.Settings ===
+
+public class CRSSettingsFrame : UserSettingsPanel
+    public CRSSettingsFrame()
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class ProjDbSettingsFrame : UserSettingsPanel
+    public ProjDbSettingsFrame()
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)

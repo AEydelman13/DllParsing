@@ -1,0 +1,1000 @@
+﻿// Topomatic.Metro.txt (часть 1)
+// Topomatic.Metro, версия 16.0.67.40
+
+=== namespace Topomatic.Metro ===
+
+public abstract class MetroTransitions.BaseMetroTransition : Transition
+    public MetroTransitions.BaseMetroTransition(MetroTransitions parent)
+    public IEnumerable<TransitionViolation> Violations { get; }
+    public static void CheckGeometry(MetroTransitionRestrictions restrictions, ProjectProfile profile, List<TransitionViolation> violations)
+    protected internal void SetUpdateViolations(Boolean value)
+    protected virtual AgProfile CreateAgProfile()
+    protected virtual DynamicProfile CreateDynamicEgProfile()
+    protected virtual FixedPoints CreateFixedPoints()
+    protected virtual GapsCollection CreateGaps()
+    protected virtual ProjectProfile CreateProjectProfile()
+    public virtual void Clear()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void Join(AlignmentJoinType joinType, Transition first, Double firstLength, Transition second, Double secondLength)
+    public virtual void Split(Double station, Transition before, Transition after)
+    public virtual void CopyFrom(Transition transition, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public virtual Boolean EqualsWith(Transition transition, Double station)
+    public virtual Boolean EqualsWith(Transition transition, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+
+public struct MetroCache.DatumHorizontalCache
+    public Int32 BetaSign
+    public Double StartSta
+    public Double EndSta
+    public Boolean IsClothoid
+
+public enum MetroStationingParameters.DrawPk
+    Circle = 0
+    Shtrix = 1
+
+public class LineSegmentItems
+    public LineSegmentItems(Double station, Turnout turnout)
+    public LineSegmentItems(Double station)
+    public Double Station { get; set; }
+    public Turnout Turnout { get; set; }
+
+public class MetroAlignment : Alignment
+    public MetroAlignment(INamedTransactable owner)
+    public String Alias { get; }
+    public MetroParameters MetroParameters { get; }
+    public MetroPlanLine MetroLine { get; }
+    public BasicEditedItemsTable StationsCoordinatesEditableTable { get; }
+    public BasicEditedItemsTable AzimuthEditableTable { get; }
+    public BasicEditedItemsTable PlanVertexElementsExtensionEditedItems { get; }
+    public BasicEditedItemsTable MetroPlanVertexElementsEditedItems { get; }
+    public BasicEditedItemsTable MetroClothoidElementsEditedItems { get; }
+    public BasicEditedItemsTable DatumEditableTable { get; }
+    public BasicEditedItemsTable MetroStationingTable { get; }
+    public BasicEditedItemsTable MetroLineSegmentsEditedItems { get; }
+    public BasicEditedItemsTable MetroCrossEditedItems { get; }
+    public BasicEditedItemsTable MetroPlanVertexEditedItems { get; }
+    public MetroStationingParameters StationingParameters { get; }
+    public BasicEditedItemsTable GeometricPointsTable { get; }
+    public StaticSigns StaticSigns { get; }
+    public Boolean HasProfileRelativeCurves { get; set; }
+    public MetroRailsSegmentTable MetroRailsSegmentTable { get; }
+    public MetroRailsStringTable MetroRailsStringTable { get; }
+    public MetroCRSegmentsTable MetroLeftCRSegments { get; }
+    public MetroCRSegmentsTable MetroRightCRSegments { get; }
+    public IList<String> ProfileRelativeCurvePaths { get; }
+    public Double SearchDistance { get; set; }
+    public IList<String> CrossReferencePaths { get; }
+    public DrillHolesTable DrillHolesTable { get; }
+    public GapsCollection DynamicSurfaceGaps { get; }
+    public MetroDynamicSurfaceFactor MetroDynamicSurfaceFactor { get; set; }
+    public Double MetroDynamicSurfaceUserFactorValue { get; set; }
+    public Boolean MetroDynamicSurfaceUseFactor { get; set; }
+    public Boolean DynamicSurface { get; set; }
+    protected virtual Corridor CreateCorridor()
+    protected virtual AlgAlignmentKilometres CreateKilometres()
+    protected virtual AlignmentStyle CreateStyle()
+    protected virtual ITransitions CreateTransitions()
+    protected virtual AlgBaseStationing CreateStationing()
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public class MetroCache
+    public MetroCache(MetroPlanLine owner)
+    public Polyline2DCurve Curve { get; }
+    public Polyline2DCurve TonnelLine { get; }
+    public IList<MetroCacheInfo> CacheInfo { get; }
+    public MetroPlanSegments SegmentsOnPlan { get; }
+    public void Clear()
+    public Int32 FindCacheIndex(Int32 index)
+    public void RefreshCache()
+    public Boolean IsOnCurve(Double station, Int32 sign)
+    public Boolean TryGetDatumSide(Double station, Int32 sign)
+    nested: DatumHorizontalCache
+
+public struct MetroCacheInfo
+    public Int32 VertexIdx
+    public Int32 StartIdx
+    public Int32 EndIdx
+    public Double StartSta
+    public Double EndSta
+    public Vector2D Center
+    public Double StartAngle
+    public Double EndAngle
+    public Double Tangents
+    public Double Beta
+    public Double C
+    public Double Z
+    public Double Q
+    public Double A
+    public MetroCacheInfo Empty { get; }
+    public Boolean IsEmpty()
+    public static Boolean op_Equality(MetroCacheInfo info1, MetroCacheInfo info2)
+    public static Boolean op_Inequality(MetroCacheInfo info1, MetroCacheInfo info2)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public static class MetroConst
+    public static String RAILTYPE_SMDX
+    public static String METRO_INIT
+    public static String GAUGE_WIDTH
+    public static String ELEVATIONS
+    public static String DATUM_SMDX
+    public const String WHOLE_PK = ПК
+    public const String START_CURVE = НКК
+    public const String END_CURVE = ККК
+    public const String START_CLOTH = НПК
+    public const String END_CLOTH = КПК
+    public const String VERTICAL_START = НВК
+    public const String VERTICAL_VERTEX = ТВП
+    public const String VERTICAL_END = КВК
+    public const String RIGHT_SIDE = С правой стороны по ходу движения поезда
+    public const String CURVE_SIDE = Сторона внешней нити
+    public const String START_DATA_CURVE = НК
+    public const String END_DATA_CURVE = КК
+    public const String METRO_EXT = .metrox
+    public const String XML_EXT = .xml
+
+public enum MetroDynamicSurfaceFactor
+    Light = 0
+    Medium = 1
+    Hard = 2
+    User = 3
+
+public class MetroPlanLine : UndoObject
+    public MetroPlanLine(Object owner)
+    public MetroDatums MetroDatums { get; }
+    public MetroCache Cache { get; }
+    public Boolean AutomaticNames { get; set; }
+    public MetroPlanLine.VertexNames DefualtNames { get; set; }
+    public MetroVertex Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Double Length { get; }
+    public Object Owner { get; set; }
+    public Object SyncRoot { get; }
+    public Boolean IsSynchronized { get; }
+    protected virtual void OnUndo()
+    protected virtual void OnModified()
+    public static Boolean BuildPolyline(IList<MetroVertex> vertexes, Polyline2DCurve curve, Nullable<Int32> index)
+    public virtual void EndUpdate()
+    public void SectLine(Line2D line, List<Double> stations)
+    public void Invert()
+    public void Update()
+    public Boolean TryGetElevationTableValue(IMetroParameter tableValue)
+    public Int32 GetVertexIndex(Double station)
+    public Boolean TryGetRadius(Double station, Double radius)
+    public Boolean GetCurvature(Double station, Double radius)
+    public Polyline2DCurve Cut(Int32 start, Int32 end)
+    public void Add(MetroVertex vertex)
+    public void AddRange(IEnumerable<MetroVertex> collection)
+    public void Insert(Int32 index, MetroVertex vertex)
+    public void Clear()
+    public Boolean Remove(MetroVertex item)
+    public Boolean Contains(MetroVertex item)
+    public void CopyTo(MetroVertex[] array, Int32 arrayIndex)
+    public void RemoveAt(Int32 index)
+    public Int32 IndexOf(MetroVertex vertex)
+    public Boolean StaOffsetToPos(Double sta, Double offset, Vector2D pos)
+    public Boolean StaOffsetToPosInfinite(Double sta, Double offset, Vector2D pos)
+    public Boolean PosToStaOffset(Vector2D pos, Double sta, Double offset)
+    public Boolean PosToStaOffsetInfinite(Vector2D pos, Double sta, Double offset)
+    public Boolean D0(Double sta, Vector3D pos)
+    public Boolean D1(Double u, Vector3D p, Vector3D tg)
+    public Boolean Project(Vector3D p, Double u)
+    public IEnumerable<Double> Tesselate(Double u1, Double u2, Double eps)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public Polyline2DCurve GetPolyline()
+    public IEnumerator<MetroVertex> GetEnumerator()
+    public void CopyTo(Array array, Int32 index)
+    public void GetPathList(IList<IPathItem> pathList)
+    public void GetPolyline(IPolyline3D polyline)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public Boolean GetNames(List<String> list)
+    nested: VertexNames
+
+public sealed class MetroPlanStyle : AlignmentLayerStyleItem
+    public MetroPlanStyle(Object owner)
+    public String StandardName { get; }
+    public Boolean RoundDigits { get; set; }
+    public CadColor ArcColor { get; set; }
+    public CadColor ClothColor { get; set; }
+    public CadColor StraightColor { get; set; }
+    public TextSide TextSide { get; set; }
+    public void CopyProperties(MetroPlanStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class MetroStationingParameters
+    public MetroStationingParameters(MetroAlignment owner)
+    public Boolean ShowZero { get; set; }
+    public Int32 ZeroDigits { get; set; }
+    public String SuffixPk { get; set; }
+    public String PreffixPk { get; set; }
+    public MetroStationingParameters.DrawPk DrawPkType { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: DrawPk
+
+public static class MetroTools
+    public const Double HKOFF = 12.5
+    public const Double RAIL65 = 1.67
+    public const Double RAIL50 = 1.7
+    public const Double RAIL_WIDTH = 1.6
+    public static Boolean GetVertexesList(Vector2D prev, MetroVertex vertex, Vector2D next, List<BugleVector2D> curve, MetroCacheInfo info)
+    public static Double GetZ(Double radius, Double len, Double c)
+    public static Single GetBugle(Vector2D center, Double startAngle, Double endAngle, Double radius)
+    public static void GetVectors(Double len, Double c, Double a1, Double a, List<Vector2D> vectors)
+    public static List<BugleVector2D> GetClothoid(Vector2D prev, Vector2D pos, Vector2D next, Vector2D KK, Double a1, Double a, List<Vector2D> vectors)
+    public static Vector2D[] CaclulateArcTangent(Vector2D prev, Vector2D position, Vector2D next, Double radius, Vector2D center)
+    public static Boolean ChangeVertex(IList<MetroVertex> line, MetroVertex vertex, Int32 index)
+    public static Boolean CheckGeometry(IList<MetroVertex> vertexes, List<BugleVector2D> curve)
+    public static Boolean CheckGeometry(IList<MetroVertex> vertexes)
+    public static Boolean CheckGeometry(IList<MetroVertex> vertexes, Nullable<Int32> index)
+    public static List<MetroVertex> PrepareVertexes(IList<MetroVertex> line, Action<List<MetroVertex>, Int32> modify, Int32 index, Int32 step, List<MetroVertex> full_res)
+    public static List<MetroVertex> PrepareVertexes(IList<MetroVertex> line, Action<List<MetroVertex>, Int32> modify, Int32 index, Int32 step)
+    public static Boolean BuildPolyline(IList<MetroVertex> vertexes, Polyline2DCurve curve, List<MetroCacheInfo> clothInfo, Nullable<Int32> index)
+    public static Double GetQ(MetroAlignment alignment, Double h)
+    public static Double GetQ(MetroAlignment alignment, Double h, TypedObject railType)
+    public static Double GetQ(MetroAlignment alignment, Double b, Double radius, Double h)
+    public static Double GetA(MetroAlignment alignment, Double radius)
+    public static Double GetGaudgeWidth(MetroAlignment alignment, Double radius)
+    public static Double GetH(Double speed, Double radius)
+    public static List<ParametersInfo> GetVertexesInfo(MetroAlignment alignment)
+    public static KeyValuePair<Double, Double> GetClothoidFakeStation(Double startKK, Double endKK, Double a)
+    public static List<TypedObject> GetRailTypes()
+    public static Double GetPkSize(Double scale)
+    public static List<DwgEntity> GetDwgEntities(Double size)
+    public static Boolean IsOnCurve(MetroAlignment alignment, Vector2D pos, Vector2D endPos)
+    public static Boolean IsOnArc(MetroAlignment alignment, Double station, MetroCacheInfo cacheInfo)
+    public static Boolean IsOnCurve(MetroAlignment alignment, Vector2D pos, MetroCacheInfo cacheInfo)
+    public static Boolean IsOnCurve(MetroAlignment alignment, Double station, MetroCacheInfo cacheInfo)
+    public static Boolean GetSectStation(Alignment alg1, Alignment alg2, Double station1, Double station2)
+    public static String GetStationString(MetroAlignment alignment, Double station)
+    public static Boolean GetPlus(MetroAlignment alignment, Double station, String strPk, String strPlus)
+    public static List<ImProperty> GetDatumProperties(MetroAlignment alignment, Datum datum, DatumCache cache)
+    public static Double GetFakeDistance(Alignment alignment, Double start, Double end)
+    public static Boolean TryGetTonnelElevation(MetroAlignment alignment, Double station, Double elevation)
+    public static Boolean TryGetTonnelItem(MetroAlignment metro, Double station, TonnelItem tonnelItem)
+    public static Double GetTonnelDeltaY(MetroAlignment metro, Double station)
+    public static void UpdateCRLine(MetroAlignment alignment, IList<BugleVector2D> line, Double startStation, Double endStation, Int32 side)
+
+public class MetroTransitionRestrictions : UpdatableObject
+    public MetroTransitionRestrictions(Object owner)
+    public MetroTransitionRestrictions(Object owner, MetroTransitionRestrictions restrictions)
+    public Boolean CheckGeometry { get; set; }
+    public Boolean CheckDeltaGrade { get; set; }
+    public Double DeltaGrade { get; set; }
+    public Boolean CheckRadius { get; set; }
+    public Double InRadius { get; set; }
+    public Double OutRadius { get; set; }
+    public Boolean CheckMaxGrade { get; set; }
+    public Double MaxGrade { get; set; }
+    public Boolean CheckMinGrade { get; set; }
+    public Double MinGrade { get; set; }
+    public Boolean CheckMaxLineLength { get; set; }
+    public Double MaxLineLength { get; set; }
+    public Boolean CheckMinLength { get; set; }
+    public Double MinLineLength { get; set; }
+    public Double MinInLength { get; set; }
+    public Double MinOutLength { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class MetroTransitions : UndoObject
+    public const Int32 trCl = 0
+    public const Int32 trRightDitch = 2
+    public const Int32 trLeftDitch = 1
+    public MetroTransitions(Object owner)
+    public MetroTransitionRestrictions Restrictions { get; }
+    public Int32 Count { get; }
+    public Transition Item { get; }
+    public Object Owner { get; set; }
+    Alignment Topomatic.Alg.IAlignmentContainer.Alignment { }
+    public void Clear()
+    public void RefreshViolations()
+    public Int32 IndexOf(Transition item)
+    public Int32 GetNext(Int32 index)
+    public Int32 GetPrevious(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: BaseMetroTransition
+
+public struct MetroVertex
+    public Vector2D Position
+    public Double Radius
+    public Double L
+    public Double Elevation
+    public Double B
+    public Boolean ShowOnPlan
+    public String Name
+    public TonnelCalc TonnelCalc
+    public MetroVertex(Vector2D position, String name, Double radius, Double clothLen, TonnelCalc tonnelCalc)
+    public MetroVertex(Vector2D position, String name, Double radius, Double clothLen)
+    public MetroVertex(Vector2D position, String name, Double radius)
+    public MetroVertex(Vector2D position, String name)
+    public MetroVertex(Vector2D position)
+    public static MetroVertex LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct ParametersInfo
+    public Int32 VertexIdx
+    public String VertexName
+    public String ArcPk
+    public String ClothPkFwd
+    public String ClothPkBck
+    public String Parameters
+    public Double Radius
+    public Double K
+    public Double Beta
+    public Double L
+    public Double B
+    public Double Elevation
+    public Double Z
+    public Double Q
+    public Boolean Tonnel
+    public TonnelCalc Calc
+
+public enum TonnelCalc
+    Before = 0
+    Half = 1
+
+public class TonnelCalcConvertr : BaseEnumConverter
+    public TonnelCalcConvertr()
+
+public struct MetroPlanLine.VertexNames
+    public String Prefixs
+    public String Suffixs
+    public String StartName
+    public String EndName
+    public MetroPlanLine.VertexNames(String start, String end, String prefix, String suffix)
+    public MetroPlanLine.VertexNames Default { get; }
+    public void SaveToStg(StgNode node)
+    public static MetroPlanLine.VertexNames LoadFromStg(StgNode node)
+
+=== namespace Topomatic.Metro.Datums ===
+
+public class Datum : UndoObject
+    public Datum()
+    public Datum(Object owner, Datum datum)
+    public Datum(Object owner)
+    public ImElement Element { get; set; }
+    public UInt32 Number { get; set; }
+    public Double Station { get; set; }
+    public Double CurveStation { get; set; }
+    public Double Distance { get; set; }
+    public String Description { get; set; }
+    public String CustomDescription { get; set; }
+    public OffsetDescription Side { get; set; }
+    public Double Offset { get; set; }
+    public OffsetSide OffsetSide { get; }
+    public Object Owner { get; set; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public Datum Clone()
+
+public struct DatumCache
+    public UInt32 Number
+    public Double Station
+    public Double Distance
+    public String Description
+    public String CustomDescription
+    public String Side
+    public Double Elevation
+    public Double DatumElevation
+    public String Plan
+    public String Profile
+    public Double Y
+
+public class DatumCalculation
+    public const Double MIN_DISTANCE = 0.3
+    public DatumCalculation(MetroDatums datums, List<List<DatumInfo>> turnouts_segments, List<KeyValuePair<String, Double>> signs, Boolean forward)
+    public List<Datum> CalculateDatums()
+    public static void SetCurveStation(MetroAlignment alignment, Datum datum, Double station)
+    nested: DatumSegment
+    nested: SegmentType
+
+public enum DatumEnum
+    None = 0
+    WholePK = 1
+    Horizontal = 2
+    Vertical = 3
+    Turnout = 4
+    Sign = 5
+
+public struct DatumInfo
+    public DatumEnum PkType
+    public Double Station
+    public String Description
+    public String CustomDescription
+    public Double Offset
+    public Nullable<OffsetSide> Side
+    public Int32 BetaSign
+
+public struct DatumCalculation.DatumSegment
+    public DatumCalculation.SegmentType Type
+    public List<DatumInfo> DatumInfos
+    public Int32 BetaSign
+    public Double Step
+    public Boolean Intersects(DatumCalculation.DatumSegment other)
+    public Boolean Contains(DatumCalculation.DatumSegment other)
+    public Boolean IsInside(DatumCalculation.DatumSegment other)
+    public Boolean HasEqualStation(Double station, Int32 index)
+
+public class DatumsUtilits
+    public DatumsUtilits()
+    public static void SetCurveStation(MetroAlignment alignment, Datum datum, Double station)
+    public static List<DatumInfo> AdditionalInfos(MetroAlignment alignment)
+    public static List<KeyValuePair<Double, Double>> CurveStationsOnPlan(MetroAlignment alignment)
+    public static Boolean IsOnVerticalCurve(MetroAlignment alignment, Double station, Int32 index, KeyValuePair<Double, Double> curve)
+    public Boolean AnalizePk(Alignment alignment, Boolean fwdDirection)
+    public static OffsetSide MirrorOffset(OffsetSide offsetSide)
+
+public class MetroDatums : UndoObject
+    public MetroDatums(Object owner)
+    public UInt32 StartNumber { get; set; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public Double LineStep { get; set; }
+    public Double CurveStep { get; set; }
+    public Boolean WholeIncluded { get; set; }
+    public Boolean HorizontalIncluded { get; set; }
+    public Boolean VerticalIncluded { get; set; }
+    public Boolean IncludeAllLine { get; set; }
+    public TypedObject DefaultDatum { get; set; }
+    public Boolean IsOppositeNumbers { get; set; }
+    public Object Owner { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Datum Item { get; set; }
+    public void Update()
+    public Int32 IndexOf(Datum item)
+    public void Insert(Int32 index, Datum item)
+    public void RemoveAt(Int32 index)
+    public void Add(Datum item)
+    public void Clear()
+    public Boolean Contains(Datum item)
+    public void CopyTo(Datum[] array, Int32 arrayIndex)
+    public Boolean Remove(Datum item)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public IEnumerator<Datum> GetEnumerator()
+    public virtual void EndUpdate()
+    public IList<DatumCache> GetDatumCaches()
+    public Int32 FindNextIndex(Double station)
+    public void Insert(Datum item)
+    public void AddRange(IList<Datum> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public enum OffsetDescription
+    InTheDirectionRight = 0
+    InTheDirectionLeft = 2
+    InsideOffset = 1
+    OutsideOffset = 3
+
+public class OffsetDescriptionConverter : BaseEnumConverter
+    public OffsetDescriptionConverter()
+
+public enum OffsetSide
+    Left = -1
+    Right = 1
+
+public class OffsetSideConverter : BaseEnumConverter
+    public OffsetSideConverter()
+
+public enum DatumCalculation.SegmentType
+    Horizontal = 0
+    Vertical = 1
+    Turnout = 2
+    Straight = 3
+
+=== namespace Topomatic.Metro.Drillings ===
+
+public class DrillHole : UndoObject
+    public DrillHole(Object owner)
+    public DrillHole(Object owner, Double station)
+    public DrillHole(Object owner, Double station, String description)
+    public Double Station { get; set; }
+    public String Description { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public Int32 CompareTo(DrillHole other)
+
+public class DrillHolesTable : UndoObject
+    public DrillHolesTable(Object owner)
+    public DrillHole Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void Clear()
+    public void Add(DrillHole segment)
+    public void Insert(Int32 index, DrillHole segment)
+    public void RemoveAt(Int32 index)
+    public Int32 FindIndex(Double sta)
+    public Int32 IndexOf(DrillHole segment)
+    public Boolean Contains(DrillHole item)
+    public void CopyTo(DrillHole[] array, Int32 arrayIndex)
+    public Boolean Remove(DrillHole item)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public IEnumerator<DrillHole> GetEnumerator()
+    public void Sort()
+
+=== namespace Topomatic.Metro.ExecutionSchemes ===
+
+public struct BracketInfo
+    public Boolean Isleft
+    public Boolean IsPanel
+    public Boolean IsBracketOn
+    public Boolean IsBracketBetween
+    public BracketStatus Status
+    public Double DistanceFromStart
+    public Double DistanceBetween
+
+public enum BracketStatus
+    Default = 0
+    Include = 1
+    Exclude = 2
+
+public struct EditedBrackets
+    public Int32 LeftStatus
+    public Boolean LeftPanel
+    public Boolean IsLeftBracketOn
+    public Boolean IsLeftBracketBetween
+    public Int32 RightStatus
+    public Boolean RightPanel
+    public Boolean IsRightBracketOn
+    public Boolean IsRightBracketBetween
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean IsEqual(EditedBrackets execution)
+
+public class EditedBracketsTable : UndoObject
+    public EditedBracketsTable(Object owner)
+    public EditedBrackets Item { get; set; }
+    public Int32 Count { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public List<String>[] GetEditedNumbers()
+    public virtual String ToString()
+    public Boolean Add(Int32 index, EditedBrackets item)
+    public void Clear()
+    public Boolean ContainsKey(Int32 index)
+    public void RemoveAt(Int32 index)
+    public IEnumerator<KeyValuePair<Int32, EditedBrackets>> GetEnumerator()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public class ExecutionTableItem : UndoObject
+    public ExecutionTableItem(Object owner)
+    public String SchemeId { get; set; }
+    public ExecutionScheme ExecutionScheme { get; }
+    public EditedBracketsTable Edited { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public IList<ExecutionElement> GetEditedExecution()
+    public List<String>[] GetEditedNumbers()
+    public virtual String ToString()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+=== namespace Topomatic.Metro.Execution_Scheme ===
+
+public enum BracketPosition
+    None = 0
+    On = 1
+    Between = 2
+
+public class BracketPositionConverter : BaseEnumConverter
+    public BracketPositionConverter()
+
+public enum EdidetBracketStatus
+    Default = 0
+    ExcludePanel = 1
+    IncludePanel = 2
+    ExcludeBracket = 4
+    IncludeBracket = 8
+    ExcludeBetween = 16
+    IncludeBetween = 32
+
+public struct ExecutionElement
+    public Double DistanceFromStart
+    public Double DistanceBetween
+    public Int32 RailwaySleeperType
+    public EditedBrackets Brackets
+    public String SleeperBlockName { get; }
+    public IList<String> BracketBlockName { get; }
+    public Boolean IsLeftDefaul { get; }
+    public Boolean IsRightDefault { get; }
+    public Boolean IsLeftInclude { get; }
+    public Boolean IsLeftExclude { get; }
+    public Boolean IsRightInclude { get; }
+    public Boolean IsRightExclude { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public List<Vector3D> GetBracketsPos()
+    public Boolean GetBracketsPos(Boolean left, Vector2D position)
+    public List<Vector3D> GetSleeperPos()
+    public List<DwgEntity> GetSleepers()
+
+public class ExecutionScheme : UndoObject
+    public ExecutionScheme(Object owner)
+    public ExecutionScheme(Object owner, String name, String alias, IEnumerable<ExecutionElement> elements)
+    public String Id { get; }
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public String Comment { get; set; }
+    public Double Lenght { get; set; }
+    public Object Owner { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public ExecutionElement Item { get; set; }
+    public virtual String ToString()
+    public virtual void EndUpdate()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public static List<DwgEntity> GetEntities(IList<ExecutionElement> list, Double lenght, Boolean backward, Double maxY, Double minY)
+    public static void AddAxisText(List<DwgEntity> block, DwgLinetype dwgLinetype, Double x, Double minY, Double maxY)
+    public Int32 IndexOf(ExecutionElement item)
+    public void Insert(Int32 index, ExecutionElement item)
+    public void RemoveAt(Int32 index)
+    public void Add(ExecutionElement item)
+    public void AddRange(IList<ExecutionElement> items)
+    public void Clear()
+    public Boolean Contains(ExecutionElement item)
+    public void CopyTo(ExecutionElement[] array, Int32 arrayIndex)
+    public Boolean Remove(ExecutionElement item)
+    public IEnumerator<ExecutionElement> GetEnumerator()
+
+public class ExecutionSchemeLibrary : UndoObject
+    public ExecutionSchemeLibrary(Object owner)
+    public ExecutionScheme Item { get; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public ExecutionScheme Item { get; set; }
+    public virtual void EndUpdate()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 IndexOf(ExecutionScheme item)
+    public void Insert(Int32 index, ExecutionScheme item)
+    public void RemoveAt(Int32 index)
+    public void Add(ExecutionScheme item)
+    public void Clear()
+    public Boolean Contains(ExecutionScheme item)
+    public void CopyTo(ExecutionScheme[] array, Int32 arrayIndex)
+    public Boolean Remove(ExecutionScheme item)
+    public IEnumerator<ExecutionScheme> GetEnumerator()
+    public Boolean HasDuplicatesWithHashSet()
+    public String GenerateNextNameWithRegex(String baseName)
+
+public enum RailwaySleeper
+    Whole = 0
+    Half = 1
+
+public class RailwaySleeperConverter : BaseEnumConverter
+    public RailwaySleeperConverter()
+
+public static class SchemeEntities
+    public static List<DwgEntity> GetBracketR50(Vector2D basePoint, Double rotation)
+    public static void MoveEntities(List<DwgEntity> entities, Vector2D basePoint, Double rotation)
+    public static List<DwgEntity> GetBracketEmbeddedPart(Vector2D basePoint, Double rotation)
+    public static void GetSleepers(Drawing drawing, ExecutionElement element, Int32 number, Boolean backward, Double maxY, Double minY)
+    public static void GetBrackets(Drawing drawing, BracketInfo element, Int32 number, Boolean backward, Double maxY, Double minY)
+    public static List<BracketInfo> GetAllBracketsInfo(ExecutionElement element)
+    public static String GetBlockName(BracketInfo info)
+    public static Vector3D GetBracketsPos(BracketInfo info)
+    public static Boolean GetBracketsPos(BracketInfo info, Vector2D position)
+    public static List<DwgEntity> GetBrackets(BracketInfo info)
+    public static List<DwgEntity> GetDefaultBracketR50()
+    public static List<DwgEntity> GetDefaultBracketEmbeddedPart()
+    public static List<DwgEntity> GetBracketWithoutPanel()
+
+=== namespace Topomatic.Metro.Frames ===
+
+public class VertexPropertyFrame.CurrentVertexArgs : EventArgs
+    public VertexPropertyFrame.CurrentVertexArgs(MetroVertex vertex)
+    public MetroVertex Vertex { get; set; }
+
+public class VertexPropertyFrame.IndexEventArgs : EventArgs
+    public VertexPropertyFrame.IndexEventArgs(Int32 index)
+    public Int32 Index { get; set; }
+
+public sealed class VertexPropertyFrame : SimpleFrame
+    public VertexPropertyFrame()
+    public MetroVertex CurrentVertex { get; }
+    public Int32 CurrentIndex { get; set; }
+    public event EventHandler<VertexPropertyFrame.IndexEventArgs> IndexChanged
+    public event EventHandler<VertexPropertyFrame.CurrentVertexArgs> CurrentVertexDataChanged
+    public Boolean OnInitilize(Alignment alignment, IList<MetroVertex> plan, Int32 index, Boolean nameReadOnly)
+    public Boolean OnInitilize(Alignment alignment, IList<MetroVertex> plan, Boolean nameReadOnly)
+    protected virtual Boolean DoCommit()
+    protected void VertexDataChanged()
+    protected virtual void Dispose(Boolean disposing)
+    nested: IndexEventArgs
+    nested: CurrentVertexArgs
+
+=== namespace Topomatic.Metro.GeometricPoints ===
+
+public class GeometricPoint : UpdatableObject
+    public GeometricPoint(Object owner)
+    public GeometricPoint(Object owner, String name)
+    public GeometricPoint(GeometricPoint geometricPoint)
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public String PrintDescription { get; }
+    public Vector2D Position { get; set; }
+    public Double Station { get; set; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class GeometricPointsTable : UpdatableObject
+    public GeometricPointsTable(Object owner)
+    public Object Owner { get; set; }
+    public GeometricPoint Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Add(GeometricPoint item)
+    public void Clear()
+    public Boolean Contains(GeometricPoint item)
+    public void CopyTo(GeometricPoint[] array, Int32 arrayIndex)
+    public IEnumerator<GeometricPoint> GetEnumerator()
+    public Int32 IndexOf(GeometricPoint item)
+    public void Insert(Int32 index, GeometricPoint item)
+    public Boolean Remove(GeometricPoint item)
+    public void RemoveAt(Int32 index)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+=== namespace Topomatic.Metro.MetroCRSegments ===
+
+public enum BendGradeType
+    G1_25 = 0
+    G1_30 = 1
+
+public class BendGradeTypeConverter : BaseEnumConverter
+    public BendGradeTypeConverter()
+
+public struct ContactRailProperty
+    public Boolean Left
+    public Boolean Right
+    public ContactRailProperty(Boolean left, Boolean right)
+    public Boolean Equals(ContactRailProperty other)
+    public void SaveToStg(StgNode node)
+    public static ContactRailProperty LoadFromStg(StgNode node)
+
+public struct MetroCRInfo
+    public Double Start
+    public Double End
+    public Double Radius
+    public Double Q
+    public Double OutK
+    public Double InK
+    public Double S
+    public Double L
+    public Double C
+
+public class MetroCRSegment : UndoObject
+    public TransactableField<BendGradeType> m_StartBendType
+    public TransactableField<BendGradeType> m_EndBendType
+    public const Double CRY = 0.69
+    public MetroCRSegment(Object owner, Boolean sideLeft)
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public Double RightGap { get; set; }
+    public Double LeftGap { get; set; }
+    public String Name { get; set; }
+    public MetroRailsSegmentStatus Status { get; set; }
+    public String Scheme { get; set; }
+    public Double LengthOnPlan { get; }
+    public Double Length { get; }
+    public Double StartBendLenght { get; set; }
+    public Double EndBendLenght { get; set; }
+    public Boolean StartBend { get; set; }
+    public Boolean EndBend { get; set; }
+    public BendGradeType StartBendType { get; set; }
+    public BendGradeType EndBendType { get; set; }
+    public Boolean LeftSide { get; }
+    public IList<BugleVector2D> CacheLine { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public Boolean Equals(MetroCRSegment other)
+    public static Double GetLenght(Alignment alignment, Double startSta, Double endSta, Double startBendLenght, Double endBendLenght, Double gaps, Boolean left)
+    public static Double GetLenghtToStation(Alignment alignment, Double startSta, Double len, Double startBendLenght, Double endBendLenght, Double gaps, Boolean left, Boolean fwd)
+    public static Double GetProjectLenght(Alignment alignment, Double startSta, Double len, Boolean left, Boolean fwd)
+    public static List<MetroCRInfo> GetSegments(Alignment alignment, Double startSta, Double len, Boolean fwd)
+    public static IEnumerable<MetroCRInfo> GetProfileItems(ProjectProfile profile, Double startSta, Double endSta, Double outK, Double inK, Double s, MetroPlanSegments.ClothoidItem cloth)
+    public static Double ApproximateLength(Alignment alignment, Double station, Double gaps, Double length)
+
+public class MetroCRSegmentsTable : UndoObject
+    public MetroCRSegmentsTable(Object owner, Boolean sideLeft)
+    public MetroCRSegment Item { get; }
+    public Boolean SideLeft { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public void Clear()
+    public void Add(MetroCRSegment segment)
+    public void Insert(Int32 index, MetroCRSegment segment)
+    public void RemoveAt(Int32 index)
+    public Int32 FindIndex(Double sta)
+    public Int32 IndexOf(MetroCRSegment segment)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public IEnumerator<MetroCRSegment> GetEnumerator()
+
+=== namespace Topomatic.Metro.MetroEditableItems ===
+
+public class AzimuthEditableItem : MetroEditableItem
+    public AzimuthEditableItem(Object parent)
+    public Boolean IsTurnedDirection { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+
+public class AzimuthEditableItemsKey : EditableItemsKey
+    public AzimuthEditableItemsKey(Int32 vertexIdx, Int32 prevVertexIdx)
+    public Int32 VertexIndex { get; }
+    public Int32 PrevVertexIndex { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+
+public class DatumEditableItem : EditableItem
+    public DatumEditableItem(Object parent)
+    public Vector2D TextOffset { get; set; }
+    public Double AdditionalAngle { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+
+public class DatumEditableKey : EditableItemsKey
+    public DatumEditableKey(Double station, Double curve_station, UInt32 number, Double offset, OffsetSide offsetSide)
+    public Double Station { get; }
+    public Double CurveStation { get; }
+    public UInt32 Number { get; }
+    public OffsetSide OffsetSide { get; }
+    public Double Offset { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+
+public class GeometricPointsEditableKey : EditableItemsKey
+    public Int32 m_Index
+    public Int32 m_DataIndex
+    public GeometricPointsEditableKey(Int32 index, Int32 dataIndex)
+    public Int32 Index { get; }
+    public Int32 DataIndex { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+
+public class MetroCrossEditableItemKey : EditableItemsKey
+    public MetroCrossEditableItemKey(String alignmentId, Double station, Int32 dataIndex, Int32 positionIndex)
+    public Double Station { get; set; }
+    public String AlignmentUid { get; set; }
+    public Int32 DataIndex { get; set; }
+    public Int32 PositionIndex { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+
+public class MetroEditableItem : EditableItem
+    public MetroEditableItem(Object parent)
+    public Vector2D TextOffset { get; set; }
+    public Double AdditionalAngle { get; set; }
+    public Boolean Flipped { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+
+public class MetroEditableItemsStationKey : EditableItemsKey
+    public MetroEditableItemsStationKey(Double station, Int32 stepIndex, Double chopValue)
+    public Double Station { get; set; }
+    public Int32 StepIndex { get; set; }
+    public Double ChopValue { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+
+public class MetroPlanLineSegmentEditableKey : EditableItemsKey
+    public MetroPlanLineSegmentEditableKey(UInt32 firstVertexId, UInt32 secondVertexId, Int32 index, Double startSta, Double endSta)
+    public Int32 Index { get; }
+    public UInt32 FirstrVertexId { get; }
+    public UInt32 SecondVertexId { get; }
+    public Double StartSta { get; }
+    public Double EndSta { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+
+public class MetroPlanVertexEditableKey : EditableItemsKey
+    public Int32 m_VertexIndex
+    public UInt32 m_ID
+    public Int32 m_DataType
+    public Int32 m_DataIndex
+    public MetroPlanVertexEditableKey(Int32 vertexIndex, UInt32 id, Int32 dataType, Int32 dataIndex)
+    public Int32 VertexIndex { get; }
+    public UInt32 ID { get; }
+    public Int32 DataType { get; }
+    public Int32 DataIndex { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual Boolean ResolveEquals(EditableItemsKey otherKey)
+
+=== namespace Topomatic.Metro.MetroPlanSegment ===
+
+public struct MetroPlanSegments.ArcItem
+    public MetroPlanSegments.ArcItem(Double start, Double end, Double radius, Double z)
+    public Double StartSta { get; }
+    public Double EndSta { get; }
+    public Double Z { get; }
+    public Double Radius { get; }
+    public Double Lenght { get; }
+    public SegmentType SegmntType { get; }
+
+public struct MetroPlanSegments.ClothoidItem
+    public MetroPlanSegments.ClothoidItem(Double start, Double end, Double radius, Double z, Double len, Double c, Boolean forward)
+    public Double StartSta { get; }
+    public Double EndSta { get; }
+    public Double Radius { get; }
+    public Double Z { get; }
+    public Double Lenght { get; }
+    public Double L { get; }
+    public Double C { get; }
+    public Boolean Forward { get; }
+    public SegmentType SegmntType { get; }
+
+public interface IMetroSegment
+    public Double StartSta { get; }
+    public Double EndSta { get; }
+    public Double Lenght { get; }
+    public SegmentType SegmntType { get; }
+
+public class MetroPlanSegments
+    public MetroPlanSegments()
+    public Int32 Count { get; }
+    public IMetroSegment Item { get; }
+    public IEnumerator<IMetroSegment> GetEnumerator()
+    public Int32 IndexOf(IMetroSegment item)
+    public void Add(IMetroSegment item)
+    public void Clear()
+    public Boolean Contains(IMetroSegment item)
+    public Boolean Remove(IMetroSegment item)
+    public Int32 GetIndexBySta(Double sta)
+    nested: StraightItem
+    nested: ArcItem
+    nested: ClothoidItem
+
+public enum SegmentType
+    Staright = 0
+    Arc = 1
+    Clothoid = 2

@@ -1,0 +1,103 @@
+﻿// Topomatic.Alg.Road.Core.txt (часть 1)
+// Topomatic.Alg.Road.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Road.Core ===
+
+public sealed class RoadCorePluginHost : PluginHostInitializator
+    public RoadCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public sealed class RoadModel : AlignmentModel
+    public RoadModel()
+    protected virtual Alignment CreateAlignment()
+    public virtual void BuildSurface(Surface surface, Boolean forced)
+    public virtual void RefreshRelativePaths(URI folderUri)
+    public IStationingCurve GetChord(Int32 chord)
+
+=== namespace Topomatic.Alg.Road.Core.Plt ===
+
+public enum TrayNumber
+    Left1 = 1
+    Right1 = 2
+    Left2 = 3
+    Right2 = 4
+    Left3 = 5
+    Right3 = 6
+    Left4 = 7
+    Right4 = 8
+    Left5 = 9
+    Right5 = 10
+    Left6 = 11
+    Right6 = 12
+    Left7 = 13
+    Right7 = 14
+    Left8 = 15
+    Right8 = 16
+    LeftDitch = 17
+    RightDitch = 18
+
+public class TrayNumberConverter : BaseEnumConverter
+    public TrayNumberConverter()
+
+=== namespace Topomatic.Alg.Road.Core.Settings ===
+
+public class RoadCrossSectionManagerSettings
+    public RoadCrossSectionManagerSettings()
+    public RoadCrossSectionManagerSettings Current { get; }
+    public static void Init()
+    public UserSettingsPanel CreatePanel(Object moniker)
+    public IEnumerable GetMonikers()
+    public String GetPath(Object moniker)
+    public Int32 GetSortOrder(Object moniker)
+
+public class RoadProfileManagerSettings
+    public RoadProfileManagerSettings()
+    public RoadProfileManagerSettings Current { get; }
+    public static void Init()
+    public UserSettingsPanel CreatePanel(Object moniker)
+    public IEnumerable GetMonikers()
+    public String GetPath(Object moniker)
+    public Int32 GetSortOrder(Object moniker)
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public class 
+.
+ : EditableItemsDrawer
+    public 
+.
+(Alignment , 
+ , CadView )
+    public virtual void DrawItem(Boolean , CadPen , EditableItemsKey , Object )
+    public virtual Boolean GetLimits(EditableItemsKey , Object , BoundingBox2D )
+    public virtual void DrawLayer(Boolean , CadPen )
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public enum 
+.
+

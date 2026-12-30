@@ -1,0 +1,868 @@
+﻿// Topomatic.Controls.part002.txt (часть 2)
+
+public class SolidToolStripRender : ToolStripSystemRenderer
+    public SolidToolStripRender()
+    protected virtual void OnRenderToolStripBackground(ToolStripRenderEventArgs e)
+    protected virtual void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
+
+public class StatusTreeNode : TreeNode
+    public StatusTreeNode()
+    public StatusTreeNode(String text)
+    public StatusTreeNode(String text, StatusTreeNode[] children)
+    public Image Image { get; set; }
+    public StatusTreeNodeState Status { get; set; }
+
+public enum StatusTreeNodeState
+    Normal = 0
+    Complete = 1
+    Error = 2
+    Warning = 3
+    Imposible = 4
+    Stop = 5
+    ArrowLink = 6
+
+public class ToolStripEx : ToolStrip
+    public ToolStripEx()
+    public ToolStripEx.ToolStripFloatMode FloatMode { get; set; }
+    public Point Location { get; set; }
+    public Point FloatFormLocation { get; set; }
+    public Size ItemsSize { get; }
+    public Boolean CanClose { get; set; }
+    public String Text { get; set; }
+    public event EventHandler Close
+    public event InitializeFloatFormEventHandler InitializeFloatForm
+    protected virtual void OnFontChanged(EventArgs e)
+    public virtual Size GetPreferredSize(Size proposedSize)
+    protected virtual void Dispose(Boolean disposing)
+    protected virtual void OnItemAdded(ToolStripItemEventArgs e)
+    protected virtual void OnItemRemoved(ToolStripItemEventArgs e)
+    protected virtual void WndProc(Message m)
+    protected virtual void OnEndDrag(EventArgs e)
+    protected virtual void OnParentChanged(EventArgs e)
+    public void DisplayFloatForm()
+    protected virtual void SetVisibleCore(Boolean visible)
+    protected internal virtual void OnClose(EventArgs e)
+    protected virtual void OnInitializeFloatForm(InitializeFloatFormEventArgs e)
+    nested: ToolStripFloatMode
+
+public sealed class ToolStripFloatForm : Form
+    public ToolStripFloatForm(ToolStripEx toolStrip)
+    protected Boolean ShowWithoutActivation { get; }
+    public String Text { get; set; }
+    protected virtual void Dispose(Boolean disposing)
+    protected virtual void OnGotFocus(EventArgs e)
+    protected virtual void OnFormClosing(FormClosingEventArgs e)
+    public void ReorderClientSize()
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void WndProc(Message m)
+
+public enum ToolStripEx.ToolStripFloatMode
+    Dock = 0
+    Floating = 1
+
+public class ToolStripMenuRendererEx : ToolStripSystemRenderer
+    public ToolStripMenuRendererEx()
+    protected virtual void Initialize(ToolStrip toolStrip)
+    protected virtual void OnRenderToolStripBackground(ToolStripRenderEventArgs e)
+    protected virtual void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+    protected virtual void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
+    protected virtual void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e)
+    protected virtual void OnRenderSeparator(ToolStripSeparatorRenderEventArgs e)
+    protected virtual void OnRenderImageMargin(ToolStripRenderEventArgs e)
+
+public class ToolStripToolRendererEx : ToolStripSystemRenderer
+    public ToolStripToolRendererEx()
+    protected virtual void OnRenderToolStripBackground(ToolStripRenderEventArgs e)
+    protected virtual void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
+    protected virtual void OnRenderGrip(ToolStripGripRenderEventArgs e)
+    protected virtual void OnRenderButtonBackground(ToolStripItemRenderEventArgs e)
+    protected virtual void OnRenderToolStripPanelBackground(ToolStripPanelRenderEventArgs e)
+
+public class TooltipEx
+    public TooltipEx()
+    public Int32 MaximumWidth { get; set; }
+    public String Tooltip { get; set; }
+    public String Title { get; set; }
+    public Image TitleIcon { get; set; }
+    public String ExtendedTooltip { get; set; }
+    public Image ExtendedIcon { get; set; }
+    public String BottomTooltip { get; set; }
+    public String BottomTitle { get; set; }
+    public Image BottomTitleIcon { get; set; }
+    public void Display(Control control, Point location)
+    public void Display(IWin32Window owner)
+    public void Hide(IWin32Window owner)
+    public void Reset()
+
+public class TrackBarTransparent : TrackBar
+    public TrackBarTransparent()
+    public Color BackColor { get; set; }
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected virtual void OnValueChanged(EventArgs e)
+
+public class TreeViewEx : TreeView
+    public const Int32 TVIF_STATE = 8
+    public const Int32 TVIS_STATEIMAGEMASK = 61440
+    public const Int32 TVM_SETITEMA = 4365
+    public const Int32 TVM_SETITEM = 4365
+    public const Int32 TVM_SETITEMW = 4415
+    public const Int32 TVM_GETITEM = 4364
+    public TreeViewEx()
+    public Boolean HotTracking { get; set; }
+    public Boolean ShowLines { get; set; }
+    public event HandledEventHandler DefaultAction
+    public static IntPtr SendMessage(HandleRef hWnd, Int32 msg, Int32 wParam, TreeViewEx.TV_ITEM lParam)
+    protected virtual void OnHandleCreated(EventArgs e)
+    protected virtual void OnDefaultAction(HandledEventArgs e)
+    protected virtual void WndProc(Message m)
+    protected void HideCheckBox(TreeViewEx.TV_ITEM tv_item)
+    protected virtual void OnBeforeCheck(TreeViewCancelEventArgs e)
+    public static void ProcessNodes(TreeNodeCollection collection, Action<TreeNode> action)
+    public void ProcessNodes(Action<TreeNode> action)
+    nested: HiddenCheckBoxNode
+    nested: TV_ITEM
+
+public class TreeViewIndex<T>
+    public TreeViewIndex(TreeView treeView, Action<TreeNode, T, Boolean> prepare)
+    public TreeViewIndex(TreeView treeView, Action<TreeNode, T, Boolean> prepare, Predicate<T> hide)
+    public TreeViewIndex.IAppend<T> Append(String caption, T value)
+    public void AppendPath(String path, T value)
+    public void Clear()
+    public void Init()
+    public void Expand(TreeNode node)
+    public TreeNode Expand(Predicate<KeyValuePair<String, T>> match, Boolean isFolder)
+    public TreeViewIndex.IAppend<T> Add(TreeNode node)
+    public void Remove(TreeNode node)
+    public TreeViewIndex.IAppend<T> Refill(TreeNode node)
+    public void Rename(TreeNode node)
+    public void Dispose()
+    nested: IAppend
+
+public struct TreeViewEx.TV_ITEM
+    public Int32 Mask
+    public IntPtr ItemHandle
+    public Int32 State
+    public Int32 StateMask
+    public IntPtr TextPtr
+    public Int32 TextMax
+    public Int32 Image
+    public Int32 SelectedImage
+    public Int32 Children
+    public IntPtr LParam
+
+public class UseAntiAlias
+    public UseAntiAlias(Graphics g)
+    public void Dispose()
+
+public class UseClearTypeGridFit
+    public UseClearTypeGridFit(Graphics g)
+    public void Dispose()
+
+public class UseClipping
+    public UseClipping(Graphics g, GraphicsPath path)
+    public UseClipping(Graphics g, Region region)
+    public void Dispose()
+
+=== namespace Topomatic.Controls.Core ===
+
+public class ModelsView : UserControl
+    public ModelsView()
+    public IEnumerable<ModelsViewItem> SelectedItems { get; }
+    public IEnumerable<ModelsViewItem> Items { get; }
+    public Boolean MultiSelect { get; set; }
+    public Boolean IsEmpty { get; }
+    public event EventHandler<ModelsViewItemChangedCancelEventArgs> ItemBeforeChange
+    public event EventHandler<ModelsViewItemChangedEventArgs> ItemChanged
+    public void Initalize(ModelsViewItem[] items, Image[] images, Int32 selectedIndex)
+    public void Initalize(ModelsViewItem[] items, Image[] images, Predicate<ModelsViewItem> select)
+    public void AddItem(ModelsViewItem item, Boolean expand)
+    public Boolean RemoveItem(ModelsViewItem item)
+    public void SelectItems(Predicate<ModelsViewItem> match)
+    protected virtual void Dispose(Boolean disposing)
+
+public struct ModelsViewItem
+    public String Name
+    public String Path
+    public Int32 ModelIndex
+    public Int32 ImageIndex
+
+public class ModelsViewItemChangedCancelEventArgs : CancelEventArgs
+    public ModelsViewItemChangedCancelEventArgs(Nullable<ModelsViewItem> oldValue, Nullable<ModelsViewItem> newValue)
+    public Nullable<ModelsViewItem> OldValue { get; }
+    public Nullable<ModelsViewItem> NewValue { get; }
+
+public class ModelsViewItemChangedEventArgs : EventArgs
+    public ModelsViewItemChangedEventArgs(Nullable<ModelsViewItem> item)
+    public Nullable<ModelsViewItem> Item { get; }
+
+=== namespace Topomatic.Controls.Dialogs ===
+
+public struct CsvImportDlg.ColumnValue
+    public String Caption
+    public String Group
+
+public class CsvImportDlg : SimpleDlg
+    public const Int32 MISSED_INDEX = -1
+    public CsvImportDlg()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static Nullable<CsvImportDlg.SchemaPattern> Execute(String caption, String fileName, CsvImportDlg.ColumnValue[] columns, CsvImportDlg.SchemaPattern pattern)
+    public static Nullable<CsvImportDlg.SchemaPattern> Execute(String caption, String fileName, Encoding encoding, CsvImportDlg.ColumnValue[] columns, CsvImportDlg.SchemaPattern pattern)
+    public static Nullable<CsvImportDlg.SchemaPattern> Execute(String caption, String fileName, CsvImportDlg.ColumnValue[] columns, String schemaPrefix)
+    public static Nullable<CsvImportDlg.SchemaPattern> Execute(String caption, String fileName, Encoding encoding, CsvImportDlg.ColumnValue[] columns, String schemaPrefix)
+    public static Nullable<CsvImportDlg.SchemaPattern> Execute(String caption, String fileName, CsvImportDlg.ColumnValue[] columns, CsvImportDlg.SchemaCollection schemaCollection, CsvImportDlg.SchemaPattern pattern)
+    public static Nullable<CsvImportDlg.SchemaPattern> Execute(String caption, String fileName, Encoding encoding, CsvImportDlg.ColumnValue[] columns, CsvImportDlg.SchemaCollection schemaCollection, CsvImportDlg.SchemaPattern pattern)
+    protected virtual void Dispose(Boolean disposing)
+    nested: SchemaPattern
+    nested: SchemaCollection
+    nested: ColumnValue
+
+public class EditTableDlg : StoredDlg
+    public EditTableDlg()
+    protected virtual Boolean DoGetModifiedWarning()
+    public static Boolean Execute(String caption, IEnumerable wrapper, Boolean readOnly, Boolean maximized)
+    public static Boolean Execute(String caption, IEnumerable wrapper, Boolean readOnly, Boolean maximized, Int32 selected)
+    public static Boolean Execute(String caption, IEnumerable wrapper, Boolean readOnly, Boolean maximized, Int32 selected, Int32 count)
+    public static Boolean Execute(String caption, IEnumerable wrapper, Boolean readOnly, Boolean maximized, Boolean allowMoveRows, Int32 selected, Int32 count)
+    protected virtual void Dispose(Boolean disposing)
+
+public class EditTableFrame : SimpleFrame
+    public ToolStrip toolStrip
+    public PropertyGrid roburPropertyGrid
+    public EditTableFrame()
+    public IEnumerable Wrapper { get; set; }
+    public Boolean ReadOnlyMode { get; set; }
+    public Boolean AllowMoveLines { get; set; }
+    public Boolean Modified { get; }
+    public Int32 Selected { get; set; }
+    public Int32 SelectedCount { get; set; }
+    public event EventHandler OnRefreshButtons
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected internal void DoReload()
+    public void RefreshButtons()
+    protected virtual void OnEnabledChanged(EventArgs e)
+    public void RefreshData()
+    protected virtual void Dispose(Boolean disposing)
+
+public class EditTableFrameRefreshEventArgs : EventArgs
+    public List<Int32> SelectedIndicies
+    public EditTableFrameRefreshEventArgs()
+
+public interface IManagedControl
+    public abstract void Init()
+    public abstract Boolean Commit()
+    public abstract void Rollback()
+    public abstract Boolean GetModifiedWarning()
+
+public class InputBoxDlg : SimpleDlg
+    public InputBoxDlg()
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(String caption, Predicate<String> match, String input)
+    public static Boolean Execute(String caption, String input)
+    protected virtual void Dispose(Boolean disposing)
+
+public interface IWizardController
+    public WizardFrame Active { get; }
+    public WizardState State { get; }
+    public abstract void Initialize(Wizard wizard)
+    public abstract Boolean Validate(Object arg)
+    public abstract void GoNext()
+    public abstract void GoPrevious()
+    public abstract void GoFinish()
+
+public class MessageDlg
+    public MessageDlg()
+    public static DialogResult Show(String text)
+    public static DialogResult Show(String text, MessageBoxButtons buttons, MessageBoxIcon icon)
+    public static DialogResult Show(String text, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton)
+
+public enum UpdateDwlDlg.Mode
+    Regen = 1
+    Update = 2
+
+public sealed class SaveWriteProtectedFileDlg : Form
+    public static SaveWriteProtectedFileDlg.SaveWriteProtectedResult Show(String filename)
+    protected virtual void Dispose(Boolean disposing)
+    nested: SaveWriteProtectedResult
+
+public enum SaveWriteProtectedFileDlg.SaveWriteProtectedResult
+    SaveAs = 0
+    Overwrite = 1
+    No = 2
+    Cancel = 3
+
+public class CsvImportDlg.SchemaCollection
+    public Int32 SystemCount { get; }
+    public CsvImportDlg.SchemaPattern Item { get; }
+    public Int32 Count { get; }
+    public void Append(CsvImportDlg.SchemaPattern pattern)
+    public Boolean RemoveAt(Int32 index)
+    public static CsvImportDlg.SchemaCollection GetSchema(String schemaPrefix)
+    public void Flush()
+    public void Dispose()
+
+public struct CsvImportDlg.SchemaPattern
+    public String Name
+    public Int32[] Pattern
+    public Int32 StartsWith
+    public Boolean SkeepEmpty
+
+public class SimpleDlg : Form
+    public Button btnCancel
+    public Button btnOk
+    public DividerLine dividerLine
+    public SimpleDlg()
+    public Icon ApplicationSmallIcon { get; }
+    public Font Font { get; set; }
+    public Icon Icon { get; set; }
+    protected void Init()
+    protected Boolean Commit()
+    protected Boolean GetModifiedWarning()
+    protected void Rollback()
+    protected void PostExecute(Action commit)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void DoRollback()
+    protected virtual Boolean DoGetModifiedWarning()
+    protected virtual Boolean DoHandleCommitException(Exception e)
+    protected virtual void CreateHandle()
+    protected virtual void OnClosing(CancelEventArgs e)
+    protected virtual void OnClosed(EventArgs e)
+    protected virtual void OnFormClosing(FormClosingEventArgs e)
+    protected internal static Boolean ProcessManagedControls(Control parentControl, SimpleDlg.ManagedControlProc proc, Boolean defaultResult)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SimpleFrame : UserControl
+    public SimpleFrame()
+    public void Init()
+    public Boolean Commit()
+    public void Rollback()
+    public Boolean GetModifiedWarning()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void DoRollback()
+    protected virtual Boolean DoGetModifiedWarning()
+    protected virtual Boolean DoHandleCommitException(Exception e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SimpleWizardController
+    public SimpleWizardController(WizardFrame[] frames)
+    protected Int32 FrameIndex { get; }
+    protected Int32 Count { get; }
+    protected Wizard Wizard { get; }
+    protected WizardFrame[] Frames { get; }
+    public WizardFrame Active { get; }
+    public WizardState State { get; }
+    public virtual void GoNext()
+    public virtual void GoPrevious()
+    public virtual void GoFinish()
+    public virtual void Initialize(Wizard wizard)
+    public virtual Boolean Validate(Object arg)
+
+public class StoredDlg : SimpleDlg
+    public StoredDlg()
+
+public sealed class UpdateDwlDlg : StoredDlg
+    public static Boolean Execute(UpdateDwlDlg.Mode mode)
+    nested: Mode
+
+public sealed class Wizard : SimpleDlg
+    public Label caption
+    public static Boolean Execute(IWizardController controller, Object arg)
+    public static Boolean Execute(String text, IWizardController controller, Object arg)
+    public static Boolean PostExecute(String caption, IWizardController controller, Object arg)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void DoRollback()
+    public void UpdateState()
+    public void GoNext()
+    public void GoPrevious()
+    protected virtual void Dispose(Boolean disposing)
+
+public class WizardDlg : SimpleDlg
+    public Panel wizardPageContainer
+    public Button btnPrevious
+    public Button btnNext
+    protected WizardDlg()
+    public WizardPage CurrentPage { get; }
+    public static DialogResult ExecuteWizard(WizardPage startPage, String captionText)
+    public static DialogResult ExecuteWizard(WizardPage startPage, String captionText, IWin32Window owner)
+    protected DialogResult Start(WizardPage startPage)
+    protected DialogResult Start(WizardPage startPage, IWin32Window owner)
+    protected virtual void DoRollback()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class WizardFrame : UserControl
+    public WizardFrame()
+    public String Caption { get; set; }
+    public virtual Boolean OnInitialize(Object arg)
+    public virtual void OnFinallize(Object arg)
+    public virtual void OnFinallize(Object arg, Boolean committing)
+    protected void UpdateWizardControlsState()
+    protected virtual void Dispose(Boolean disposing)
+
+public class WizardPage : SimpleFrame
+    public WizardPage()
+    public WizardPageState PageState { get; }
+    event EventHandler 
+
+    protected internal virtual void DoDisplayPage()
+    protected void SetPageState(WizardPageState value)
+    protected virtual Boolean DoNextPage(WizardPage nextPage)
+    protected virtual void DoPreviousPage()
+    protected virtual void Dispose(Boolean disposing)
+
+public class WizardPageEx : WizardPage
+    protected IntPtr m_hWin32Dlg
+    public WizardPageEx()
+    protected ReadOnlyCollection<WizardPageEx> ActiveSet { get; }
+    protected WizardPageEx ActivePage { get; }
+    protected Boolean CanBack { get; }
+    protected Boolean CanNext { get; }
+    protected Boolean CanApply { get; }
+    protected Boolean CanCancel { get; }
+    public String HeaderTitle { get; set; }
+    protected virtual void Dispose(Boolean disposing)
+    protected virtual void OnApply()
+    protected internal virtual void OnShow()
+    protected internal virtual Boolean ShowNext()
+    protected internal virtual Boolean ShowBack()
+    protected internal virtual void OnCancel()
+    protected void ShowPage(WizardPageEx page)
+    protected internal void UpdateButtonState()
+    public static Boolean ShowWizard(IWin32Window hwndParent, String caption, WizardPageEx[] pages)
+
+public enum WizardPageState
+    CanMoveToPreviousPage = 1
+    CanMoveToNextPage = 2
+    CanCommitWizard = 4
+    Default = 3
+    All = 7
+
+public enum WizardState
+    cNone = 0
+    cGoNext = 1
+    cGoPrevious = 2
+    cGoFinish = 4
+
+=== namespace Topomatic.Controls.ObjectInspection ===
+
+public delegate BeginUpdateEventHandler
+    public virtual ITransactionManager Invoke(Object sender, UpdateEventArgs e)
+
+public delegate EndUpdateEventHandler
+    public virtual void Invoke(Object sender, UpdateEventArgs e, ITransactionManager manager)
+
+public class PropertyGridUpdateEventArgs
+    public PropertyGridUpdateEventArgs(PropertyGridUpdateReason reason, Object[] args)
+    public Object[] ObjectParams { get; }
+    public PropertyGridUpdateReason UpdateReason { get; }
+    public Boolean TryGetPropertyDisplayName(String displayName)
+    public Boolean TryGetInsertOrDeleteCount(Int32 count)
+
+public delegate PropertyGridUpdateEventHandler
+    public virtual void Invoke(Object sender, PropertyGridUpdateEventArgs e)
+
+public delegate ReadOnlyIndexesEventHandler
+    public virtual IEnumerable<Int32> Invoke(Object sender, UpdateEventArgs e)
+
+public class UpdateEventArgs : EventArgs
+    public UpdateEventArgs(IPropertyTypeDescriptorContext context)
+    public IPropertyTypeDescriptorContext Context { get; }
+
+=== namespace Topomatic.Controls.ObjectInspection.PropertyGrid ===
+
+public class AfterPropertyUpdateEventArgs : EventArgs
+    public AfterPropertyUpdateEventArgs(MultiProperty property)
+    public MultiProperty Property { get; }
+
+public enum PropertyGrid.PermittedHotKeys
+    None = 0
+    UndoRedo = 1
+    Insert = 2
+    Delete = 4
+    InsertInterpolate = 8
+    CopyPasteCellValue = 16
+    ALL = 31
+
+public class PropertyGrid : Control
+    public PropertyGrid()
+    public Font Font { get; set; }
+    protected Int32 DataCellHeight { get; }
+    protected Int32 RowHeaderSize { get; }
+    public Int32 StartRow { get; set; }
+    public Int32 LeftOffset { get; set; }
+    public PropertyGridHeader Header { get; }
+    public Boolean Sortable { get; set; }
+    public Boolean PermitUndoEditValue { get; set; }
+    public Int32 SelectedRow { get; set; }
+    public PropertyGridColumn SelectedColumn { get; set; }
+    public Boolean CanAppendItem { get; }
+    public Boolean CanUndo { get; }
+    public Boolean CanRedo { get; }
+    public Boolean CanInsertInterpolate { get; }
+    public Int32 SelectionCount { get; }
+    public Boolean HorizontalScrollBarVisible { get; set; }
+    public Boolean VerticalScrollBarVisible { get; set; }
+    public HScrollBar HScrollBar { get; }
+    public VScrollBar VScrollBar { get; }
+    public Boolean CanCopyRows { get; }
+    public Boolean CanPasteRows { get; }
+    public Boolean CanMoveUp { get; }
+    public Boolean CanMoveDown { get; }
+    public Boolean Modified { get; }
+    public Boolean DisplaySequenceNumber { get; set; }
+    public Boolean ReadOnlyMode { get; set; }
+    public Boolean FixedSizeMode { get; set; }
+    public Boolean DisplayNumerator { get; set; }
+    public PropertyGrid.PermittedHotKeys Permitted_HotKeys { get; set; }
+    public event EventHandler UpdateScrolls
+    public event EventHandler<AfterPropertyUpdateEventArgs> AfterPropertyUpdate
+    public event EventHandler SelectedRowChanged
+    public event EventHandler SelectedRowsChanged
+    public event EventHandler SelectedColumnChanged
+    public event EventHandler<CreateMenuEventArgs> CreateMenu
+    public event PropertyGridUpdateEventHandler BeginUpdate
+    public event PropertyGridUpdateEventHandler EndUpdate
+    protected internal void OnCreateMenu(CreateMenuEventArgs e)
+    public DialogResult DropDownControl(Control control)
+    public void CloseDropDownControl(DialogResult result)
+    public DialogResult ShowDialog(Form dialog)
+    public void SetupColumns()
+    public void ResetColumns()
+    protected virtual void Dispose(Boolean disposing)
+    public void BeginChange()
+    public void EndChange()
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void OnMouseDown(MouseEventArgs e)
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected virtual void OnMouseUp(MouseEventArgs e)
+    protected virtual void OnDoubleClick(EventArgs e)
+    protected virtual void OnMouseWheel(MouseEventArgs e)
+    protected virtual void OnKeyPress(KeyPressEventArgs e)
+    protected virtual Boolean ProcessCmdKey(Message msg, Keys keyData)
+    protected virtual void SetBoundsCore(Int32 x, Int32 y, Int32 width, Int32 height, BoundsSpecified specified)
+    public static SizeF RowDataSize(String text)
+    public static SizeF HeaderDataSize(String text)
+    public void Initialize()
+    public void SelectObjects(IEnumerable items)
+    public Object CreateInstance()
+    public void AppendInstance(Object obj)
+    public Boolean InsertItem()
+    public void InsertItem(Int32 index, Object obj)
+    public void InsertInterpolateItem()
+    public Boolean InsertInterpolateItem(Int32 index, Object obj)
+    public void DeleteSelected()
+    public void ScrollToRow(Int32 index)
+    public void ClearUndo()
+    public void SelectAll()
+    public void SelectAll(Boolean value)
+    public void Undo()
+    public void Redo()
+    public Boolean CommitEdit()
+    public void SetStringValue(PropertyGridColumn c, String str)
+    public void EditValue(Int32 button)
+    protected void OnUpdateScrolls()
+    public void CopyRows()
+    public void PasteRows()
+    public void ReplaceRows()
+    public void MoveUp()
+    public void MoveDown()
+    protected virtual void OnValidating(CancelEventArgs e)
+    nested: PermittedHotKeys
+
+public class PropertyGridColumn
+    public MultiProperty Property { get; }
+    public Boolean SharedProperty { get; }
+    public PropertyGridColumn Parent { get; }
+    public Single Width { get; }
+    public Single Height { get; }
+    public Single FullHeight { get; set; }
+    public PointF Location { get; }
+    public RectangleF ClientRect { get; }
+    public String Text { get; }
+    public String FullText { get; }
+    public Int32 ChildCount { get; }
+    public PropertyGridColumn Item { get; }
+    public Int32 RowsCount { get; }
+    public Boolean Selected { get; }
+    public void RefreshCache(Int32 index)
+    public void ClearCache()
+    public String GetStringValue(Int32 index)
+    public void SetStringValue(Int32 index, String value)
+    public Boolean PaintSupport(Int32 index)
+    public Single PrefferedPaintWidth(Int32 height, Int32 index)
+    public Object EditValue(IPropertyWindowsFormsEditorService editorService, Int32 button, Int32 index)
+    public Object ClickEdit(IPropertyWindowsFormsEditorService editorService, Int32 index)
+    public Object DoubleClickEdit(IPropertyWindowsFormsEditorService editorService, Int32 index)
+    public Boolean IsReadOnly(Int32 index)
+    public Object GetValue(Int32 index)
+    public PropertyEditor GetEditor(Int32 index)
+    public void SetValue(Object value, Int32 index)
+    public void PaintValue(Rectangle bounds, Graphics g, Int32 index)
+    public PropertyTypeEditorEditStyle GetEditStyle(Int32 index)
+    public Image[] GetCustomButtons(Int32 index, Int32 size)
+    public Color GetBackGroundColor(Int32 index, Color defaultValue, Boolean selected)
+    public Color GetTextColor(Int32 index, Color defaultValue, Boolean selected)
+    public VisualStyleAlign GetTextAlign(Int32 index, VisualStyleAlign defaultValue, Boolean selected)
+
+public class PropertyGridColumnsSettings
+    public PropertyGridColumnsSettings()
+    public PropertyGridColumnsSettings Current { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: SettingValues
+
+public class PropertyGridExportFrameFileName : WizardPageEx
+    public PropertyGridExportFrameFileName()
+    public PropertyGridExportService Service { get; set; }
+    protected virtual void DoInit()
+    protected virtual void Dispose(Boolean disposing)
+
+public abstract class PropertyGridExportService
+    public PropertyGridExportService()
+    protected Boolean TextOnly { get; }
+    protected Single ImagePadding { get; }
+    public Boolean IsExportToFile { get; }
+    public Boolean IsEnhancementSettings { get; }
+    protected String DefaultFileName { get; }
+    String FileFilter { }
+    public String FileName { get; set; }
+    public IEnumerable<PropertyGridExportService> LoadedServices { get; }
+    public Boolean Enable { get; }
+    public String Caption { get; set; }
+    public void Export(PropertyGridHeader header, Boolean showDialog)
+    protected abstract SizeF GetHeaderSize(String s)
+    protected abstract SizeF GetDataSize(String s)
+    protected abstract void OnExport(PropertyGridHeader header)
+    protected internal virtual void ShowEnhancementSettings()
+
+public sealed class PropertyGridHeader : PropertyGridColumn
+    public PropertyGridHeader(IEnumerable instance)
+    public PropertyGridHeader.RecordsCollection Rows { get; }
+    public IEnumerable<PropertyGridColumn> GetDataColumns()
+    public IEnumerable<PropertyGridColumn> GetColumns()
+    public void ArrangeSize(TextSizeDelegate headerSize, TextSizeDelegate rowsSize, Int32 maxRowCount, Int32 startRow, Boolean textOnly, Single imagePadding)
+    public Object Clone()
+    nested: RecordsCollection
+
+public sealed class PropertyGridRow
+    public Int32 Index { get; }
+    public Boolean Selected { get; set; }
+
+public enum PropertyGridUpdateReason
+    UserChange = -1
+    SetCellValue = 0
+    Undo = 1
+    Redo = 2
+    InsertRows = 3
+    DeleteRows = 4
+    PasteRows = 5
+    ReplaceMultiply = 6
+    ImportRows = 7
+
+public class PropertyGridHeader.RecordsCollection
+    public PropertyGridHeader.RecordsCollection()
+    public PropertyGridRow Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public List<PropertyGridRow> Collection { get; }
+    public Int32 IndexOf(PropertyGridRow item)
+    public void Insert(Int32 index, PropertyGridRow item)
+    public void RemoveAt(Int32 index)
+    public void Add(PropertyGridRow item)
+    public void Clear()
+    public Boolean Contains(PropertyGridRow item)
+    public void CopyTo(PropertyGridRow[] array, Int32 arrayIndex)
+    public Boolean Remove(PropertyGridRow item)
+    public void SetReadOnly(Boolean value)
+    public IEnumerator<PropertyGridRow> GetEnumerator()
+
+public struct PropertyGridColumnsSettings.SettingValues
+    public Nullable<Boolean> Visible
+    public Nullable<Single> Width
+
+public delegate TextSizeDelegate
+    public virtual SizeF Invoke(String text)
+
+public struct PropertyGridColumnsSettings.
+.
+
+    public String 
+
+    public String 
+
+    public Boolean 
+
+
+=== namespace Topomatic.Controls.ObjectInspection.PropertyGrid.FlagEnumEditor ===
+
+public class FlagCheckedListBox : CheckedListBox
+    public FlagCheckedListBox()
+    public Enum EnumValue { get; set; }
+    protected virtual void Dispose(Boolean disposing)
+    public FlagCheckedListBoxItem Add(Int32 v, String c)
+    public FlagCheckedListBoxItem Add(FlagCheckedListBoxItem item)
+    protected virtual void OnItemCheck(ItemCheckEventArgs e)
+    protected void UpdateCheckedItems(Int32 value)
+    protected void UpdateCheckedItems(FlagCheckedListBoxItem composite, CheckState cs)
+    public Int32 GetCurrentValue()
+
+public class FlagCheckedListBoxItem
+    public Int32 value
+    public String caption
+    public FlagCheckedListBoxItem(Int32 v, String c)
+    public Boolean IsFlag { get; }
+    public virtual String ToString()
+    public Boolean IsMemberFlag(FlagCheckedListBoxItem composite)
+
+public class FlagEnumUIEditor : UITypeEditor
+    public FlagEnumUIEditor()
+    public virtual Object EditValue(ITypeDescriptorContext context, IServiceProvider provider, Object value)
+    public virtual UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext context)
+
+=== namespace Topomatic.Controls.ObjectInspection.PropertyInspector ===
+
+public sealed class PropertyInspector : UserControl
+    public PropertyInspector()
+    public Boolean DescriptionVisible { get; set; }
+    public Font Font { get; set; }
+    public IEnumerable SelectedObjects { get; set; }
+    public Int32 SpliterPosition { get; set; }
+    public Int32 GridItemSize { get; }
+    public MultiProperty SelectedProperty { get; }
+    public Int32 SelectedIndex { get; set; }
+    public Int32 PropertyCount { get; }
+    public SelectMode SelectMode { get; set; }
+    public Boolean ReadOnly { get; set; }
+    Boolean Topomatic.ComponentModel.ILongSetterAsyncWorker.CancellationPending { }
+    public event BeginUpdateEventHandler BeginUpdate
+    public event EndUpdateEventHandler EndUpdate
+    public event ReadOnlyIndexesEventHandler ReadOnlyIndexes
+    protected virtual void SetBoundsCore(Int32 x, Int32 y, Int32 width, Int32 height, BoundsSpecified specified)
+    public void CollapseGroup(Int32 index, Boolean collapse)
+    public void Redraw()
+    public void ProcessTab(Boolean forward)
+    public void Initialize()
+    protected virtual void OnResize(EventArgs e)
+    protected virtual void OnMouseWheel(MouseEventArgs e)
+    protected virtual Boolean ProcessTabKey(Boolean forward)
+    public void CommitEdit()
+    public void ClearCache()
+    protected virtual void OnValidating(CancelEventArgs e)
+
+public enum SelectMode
+    Parallel = 0
+    Consistently = 1
+
+=== namespace Topomatic.Controls.ObjectInspection.PropertySelector ===
+
+public sealed class Selector
+    public Selector()
+    public List<SelectorModel> Select(String sql, IEnumerable<SelectorModel> selectable, IEnumerable<SelectorModel> selected)
+    public List<SelectorModel> Select(String sql, IEnumerable<SelectorModel> selectable, IEnumerable<SelectorModel> selected, Boolean exclude)
+
+public class SelectorDlg : StoredDlg
+    String SQL { }
+    protected virtual void DoInit()
+    public static String Execute(IEnumerable<SelectorModel> selectable, IEnumerable<SelectorModel> selected, Boolean exclude, Boolean addToCurrentSet)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Controls.Rtf ===
+
+public abstract class RtfAlignedNode : RtfDocumentNode
+    public RtfTextAlignment Alignment { get; set; }
+
+public enum RtfCellBorders
+    None = 0
+    Left = 1
+    Right = 2
+    Top = 4
+    Bottom = 8
+    All = 15
+
+public class RtfCellNode : RtfAlignedNode
+    public String Text { get; set; }
+    public Int32 Row { get; }
+    public Int32 Column { get; }
+    public Int32 Rows { get; }
+    public Int32 Columns { get; }
+    public RtfCellBorders Borders { get; set; }
+    public Color Color { get; set; }
+    public Boolean Bold { get; set; }
+
+public class RtfDocument
+    public RtfDocument()
+    public IEnumerable<RtfDocumentNode> Nodes { get; }
+    public RtfTextNode AddLine(String text)
+    public RtfTextNode AddLine(String text, RtfTextAlignment alignemnt)
+    public RtfTextNode AddLine(String text, RtfTextAlignment alignemnt, Boolean bold)
+    public RtfTextNode AddLine(String text, RtfTextAlignment alignment, Color color, Boolean bold)
+    public RtfTableNode AddTable()
+    public RtfTableNode AddTable(Color color)
+    public void Clear()
+    public void Dispose()
+
+public abstract class RtfDocumentNode
+    public RtfDocumentNodeType NodeType { get; }
+
+public enum RtfDocumentNodeType
+    Text = 0
+    Table = 1
+    Cell = 2
+    Formula = 3
+
+public class RtfDocumentViewer : ScrollableControl
+    public RtfDocumentViewer()
+    protected Single DpiX { get; }
+    public RtfDocument Document { get; set; }
+    protected virtual void OnPaintBackground(PaintEventArgs e)
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void OnSizeChanged(EventArgs e)
+
+public class RtfExport
+    public RtfExport()
+    public static void Export(String fileName, RtfDocument document, Boolean open)
+
+public class RtfTableNode : RtfDocumentNode
+    public const Int32 DefaultRowHeight = 20
+    public const Int32 DefaultColumnWidth = 100
+    public Color Color { get; set; }
+    public IEnumerable<RtfCellNode> Nodes { get; }
+    public Int32 RowsCount { get; }
+    public Int32 ColumnsCount { get; }
+    public RtfTableNodeAlignment Alignment { get; set; }
+    public RtfCellNode AddCell(Int32 row, Int32 column, String text)
+    public RtfCellNode AddCell(Int32 row, Int32 column, String text, RtfTextAlignment textAlignment)
+    public RtfCellNode AddCell(Int32 row, Int32 column, Int32 rows, Int32 columns, String text)
+    public RtfCellNode AddCell(Int32 row, Int32 column, Int32 rows, Int32 columns, String text, RtfTextAlignment textAlignment)
+    public RtfCellNode AddCell(Int32 row, Int32 column, Int32 rows, Int32 columns, String text, RtfTextAlignment alignment, Color color)
+    public Int32 ColumnWidth(Int32 column)
+    public void ColumnWidth(Int32 column, Int32 value)
+    public Int32 RowHeight(Int32 row)
+    public void RowHeight(Int32 row, Int32 value)
+
+public enum RtfTableNodeAlignment
+    Left = 0
+    Center = 1
+    Right = 2
+
+public enum RtfTextAlignment
+    LeftTop = 0
+    LeftMiddle = 1
+    LeftBottom = 2
+    CenterTop = 3
+    CenterMiddle = 4
+    CenterBottom = 5
+    RightTop = 6
+    RightMiddle = 7
+    RightBottom = 8
+
+public class RtfTextNode : RtfAlignedNode
+    public String Text { get; set; }
+    public Color Color { get; set; }
+    public Boolean Bold { get; set; }
+    public Single LineSpacing { get; set; }

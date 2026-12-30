@@ -1,0 +1,520 @@
+﻿// Topomatic.ComponentModel.txt (часть 1)
+// Topomatic.ComponentModel, версия 16.0.67.40
+
+=== namespace  ===
+
+public class DoNotObfuscateAttribute : Attribute
+    public DoNotObfuscateAttribute()
+
+=== namespace Topomatic.ComponentModel ===
+
+public abstract class BaseEnumConverter : PropertyTypeConverter
+    protected BaseEnumConverter()
+    protected IDictionary<Enum, String> Dictionary { get; }
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual String ConvertToString(Object value)
+    public virtual Object ConvertFromString(String value)
+    public static Enum ToEnum(String s, Type type)
+    public static IEnumerable<String> GetStrings(Type type, Predicate<Enum> match)
+
+public abstract class BaseNumberConverter : PropertyTypeConverter
+    protected BaseNumberConverter()
+    protected Type TargetType { get; }
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual String ConvertToString(Object value)
+    public virtual Object ConvertFromString(String value)
+    protected abstract String TransformToString(Object value)
+    protected abstract Object TransformFromString(String value)
+
+public sealed class BooleanConverter : PropertyTypeConverter
+    public BooleanConverter()
+    public BooleanConverter Default { get; }
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public sealed class ByteConverter : BaseNumberConverter
+    public ByteConverter()
+    protected Type TargetType { get; }
+    protected virtual String TransformToString(Object value)
+    protected virtual Object TransformFromString(String value)
+
+public class CollectionExpandPropertyProvider : PropertyProvider
+    public CollectionExpandPropertyProvider()
+    public Boolean InstanceDependence { get; }
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public sealed class ColorEditor : PropertyEditor
+    public ColorEditor()
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Boolean GetPaintValueSupported(IPropertyTypeDescriptorContext context)
+    public virtual Int32 GetPreferedPaintWidth(Int32 height)
+    public virtual void PaintValue(Rectangle bounds, Graphics g, IPropertyTypeDescriptorContext context)
+
+public sealed class ConditionalBrowsableAttribute : PropertyProviderAttribute
+    public ConditionalBrowsableAttribute(String property)
+    public String PropertyName { get; set; }
+    public virtual PropertyProvider CreateProvider()
+
+public sealed class ConditionalReadOnlyAttribute : PropertyProviderAttribute
+    public ConditionalReadOnlyAttribute(String property)
+    public String PropertyName { get; set; }
+    public virtual PropertyProvider CreateProvider()
+
+public abstract class CustomProperty
+    public CustomProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public Object NullValue { get; }
+    public Object Instance { get; set; }
+    public PropertyInfo PropertyInfo { get; set; }
+    public Object[] Attributes { get; }
+    public String DisplayName { get; }
+    public String Description { get; }
+    public PropertyTypeConverter Converter { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsBrowsable { get; }
+    public Boolean IsEditable { get; }
+    public String Category { get; set; }
+    public PropertyEditor Editor { get; }
+    public Type PropertyType { get; }
+    public PropertyUpdateSequence UpdateSequence { get; }
+    public VisualStyle VisualStyle { get; }
+    public abstract void SetValue(Object value)
+    public abstract Object GetValue()
+    public virtual Boolean IsCompatablePropertysDesctiptor(CustomProperty other)
+
+public sealed class DateConverter : PropertyTypeConverter
+    public DateConverter()
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual String ConvertToString(Object value)
+    public virtual Object ConvertFromString(String value)
+
+public sealed class DateEditor : PropertyEditor
+    public DateEditor()
+    public Boolean IsDropDownResizable { get; }
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public class DefaultVisibleAttribute : Attribute
+    public DefaultVisibleAttribute(Boolean visible)
+    public Boolean Visible { get; }
+
+public class DefaultWidthAttribute : Attribute
+    public DefaultWidthAttribute(Single width)
+    public Single Width { get; }
+
+public class DesignAliasAttribute : Attribute
+    public DesignAliasAttribute(String alias)
+    public virtual String GetAlias(Object obj)
+    public static String[] GetAliases(IEnumerable collection)
+    public static String[] GetObjectAliases(Object obj)
+
+public class DoubleConverter : BaseNumberConverter
+    public DoubleConverter()
+    public DoubleConverter Default { get; }
+    protected Nullable<Int32> Digits { get; set; }
+    protected Type TargetType { get; }
+    protected virtual String TransformToString(Object value)
+    protected virtual Object TransformFromString(String value)
+
+public sealed class DoubleMaxMinAttribute : Attribute
+    public DoubleMaxMinAttribute(Double max, Double min)
+    public Double Max { get; }
+    public Double Min { get; }
+
+public sealed class DoubleStepAttribute : Attribute
+    public DoubleStepAttribute(Double step)
+    public Double Step { get; }
+
+public sealed class DoubleUpDownEditor : PropertyEditor
+    public DoubleUpDownEditor()
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public delegate TypeExplorer.DynamicTypeLoader
+    public virtual Type Invoke(String asm, String name)
+
+public sealed class EnumerableList
+    public EnumerableList(IEnumerable enumerable)
+    public EnumerableList(IEnumerable collection, Int32 capacity)
+    public Boolean IsFixedSize { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public Int32 Add(Object value)
+    public void Clear()
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+
+public interface IActivator
+    public Boolean CanCreateInstance { get; }
+    public abstract Object CreateInstance()
+
+public interface IActivator<T>
+    public abstract T CreateInstance()
+
+public interface ILongSetterAsyncWorker
+    public Boolean CancellationPending { get; }
+    public abstract void BeginProgress(CustomProperty property, MethodInvoker method, Boolean canCancel)
+    public abstract void ProgressChange(Single progressPercentage)
+
+public class InspectDescendantTypesAttribute : Attribute
+    public InspectDescendantTypesAttribute(Boolean inspect)
+    public Boolean Inspect { get; }
+
+public class IntegerConverter : BaseNumberConverter
+    public IntegerConverter()
+    public IntegerConverter Default { get; }
+    protected Type TargetType { get; }
+    protected virtual String TransformToString(Object value)
+    protected virtual Object TransformFromString(String value)
+
+public interface IPropertyTypeDescriptorContext
+    public Object[] Values { get; }
+    public IList Instances { get; }
+    public Object Value { get; }
+    public MultiProperty MultiProperty { get; }
+
+public interface IPropertyWindowsFormsEditorService
+    public abstract DialogResult DropDownControl(Control control)
+    public abstract void CloseDropDownControl(DialogResult result)
+    public abstract DialogResult ShowDialog(Form dialog)
+
+public interface ISupportInterpolation
+    public Boolean CanInterpolate { get; }
+    public abstract Boolean Interpolate(Object first, Object second, Object result)
+
+public sealed class KeyFieldAttribute : Attribute
+    public KeyFieldAttribute()
+
+public sealed class LeftAligned : VisualStyle
+    public LeftAligned()
+    public virtual VisualStyleAlign GetTextAlign(IPropertyTypeDescriptorContext context, VisualStyleAlign defaultValue, Boolean selected)
+
+public sealed class MultiProperty : CustomProperty
+    public MultiProperty(IList<CustomProperty> list, IList instances)
+    public MultiProperty(CustomProperty prop, IList instance)
+    public MultiProperty(Dictionary<Type, CustomProperty> dictionary, IList instances)
+    public String DisplayName { get; }
+    public String Description { get; }
+    public PropertyTypeConverter Converter { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsBrowsable { get; }
+    public Boolean IsEditable { get; }
+    public PropertyEditor Editor { get; }
+    public Type PropertyType { get; }
+    public PropertyUpdateSequence UpdateSequence { get; }
+    public CustomProperty Item { get; }
+    public Int32 Count { get; }
+    public String Category { get; set; }
+    public VisualStyle VisualStyle { get; }
+    public ILongSetterAsyncWorker LongSetterAsyncWorker { get; set; }
+    public PropertyInfo PropertyInfo { get; set; }
+    public static MultiProperty CreateEmptyProperty()
+    public String GetDisplayName(Int32 index)
+    public String GetDescription(Int32 index)
+    public PropertyTypeConverter GetConverter(Int32 index)
+    public Boolean GetIsReadOnly(Int32 index)
+    public Boolean GetIsBrowsable(Int32 index)
+    public Boolean GetIsEditable(Int32 index)
+    public PropertyEditor GetEditor(Int32 index)
+    public Type GetPropertyType(Int32 index)
+    public PropertyUpdateSequence GetUpdateSequence(Int32 index)
+    public virtual void SetValue(Object value)
+    public void SetValue(Object value, Predicate<Int32> isReadonly)
+    public void SetValue(Object value, Int32 index)
+    public virtual Object GetValue()
+    public Object GetValue(Int32 index)
+    public String GetStringValue()
+    public String GetToolTipString()
+    public void SetStringValue(String value)
+    public void SetStringValue(String value, Predicate<Int32> isReadonly)
+    public void SetStringValue(Int32 index, String value)
+    public CustomProperty GetProperty(Int32 index)
+    public Object[] GetValues()
+    public IList GetInstance()
+    public String ConvertValueToString(Int32 index)
+    public Object ConvertStringToValue(String value, Int32 index)
+    public String GetCategory(Int32 index)
+    public VisualStyle GetVisualStyle(Int32 index)
+    public PropertyInfo GetPropertyInfo(Int32 index)
+
+public class ParameterTypeAttribute : Attribute
+    public ParameterTypeAttribute(Type type)
+    public ParameterTypeAttribute(String type)
+    public Type Type { get; }
+
+public class PropertyEditor
+    public PropertyEditor()
+    public Boolean IsDropDownResizable { get; }
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual Object ClickEdit(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService)
+    public virtual Object DoubleClickEdit(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Boolean GetPaintValueSupported(IPropertyTypeDescriptorContext context)
+    public virtual void PaintValue(Rectangle bounds, Graphics g, IPropertyTypeDescriptorContext context)
+    public virtual Int32 GetPreferedPaintWidth(Int32 height)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+
+public class PropertyEditorAttribute : Attribute
+    public PropertyEditorAttribute(Type editorType)
+    public PropertyEditorAttribute(String editorType)
+    public Type EditorType { get; }
+
+public static class PropertyExplorer
+    public static Char CategoryDelimiter
+    public static List<MultiProperty> GetProperties(IEnumerable collection)
+    public static Boolean HaveCommonProperties(IList instance)
+
+public class PropertyProvider
+    public PropertyProvider()
+    public Boolean InstanceDependence { get; }
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+    public static void RegisterProvider(Type sourceType, Type providerType)
+    public static PropertyProvider GetProvider(PropertyInfo property, IEnumerable attributes)
+
+public class PropertyProviderAttribute : Attribute
+    public PropertyProviderAttribute(Type providerType)
+    public PropertyProviderAttribute(String providerType)
+    public Type ProviderType { get; }
+    public Int32 Order { get; set; }
+    public virtual PropertyProvider CreateProvider()
+
+public abstract class PropertyTypeConverter
+    protected PropertyTypeConverter()
+    public abstract Boolean CanConvertToString(Type sourceType)
+    public abstract Boolean CanConvertFromString(Type sourceType)
+    public abstract String ConvertToString(Object value)
+    public abstract Object ConvertFromString(String value)
+    public static String ToString(Object value)
+    public static Object ToObject(String s, Type type)
+
+public class PropertyTypeConverterAttribute : Attribute
+    public PropertyTypeConverterAttribute(Type converterType)
+    public PropertyTypeConverterAttribute(String converterType)
+    public Type ConverterType { get; }
+
+public enum PropertyTypeEditorEditStyle
+    None = 1
+    Modal = 2
+    DropDown = 3
+    Custom = 4
+
+public enum PropertyUpdateSequence
+    Default = 5
+    Category = 10
+    Repaint = 12
+    List = 15
+    Reload = 20
+
+public class PropertyUpdateSequenceAttribute : Attribute
+    public PropertyUpdateSequenceAttribute(PropertyUpdateSequence value)
+    public PropertyUpdateSequence UpdateSequence { get; }
+
+public static class RegexExtentions
+    public static Regex CreateRegex(String pattern)
+    public static Boolean IsMatchFilter(String pattern, Regex regex, String value)
+    public static Boolean IsMatchFilter(String pattern, String value)
+
+public sealed class RightAligned : VisualStyle
+    public RightAligned()
+    public virtual VisualStyleAlign GetTextAlign(IPropertyTypeDescriptorContext context, VisualStyleAlign defaultValue, Boolean selected)
+
+public sealed class SelectorModel
+    public SelectorModel(String name, IEnumerable selectable)
+    public Object Tag { get; set; }
+    public String Name { get; }
+    public IEnumerable Selectable { get; }
+    public virtual String ToString()
+
+public class SharedPropertyAttribute : Attribute
+    public SharedPropertyAttribute(Boolean shared)
+    public SharedPropertyAttribute()
+    public Boolean Shared { get; }
+
+public class SimpleProperty : CustomProperty
+    public SimpleProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public String DisplayName { get; }
+    public String Description { get; }
+    public PropertyTypeConverter Converter { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsBrowsable { get; }
+    public Boolean IsEditable { get; }
+    public PropertyEditor Editor { get; }
+    public Type PropertyType { get; }
+    public PropertyUpdateSequence UpdateSequence { get; }
+    public VisualStyle VisualStyle { get; }
+    public String Category { get; set; }
+    public static Boolean IsCompatableProperty(PropertyInfo property)
+    public static Boolean GetIsBrowsable(PropertyInfo property, Object[] attibutes)
+    public static Boolean GetIsReadOnly(PropertyInfo property, Object[] attibutes)
+    public static String GetDisplayName(PropertyInfo property, Object[] attibutes)
+    public static String GetCategory(IEnumerable attibutes)
+    public static String GetDescription(PropertyInfo property, Object[] attibutes)
+    public static Type GetConverterType(PropertyInfo property, Object[] attibutes)
+    public static Type GetConverterFromType(Type type)
+    public static Type GetEditorType(PropertyInfo property, Object[] attibutes)
+    public static Type GetEditorFromType(Type type)
+    public static Type GetVisualStyleType(PropertyInfo property, Object[] attibutes)
+    public static PropertyUpdateSequence GetUpdateSequence(PropertyInfo property, Object[] attibutes)
+    public virtual void SetValue(Object value)
+    public virtual Object GetValue()
+
+public class SingleConverter : BaseNumberConverter
+    public SingleConverter()
+    protected Nullable<Int32> Digits { get; set; }
+    protected Type TargetType { get; }
+    protected virtual String TransformToString(Object value)
+    protected virtual Object TransformFromString(String value)
+
+public class SortedTypedList
+    public SortedTypedList(IList parentList, String caption)
+    public Boolean IsFixedSize { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public Int32 Add(Object value)
+    public void Clear()
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+
+public class StringConverter : PropertyTypeConverter
+    public StringConverter()
+    public StringConverter DefaultConverter { get; }
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual String ConvertToString(Object value)
+    public virtual Object ConvertFromString(String value)
+
+public class SubtypeExpandPropertyProvider : PropertyProvider
+    public SubtypeExpandPropertyProvider()
+    public Boolean InstanceDependence { get; }
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public static class TypeExplorer
+    public static HashSet<String> IgnoredSerializableTypes
+    public event TypeExplorer.DynamicTypeLoader DynamicLoader
+    public static IEnumerable<Assembly> GetLoadedModules()
+    public static Type[] GetTypes(Type baseType)
+    public static String GetDisplayName(Type type)
+    public static Boolean GetIsBrowsable(Type type)
+    public static String GetSerializableString(Type type)
+    public static Type GetSerializableType(String type, StringComparison comparisonType)
+    public static Type GetSerializableType(String type)
+    public static Object[] GetTypeCustomAttributes(Type type, Boolean inherit)
+    public static Object[] GetPropertyInfoCustomAttributes(PropertyInfo propertyinfo, Boolean inherit)
+    nested: DynamicTypeLoader
+
+public class VisualStyle
+    public VisualStyle()
+    public VisualStyle Default { get; }
+    public VisualStyle LeftAligned { get; }
+    public VisualStyle RightAligned { get; }
+    public virtual VisualStyleAlign GetTextAlign(IPropertyTypeDescriptorContext context, VisualStyleAlign defaultValue, Boolean selected)
+    public virtual Color GetTextColor(IPropertyTypeDescriptorContext context, Color defaultValue, Boolean selected)
+    public virtual Color GetBackGroundColor(IPropertyTypeDescriptorContext context, Color defaultValue, Boolean selected)
+
+public enum VisualStyleAlign
+    Left = 0
+    Right = 1
+
+public sealed class VisualStyleAttribute : Attribute
+    public static VisualStyleAttribute Default
+    public static VisualStyleAttribute LeftAligned
+    public static VisualStyleAttribute RightAligned
+    public VisualStyleAttribute(Type visualStyleType)
+    public Type VisualStyleType { get; }
+
+=== namespace Topomatic.ComponentModel.Design ===
+
+public sealed class BooleanEditor : PropertyEditor
+    public BooleanEditor()
+    public String ConvertValue(Boolean b)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+
+public class BooleanProperty : SimpleProperty
+    public BooleanProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public PropertyEditor Editor { get; }
+    public Boolean IsEditable { get; }
+    public PropertyTypeConverter Converter { get; }
+
+public class BooleanPropertyProvider : PropertyProvider
+    public BooleanPropertyProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class EnumEditor : PropertyEditor
+    public EnumEditor()
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+
+public class EnumProperty : SimpleProperty
+    public EnumProperty(PropertyInfo property, Object instance, Object[] attributes)
+    public PropertyEditor Editor { get; }
+    public Boolean IsEditable { get; }
+
+public class EnumPropertyProvider : PropertyProvider
+    public EnumPropertyProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class IndentAttribute : Attribute
+    public IndentAttribute(Int32 indent)
+    public Int32 Indent { get; }
+
+public class PropertyDropDownList : Control
+    public static Int32 MinOffset
+    public PropertyDropDownList(Int32 offset, IPropertyWindowsFormsEditorService service)
+    public IPropertyWindowsFormsEditorService Service { get; }
+    public Int32 Offset { get; set; }
+    public Int32 ItemHeight { get; set; }
+    public Int32 MinItems { get; set; }
+    public Int32 SelectedIndex { get; set; }
+    public Object SelectedObject { get; }
+    public ScrollBar ScrollBar { get; }
+    public List<Object> List { get; }
+    protected Int32 Hightlighted { get; set; }
+    public static Single GetGuiScaling()
+    public void AddItem(Object value)
+    protected virtual void Commit()
+    protected virtual void RollBack()
+    protected virtual void OnPreviewKeyDown(PreviewKeyDownEventArgs e)
+    protected virtual void OnMouseWheel(MouseEventArgs e)
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void OnResize(EventArgs e)
+    protected virtual void OnMouseDown(MouseEventArgs e)
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected virtual void DrawItem(Graphics g, PointF point, Object value, Boolean highlighted)
+    protected void ScrollToControll(Int32 index)
+    protected virtual void Dispose(Boolean disposing)
+
+public abstract class StandardValueEditor : PropertyEditor
+    protected StandardValueEditor()
+    protected StandardValueEditor.ConvertibleWrapper CreateWrapper(IPropertyTypeDescriptorContext context, Object value)
+    protected abstract IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+
+public class SummarizeAttribute : Attribute
+    public SummarizeAttribute()
+    public static Object Summarize(Object a, Object b)

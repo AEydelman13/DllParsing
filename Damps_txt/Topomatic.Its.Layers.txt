@@ -1,0 +1,41 @@
+﻿// Topomatic.Its.Layers.txt (часть 1)
+// Topomatic.Its.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Its ===
+
+public class ItsEiDrawer : EditableItemsDrawer
+    public ItsEiDrawer(AlignmentIts algIts, CadView cadView)
+    public static Vector2D GetItsPos(AlignmentIts algIts, InterTrackSpace its, Double scale)
+    public Vector2D GetItsPos(InterTrackSpace its, Double scale)
+    public static Double GetItsAngle(AlignmentIts algIts, InterTrackSpace its, Boolean overrideRotation, Double overrideAngle)
+    public Double GetItsAngle(InterTrackSpace its, Boolean overrideRotation, Double overrideAngle)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public void DrawItem(CadPen pen, InterTrackSpace its, Vector2D textOffset, Boolean overrideRotation, Double textRotation)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public virtual void DrawLayer(Boolean enabled, CadPen pen)
+
+=== namespace Topomatic.Its.Layers ===
+
+public static class AlignmentItsExtension
+    public static AlignmentIts GetIts(Alignment alignment)
+
+public class ItsEiController : AlgStyledEditableItemsController
+    public static Guid c_Guid
+    public ItsEiController()
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    protected AlignmentLayerStyleItem Style { get; }
+    public AlignmentIts AlgIts { get; }
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey key)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+=== namespace Topomatic.Its.Layers.Utils ===
+
+public static class ItsLayerUtils
+    public static IEnumerable<EditableItemsLayer> GetItsPlanLayers()
+    public static T GetLayer<...>(CadView cadView, Guid compoundId, Guid layerId)
+    public static T GetLayer<...>(CadView cadView, Guid compoundId, Guid layerId, Boolean readOnly)

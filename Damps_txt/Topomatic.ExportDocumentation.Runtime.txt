@@ -1,0 +1,39 @@
+﻿// Topomatic.ExportDocumentation.Runtime.txt (часть 1)
+// Topomatic.ExportDocumentation.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.ExportDocumentation.Runtime ===
+
+public abstract class EditableDocumentaionItemWrapper : DocumentationItemWrapper
+    protected EditableDocumentaionItemWrapper()
+    public String EditableValue { get; set; }
+
+public static class PathResolver
+    public static String GetAbsolutePath(IReferenceItem referenceItem)
+    public static void AssignReference(DocumentationItem item, IProjectModel model)
+
+=== namespace Topomatic.ExportDocumentation.Runtime.Controls ===
+
+public class DocumentationView : UserControl
+    public DocumentationView()
+    public IDocumentationContainer Documentation { get; set; }
+    public Boolean ReadOnly { get; set; }
+    public TreeNode FindNode(String id)
+    public List<TreeNode> FindNodes(String id)
+    public DocumentationItem ResolveItem(String id)
+    public DocumentationItem FindNearestContainer(String itemType, String id, String containerId)
+    public Boolean Append(String id, DocumentationItem item)
+    public Boolean MoveUp(String id)
+    public Boolean MoveDown(String id)
+    public void Rename(String id)
+    public Boolean Remove(String id, Boolean ask)
+    public Boolean IsOpened(IProjectModel model)
+    public void ImportModels(String nodeId, IProjectModel[] modelsArray)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.ExportDocumentation.Runtime.Tools ===
+
+public class DocumentationBuilders
+    public DocumentationBuilders()
+    public DocumentationItemBuilder Item { get; set; }
+    public IEnumerator<KeyValuePair<String, DocumentationItemBuilder>> GetEnumerator()
+    public DocumentationItem BuildItem(DocumentationContainerBuilder parentBuilder, DocumentationItem parentItem, String modelType, String pathId)

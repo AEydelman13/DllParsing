@@ -1,0 +1,763 @@
+﻿// Topomatic.Road.Trays.txt (часть 1)
+// Topomatic.Road.Trays, версия 16.0.67.40
+
+=== namespace Topomatic.Road.Trays ===
+
+public enum ArrangementLayer
+    Layer1 = 0
+    Layer2 = 1
+    Layer3 = 2
+    Layer4 = 3
+    Layer5 = 4
+
+public class ArrangementLayerEnumConverter : BaseEnumConverter
+    public ArrangementLayerEnumConverter()
+
+public enum ElevationMode
+    Nodes = 0
+    Step = 1
+    InclineChange = 2
+
+public class ElevationModeEnumConverter : BaseEnumConverter
+    public ElevationModeEnumConverter()
+
+public static class ImElementExtensions
+    public static String DescriptionPropertyTag
+    public static Double GetLength(ImElement element)
+    public static String GetDescription(ImElement element)
+    public static Boolean TryGetDrainageTrayType(ImElement element, String type)
+    public static void ModifyWithUpdate(TypedObject element, String tag, Object value)
+    public static void ModifyWithUpdate(TypedObject element, ImProperty[] properties)
+    public static void GetElementNameAndDescription(ImElement element, String name, String description)
+
+public class SectionPlane
+    public SectionPlane()
+    public Vector3D AxisBend { get; set; }
+    public Vector3D AxisInPlane { get; set; }
+    public Double MiterScale { get; set; }
+    public Vector3D Normal { get; set; }
+    public Vector3D Origin { get; set; }
+    public static SectionPlane GetPlane(Vector3D a, Vector3D b, Vector3D c)
+    public static SectionPlane GetPlane(Vector3D origin, Vector3D direction)
+    public Vector3D SketchPointToReal(Double x, Double y)
+    public Vector3D SketchPointToReal(Vector2D vector)
+    public Vector3D SketchPointToReal(Vector2D vector, Boolean mirrored)
+    public Vector3D[] SketchToReal(Vector2D[] sketch)
+
+public enum TraySide
+    Left = 0
+    Right = 1
+
+public static class TraySideExtensions
+    public static String ToShortString(TraySide traySide)
+    public static String ToFullString(TraySide traySide)
+    public static Int32 ToSlopeTopChordIndex(TraySide traySide)
+    public static Int32 ToSlopeTopNodeIndex(TraySide traySide)
+    public static Int32 ToEdgeNodeIndex(TraySide traySide)
+    public static Int32 ToEdgeWithBoarderNodeIndex(TraySide traySide)
+    public static Int32 ToSlopeFootNodeIndex(TraySide traySide)
+    public static Int32 ToDitchBottomNodeIndex(TraySide traySide)
+    public static String ToDitchBottomContourName(TraySide traySide)
+    public static Int32 ToEdgeStrLineCode(TraySide traySide)
+    public static Int32 ToSlopeTopStrLineCode(TraySide traySide)
+    public static Int32 ToDitchBottomNearStrLineCode(TraySide traySide)
+    public static Int32 ToDitchBottomFarStrLineCode(TraySide traySide)
+    public static Int32 ToSlopeFootStrLineCode(TraySide traySide)
+
+public enum TrayType
+    Telescopic = 0
+    Edge = 1
+    FastFlow = 2
+    Drainage = 3
+
+public class TrayTypesConverter : BaseEnumConverter
+    public TrayTypesConverter()
+    public static Type ToDwgType(TrayType type)
+    public static TrayType FromDwgType(Type type)
+
+=== namespace Topomatic.Road.Trays.Entities ===
+
+public class RoadTrayEntityConsts
+    public const String ENTITY = RoadTrayEntity
+    public const String PROFILE_DWL_MODEL_TYPE = application/road-tray-profile-dwl
+    public const String PROFILE_WINDOW_UID = dwg_road_tray_profile_window
+    public const String PROFILE_WINDOW_FRAME_UID = dwg_road_tray_profile_frame
+    public RoadTrayEntityConsts()
+
+=== namespace Topomatic.Road.Trays.Entities.DwgDrainageTrayEntity ===
+
+public class DrainageTrayArrangement : LinearConstructionArrangement
+    public DrainageTrayArrangement(LinearConstructionArrangementCollection owner)
+    public DrainageTrayArrangement(LinearConstructionArrangementCollection owner, Double station, ImElement element, LinearConstructionArrangementType type)
+    public Boolean HeightChange { get; set; }
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class DrainageTrayTypePropertyEditor : StandardValueEditor
+    public DrainageTrayTypePropertyEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public class DwgDrainageTray : DwgLinearConstruction
+    public const String ENTITY_NAME = Topomatic.Dwg.Entities.DwgDrainageTray
+    public DwgDrainageTray()
+    public String EntityName { get; }
+    public String EntityCaption { get; }
+    public TrayProfile BottomProfile { get; }
+    public TrayProfile FootProfile { get; }
+    public Double HorizontalOffset { get; set; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual Polyline2DCurve GetPreferredCurve()
+
+public class TrayTypePropertyConverter : PropertyTypeConverter
+    public TrayTypePropertyConverter()
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual String ConvertToString(Object value)
+    public virtual Object ConvertFromString(String value)
+
+=== namespace Topomatic.Road.Trays.Entities.DwgDrainageTrayEntity.Layers.Prf ===
+
+public class TrayPrfBottomLayer : TrayPrfBaseProfileLayer
+    public TrayPrfBottomLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    protected TrayProfile Profile { get; }
+    protected CadColor Color { get; }
+
+public class TrayPrfFootLayer : TrayPrfBaseProfileLayer
+    public TrayPrfFootLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    protected TrayProfile Profile { get; }
+    protected CadColor Color { get; }
+
+=== namespace Topomatic.Road.Trays.Entities.DwgEdgeTrayEntity ===
+
+public sealed class DwgEdgeTray : DwgAlignmentBasedLinearConstructionSided
+    public const String ENTITY_NAME = Topomatic.Dwg.Entities.DwgEdgeTray
+    public DwgEdgeTray()
+    public String EntityName { get; }
+    public String EntityCaption { get; }
+    public TrayProfile Profile { get; }
+    public EdgeTrayBaseAxis BaseAxis { get; set; }
+    public Double HorizontalOffset { get; set; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public virtual void Dispose()
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual String GetName()
+    protected virtual Polyline2DCurve GetCurve()
+    public void Move(Double offset)
+    public virtual DwgEntityLeaderArrowInfo Create(Vector2D offset)
+
+public class DwgEdgeTrayController : DwgLinearConstructionController
+    public DwgEdgeTrayController()
+    protected virtual IEnumerable<Grip> GetPlanCurveGrips(CadView cadView, DwgLinearConstruction entity)
+
+public enum EdgeTrayBaseAxis
+    RoadEdge = 0
+    SlopeEdge = 1
+
+public class EdgeTrayBaseAxisEnumConverter : BaseEnumConverter
+    public EdgeTrayBaseAxisEnumConverter()
+
+public sealed class EdgeTrayDesignSurfaceProfile : TrayProfile
+    public EdgeTrayDesignSurfaceProfile()
+    public virtual IEnumerable<Vector2D> GetTrimmedVertices()
+
+=== namespace Topomatic.Road.Trays.Entities.DwgFastFlowTrayEntity ===
+
+public class DwgFastFlowTray : DwgLinearConstruction
+    public const String ENTITY_NAME = Topomatic.Dwg.Entities.DwgFastFlowTray
+    public DwgFastFlowTray()
+    public String EntityName { get; }
+    public String EntityCaption { get; }
+
+=== namespace Topomatic.Road.Trays.Entities.DwgLinearConstructionEntity ===
+
+public abstract class DwgAlignmentBasedLinearConstruction : DwgLinearConstruction
+    protected DwgAlignmentBasedLinearConstruction()
+    public String Name { get; set; }
+    public RoadAlignment RoadAlignment { get; }
+    public IChordCurve BaseChordCurve { get; }
+    public IStationing Stationing { get; }
+    public Polyline2DCurve Curve { get; set; }
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    public virtual void Dispose()
+    protected abstract String GetName()
+    protected abstract Polyline2DCurve GetCurve()
+    public virtual DwgEntityLeaderArrowInfo Create(Vector2D offset)
+
+public class DwgAlignmentBasedLinearConstructionLeaderArrowInfo : DwgLinearConstructionLeaderArrowInfo
+    public DwgAlignmentBasedLinearConstructionLeaderArrowInfo(Vector2D position, Polyline2DCurve curve, DwgAlignmentBasedLinearConstruction entity, Boolean writePrefix)
+    protected virtual String OnParseTag(String tag)
+
+public abstract class DwgAlignmentBasedLinearConstructionSided : DwgAlignmentBasedLinearConstruction
+    protected TraySide m_TraySide
+    protected DwgAlignmentBasedLinearConstructionSided()
+    public TraySide TraySide { get; set; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+
+public abstract class DwgLinearConstruction : DwgEntity
+    protected Polyline2DCurve m_Curve
+    public static String LengthPropertyTag
+    public static String TypePropertyTag
+    public static ArrangementLayer ActiveArrangementLayer
+    protected DwgLinearConstruction()
+    public Boolean SimplifiedPlanView { get; set; }
+    public Boolean DrawOnSection { get; set; }
+    public String EntityCaption { get; }
+    protected Boolean ArrangementVOffsetAsProfileVertexOffset { get; }
+    protected Drawing Factory { get; }
+    IEnumerable<Polyline3D> 
+ { }
+    IEnumerable<Vector3D> 
+ { }
+    IEnumerable<Vector3D> 
+ { }
+    List<ArcSegment> 
+ { }
+    List<LineSegment> 
+ { }
+    public Boolean IsProxyGraphics { get; }
+    public Boolean IsBreakable { get; }
+    public ImElement Element { get; }
+    public GeometryModelsCache Cache { get; }
+    public IEnumerable<ElementInsertionData> ElementInsertionData { get; }
+    public Vector2D[] DesignSurfaceVertices { get; }
+    public Vector2D[] EgVertices { get; }
+    public Vector2D[][] DissectedSurfacesVertices { get; }
+    public Polyline2DCurve Curve { get; set; }
+    public TrayProfile Profile { get; }
+    public Vector3D BasePoint { get; set; }
+    public BoundingBox3D Bounds3d { get; }
+    public Matrix Matrix { get; }
+    public LinearConstructionArrangementCollection Arrangements { get; }
+    public String Name { get; set; }
+    public Double Length { get; }
+    public ElementLinkPoint LinkPoint { get; set; }
+    public VertexLinkMode VertexLinkMode { get; set; }
+    public virtual void Dispose()
+    public DwgBlock GetPlanViewBlock(Boolean drawArrangements)
+    protected virtual DwgBlock GetPlanViewBlock(Boolean exist, Boolean drawArrangements)
+    public DwgBlock GetPrfViewBlock()
+    protected virtual DwgBlock GetPrfViewBlock(Boolean exist)
+    public IEnumerable<Shell> GetShells()
+    protected virtual Polyline2DCurve GetPreferredCurve()
+    public Nullable<Double> Fire(Ray3D ray)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected IEnumerable<Vector2D> GetDesignSurfaceVertices()
+    public void GetPolyline(IPolyline3D polyline)
+    public virtual String ToString()
+    public virtual DwgEntityLeaderArrowInfo Create(Vector2D offset)
+
+public class DwgLinearConstructionController : DwgEntityController
+    public DwgLinearConstructionController()
+    public Boolean SupportPaint3d { get; }
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    protected virtual Boolean OnGetLimits3d(DwgEntity entity, BoundingBox3D limits)
+    protected virtual void OnPaintEntity3d(DwgEntity entity, PaintEntityEventArgs args)
+    public IEnumerable GetGrips(DwgEntity entity, Object cadview)
+    protected virtual IEnumerable GetPlanArrangementGrips(CadView cadView, DwgLinearConstruction entity)
+    protected virtual IEnumerable<Grip> GetPlanCurveGrips(CadView cadView, DwgLinearConstruction entity)
+    public virtual Nullable<Double> Fire(DwgEntity entity, Ray3D ray)
+
+public class DwgLinearConstructionLeaderArrowInfo : DwgEntityLeaderArrowInfo
+    public DwgLinearConstructionLeaderArrowInfo(Vector2D position, Polyline2DCurve curve, DwgLinearConstruction entity)
+    protected DwgLinearConstruction Entity { get; }
+    protected virtual String OnParseTag(String tag)
+
+public class DwgTelescopicTrayLeaderArrowInfo : DwgLinearConstructionLeaderArrowInfo
+    public DwgTelescopicTrayLeaderArrowInfo(Vector2D position, Polyline2DCurve curve, DwgLinearConstruction entity)
+    protected virtual String OnParseTag(String tag)
+
+public struct ElementCaptionData
+    public String Type
+    public Double StartStation
+    public Double EndStation
+    public ElementCaptionData(String t, Double s, Double e)
+
+public static class ElementCaptionDataExtractor
+    public static IEnumerable<ElementCaptionData> Extract(DwgLinearConstruction e, Nullable<ArrangementLayer> al)
+
+public class ElementInsertionData
+    public ElementInsertionData(Object owner, ImElement element, Vector3D insertionPoint, Vector3D endPoint)
+    public Vector3D InsertionPoint { get; set; }
+    public Vector3D EndPoint { get; set; }
+    public ImElement Element { get; set; }
+    public Vector3D Direction { get; }
+    public Double RotationOz { get; }
+    public Double RotationOy { get; }
+    public Double ElementLength { get; }
+    public BoundingBox3D ElementBounds { get; }
+    public Double LengthScale2D { get; }
+    public Double LengthScale3D { get; }
+    public Double Length2D { get; }
+    public Double Length3D { get; }
+    public String ElementDescription { get; }
+    public ArrangementLayer ArrangementLayer { get; }
+    public Object Owner { get; set; }
+    public void Dispose()
+    public Boolean GetElementView(Model3DView view, DwgBlock block)
+
+public enum ElementLinkPoint
+    Center = 0
+    Edge = 1
+
+public class ElementLinkPointEnumConverter : BaseEnumConverter
+    public ElementLinkPointEnumConverter()
+
+public class LinearConstructionArrangement
+    public const String DEFAULT_OFFSET_PROPERTY_TAG = p_default_offset
+    public const String DEFAULT_INCLINE_PROPERTY_TAG = p_default_incline
+    public LinearConstructionArrangement(LinearConstructionArrangementCollection owner)
+    public LinearConstructionArrangement(LinearConstructionArrangementCollection owner, Double station, ImElement element, LinearConstructionArrangementType type)
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public LinearConstructionArrangementCollection Owner { get; set; }
+    public Double Station { get; set; }
+    public ImElement Element { get; set; }
+    public String Description { get; }
+    public Double InclineAngle { get; set; }
+    public Double HOffset { get; set; }
+    public Double VOffset { get; set; }
+    public LinearConstructionArrangementType Type { get; set; }
+    public Boolean Horizontal { get; set; }
+    public ArrangementLayer Layer { get; set; }
+    public void Dispose()
+    public void Assign(LinearConstructionArrangement source)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public Int32 CompareTo(LinearConstructionArrangement other)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class LinearConstructionArrangementCollection
+    public LinearConstructionArrangementCollection(DwgLinearConstruction owner)
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public DwgLinearConstruction Owner { get; set; }
+    public LinearConstructionArrangement Item { get; set; }
+    public event EventHandler ArrangementCollectionChanged
+    public void Dispose()
+    public IEnumerator<LinearConstructionArrangement> GetEnumerator()
+    public void Add(LinearConstructionArrangement item)
+    public void Add(Double station)
+    public void Add(Double station, ImElement element)
+    public void Add(Double station, ImElement element, LinearConstructionArrangementType type)
+    public void Add(Double station, ImElement element, LinearConstructionArrangementType type, Boolean horizontal)
+    public void Add(Double station, ImElement element, LinearConstructionArrangementType type, Boolean horizontal, Double hOffset)
+    public void Add(Double station, ImElement element, LinearConstructionArrangementType type, Boolean horizontal, Double hOffset, Double vOffset)
+    public void Add(Double station, ImElement element, LinearConstructionArrangementType type, Boolean horizontal, Double hOffset, Double vOffset, Double incline)
+    public void AddRange(IEnumerable<LinearConstructionArrangement> items)
+    public void Clear()
+    public Boolean Contains(LinearConstructionArrangement item)
+    public void CopyTo(LinearConstructionArrangement[] array, Int32 arrayIndex)
+    public Boolean Remove(LinearConstructionArrangement item)
+    public Int32 IndexOf(LinearConstructionArrangement item)
+    public void Insert(Int32 index, LinearConstructionArrangement item)
+    public void RemoveAt(Int32 index)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(IStgArray array, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void Assign(LinearConstructionArrangementCollection source)
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public enum LinearConstructionArrangementType
+    Infinite = 0
+    Single = 1
+    Transparent = 2
+
+public class LinearConstructionArrangementTypeEnumConverter : BaseEnumConverter
+    public LinearConstructionArrangementTypeEnumConverter()
+
+public class TrayProfile
+    public TrayProfile(DwgLinearConstruction owner)
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public DwgLinearConstruction Owner { get; set; }
+    public IEnumerable<Vector2D> Vertices { get; }
+    public Int32 Count { get; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public Boolean AutoSort { get; set; }
+    public Vector2D Item { get; set; }
+    public void Dispose()
+    public void Assign(TrayProfile source)
+    public void Add(Vector2D vertex)
+    public void Remove(Vector2D vertex)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public Int32 IndexOf(Vector2D vertex)
+    public void Transpose(Double deltaElevation, Double stStation, Double endStation)
+    public IEnumerator<Vector2D> GetEnumerator()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public Boolean GetY(Double station, Double value)
+    public Boolean GetElevationAndIncline(Double station, Double elevation, Double incline)
+    public IEnumerable<Double> GetStations(Boolean onlyMarked)
+    public Polyline2DCurve GetPolyline()
+    public virtual IEnumerable<Vector2D> GetTrimmedVertices()
+    public void BeginUpdate()
+    public void EndUpdate()
+    public void SortBySta()
+
+public enum VertexLinkMode
+    Full = 0
+    Cut = 1
+
+public class VertexLinkModeEnumConverter : BaseEnumConverter
+    public VertexLinkModeEnumConverter()
+
+=== namespace Topomatic.Road.Trays.Entities.DwgLinearConstructionEntity.Grips ===
+
+public abstract class BaseLinearConstructionArrangementGrip : Grip
+    protected BaseLinearConstructionArrangementGrip(CadView cadview, LinearConstructionArrangement arrangement)
+    protected LinearConstructionArrangement Arrangement { get; }
+    protected DwgLinearConstruction Entity { get; }
+    protected Polyline2DCurve Curve { get; }
+    public Vector3D Location { get; set; }
+    public virtual void OnPaint(PaintGripEventArgs e)
+
+public class PlanLinearConstructionArrangementGrip : BaseLinearConstructionArrangementGrip
+    public PlanLinearConstructionArrangementGrip(CadView cadview, LinearConstructionArrangement arrangement)
+    public virtual void OnMove(Vector3D vertex)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+
+public class PrfLinearConstructionArrangementGrip : BaseLinearConstructionArrangementGrip
+    public PrfLinearConstructionArrangementGrip(CadView cadview, LinearConstructionArrangement arrangement)
+    protected TrayProfile Profile { get; }
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+    public virtual void OnMove(Vector3D vertex)
+
+public class PrfTelescopicTrayArrangementGrip : PrfLinearConstructionArrangementGrip
+    public PrfTelescopicTrayArrangementGrip(CadView cadview, LinearConstructionArrangement arrangement)
+    public virtual void OnMove(Vector3D vertex)
+
+=== namespace Topomatic.Road.Trays.Entities.DwgLinearConstructionEntity.Layers.Prf ===
+
+public abstract class BaseTrayProfileLayer : CadViewLayer
+    protected BaseTrayProfileLayer()
+    public DwgLinearConstruction Entity { get; }
+
+public class TrayPrfArrangementsLayer : BaseTrayProfileLayer
+    public TrayPrfArrangementsLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+
+public abstract class TrayPrfBaseProfileLayer : BaseTrayProfileLayer
+    protected TrayPrfBaseProfileLayer()
+    protected TrayProfile Profile { get; }
+    protected CadColor Color { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual Boolean OnMouseDoubleClick(MouseEventArgs e)
+
+public class TrayPrfDesignLayer : TrayPrfBaseProfileLayer
+    public TrayPrfDesignLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    protected TrayProfile Profile { get; }
+    protected CadColor Color { get; }
+
+public class TrayPrfDissectedSurfacesLayer : BaseTrayProfileLayer
+    public TrayPrfDissectedSurfacesLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+
+public class TrayPrfDissectedTraysLayer : BaseTrayProfileLayer
+    public TrayPrfDissectedTraysLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+
+public class TrayPrfEgLayer : BaseTrayProfileLayer
+    public TrayPrfEgLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+
+public class TrayPrfGripLayer : BaseTrayProfileLayer
+    public TrayPrfGripLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+
+public class TrayPrfLayRuler : BaseTrayProfileLayer
+    public TrayPrfLayRuler()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+
+public class TrayPrfPlaceHolderLayer : BaseTrayProfileLayer
+    public TrayPrfPlaceHolderLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+
+public class TrayProfileCompoundLayer : CompoundLayer
+    public static Guid Guid
+    public TrayProfileCompoundLayer()
+    public DwgLinearConstruction Entity { get; set; }
+    public TrayType TrayType { get; set; }
+    public static TrayProfileCompoundLayer GetLayer(CadView cadView, Boolean readOnly)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual Boolean OnMouseDoubleClick(MouseEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+
+=== namespace Topomatic.Road.Trays.Entities.DwgLinearConstructionEntity.Layers.Prf.GridPanel ===
+
+public abstract class PrfGridPanelArrangementsLayer : SimpleGridPanelLayer
+    public PrfGridPanelArrangementsLayer(BaseGridPanelManager manager, String name, String description, Guid id, Int32 sortOrder)
+    public ArrangementLayer ArrangementLayer { get; }
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public class PrfGridPanelArrangementsLayer1 : PrfGridPanelArrangementsLayer
+    public PrfGridPanelArrangementsLayer1(BaseGridPanelManager manager, Int32 sortOrder)
+    public ArrangementLayer ArrangementLayer { get; }
+
+public class PrfGridPanelArrangementsLayer2 : PrfGridPanelArrangementsLayer
+    public PrfGridPanelArrangementsLayer2(BaseGridPanelManager manager, Int32 sortOrder)
+    public ArrangementLayer ArrangementLayer { get; }
+
+public class PrfGridPanelArrangementsLayer3 : PrfGridPanelArrangementsLayer
+    public PrfGridPanelArrangementsLayer3(BaseGridPanelManager manager, Int32 sortOrder)
+    public ArrangementLayer ArrangementLayer { get; }
+
+public class PrfGridPanelArrangementsLayer4 : PrfGridPanelArrangementsLayer
+    public PrfGridPanelArrangementsLayer4(BaseGridPanelManager manager, Int32 sortOrder)
+    public ArrangementLayer ArrangementLayer { get; }
+
+public class PrfGridPanelArrangementsLayer5 : PrfGridPanelArrangementsLayer
+    public PrfGridPanelArrangementsLayer5(BaseGridPanelManager manager, Int32 sortOrder)
+    public ArrangementLayer ArrangementLayer { get; }
+
+public abstract class PrfGridPanelBaseElevationLayer : PrfGridPanelBaseNodesLayer
+    protected PrfGridPanelBaseElevationLayer(BaseGridPanelManager manager, String name, String description, Guid id, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public abstract class PrfGridPanelBaseInclineLayer : PrfGridPanelBaseNodesLayer
+    protected PrfGridPanelBaseInclineLayer(BaseGridPanelManager manager, String name, String description, Guid id, Int32 sortOrder)
+    protected Color Color { get; }
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public abstract class PrfGridPanelBaseNodesLayer : SimpleGridPanelLayer
+    protected PrfGridPanelBaseNodesLayer(BaseGridPanelManager manager, String name, String description, Guid id, Int32 sortOrder)
+    protected abstract PrfGridPanelBaseNodesProvider GetNodesProvider(DwgLinearConstruction e)
+
+public class PrfGridPanelBottomElevationLayer : PrfGridPanelBaseElevationLayer
+    public PrfGridPanelBottomElevationLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    protected virtual PrfGridPanelBaseNodesProvider GetNodesProvider(DwgLinearConstruction e)
+
+public class PrfGridPanelBottomInclineLayer : PrfGridPanelBaseInclineLayer
+    public PrfGridPanelBottomInclineLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    protected Color Color { get; }
+    protected virtual PrfGridPanelBaseNodesProvider GetNodesProvider(DwgLinearConstruction e)
+
+public class PrfGridPanelDesignElevationLayer : PrfGridPanelBaseElevationLayer
+    public PrfGridPanelDesignElevationLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    protected virtual PrfGridPanelBaseNodesProvider GetNodesProvider(DwgLinearConstruction e)
+
+public class PrfGridPanelDesignInclineLayer : PrfGridPanelBaseInclineLayer
+    public PrfGridPanelDesignInclineLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    protected Color Color { get; }
+    protected virtual PrfGridPanelBaseNodesProvider GetNodesProvider(DwgLinearConstruction e)
+
+public class PrfGridPanelEgElevationLayer : PrfGridPanelBaseElevationLayer
+    public PrfGridPanelEgElevationLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    protected virtual PrfGridPanelBaseNodesProvider GetNodesProvider(DwgLinearConstruction e)
+
+public class PrfGridPanelEgInclineLayer : PrfGridPanelBaseInclineLayer
+    public PrfGridPanelEgInclineLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    protected Color Color { get; }
+    protected virtual PrfGridPanelBaseNodesProvider GetNodesProvider(DwgLinearConstruction e)
+
+public abstract class PrfGridPanelElementTypeLayer : SimpleGridPanelLayer
+    public PrfGridPanelElementTypeLayer(BaseGridPanelManager manager, String name, String description, Guid id, Int32 sortOrder)
+    public ArrangementLayer ArrangementLayer { get; }
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public class PrfGridPanelElementTypeLayer1 : PrfGridPanelElementTypeLayer
+    public PrfGridPanelElementTypeLayer1(BaseGridPanelManager manager, Int32 sortOrder)
+    public ArrangementLayer ArrangementLayer { get; }
+
+public class PrfGridPanelElementTypeLayer2 : PrfGridPanelElementTypeLayer
+    public PrfGridPanelElementTypeLayer2(BaseGridPanelManager manager, Int32 sortOrder)
+    public ArrangementLayer ArrangementLayer { get; }
+
+public class PrfGridPanelElementTypeLayer3 : PrfGridPanelElementTypeLayer
+    public PrfGridPanelElementTypeLayer3(BaseGridPanelManager manager, Int32 sortOrder)
+    public ArrangementLayer ArrangementLayer { get; }
+
+public class PrfGridPanelElementTypeLayer4 : PrfGridPanelElementTypeLayer
+    public PrfGridPanelElementTypeLayer4(BaseGridPanelManager manager, Int32 sortOrder)
+    public ArrangementLayer ArrangementLayer { get; }
+
+public class PrfGridPanelElementTypeLayer5 : PrfGridPanelElementTypeLayer
+    public PrfGridPanelElementTypeLayer5(BaseGridPanelManager manager, Int32 sortOrder)
+    public ArrangementLayer ArrangementLayer { get; }
+
+public class PrfGridPanelErrorsLayer : SimpleGridPanelLayer
+    public PrfGridPanelErrorsLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnMouseMove(GridPanelMouseEventArgs e)
+
+public class PrfGridPanelManager : BaseGridPanelManager
+    public Boolean ReadOnly { get; }
+    public PrfGridPanelManager Current { get; }
+    public virtual GridPanelPaintEventArgs GeneratePaintEventArgs(GridPanelPaintEventArgs e)
+    public virtual GridPanelMouseEventArgs GenerateMouseEventArgs(GridPanelMouseEventArgs e)
+
+public class PrfGridPanelStationingLayer : SimpleGridPanelLayer
+    public PrfGridPanelStationingLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public class PrfGridPanelVerticesLayer : SimpleGridPanelLayer
+    public PrfGridPanelVerticesLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+
+public class TrayGridPaintEventArgs : GridPanelPaintEventArgs
+    public TrayGridPaintEventArgs(CadView cadView, Rectangle clientBounds, Graphics graphics, Font font, Boolean isWhiteBackColor, DwgLinearConstruction entity)
+    public DwgLinearConstruction Entity { get; }
+    public Color CommonColor { get; }
+
+public class TrayGridPanelMouseEventArgs : GridPanelMouseEventArgs
+    public TrayGridPanelMouseEventArgs(CadView cadView, Rectangle clientBounds, Int32 x, Int32 y, MouseButtons button, Boolean ctrlPressed, DwgLinearConstruction entity)
+    public DwgLinearConstruction Entity { get; }
+
+=== namespace Topomatic.Road.Trays.Entities.DwgLinearConstructionEntity.Layers.Prf.GridPanel.NodesProvider ===
+
+public abstract class PrfGridPanelBaseNodesProvider
+    protected PrfGridPanelBaseNodesProvider(DwgLinearConstruction e)
+    protected DwgLinearConstruction Entity { get; }
+    public abstract IEnumerable<Vector2D> GetNodes()
+
+public class PrfGridPanelBottomProfileNodesProvider : PrfGridPanelProfileNodesProvider
+    public PrfGridPanelBottomProfileNodesProvider(DwgLinearConstruction e)
+    protected Boolean Trimmed { get; }
+    protected TrayProfile Profile { get; }
+
+public class PrfGridPanelDesignProfileNodesProvider : PrfGridPanelProfileNodesProvider
+    public PrfGridPanelDesignProfileNodesProvider(DwgLinearConstruction e)
+    protected Boolean Trimmed { get; }
+    protected TrayProfile Profile { get; }
+
+public class PrfGridPanelEgNodesProvider : PrfGridPanelBaseNodesProvider
+    public PrfGridPanelEgNodesProvider(DwgLinearConstruction e)
+    public virtual IEnumerable<Vector2D> GetNodes()
+
+public abstract class PrfGridPanelProfileNodesProvider : PrfGridPanelBaseNodesProvider
+    protected PrfGridPanelProfileNodesProvider(DwgLinearConstruction e)
+    protected TrayProfile Profile { get; }
+    protected Boolean Trimmed { get; }
+    public virtual IEnumerable<Vector2D> GetNodes()
+
+=== namespace Topomatic.Road.Trays.Entities.DwgLinearConstructionEntity.Layers.Prf.SelectionSets ===
+
+public class PrfGripSelSet : SelectionSet
+    public PrfGripSelSet(CadViewLayer layer)
+    protected List<DwgLinearConstruction> Selected { get; }
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable GetSelectable()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsEnable(Object obj)
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    protected virtual IEnumerable<Grip> GetProfileArrangementsGrips(CadView cadView, DwgLinearConstruction entity)
+
+=== namespace Topomatic.Road.Trays.Entities.DwgTelescopicTrayEntity ===
+
+public sealed class DwgTelescopicTray : DwgAlignmentBasedLinearConstructionSided
+    public readonly Vector2D DefaultNoteOffset
+    public static Double DefaultEdgeIncline
+    public const String ENTITY_NAME = Topomatic.Dwg.Entities.DwgTelescopicTray
+    public DwgTelescopicTray()
+    public ElementLinkPoint LinkPoint { get; set; }
+    public VertexLinkMode VertexLinkMode { get; set; }
+    public String EntityName { get; }
+    public TrayProfile Profile { get; }
+    public String EntityCaption { get; }
+    protected Boolean ArrangementVOffsetAsProfileVertexOffset { get; }
+    CrsDesignContext 
+ { }
+    public Nullable<Vector2D> EdgeCrsNode { get; }
+    public Double EdgeDistance { get; }
+    public Vector3D EdgePosition { get; }
+    public Nullable<Vector2D> SlopeTopCrsNode { get; }
+    public Double SlopeTopDistance { get; }
+    public Boolean HasBoarder { get; }
+    public Double Angle { get; }
+    public Vector3D BasePoint { get; set; }
+    public Double Station { get; set; }
+    public Vector2D TrayEndOffset { get; set; }
+    public Vector3D TrayEndPosition { get; }
+    public Double Rotation { get; set; }
+    public Vector2D PiketNoteOffset { get; set; }
+    public Double SlopeLength { get; }
+    public virtual void Dispose()
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual String GetName()
+    protected virtual Polyline2DCurve GetCurve()
+    public virtual DwgEntityLeaderArrowInfo Create(Vector2D offset)
+
+public sealed class DwgTelescopicTrayController : DwgLinearConstructionController
+    public DwgTelescopicTrayController()
+    protected virtual IEnumerable<Grip> GetPlanCurveGrips(CadView cadView, DwgLinearConstruction entity)

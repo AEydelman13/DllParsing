@@ -1,0 +1,89 @@
+﻿// Topomatic.Alg.Road.PlanVisibility.txt (часть 1)
+// Topomatic.Alg.Road.PlanVisibility, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Road.PlanVisibility ===
+
+public class AlignmentPlanVisibility : UndoObject
+    public AlignmentPlanVisibility(Object owner)
+    public AlignmentPlanVisibilityStyle Style { get; }
+    public Double ObserverStep { get; set; }
+    public Double ObserverOffset { get; set; }
+    public Double ObserverHeight { get; set; }
+    public Double VisibilityDistance { get; set; }
+    public Boolean Apply { get; set; }
+    public Object Owner { get; set; }
+    AlignmentPlanVisibility Topomatic.Alg.Road.PlanVisibility.IAlignmentPlanVisibilityContainer.PlanVisibility { }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public static void BuildArrows(Alignment alignment, Double visibilityDistance, Double observerStep, Double startStation, Double endStation, Double offset, Int32 plnIndex, List<Vector2D> points, List<Vector2D> line, List<VisibilityArrow> arrows, Boolean solveValues)
+    public static void BuildPoints(Alignment alignment, Double observerHeight, Double startStation, Double endStation, Double offset, Int32 side, List<Vector2D> points)
+
+public interface IAlignmentPlanVisibilityContainer
+    public AlignmentPlanVisibility PlanVisibility { get; }
+
+public static class PlanVisibilityConsts
+    public const String PluginUID = Pvb
+
+public struct VisibilityArrow
+    public Double StartStation
+    public Vector2D StartPosition
+    public Double EndStation
+    public Vector2D EndPosition
+    public Double Visibility
+    public Int32 PlnItemIndex
+    public VisibilityArrow(VisibilityArrow other)
+    public void Assign(VisibilityArrow other)
+    public void Reset()
+
+=== namespace Topomatic.Alg.Road.PlanVisibility.Style ===
+
+public class AlignmentPlanVisibilityStyle : PlanVisibilityStyle
+    public AlignmentPlanVisibilityStyle(Object owner)
+    public IEnumerable<AlignmentLayerStyleItem> LayerStyles { get; }
+    public PlanVisibilityCommonPlanStyle CommonVisPlanStyle { get; }
+    public PlanVisibilityArrowsPlanStyle ArrowsPlanStyle { get; }
+    public PlanVisibilityLinesPlanStyle LinesPlanStyle { get; }
+    public PlanVisibilityPointsPlanStyle PointsPlanStyle { get; }
+    public void CopyProperties(AlignmentPlanVisibilityStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual IEnumerable<AlignmentStyleItem> GetStyles()
+
+public class PlanVisibilityArrowsPlanStyle : PlanVisibilityPlanStyle
+    public PlanVisibilityArrowsPlanStyle(PlanVisibilityStyle owner)
+    public String StandardName { get; }
+    public Boolean DefaultVisibleValue { get; }
+
+public class PlanVisibilityCommonPlanStyle : AlignmentStyleItem
+    public PlanVisibilityCommonPlanStyle(PlanVisibilityStyle owner)
+    public Boolean Apply { get; set; }
+    public void CopyProperties(PlanVisibilityCommonPlanStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanVisibilityLinesPlanStyle : PlanVisibilityPlanStyle
+    public PlanVisibilityLinesPlanStyle(PlanVisibilityStyle owner)
+    public String StandardName { get; }
+    public Boolean DefaultVisibleValue { get; }
+
+public abstract class PlanVisibilityPlanStyle : AlignmentLayerStyleItem
+    public PlanVisibilityPlanStyle(PlanVisibilityStyle owner)
+    public CadColor Color { get; set; }
+    public Boolean DefaultVisibleValue { get; }
+    public void CopyProperties(PlanVisibilityPlanStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanVisibilityPointsPlanStyle : PlanVisibilityPlanStyle
+    public PlanVisibilityPointsPlanStyle(PlanVisibilityStyle owner)
+    public String StandardName { get; }
+    public Boolean DefaultVisibleValue { get; }
+
+public abstract class PlanVisibilityStyle
+    public PlanVisibilityStyle(Object owner)
+    public IEnumerable<AlignmentLayerStyleItem> LayerStyles { get; }
+    public Object Owner { get; set; }
+    public abstract void LoadFromStg(StgNode node)
+    public abstract void SaveToStg(StgNode node)
+    protected abstract IEnumerable<AlignmentStyleItem> GetStyles()
+    public IEnumerator<AlignmentStyleItem> GetEnumerator()

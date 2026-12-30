@@ -1,0 +1,527 @@
+﻿// Topomatic.Metro.Core.txt (часть 1)
+// Topomatic.Metro.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Metro.Core ===
+
+public sealed class MetroCorePluginHost : PluginHostInitializator
+    public MetroCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public sealed class MetroModel : AlignmentModel
+    public MetroModel()
+    protected virtual Alignment CreateAlignment()
+    public virtual void BuildSurface(Surface surface, Boolean forced)
+    public virtual void RefreshRelativePaths(URI folderUri)
+
+=== namespace Topomatic.Metro.Core.Dialogs ===
+
+public class CrsReferencePathDlg : SimpleDlg
+    public CrsReferencePathDlg()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(MetroAlignment alignment, URI folderUri)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Metro.Core.Dialogs.DatumsDialogs ===
+
+public class DatumsCollectionWrapper : SimpleChangeTrackingWrapper
+    public DatumsCollectionWrapper(MetroAlignment alignment, List<Datum> datums)
+    public MetroAlignment Alignment { get; }
+    public Boolean IsReadOnly { get; }
+    public Datum Last { get; }
+    public Boolean CanCreateInstance { get; }
+    public virtual void AcceptChanges()
+    public Object CreateInstance()
+
+public class DatumWrapper
+    public DatumWrapper(DatumsCollectionWrapper wrapper, Datum datum, String plan, String profile, String elevationStr)
+    public UInt32 Number { get; }
+    public Double Pk { get; }
+    public Nullable<Double> Distance { get; }
+    public OffsetDescription Side { get; set; }
+    public Double Offset { get; set; }
+    public String Description { get; }
+    public String CustomDescription { get; set; }
+    public String DatumElev { get; }
+    public ImElement Element { get; set; }
+    public String Plan { get; }
+    public String Profile { get; }
+    public IStationing Stationing { get; }
+    public Datum Datum { get; }
+
+=== namespace Topomatic.Metro.Core.Dialogs.DrillHolesTableDlg ===
+
+public class DrillHolestableDlg : SimpleDlg
+    public DrillHolestableDlg()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Metro.Core.Dialogs.GeometricPoints ===
+
+public class GeometricPointsDlg : SimpleDlg
+    public GeometricPointsDlg()
+    public void InitButton()
+    protected virtual Boolean DoCommit()
+    public static void PostExecute(Alignment alignment, GeometricPointsTable values)
+    protected virtual void Dispose(Boolean disposing)
+
+public class GeometricPointsWrapper : SimpleChangeTrackingWrapper
+    public GeometricPointsWrapper(Alignment alignment, GeometricPointsTable points)
+    public Alignment Alignment { get; }
+    public Boolean CanCreateInstance { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual void AcceptChanges()
+    public Object CreateInstance()
+    public GeometricPoint GetAt(Int32 index)
+    nested: GeometricRow
+
+public class GeometricPointsWrapper.GeometricRow
+    public GeometricPointsWrapper.GeometricRow(GeometricPointsWrapper wrapper, GeometricPoint point)
+    public GeometricPoint Value { get; }
+    public String Name { get; set; }
+    public Vector2D Position { get; set; }
+    public String Pk { get; }
+    public String Description { get; set; }
+
+=== namespace Topomatic.Metro.Core.Dialogs.MetroSegments ===
+
+public class MetroRailEditTableDlg : SimpleDlg
+    public MetroRailEditTableDlg()
+    public static Boolean Execute(MetroRailsSegmentTableWrapper wrapper)
+    protected virtual void Dispose(Boolean disposing)
+
+public class MetroRailsSegmentTableWrapper : SimpleChangeTrackingWrapper
+    public MetroRailsSegmentTableWrapper(MetroRailsSegmentTable railsSegmentTable)
+    public Boolean IsReadOnly { get; }
+    public Boolean CanCreateInstance { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public String AliasName { get; }
+    public virtual void AcceptChanges()
+    public Object CreateInstance()
+    public void Save(Object obj, StgNode node)
+    public void Load(Object obj, StgNode node)
+
+=== namespace Topomatic.Metro.Core.Dialogs.MetroSegments.MetroCR ===
+
+public class MetroCRSegmentsTableDlg : SimpleDlg
+    public MetroCRSegmentsTableDlg()
+    public static Boolean Execute(MetroCRSegmentsWrapper wrapper, String caption)
+    protected virtual void Dispose(Boolean disposing)
+
+public class MetroCRSegmentsWrapper : SimpleChangeTrackingWrapper
+    public MetroCRSegmentsWrapper(MetroCRSegmentsTable railsSegmentTable)
+    public Boolean IsReadOnly { get; }
+    public Boolean CanCreateInstance { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public String AliasName { get; }
+    public virtual void AcceptChanges()
+    public Object CreateInstance()
+    public void Save(Object obj, StgNode node)
+    public void Load(Object obj, StgNode node)
+
+=== namespace Topomatic.Metro.Core.Dialogs.MetroSegments.MetroStringsSegment ===
+
+public class MetroRailsStrigEditDlg : SimpleDlg
+    public MetroRailsStrigEditDlg()
+    public static Boolean Execute(MetroRailsStringWrapper wrapper)
+    protected virtual void Dispose(Boolean disposing)
+
+public class MetroRailsStringWrapper : SimpleChangeTrackingWrapper
+    public MetroRailsStringWrapper(MetroRailsStringTable railsSegmentTable)
+    public Boolean IsReadOnly { get; }
+    public Boolean CanCreateInstance { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public String AliasName { get; }
+    public virtual void AcceptChanges()
+    public Object CreateInstance()
+    public void Save(Object obj, StgNode node)
+    public void Load(Object obj, StgNode node)
+
+=== namespace Topomatic.Metro.Core.GridPanel ===
+
+public abstract class MetroBaseProjectProfileGridLayer : SimpleGridPanelLayer
+    protected Point m_PrevLeftPoint
+    protected Point m_PrevRightPoint
+    protected Point m_PrevMousePoint
+    protected Int32 m_LeftBorder
+    protected Int32 m_RightBorder
+    protected Int32 m_Center
+    protected Int32 m_ProfileIndex
+    protected MetroBaseProjectProfileGridLayer.MouseMoveState m_MoveState
+    protected const Int32 STEP = 6
+    protected const Int32 DELTA = 2
+    public MetroBaseProjectProfileGridLayer(BaseGridPanelManager manager, String name, String description, Guid id, Int32 sortOrder)
+    protected void DrawXorVerticalLine(Graphics g, Int32 y, Int32 x)
+    protected void DrawXorVerticalLine(Int32 y, Int32 x)
+    protected void DrawXorVerticalLine(Point[] points)
+    protected void UpdateMoveBorders(CadView cadView, ProjectProfile projectProfile)
+    protected void UpdateMovePoints(CadView cadView, ProjectProfile projectProfile)
+    public virtual void OnMouseDown(GridPanelMouseEventArgs e)
+    public virtual void OnMouseMove(GridPanelMouseEventArgs e)
+    public virtual void OnMouseUp(GridPanelMouseEventArgs e)
+    public virtual void OnPopupMenu(GridPanelPopupMenuEventArgs e)
+
+public sealed class MetroProfileGridPlanLayer : ProfileGridPlanLayer
+    public MetroProfileGridPlanLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void OnMouseMove(GridPanelMouseEventArgs e)
+
+public class MetroProfileGridStationDistanceLayer : SimpleGridPanelLayer
+    public MetroProfileGridStationDistanceLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnGetSnap(GridPanelSnapEventArgs e, IList<Double> list)
+
+public class MetroProfileGridStationingLayer : SimpleGridPanelLayer
+    public MetroProfileGridStationingLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnGetSnap(GridPanelSnapEventArgs e, IList<Double> list)
+
+public sealed class MetroProjectProfileGradeGridLayer : MetroBaseProjectProfileGridLayer
+    public MetroProjectProfileGradeGridLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnGetSnap(GridPanelSnapEventArgs e, IList<Double> list)
+
+public sealed class MetroProjectProfileVerticalGridLayer : MetroBaseProjectProfileGridLayer
+    public MetroProjectProfileVerticalGridLayer(BaseGridPanelManager manager, Int32 sortOrder)
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnGetSnap(GridPanelSnapEventArgs e, IList<Double> list)
+
+=== namespace Topomatic.Metro.Core.GridPanel.MetroCRGridPanel ===
+
+public class MetroCRSegmentsGridPanel : SimpleGridPanelLayer
+    public MetroCRSegmentsGridPanel(BaseGridPanelManager manager, String name, String description, Guid id, Int32 sortOrder, Boolean left)
+    public Boolean DefaultVisible { get; }
+    public Single DefaultProportion { get; }
+    public virtual void Paint(GridPanelPaintEventArgs e)
+    public virtual void OnMouseMove(GridPanelMouseEventArgs e)
+    public virtual void OnMouseDown(GridPanelMouseEventArgs e)
+    public virtual void OnMouseUp(GridPanelMouseEventArgs e)
+    public virtual void OnPopupMenu(GridPanelPopupMenuEventArgs e)
+    public virtual void OnGetSnap(GridPanelSnapEventArgs e, IList<Double> list)
+
+=== namespace Topomatic.Metro.Core.ParametersWrappers ===
+
+public class MetroParametersWrapper : SimpleChangeTrackingWrapper
+    public MetroParametersWrapper(MetroAlignment alignment, IList<ParametersInfo> infos, TypedObject to)
+    public TypedObject RailType { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual void AcceptChanges()
+    public void Refresh(TypedObject rail)
+    nested: MetroParamRow
+
+public class MetroParametersWrapper.MetroParamRow
+    public MetroParametersWrapper.MetroParamRow(MetroParametersWrapper wrapper, MetroAlignment alignment, ParametersInfo info)
+    public String VertexNum { get; }
+    public String ArcPk { get; }
+    public String Params { get; }
+    public String ClothFwd { get; }
+    public String ClothBck { get; }
+    public Double L { get; set; }
+    public Double Elevation { get; set; }
+    public Double ValueB { get; set; }
+    public Double Z { get; }
+    public Double Q { get; }
+    public Boolean Tonnel { get; set; }
+    public TonnelCalc TonnelTypeCalc { get; set; }
+    public Boolean IsChanged { get; }
+    public Int32 Index { get; }
+
+=== namespace Topomatic.Metro.Core.Plt.Fields.Prf ===
+
+public abstract class PlnMetro : PrfField
+    protected ValueConverter.FloatConverter m_ReferenceConverter
+    protected ValueConverter.FloatConverter m_PlanConverter
+    protected Double m_Offset
+    protected const Double RIGHT_OFF = 0.05
+    protected const Double LEFT_OFF = 0.175
+    public PlnMetro()
+    public Int32 Path1 { get; set; }
+    public Int32 Path2 { get; set; }
+    public Double Offset { get; set; }
+    public Int32 ReferencePrecision { get; set; }
+    public Int32 PlanPrecision { get; set; }
+    public Int32 PlusPrecision { get; set; }
+    public Int32 Zero { get; set; }
+    public String CurveFormat { get; set; }
+    public Double TurnoutSize { get; set; }
+    public String TurnoutFormat { get; set; }
+    public Int32 ProfileType { get; }
+    protected Alignment Alignment { get; }
+    protected Alignment MainAlignment { get; }
+    protected Alignment ReferenceAlignment { get; }
+    protected Boolean Reverse { get; }
+    protected virtual void OnDrawField()
+    protected Boolean IsLeft(Double value)
+    protected virtual void OnPrepareField()
+    protected abstract void DrawPlanLine(Double startSta, Double endSta)
+    protected static Boolean CheckIntersection(Double station, Double sta1, Double sta2)
+    protected virtual void DrawSigns(Double startSta, Double endSta)
+    protected virtual Double ProjectStation(Double sta1)
+    protected Boolean TryProjectToMainStationaing(Double sta, Double mainSta)
+    protected Boolean TryProjectToPathStationing(Double mainSta, Double sta)
+    protected void SignCurves(Vector3D pos, String content, Double width, Boolean right, Double sta)
+    protected virtual void DrawPlus(Double sta, Double station, Double y1, Double y2, Double y3, Boolean onCurve)
+    protected String CurveString(String format, Double beta, Double radius, Double l, Double t, Double k, Double h, Nullable<Double> c, Nullable<Double> q, Nullable<Double> z)
+    protected String TurnoutString(String format, SimpleTurnout simple)
+    protected void ScaleText(MockupText text, Double length)
+
+public class PlnMetroLine : PlnMetro
+    public PlnMetroLine()
+    protected virtual void OnPrepareField()
+    protected virtual void DrawPlanLine(Double startSta, Double endSta)
+
+public static class PrfUtils
+    public static String FormatNumberString(String input, Int32 zeros)
+
+public enum PlnMetroLine.
+.
+
+
+public abstract class PlnMetroLine.
+.
+
+    public PlnMetroLine.
+.
+(Double , Double )
+    public PlnMetroLine.
+.
+ Type { get; }
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+
+public class PlnMetroLine.
+.
+ : PlnMetroLine.
+.
+
+    public PlnMetroLine.
+.
+(Double , Double )
+    public PlnMetroLine.
+.
+ Type { get; }
+
+public class PlnMetroLine.
+.
+ : PlnMetroLine.
+.
+
+    public PlnMetroLine.
+.
+(Double , Double )
+    public PlnMetroLine.
+.
+ Type { get; }
+    public PlnMetroLine.
+.
+.
+ 
+()
+    public void 
+(PlnMetroLine.
+.
+.
+ )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    nested: 
+
+
+public enum PlnMetroLine.
+.
+.
+
+
+=== namespace Topomatic.Metro.Core.Plt.Fields.Prf.MetroSegments.FakeFields ===
+
+public enum PlnMetroLineRailFakeScheme.
+.
+
+
+public abstract class PlnMetroLineRailFakeScheme.
+.
+
+    public PlnMetroLineRailFakeScheme.
+.
+(Double , Double )
+    public PlnMetroLineRailFakeScheme.
+.
+ Type { get; }
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+
+public class PlnMetroLineRailFakeScheme.
+.
+ : PlnMetroLineRailFakeScheme.
+.
+
+    public PlnMetroLineRailFakeScheme.
+.
+(Double , Double )
+    public PlnMetroLineRailFakeScheme.
+.
+ Type { get; }
+
+public class PlnMetroLineRailFakeScheme.
+.
+ : PlnMetroLineRailFakeScheme.
+.
+
+    public PlnMetroLineRailFakeScheme.
+.
+(Double , Double )
+    public PlnMetroLineRailFakeScheme.
+.
+ Type { get; }
+    public PlnMetroLineRailFakeScheme.
+.
+.
+ 
+()
+    public void 
+(PlnMetroLineRailFakeScheme.
+.
+.
+ )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    nested: 
+
+
+public enum PlnMetroLineRailFakeScheme.
+.
+.
+
+
+=== namespace Topomatic.Metro.Core.Settings ===
+
+public class MetroAzimuthSetting : UserSettingsPanel
+    public MetroAzimuthSetting(MetroAlignment alignment)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class MetroDatumSettings : UserSettingsPanel
+    public MetroDatumSettings(MetroAlignment alignment)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class MetroDynamicSurfaceSetting : UserSettingsPanel
+    public MetroDynamicSurfaceSetting(MetroAlignment plugin)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public sealed class MetroStationingSettings
+    public MetroStationingSettings(MetroModel model, URI folderUri)
+    public UserSettingsPanel CreatePanel(Object moniker)
+    public IEnumerable GetMonikers()
+    public String GetPath(Object moniker)
+    public Int32 GetSortOrder(Object moniker)
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , StaticSign )
+    public StaticSign 
+ { get; }
+    public String 
+ { get; set; }
+    public Vector2D 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public String 
+ { get; }
+    public String 
+ { get; set; }
+    public StaticSign 
+()
+    public String 
+()
+    public void 
+(String )
+    public Vector2D 
+()
+    public void 
+(Vector2D )
+    public Double 
+()
+    public void 
+(Double )
+    public String 
+()
+    public String 
+()
+    public void 
+(String )
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(SimpleChangeTrackingWrapper , KeyValuePair<Double, Double> keyValuePair, Double )
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )

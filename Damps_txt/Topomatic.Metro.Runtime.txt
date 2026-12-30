@@ -1,0 +1,314 @@
+﻿// Topomatic.Metro.Runtime.txt (часть 1)
+// Topomatic.Metro.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.Metro.Runtime ===
+
+public class MetroDynamicSurfaceBuilder : DynamicSurfaceBuilder
+    public MetroDynamicSurfaceBuilder()
+    protected virtual void CreateAdditionalStations(List<Double> stations)
+    protected virtual void GetCarriagewaySize(Double station, Double lsize, Double rsize)
+    public static Boolean BuildCrsSurface(MetroAlignment alignment, Surface surface)
+
+public class MetroSegmentEditDlg : SimpleDlg
+    public MetroSegmentEditDlg()
+    public static Boolean Execute(MetroSegmentEditParam editParams, Boolean hasGaps)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class MetroTemplateBuilder : TemplateBuilder
+    public MetroTemplateBuilder(MetroAlignment alignment)
+    protected virtual void BuildAlignmentCrossing(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected virtual void BuildRedLine(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+
+public class PlnCurveParam
+    public PlnCurveParam(String name, Char c, Int32 index, Boolean visible, Int32 digits)
+    public String Name { get; }
+    public Char Char { get; }
+    public Int32 Index { get; set; }
+    public Boolean Visible { get; set; }
+    public Int32 Digits { get; set; }
+
+=== namespace Topomatic.Metro.Runtime.Dialog ===
+
+public class BracketEditProfileDlg : SimpleDlg
+    public BracketEditProfileDlg()
+    public static Boolean Execute(ExecutionTableItem exTableItem, CadView cadView)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual Boolean ProcessCmdKey(Message msg, Keys keyData)
+    protected virtual void Dispose(Boolean disposing)
+
+public class BracketsEditDlg : SimpleDlg
+    public BracketsEditDlg()
+    public static Boolean Execute(ExecutionTableItem exTableItem)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual Boolean ProcessCmdKey(Message msg, Keys keyData)
+    protected virtual void Dispose(Boolean disposing)
+
+public enum ExecutionEditTypeDlg.ExecutionEditType
+    EditCurrent = 0
+    CreateFromCurrent = 1
+    EditBrackets = 2
+
+public class ExecutionEditTypeDlg : SimpleDlg
+    public ExecutionEditTypeDlg()
+    public static Boolean Execute(Boolean isCurrentNull, ExecutionEditTypeDlg.ExecutionEditType editType)
+    protected virtual void DoInit()
+    protected virtual void Dispose(Boolean disposing)
+    nested: ExecutionEditType
+
+public class ExecutionSchemeItemDlg : SimpleDlg
+    public ExecutionSchemeItemDlg()
+    public static Boolean Execute(ExecutionScheme scheme)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual Boolean ProcessCmdKey(Message msg, Keys keyData)
+    protected virtual void Dispose(Boolean disposing)
+
+public class ExecutionSchemeLibraryDlg : SimpleDlg
+    public ExecutionSchemeLibraryDlg()
+    public static Boolean Execute(ExecutionSchemeLibrary library)
+    public static Boolean Execute(ExecutionSchemeLibrary library, Int32 index)
+    protected virtual Boolean DoCommit()
+    protected virtual Boolean ProcessCmdKey(Message msg, Keys keyData)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SelectExecutionLibrary : SimpleDlg
+    public SelectExecutionLibrary()
+    public static Boolean Execute(ExecutionSchemeLibrary library, ExecutionScheme scheme, ExecutionScheme result)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual Boolean ProcessCmdKey(Message msg, Keys keyData)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Metro.Runtime.ObjectInspectionHelpers ===
+
+public sealed class BracketProvider : PropertyProvider
+    public BracketProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public sealed class ExecutionLibraryAttribute : PropertyProviderAttribute
+    public ExecutionLibraryAttribute()
+
+public class ExecutionLibraryProvider : PropertyProvider
+    public ExecutionLibraryProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class NullableDistanceConverter : DoubleConverter
+    public NullableDistanceConverter()
+    public NullableDistanceConverter Default { get; }
+    protected virtual String TransformToString(Object value)
+    protected virtual Object TransformFromString(String value)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+
+public class SemanticSignEditor : PropertyEditor
+    public SemanticSignEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public class TemporaryPropertyProvider : PropertyProvider
+    public TemporaryPropertyProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+=== namespace Topomatic.Metro.Runtime.Prf ===
+
+public class DrawFormatPropertyProvider : PropertyProvider
+    public DrawFormatPropertyProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class DrawRailsFormat : PropertyProvider
+    public DrawRailsFormat()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public enum ExecutionInscription
+    Name = 0
+    Description = 1
+
+public class ExecutionInscriptionConverter : BaseEnumConverter
+    public ExecutionInscriptionConverter()
+
+public class MetroCurveFormatPropertyProvider : PropertyProvider
+    public MetroCurveFormatPropertyProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class MetroTurnoutFormatPropertyProvider : PropertyProvider
+    public MetroTurnoutFormatPropertyProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class PlnTurnoutParam
+    public PlnTurnoutParam(String name, Char c, Int32 index, Boolean visible)
+    public String Name { get; }
+    public Char Char { get; }
+    public Int32 Index { get; set; }
+    public Boolean Visible { get; set; }
+
+=== namespace Topomatic.Metro.Runtime.Prf.Dialogs ===
+
+public class MetroCurveFormatDlg : SimpleDlg
+    public MetroCurveFormatDlg()
+    public static Boolean Execute(String format, PlnCurveParam[] curveParams)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class MetroCurveParamDlg : SimpleDlg
+    public MetroCurveParamDlg()
+    public static Boolean Execute(String name, Char sign, Boolean visible, Int32 digits)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class MetroTurnoutFormatDlg : SimpleDlg
+    public MetroTurnoutFormatDlg()
+    public static Boolean Execute(String format, PlnTurnoutParam[] curveParams)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class MetroTurnoutParamDlg : SimpleDlg
+    public MetroTurnoutParamDlg()
+    public static Boolean Execute(String name, Char sign, Boolean visible)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Metro.Runtime.Wrapper ===
+
+public class BracketEditedConverter : PropertyTypeConverter
+    public BracketEditedConverter()
+    public BracketEditedConverter Default { get; }
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class EditedBracketsWrapper
+    protected List<Object> Items
+    public EditedBracketsWrapper(ExecutionTableItem tableItem)
+    public ExecutionScheme Scheme { get; }
+    public Boolean IsDataChanged { get; set; }
+    public Boolean IsReadOnly { get; }
+    public Boolean CanCreateInstance { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public Boolean IsChanged { get; set; }
+    public Boolean IsFixedSize { get; }
+    public void Reset()
+    public void AcceptChanges()
+    public IList<ExecutionElement> GetTemporaryList()
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+    public void Clear()
+    public Int32 Add(Object value)
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+
+public class ExecutionLibraryWrapper : SimpleChangeTrackingWrapper
+    public ExecutionLibraryWrapper(ExecutionSchemeLibrary library)
+    public Boolean CanCreateInstance { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual void AcceptChanges()
+    nested: LibraryItem
+
+public class ExecutionSchemeLibraryWrapper : SimpleChangeTrackingWrapper
+    public ExecutionSchemeLibraryWrapper(ExecutionSchemeLibrary library)
+    public Boolean CanCreateInstance { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public String AliasName { get; }
+    public virtual void AcceptChanges()
+    public Object CreateInstance()
+    public void Save(Object obj, StgNode node)
+    public void Load(Object obj, StgNode node)
+    nested: LibraryItem
+
+public class ExecutionSchemeProvider : PropertyProvider
+    public ExecutionSchemeProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class ExecutionSchemeWrapper
+    protected List<Object> Items
+    public ExecutionSchemeWrapper(ExecutionScheme scheme)
+    public Boolean IsDataChanged { get; set; }
+    public Double Lenght { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean CanCreateInstance { get; }
+    public Boolean IsFixedSize { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public Boolean IsChanged { get; set; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public String AliasName { get; }
+    public event EventHandler<ShemeItemChangedEventArg> DataChanged
+    protected void OnDataChanged(SchemeItem item, Boolean calculate)
+    public Double GetDistanceFromStart(SchemeItem item)
+    public Double GetDistanceBetween(SchemeItem item)
+    public void AcceptChanges()
+    public Int32 SortByDistance(ExecutionElement element1, ExecutionElement element2)
+    public Object CreateInstance()
+    public Int32 Add(Object value)
+    public void Clear()
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+    public void CopyTo(Array array, Int32 index)
+    public IEnumerator GetEnumerator()
+    public void Save(Object obj, StgNode node)
+    public void Load(Object obj, StgNode node)
+
+public class ExecutionLibraryWrapper.LibraryItem
+    public ExecutionLibraryWrapper.LibraryItem(ExecutionLibraryWrapper wrapper, ExecutionScheme element)
+    public String Name { get; }
+    public String Description { get; }
+    public Double Lenght { get; }
+    public String Comment { get; }
+    public ExecutionLibraryWrapper Wrapper { get; }
+    public ExecutionScheme Element { get; }
+
+public class ExecutionSchemeLibraryWrapper.LibraryItem
+    public ExecutionSchemeLibraryWrapper.LibraryItem(ExecutionSchemeLibraryWrapper wrapper, ExecutionScheme element)
+    public ExecutionScheme Element { get; set; }
+    public String Description { get; }
+    public Double Lenght { get; }
+    public String Comment { get; set; }
+    public ExecutionSchemeLibraryWrapper Wrapper { get; }
+
+public class SchemeItem
+    public SchemeItem(ExecutionSchemeWrapper wrapper, ExecutionElement element)
+    public Double DistanceFromStart { get; set; }
+    public Double DistanceBetween { get; set; }
+    public Int32 RailwaySleeperType { get; set; }
+    public Boolean IsLeftBracketOn { get; set; }
+    public Boolean IsLeftBracketBetween { get; set; }
+    public Boolean LeftPlate { get; set; }
+    public Boolean IsRightBracketOn { get; set; }
+    public Boolean IsRightBracketBetween { get; set; }
+    public Boolean RightPlate { get; set; }
+    public Boolean IsReadOnlyLeftBracketOn { get; }
+    public Boolean IsReadOnlyRightBracketOn { get; }
+    public Boolean IsReadOnlyLeftBracketBetween { get; }
+    public Boolean IsReadOnlyRightBracketBetween { get; }
+    public Object Owner { get; set; }
+    public event EventHandler<ShemeItemChangedEventArg> DataChanged
+    protected void OnDataChanged(Boolean calculate)
+    public ExecutionElement ToElement()
+    public void SetDistanceFromStart(Double distanceFromStart)
+
+public class ShemeItemChangedEventArg : EventArgs
+    public ShemeItemChangedEventArg(SchemeItem item, Boolean calculate)
+    public SchemeItem Item { get; }
+    public Boolean Calculate { get; }

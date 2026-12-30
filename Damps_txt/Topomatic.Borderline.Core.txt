@@ -1,0 +1,52 @@
+﻿// Topomatic.Borderline.Core.txt (часть 1)
+// Topomatic.Borderline.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Borderline.Core ===
+
+public class CoreModule : PluginInitializator
+    public CoreModule()
+    protected virtual Boolean ValidateWindow(String cmd, IDocumentWindow window)
+
+public class ModulePluginHost : PluginHostInitializator
+    public ModulePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace Topomatic.Borderline.Core.Sheets ===
+
+public class CadastreBorderlineExplicationSheet : TemplateSheet
+    public CadastreBorderlineExplicationSheet(Drawing drawing, String[] entitiesId)
+    public String[] EntitiesId { get; }
+    public Drawing Drawing { get; }
+    protected virtual IDictionary<String, TemplateSheetSymbols> GetSheetSymbols()
+
+public class CadastreBorderlineSheet : TemplateSheet
+    public CadastreBorderlineSheet(Drawing drawing, String[] entitiesId)
+    public String[] EntitiesId { get; }
+    public Drawing Drawing { get; }
+    protected virtual IDictionary<String, TemplateSheetSymbols> GetSheetSymbols()
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+ { get; set; }
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )
+    public String 
+()
+    public void 
+(String )

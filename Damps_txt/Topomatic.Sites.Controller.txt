@@ -1,0 +1,158 @@
+﻿// Topomatic.Sites.Controller.txt (часть 1)
+// Topomatic.Sites.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Sites.Controller ===
+
+public class SiteControllerModulePluginHost : PluginHostInitializator
+    public SiteControllerModulePluginHost()
+    public virtual void Initialize(PluginFactory factory)
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.Sites.Controller.Controls ===
+
+public class Modifiers : UserControl
+    public Modifiers()
+    public void UpdateModifiers()
+    public void ClearSelectedNode()
+    public void EnsureVisible(Object obj)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SummarySheetFrame : UserSheetWizardFrame
+    public SummarySheetFrame()
+    public virtual void OnInitialize(UserSheet sheet)
+    public virtual Boolean OnFinallize(UserSheet sheet)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Sites.Controller.Dialogs ===
+
+public class SitePropertiesDlg.CreateSiteParams
+    public SitePropertiesDlg.CreateSiteParams()
+    public String Name { get; }
+    public void Apply(Site site)
+    public void InitDialog(SitePropertiesDlg dlg)
+    public Boolean CommitDialog(SitePropertiesDlg dlg)
+    public static IEnumerable<KeyValuePair<String, Boolean>> FilterSurfaces(URI folderUri, String currentRelativePath, IList<String> relativePaths)
+    public static IEnumerable<KeyValuePair<String, Boolean>> FilterModels(String[] modelTypes, URI folderUri, String currentRelativePath, IList<String> relativePaths)
+
+public class DwgLayersSemanticDlg : StoredDlg
+    public static Boolean Execute(DwgLayers layers)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class SitePropertiesDlg : StoredDlg
+    public SitePropertiesDlg()
+    public URI FolderUri { get; set; }
+    public SitePropertiesDlg.CreateSiteParams Params { get; }
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+    nested: CreateSiteParams
+
+=== namespace Topomatic.Sites.Controller.Sheet.SummaryExtendedSheet ===
+
+public enum ModelSelectionMode
+    ByActive = 0
+    BySelected = 1
+    ByAll = 2
+
+=== namespace Topomatic.Sites.Controller.Sheet.SummaryExtendedSheet.Frames ===
+
+public class RenameDlg : SimpleDlg
+    public static Boolean Execute(String name)
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace 
+ ===
+
+public class 
+.
+ : CheckedListBox
+    public 
+.
+.
+ 
+
+    public Boolean 
+
+    public IProjectModel 
+
+    public 
+.
+()
+    protected virtual void OnDrawItem(DrawItemEventArgs )
+    nested: 
+
+
+public enum 
+.
+.
+
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , PavementLayer )
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Int32 
+ { get; set; }
+    public SemanticDataHolder 
+ { get; set; }
+    public CadColor 
+ { get; set; }
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Int32 
+()
+    public void 
+(Int32 )
+    public SemanticDataHolder 
+()
+    public void 
+(SemanticDataHolder )
+    public CadColor 
+()
+    public void 
+(CadColor )

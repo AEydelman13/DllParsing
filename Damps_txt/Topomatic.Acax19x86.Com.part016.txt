@@ -1,0 +1,56 @@
+﻿// Topomatic.Acax19x86.Com.part016.txt (часть 16)
+    public _DAcadDocumentEvents_ActivateEventHandler m_ActivateDelegate
+    public _DAcadDocumentEvents_DeactivateEventHandler m_DeactivateDelegate
+    public _DAcadDocumentEvents_BeginRightClickEventHandler m_BeginRightClickDelegate
+    public _DAcadDocumentEvents_BeginShortcutMenuDefaultEventHandler m_BeginShortcutMenuDefaultDelegate
+    public _DAcadDocumentEvents_BeginShortcutMenuEditEventHandler m_BeginShortcutMenuEditDelegate
+    public _DAcadDocumentEvents_BeginShortcutMenuCommandEventHandler m_BeginShortcutMenuCommandDelegate
+    public _DAcadDocumentEvents_BeginShortcutMenuGripEventHandler m_BeginShortcutMenuGripDelegate
+    public _DAcadDocumentEvents_BeginShortcutMenuOsnapEventHandler m_BeginShortcutMenuOsnapDelegate
+    public _DAcadDocumentEvents_EndShortcutMenuEventHandler m_EndShortcutMenuDelegate
+    public _DAcadDocumentEvents_BeginDoubleClickEventHandler m_BeginDoubleClickDelegate
+    public _DAcadDocumentEvents_ObjectAddedEventHandler m_ObjectAddedDelegate
+    public _DAcadDocumentEvents_ObjectErasedEventHandler m_ObjectErasedDelegate
+    public _DAcadDocumentEvents_ObjectModifiedEventHandler m_ObjectModifiedDelegate
+    public _DAcadDocumentEvents_BeginPlotEventHandler m_BeginPlotDelegate
+    public _DAcadDocumentEvents_EndPlotEventHandler m_EndPlotDelegate
+    public _DAcadDocumentEvents_WindowMovedOrResizedEventHandler m_WindowMovedOrResizedDelegate
+    public _DAcadDocumentEvents_LayoutSwitchedEventHandler m_LayoutSwitchedDelegate
+    public _DAcadDocumentEvents_WindowChangedEventHandler m_WindowChangedDelegate
+    public _DAcadDocumentEvents_BeginCloseEventHandler m_BeginCloseDelegate
+    public _DAcadDocumentEvents_BeginDocCloseEventHandler m_BeginDocCloseDelegate
+    public Int32 m_dwCookie
+    public virtual void BeginSave(String )
+    public virtual void EndSave(String )
+    public virtual void BeginCommand(String )
+    public virtual void EndCommand(String )
+    public virtual void BeginLisp(String )
+    public virtual void EndLisp()
+    public virtual void LispCancelled()
+    public virtual void SelectionChanged()
+    public virtual void Activate()
+    public virtual void Deactivate()
+    public virtual void BeginRightClick(Object )
+    public virtual void BeginShortcutMenuDefault(AcadPopupMenu )
+    public virtual void BeginShortcutMenuEdit(AcadPopupMenu , AcadSelectionSet )
+    public virtual void BeginShortcutMenuCommand(AcadPopupMenu , String )
+    public virtual void BeginShortcutMenuGrip(AcadPopupMenu )
+    public virtual void BeginShortcutMenuOsnap(AcadPopupMenu )
+    public virtual void EndShortcutMenu(AcadPopupMenu )
+    public virtual void BeginDoubleClick(Object )
+    public virtual void ObjectAdded(Object )
+    public virtual void ObjectErased(Int32 )
+    public virtual void ObjectModified(Object )
+    public virtual void BeginPlot(String )
+    public virtual void EndPlot(String )
+    public virtual void WindowMovedOrResized(Int32 , Boolean )
+    public virtual void LayoutSwitched(String )
+    public virtual void WindowChanged(AcWindowState )
+    public virtual void BeginClose()
+    public virtual void BeginDocClose(Boolean )
+
+public delegate _DAcadDocumentEvents_WindowChangedEventHandler
+    public virtual void Invoke(AcWindowState WindowState)
+
+public delegate _DAcadDocumentEvents_WindowMovedOrResizedEventHandler
+    public virtual void Invoke(Int32 HWNDFrame, Boolean bMoved)

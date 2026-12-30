@@ -1,0 +1,12 @@
+﻿// Topomatic.RoadMarking.Runtime.txt (часть 1)
+// Topomatic.RoadMarking.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.RoadMarking.Runtime.Providers ===
+
+public class PlacementAttribute : PropertyProviderAttribute
+    public PlacementAttribute()
+    public virtual PropertyProvider CreateProvider()
+
+public class PlacementProvider : PropertyProvider
+    public PlacementProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)

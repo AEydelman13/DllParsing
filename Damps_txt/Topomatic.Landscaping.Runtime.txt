@@ -1,0 +1,171 @@
+﻿// Topomatic.Landscaping.Runtime.txt (часть 1)
+// Topomatic.Landscaping.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.Landscaping.Runtime ===
+
+public abstract class BaseLibrary
+    protected BaseLibrary()
+    public Boolean IsChanged { get; set; }
+    public abstract HashSet<String> GetNames()
+    public abstract Boolean RemoveByName(String name)
+    public abstract Boolean AddName(String name)
+    public abstract Boolean ChangeNames(String oldName, String newName)
+    public abstract Boolean ContainsNames(String name)
+
+public abstract class BaseLibraryList<T> : BaseLibrary
+    public BaseLibraryList(Boolean read_only)
+    public BaseLibraryList()
+    public Boolean IsChanged { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public T Item { get; set; }
+    public IList<T> Find(Predicate<T> match)
+    public void Add(T item)
+    public void AddRange(IEnumerable<T> collection)
+    public void Clear()
+    public Boolean Remove(T item)
+    public void RemoveAt(Int32 idx)
+    public void RemoveRange(Int32 index, Int32 count)
+    public void RemoveRange(Predicate<T> match)
+    public Int32 IndexOf(T item)
+    public void Insert(Int32 index, T item)
+    public void InsertRange(Int32 index, IEnumerable<T> collection)
+    public Boolean Contains(T item)
+    public void CopyTo(T[] array, Int32 arrayIndex)
+    public IEnumerator<T> GetEnumerator()
+    public virtual HashSet<String> GetNames()
+    public virtual Boolean RemoveByName(String name)
+    public virtual Boolean AddName(String name)
+    public virtual Boolean ChangeNames(String oldName, String newName)
+    public virtual Boolean ContainsNames(String name)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+    public void LoadFromFile(String fileName)
+    public void SaveInFile(String fileName)
+
+public struct DefaultSizes
+    public Double Size
+    public Double Depth
+    public DefaultSizes(Double size, Double depth)
+    public DefaultSizes Instance { get; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class GostList : BaseLibraryList<PlantParams>
+    public const String LIBX = plant_param
+    public GostList(Boolean read_only)
+    public GostList()
+    public GostList Current { get; }
+    public GostList SetUp { get; }
+    public List<IList<PlantParams>> FindAll(Predicate<PlantParams> match)
+
+public static class LandscapeLibTools
+    public static String GetSystemLibraryFileName(String libraryPrefix)
+    public static String GetLibraryFileName(String libraryPrefix)
+    public static String GetUserLibraryFileName(String libraryPrefix)
+    public static Predicate<PlantParams> GetFilter(String tag, IList<ModelPropertyItem> items)
+    public static void GetValues(IList<ModelPropertyItem> items, String type, String gost, String group, String def)
+    public static String[] GetTypes(PlantingEnum planting)
+    public static String[] GetSets()
+    public static IEnumerable<String> GetGosts(TreeType type)
+    public static PlantParams GetPlant(Predicate<PlantParams> match)
+    public static UndergroundParams FindUnderground(Predicate<UndergroundParams> match)
+    public static UndergroundParams GetUnderground(PlantParams gost, String region, Int32 ditch)
+    public static String[] GetPlants(TreeType type, String set)
+    public static String[] GetPlants(TreeType type)
+    public static TypedObject FindPlant(TreeType type, String name, String set)
+    public static String[] GetSorts(PlantParams current)
+    public static String[] GetGroups(TreeType type, String gost)
+    public static String[] GetSorts(TreeType type, String gost, String group)
+    public static void CalculateVolumes(RootForm form, RootSystem type, Double pit_size, Double pit_depth, Double clod_size, Double clod_depth, Double pit_v, Double clod_v, Double ground100, Double ground50)
+    public static UndergroundParams SetDefaultSize(UndergroundParams obj)
+    public static PlantParams GetDefault(DwgSmdxLandscaping entity, Predicate<PlantParams> match)
+    public static void UpdateUnderground(DwgSmdxLandscaping entity, PlantParams param)
+    public static void UpdatePlant(DwgSmdxLandscaping entity)
+
+public class PlantParams
+    public PlantParams()
+    public PlantParams(TreeType treeType)
+    public PlantParams(TreeType treeType, String gost)
+    public PlantParams(TreeType treeType, String gost, String group)
+    public PlantParams(TreeType treeType, String gost, String group, String sort)
+    public PlantParams(TreeType treeType, String gost, String group, String sort, String defName)
+    public TreeType PlantType { get; set; }
+    public String Name { get; set; }
+    public String Group { get; set; }
+    public String Subgroups { get; set; }
+    public String Sort { get; set; }
+    public Double Weight { get; set; }
+    public String Description { get; set; }
+    public UInt32 Age { get; set; }
+    public RootSystem RootType { get; set; }
+    public RootForm Form { get; set; }
+    public Double RootDiameter { get; set; }
+    public Double RootLength { get; set; }
+    public Double ClodSize { get; set; }
+    public Double ClodHeight { get; set; }
+    public String PlantHeight { get; set; }
+    public String ShtambHeight { get; set; }
+    public String ShtambDiameter { get; set; }
+    public String CrownDiameter { get; set; }
+    public Int32 BranchCount { get; set; }
+    protected Boolean IsClosed { get; }
+    protected Boolean IsOpened { get; }
+    public ImProperties ConvertToImProperties()
+    public void ConvertFromSmdx(TypedObject tobj)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public Object Clone()
+
+public class UndergoundList : BaseLibraryList<UndergroundParams>
+    public const String LIBX = hole_param
+    public UndergoundList()
+    public UndergoundList(Boolean read_only)
+    public Dictionary<String, List<DefaultSizes>> DefSizes { get; }
+    public UndergoundList Current { get; }
+    public UndergoundList SetUp { get; }
+    public List<IList<UndergroundParams>> FindAll(Predicate<UndergroundParams> match)
+    public IList<UndergroundParams> Find(String region)
+    public void CopyLibrary(UndergoundList list)
+    public virtual Boolean RemoveByName(String name)
+    public virtual Boolean AddName(String name)
+    public virtual Boolean ChangeNames(String oldName, String newName)
+    public static List<DefaultSizes> CreateDefaultSizes()
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+=== namespace Topomatic.Landscaping.Runtime.Providers ===
+
+public class GostEditor : StandardValueEditor
+    public GostEditor()
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+
+public class GostPropsAttribute : PropertyProviderAttribute
+    public GostPropsAttribute()
+    public virtual PropertyProvider CreateProvider()
+
+public class GostProvider : LandscapeProvider
+    public GostProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class ImLandscapeObjectPropEditor : PropertyEditor
+    public ImLandscapeObjectPropEditor()
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+
+public class ImObjectLandscapeProvider : LandscapeProvider
+    public ImObjectLandscapeProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class LandscapeProvider : PropertyProvider
+    public LandscapeProvider()
+    public Boolean InstanceDependence { get; }
+
+public class UndergroundPropsAttribute : PropertyProviderAttribute
+    public UndergroundPropsAttribute()
+    public virtual PropertyProvider CreateProvider()
+
+public class UndergroundPropsProvider : PropertyProvider
+    public UndergroundPropsProvider()
+    public Boolean InstanceDependence { get; }
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)

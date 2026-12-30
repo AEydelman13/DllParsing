@@ -1,0 +1,1000 @@
+﻿// Topomatic.Alg.Road.txt (часть 1)
+// Topomatic.Alg.Road, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Road ===
+
+public abstract class BaseRoadTransition : Transition
+    public BaseRoadTransition(RoadTransitions transitions)
+    public IEnumerable<TransitionViolation> Violations { get; }
+    public static void CheckGeometry(RoadTransitionsRestrictions restrictions, ProjectProfile profile, List<TransitionViolation> violations)
+    protected internal void SetUpdateViolations(Boolean value)
+    protected virtual AgProfile CreateAgProfile()
+    protected virtual DynamicProfile CreateDynamicEgProfile()
+    protected virtual FixedPoints CreateFixedPoints()
+    protected virtual GapsCollection CreateGaps()
+    protected virtual ProjectProfile CreateProjectProfile()
+
+public class RoadAlignment : Alignment
+    public RoadAlignment(INamedTransactable owner)
+    public String Alias { get; }
+    public IList<RoadSurfaceVolume> SurfaceVolumes { get; }
+    public UrbParams Urb { get; }
+    public Boolean DynamicSurface { get; set; }
+    public RoadDynamicSurfaceType DynamicSurfaceType { get; set; }
+    public RoadDynamicSurfaceFactor DynamicSurfaceFactor { get; set; }
+    public Double DynamicProjectSurfaceUserFactorValue { get; set; }
+    public Boolean DynamicProjectSurfaceUseFactor { get; set; }
+    public GapsCollection DynamicSurfaceGaps { get; }
+    public RoadCategory Category { get; set; }
+    public IntensitiesCollection Intensities { get; }
+    public RoadAlignmentStyle Style { get; }
+    public GrassCorrection GrassCorrection { get; }
+    public ReconstructionCorrection LeftReconstructionCorrection { get; }
+    public ReconstructionCorrection RightReconstructionCorrection { get; }
+    public SlopeBankCorrection LeftSlopeBankCorrection { get; }
+    public SlopeBankCorrection RightSlopeBankCorrection { get; }
+    public DitchBankCorrection LeftDitchBankCorrection { get; }
+    public DitchBankCorrection RightDitchBankCorrection { get; }
+    public RoadSideCorrection RoadSideCorrection { get; }
+    public RenewCorrection RenewCorrection { get; }
+    public ExistingRoadBedCorrection ExistingRoadBedCorrection { get; }
+    public SlopeLoosening LeftSlopeLoosening { get; }
+    public SlopeLoosening RightSlopeLoosening { get; }
+    public EdgeTrays EdgeTrays { get; }
+    public TelescopicTrays TelescopicTrays { get; }
+    protected virtual AlgAlignmentKilometres CreateKilometres()
+    protected virtual AlignmentStyle CreateStyle()
+    protected virtual ITransitions CreateTransitions()
+    protected virtual AlgBaseStationing CreateStationing()
+    protected virtual Corridor CreateCorridor()
+    protected virtual Boolean RebuildSectionAfterInvalidate(Int32 sectionIndex)
+    public virtual void Clear()
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public static class RoadAlignmentExtensions
+    public static void SectUrbParams(RoadAlignment alignment, Double from, Double to, Double offset, Int32 category, Line2D line, List<Vector2D> crossPositions)
+    public static void SectUrbParams(RoadAlignment alignment, Double offset, Int32 category, Line2D line, List<Vector2D> crossPositions)
+    public static Boolean GetParam(RoadAlignment alignment, Double station, ParamPosition position, Double value)
+    public static Boolean GetWidthAndElevation(RoadAlignment alignment, Double station, StripPosition position, Double width, Double elevation)
+    public static Boolean GetWidthAndElevation(RoadAlignment alignment, Double station, Int32 category1, Int32 category2, Double width, Double elevation)
+    public static Boolean GetGrade(RoadAlignment alignment, Double station, GradePosition position, Boolean ignoreOptions, Double value)
+    public static Double DynamicSurfaceFactorValue(RoadAlignment alignment)
+
+public enum RoadCategory
+    None = 0
+    I_a = 1
+    I_b = 2
+    II = 3
+    III = 4
+    IV = 5
+    V = 6
+    I_v = 7
+
+public static class RoadConsts
+    public const String DIVIDER_AVAILABILITY = DIVIDER_AVAILABILITY
+    public const Int32 DIVIDER_NOT_AVAILABLE = 0
+    public const Int32 DIVIDER_AVAILABLE = 1
+    public const String LEFT_HAS_HOLE = LEFT_HAS_HOLE
+    public const String LEFT_HAS_MANUAL_OFFSET = LEFT_HAS_MANUAL_OFFSET
+    public const String LEFT_MANUAL_OFFSET = LEFT_MANUAL_OFFSET
+    public const String LEFT_HAS_SECTION_HOLE = LEFT_HAS_SECTION_HOLE
+    public const String RIGHT_HAS_HOLE = RIGHT_HAS_HOLE
+    public const String LEFT_HAS_EXCLUDED = LEFT_HAS_EXCLUDED
+    public const String RIGHT_HAS_EXCLUDED = RIGHT_HAS_EXCLUDED
+    public const String RIGHT_HAS_MANUAL_OFFSET = RIGHT_HAS_MANUAL_OFFSET
+    public const String RIGHT_MANUAL_OFFSET = RIGHT_MANUAL_OFFSET
+    public const String RIGHT_HAS_SECTION_HOLE = RIGHT_HAS_SECTION_HOLE
+    public const String LEFT_BUS_POCKET_WIDTH = LEFT_BUS_POCKET_WIDTH
+    public const String LEFT_SIDE1_WIDTH = LEFT_SIDE1_WIDTH
+    public const String LEFT_SIDE2_ELEVATION = LEFT_SIDE2_ELEVATION
+    public const String LEFT_SIDE2_WIDTH = LEFT_SIDE2_WIDTH
+    public const String LEFT_SIDE1_ELEVATION = LEFT_SIDE1_ELEVATION
+    public const String LEFT_BUS_POCKET_ELEVATION = LEFT_BUS_POCKET_ELEVATION
+    public const String RIGHT_BUS_POCKET_WIDTH = RIGHT_BUS_POCKET_WIDTH
+    public const String RIGHT_BUS_POCKET_ELEVATION = RIGHT_BUS_POCKET_ELEVATION
+    public const String RIGHT_SIDE1_WIDTH = RIGHT_SIDE1_WIDTH
+    public const String RIGHT_SIDE1_ELEVATION = RIGHT_SIDE1_ELEVATION
+    public const String RIGHT_SIDE2_WIDTH = RIGHT_SIDE2_WIDTH
+    public const String RIGHT_SIDE2_ELEVATION = RIGHT_SIDE2_ELEVATION
+    public const String LEFT_PSP_WIDTH = LEFT_PSP_WIDTH
+    public const String LEFT_PSP_OFFSET = LEFT_PSP_OFFSET
+    public const String LEFT_PSP_ELEVATION = LEFT_PSP_ELEVATION
+    public const String RIGHT_PSP_WIDTH = RIGHT_PSP_WIDTH
+    public const String RIGHT_PSP_OFFSET = RIGHT_PSP_OFFSET
+    public const String RIGHT_PSP_ELEVATION = RIGHT_PSP_ELEVATION
+    public const String RIGHT_FORCE_DIV_ELEVATION = RIGHT_FORCE_DIV_ELEVATION
+    public const String LEFT_FORCE_DIV_ELEVATION = LEFT_FORCE_DIV_ELEVATION
+    public const String RIGHT_FORCE_DIV_WIDTH = RIGHT_FORCE_DIV_WIDTH
+    public const String LEFT_FORCE_DIV_WIDTH = LEFT_FORCE_DIV_WIDTH
+    public const Int32 SLOPE_TYPE_AUTO = 0
+    public const Int32 SLOPE_TYPE_FILL = 1
+    public const Int32 SLOPE_TYPE_CUT = 2
+    public const Int32 SLOPE_TYPE_DITCH = 3
+    public const Int32 SLOPE_TYPE_NONE = 4
+    public const Int32 SLOPE_FLAG_USE_INTERPOLATE = 1
+    public const Int32 SLOPE_FLAG_USE_DITCH_PROFILE = 2
+    public const Int32 SLOPE_FLAG_USE_LAST_POINT_STANDING = 4
+    public const Int32 SLOPE_FLAG_DEFAULT = 0
+    public const Int32 SLOPE_NUMBER_DEFAULT = 0
+    public const String SLOPE_LEFT_NUMBER = LEFT_NUMBER
+    public const String SLOPE_LEFT_TYPE = LEFT_TYPE
+    public const String SLOPE_LEFT_INTERSECTION_COUNT = LEFT_INTERSECTION_COUNT
+    public const String SLOPE_LEFT_FLAGS = LEFT_FLAGS
+    public const String SLOPE_LEFT_M1 = LEFT_M1
+    public const String SLOPE_LEFT_M2 = LEFT_M2
+    public const String SLOPE_LEFT_M3 = LEFT_M3
+    public const String SLOPE_LEFT_M4 = LEFT_M4
+    public const String SLOPE_LEFT_N1 = LEFT_N1
+    public const String SLOPE_LEFT_N2 = LEFT_N2
+    public const String SLOPE_LEFT_H1 = LEFT_H1
+    public const String SLOPE_LEFT_H2 = LEFT_H2
+    public const String SLOPE_LEFT_H3 = LEFT_H3
+    public const String SLOPE_LEFT_HK = LEFT_HK
+    public const String SLOPE_LEFT_GK = LEFT_GK
+    public const String SLOPE_DYNAMIC_LEFT_HK = DYNAMIC_LEFT_HK
+    public const String SLOPE_LEFT_A1 = LEFT_A1
+    public const String SLOPE_LEFT_A2 = LEFT_A2
+    public const String SLOPE_LEFT_A3 = LEFT_A3
+    public const String SLOPE_LEFT_B = LEFT_B
+    public const String SLOPE_LEFT_W = LEFT_W
+    public const String SLOPE_LEFT_GW = LEFT_GW
+    public const String SLOPE_LEFT_GA = LEFT_GA
+    public const String SLOPE_LEFT_CATCH_POINT = LeftSlopeCatchPoint
+    public const String SLOPE_LEFT_START_POINT = LeftSlopeStartPoint
+    public const String SLOPE_RIGHT_NUMBER = RIGHT_NUMBER
+    public const String SLOPE_RIGHT_TYPE = RIGHT_TYPE
+    public const String SLOPE_RIGHT_INTERSECTION_COUNT = RIGHT_INTERSECTION_COUNT
+    public const String SLOPE_RIGHT_FLAGS = RIGHT_FLAGS
+    public const String SLOPE_RIGHT_M1 = RIGHT_M1
+    public const String SLOPE_RIGHT_M2 = RIGHT_M2
+    public const String SLOPE_RIGHT_M3 = RIGHT_M3
+    public const String SLOPE_RIGHT_M4 = RIGHT_M4
+    public const String SLOPE_RIGHT_N1 = RIGHT_N1
+    public const String SLOPE_RIGHT_N2 = RIGHT_N2
+    public const String SLOPE_RIGHT_H1 = RIGHT_H1
+    public const String SLOPE_RIGHT_H2 = RIGHT_H2
+    public const String SLOPE_RIGHT_H3 = RIGHT_H3
+    public const String SLOPE_RIGHT_HK = RIGHT_HK
+    public const String SLOPE_RIGHT_GK = RIGHT_GK
+    public const String SLOPE_DYNAMIC_RIGHT_HK = DYNAMIC_RIGHT_HK
+    public const String SLOPE_RIGHT_A1 = RIGHT_A1
+    public const String SLOPE_RIGHT_A2 = RIGHT_A2
+    public const String SLOPE_RIGHT_A3 = RIGHT_A3
+    public const String SLOPE_RIGHT_B = RIGHT_B
+    public const String SLOPE_RIGHT_W = RIGHT_W
+    public const String SLOPE_RIGHT_GW = RIGHT_GW
+    public const String SLOPE_RIGHT_GA = RIGHT_GA
+    public const String SLOPE_RIGHT_CATCH_POINT = RightSlopeCatchPoint
+    public const String SLOPE_RIGHT_START_POINT = RightSlopeStartPoint
+    public const String GRASS_CORRECTION_TYPE = GRASS_CORRECTION_TYPE
+    public const String GRASS_CORRECTION_SLOPE_THICKNESS = GRASS_CORRECTION_SLOPE_THICKNESS
+    public const String GRASS_CORRECTION_SOIL_THICKNESS = GRASS_CORRECTION_SOIL_THICKNESS
+    public const String GRASS_CORRECTION_FOOT_CODE = GRASS_CORRECTION_FOOT_CODE
+    public const String GRASS_CORRECTION_SLOPE_CODE = GRASS_CORRECTION_SLOPE_CODE
+    public const String GRASS_CORRECTION_BY_GROUND = GRASS_CORRECTION_BY_GROUND
+    public const String GRASS_CORRECTION_GROUND_NAME = GRASS_CORRECTION_GROUND_NAME
+    public const String RECONSTRUCTION_CORRECTION_TYPE_LEFT = RECONSTRUCTION_CORRECTION_TYPE_LEFT
+    public const String RECONSTRUCTION_CORRECTION_BORDER_LEFT = RECONSTRUCTION_CORRECTION_BORDER_LEFT
+    public const String RECONSTRUCTION_CORRECTION_UNDERCUT_LEFT = RECONSTRUCTION_CORRECTION_UNDERCUT_LEFT
+    public const String RECONSTRUCTION_CORRECTION_BORDER_VALUE_RIGHT = RECONSTRUCTION_CORRECTION_BORDER_VALUE_RIGHT
+    public const String RECONSTRUCTION_CORRECTION_BORDER_VALUE_LEFT = RECONSTRUCTION_CORRECTION_BORDER_VALUE_LEFT
+    public const String RECONSTRUCTION_CORRECTION_TYPE_RIGHT = RECONSTRUCTION_CORRECTION_TYPE_RIGHT
+    public const String RECONSTRUCTION_CORRECTION_BORDER_RIGHT = RECONSTRUCTION_CORRECTION_BORDER_RIGHT
+    public const String RECONSTRUCTION_CORRECTION_UNDERCUT_RIGHT = RECONSTRUCTION_CORRECTION_UNDERCUT_RIGHT
+    public const String RECONSTRUCTION_CORRECTION_MIN_TRENCH_LEFT = RECONSTRUCTION_CORRECTION_MIN_TRENCH_LEFT
+    public const String RECONSTRUCTION_CORRECTION_MIN_TRENCH_RIGHT = RECONSTRUCTION_CORRECTION_MIN_TRENCH_RIGHT
+    public const String RECONSTRUCTION_CORRECTION_EDGE_OFFSET_LEFT = RECONSTRUCTION_CORRECTION_EDGE_OFFSET_LEFT
+    public const String RECONSTRUCTION_CORRECTION_EDGE_OFFSET_RIGHT = RECONSTRUCTION_CORRECTION_EDGE_OFFSET_RIGHT
+    public const String BANK_LEFT_SLOPE_FILL_TYPE = BANK_LEFT_SLOPE_FILL_TYPE
+    public const String BANK_LEFT_SLOPE_FILL_DEPTH = BANK_LEFT_SLOPE_FILL_DEPTH
+    public const String BANK_LEFT_SLOPE_FILL_ELEVATION = BANK_LEFT_SLOPE_FILL_ELEVATION
+    public const String BANK_LEFT_SLOPE_FILL_HEIGHT_TOP = BANK_LEFT_SLOPE_FILL_HEIGHT_TOP
+    public const String BANK_LEFT_SLOPE_FILL_HEIGHT_BOTTOM = BANK_LEFT_SLOPE_FILL_HEIGHT_BOTTOM
+    public const String ARR_BANK_LEFT_SLOPE_FILL_HEIGHTS_TOP = ARR_BANK_LEFT_SLOPE_FILL_HEIGHTS_TOP
+    public const String ARR_BANK_LEFT_SLOPE_FILL_HEIGHTS_BOTTOM = ARR_BANK_LEFT_SLOPE_FILL_HEIGHTS_BOTTOM
+    public const String ARR_BANK_LEFT_SLOPE_FILL_MATERIALS_TOP = ARR_BANK_LEFT_SLOPE_FILL_MATERIALS_TOP
+    public const String ARR_BANK_LEFT_SLOPE_FILL_MATERIALS_BOTTOM = ARR_BANK_LEFT_SLOPE_FILL_MATERIALS_BOTTOM
+    public const String BANK_LEFT_SLOPE_CORRECTION_TOP_TYPE = BANK_LEFT_SLOPE_CORRECTION_TOP_TYPE
+    public const String BANK_LEFT_SLOPE_CORRECTION_BOTTOM_TYPE = BANK_LEFT_SLOPE_CORRECTION_BOTTOM_TYPE
+    public const String BANK_LEFT_SLOPE_DITCH_DEPTH = BANK_LEFT_SLOPE_DITCH_DEPTH
+    public const String BANK_LEFT_SLOPE_DITCH_HEIGHT_SLOPE = BANK_LEFT_SLOPE_DITCH_HEIGHT_SLOPE
+    public const String BANK_LEFT_SLOPE_DITCH_HEIGHT_BOTTOM = BANK_LEFT_SLOPE_DITCH_HEIGHT_BOTTOM
+    public const String ARR_BANK_LEFT_SLOPE_DITCH_HEIGHTS_SLOPE = ARR_BANK_LEFT_SLOPE_DITCH_HEIGHTS_SLOPE
+    public const String ARR_BANK_LEFT_SLOPE_DITCH_HEIGHTS_BOTTOM = ARR_BANK_LEFT_SLOPE_DITCH_HEIGHTS_BOTTOM
+    public const String ARR_BANK_LEFT_SLOPE_DITCH_MATERIALS_SLOPE = ARR_BANK_LEFT_SLOPE_DITCH_MATERIALS_SLOPE
+    public const String ARR_BANK_LEFT_SLOPE_DITCH_MATERIALS_BOTTOM = ARR_BANK_LEFT_SLOPE_DITCH_MATERIALS_BOTTOM
+    public const String BANK_RIGHT_SLOPE_FILL_TYPE = BANK_RIGHT_SLOPE_FILL_TYPE
+    public const String BANK_RIGHT_SLOPE_FILL_DEPTH = BANK_RIGHT_SLOPE_FILL_DEPTH
+    public const String BANK_RIGHT_SLOPE_FILL_ELEVATION = BANK_RIGHT_SLOPE_FILL_ELEVATION
+    public const String BANK_RIGHT_SLOPE_FILL_HEIGHT_TOP = BANK_RIGHT_SLOPE_FILL_HEIGHT_TOP
+    public const String BANK_RIGHT_SLOPE_FILL_HEIGHT_BOTTOM = BANK_RIGHT_SLOPE_FILL_HEIGHT_BOTTOM
+    public const String ARR_BANK_RIGHT_SLOPE_FILL_HEIGHTS_TOP = ARR_BANK_RIGHT_SLOPE_FILL_HEIGHTS_TOP
+    public const String ARR_BANK_RIGHT_SLOPE_FILL_HEIGHTS_BOTTOM = ARR_BANK_RIGHT_SLOPE_FILL_HEIGHTS_BOTTOM
+    public const String ARR_BANK_RIGHT_SLOPE_FILL_MATERIALS_TOP = ARR_BANK_RIGHT_SLOPE_FILL_MATERIALS_TOP
+    public const String ARR_BANK_RIGHT_SLOPE_FILL_MATERIALS_BOTTOM = ARR_BANK_RIGHT_SLOPE_FILL_MATERIALS_BOTTOM
+    public const String BANK_RIGHT_SLOPE_CORRECTION_TOP_TYPE = BANK_RIGHT_SLOPE_CORRECTION_TOP_TYPE
+    public const String BANK_RIGHT_SLOPE_CORRECTION_BOTTOM_TYPE = BANK_RIGHT_SLOPE_CORRECTION_BOTTOM_TYPE
+    public const String BANK_RIGHT_SLOPE_DITCH_DEPTH = BANK_RIGHT_SLOPE_DITCH_DEPTH
+    public const String BANK_RIGHT_SLOPE_DITCH_HEIGHT_SLOPE = BANK_RIGHT_SLOPE_DITCH_HEIGHT_SLOPE
+    public const String BANK_RIGHT_SLOPE_DITCH_HEIGHT_BOTTOM = BANK_RIGHT_SLOPE_DITCH_HEIGHT_BOTTOM
+    public const String ARR_BANK_RIGHT_SLOPE_DITCH_HEIGHTS_SLOPE = ARR_BANK_RIGHT_SLOPE_DITCH_HEIGHTS_SLOPE
+    public const String ARR_BANK_RIGHT_SLOPE_DITCH_HEIGHTS_BOTTOM = ARR_BANK_RIGHT_SLOPE_DITCH_HEIGHTS_BOTTOM
+    public const String ARR_BANK_RIGHT_SLOPE_DITCH_MATERIALS_SLOPE = ARR_BANK_RIGHT_SLOPE_DITCH_MATERIALS_SLOPE
+    public const String ARR_BANK_RIGHT_SLOPE_DITCH_MATERIALS_BOTTOM = ARR_BANK_RIGHT_SLOPE_DITCH_MATERIALS_BOTTOM
+    public const String BANK_LEFT_SIDE_BANK_LENGTH_TYPE = BANK_LEFT_SIDE_BANK_LENGTH_TYPE
+    public const String BANK_LEFT_SIDE_BANK_LENGTH = BANK_LEFT_SIDE_BANK_LENGTH
+    public const String BANK_LEFT_SIDE_STRONG_BANK_HEIGHT = BANK_LEFT_SIDE_STRONG_BANK_HEIGHT
+    public const String BANK_LEFT_SIDE_BANK_HEIGHT = BANK_LEFT_SIDE_BANK_HEIGHT
+    public const String BANK_RIGHT_SIDE_BANK_LENGTH_TYPE = BANK_RIGHT_SIDE_BANK_LENGTH_TYPE
+    public const String BANK_RIGHT_SIDE_BANK_LENGTH = BANK_RIGHT_SIDE_BANK_LENGTH
+    public const String BANK_RIGHT_SIDE_STRONG_BANK_HEIGHT = BANK_RIGHT_SIDE_STRONG_BANK_HEIGHT
+    public const String BANK_RIGHT_SIDE_BANK_HEIGHT = BANK_RIGHT_SIDE_BANK_HEIGHT
+    public const String RENEW_CORRECTION_ITEM = RENEW_CORRECTION_ITEM
+    public const String EXISTING_ROADBED_CORRECTION_CUT_HEIGHT = EXISTING_ROADBED_CORRECTION_CUT_HEIGHT
+    public const String EXISTING_ROADBED_CORRECTION_CONSTRUCTION_HEIGHT = EXISTING_ROADBED_CORRECTION_CONSTRUCTION_HEIGHT
+    public const String LEFT_SLOPE_LOOSENING_CODE1 = LEFT_SLOPE_LOOSENING_CODE1
+    public const String LEFT_SLOPE_LOOSENING_CODE2 = LEFT_SLOPE_LOOSENING_CODE2
+    public const String LEFT_SLOPE_LOOSENING_CODE3 = LEFT_SLOPE_LOOSENING_CODE3
+    public const String RIGHT_SLOPE_LOOSENING_CODE1 = RIGTH_SLOPE_LOOSENING_CODE1
+    public const String RIGHT_SLOPE_LOOSENING_CODE2 = RIGTH_SLOPE_LOOSENING_CODE2
+    public const String RIGHT_SLOPE_LOOSENING_CODE3 = RIGTH_SLOPE_LOOSENING_CODE3
+    public const Int32 SLOPE_FOOT = 1
+    public const Int32 BLACK_OUT_EDGE = 3
+    public const Int32 BLACK_IN_EDGE = 4
+    public const Int32 BLACK_CENTER_LINE = 5
+    public const String sDefault_1_Category = Шаблон для 1 категории
+    public const String sDefault_2_5_Category = Шаблон для 2-5 категории
+    public const String sDefault_1_Category_2 = Шаблон для 1 категории (2 слоя основания)
+    public const String sDefault_2_5_Category_2 = Шаблон для 2-5 категории (2 слоя основания)
+    public const String sDefault_2_5_Category_3 = Шаблон корытного типа (архив)
+    public const String sDefault_2_5_Category_4 = Шаблон для 2-5 категории (толщина ППС от существующих кромок при уширении)
+    public const String sDefault_divider_trough = Шаблон с разделительной полосой корытного типа
+    public const String sDefault_divider_trough_extended = Шаблон с разделительной полосой корытного типа (расширенный)
+    public const String sDefault_left_crossing_trough = Шаблон для пересечения слева от главной корытного типа
+    public const String sDefault_right_crossing_trough = Шаблон для пересечения справа от главной корытного типа
+    public const String sDefault_trough = Шаблон корытного типа
+    public const String sDefault_trough_extended = Шаблон корытного типа (расширенный)
+    public const String sDefault_111 = 111
+    public const String sDefault_222 = 222
+    public const String sDefault_mp = Выравнивание покрытия
+    public const String sDefault_left_crossing = Шаблон для пересечения слева от главной
+    public const String sDefault_right_crossing = Шаблон для пересечения справа от главной
+    public const String sDefault_sickle_shaped = Шаблон серповидного профиля
+    public const String sDefault_1_Category_Archive = Шаблон для 1 категории (архив)
+    public const String sDefault_2_5_Category_Archive = Шаблон для 2-5 категории (архив)
+    public const String LIB_PREFIX_SLOPES = slopes
+    public const String LIB_PREFIX_BUS_STOPS = busstops
+    public const String LIB_PREFIX_REVERSAL_AREA = reversalarea
+    public const String LIB_PREFIX_INTERSECTIONS = intersections
+    public const String LIB_PREFIX_DESCENTS = descents
+    public const String LIB_PREFIX_MULTI_LEVEL_DESCENTS = multi_level_descents
+    public const Int32 CENTER_LINE = 257
+    public const Int32 LEFT_IN_EDGE = 260
+    public const Int32 RIGHT_IN_EDGE = 261
+    public const Int32 LEFT_OUT_EDGE = 258
+    public const Int32 LEFT_IN_EDGE_WITHOUT_BORDER = 320
+    public const Int32 RIGHT_OUT_EDGE = 259
+    public const Int32 RIGHT_IN_EDGE_WITHOUT_BORDER = 321
+    public const Int32 LEFT_BROADENING_AXIS_SAND = 248
+    public const Int32 RIGHT_BROADENING_AXIS_SAND = 249
+    public const Int32 LEFT_TOP_AXIS_SAND = 250
+    public const Int32 RIGHT_TOP_AXIS_SAND = 251
+    public const Int32 AXIS_TOP_SAND = 254
+    public const Int32 AXIS_SAND = 255
+    public const Int32 LEFT_TOP_SAND = 266
+    public const Int32 RIGHT_TOP_SAND = 267
+    public const Int32 LEFT_SAND = 268
+    public const Int32 RIGHT_SAND = 269
+    public const Int32 LEFT_WORK_SAND = 270
+    public const Int32 RIGHT_WORK_SAND = 271
+    public const Int32 LEFT_STRONG_SAND = 272
+    public const Int32 RIGHT_STRONG_SAND = 273
+    public const Int32 LEFT_TOP_STRONG_SAND = 274
+    public const Int32 RIGHT_TOP_STRONG_SAND = 275
+    public const Int32 LEFT_CATCH = 328
+    public const Int32 RIGHT_CATCH = 329
+    public const Int32 LEFT_SLOPE_START = 394
+    public const Int32 LEFT_SLOPE_END = 396
+    public const Int32 RIGHT_SLOPE_START = 395
+    public const Int32 RIGHT_SLOPE_END = 397
+    public const Int32 LEFT_DIVIDER_EDGE = 262
+    public const Int32 LEFT_DIVIDER_EDGE_WITH_BORDER = 324
+    public const Int32 RIGHT_DIVIDER_EDGE = 263
+    public const Int32 RIGHT_DIVIDER_EDGE_WITH_BORDER = 325
+    public const Int32 LEFT_DITCH_START = 374
+    public const Int32 RIGHT_DITCH_START = 375
+    public const Int32 RIGHT_DITCH_BOTTOM_START = 377
+    public const Int32 RIGHT_DITCH_BOTTOM_END = 379
+    public const Int32 LEFT_DITCH_BOTTOM_START = 376
+    public const Int32 LEFT_DITCH_BOTTOM_END = 378
+    public const Int32 LEFT_1_STRIP = 310
+    public const Int32 LEFT_2_STRIP = 312
+    public const Int32 LEFT_3_STRIP = 314
+    public const Int32 LEFT_4_STRIP = 316
+    public const Int32 LEFT_5_STRIP = 318
+    public const Int32 RIGHT_1_STRIP = 311
+    public const Int32 RIGHT_2_STRIP = 313
+    public const Int32 RIGHT_3_STRIP = 315
+    public const Int32 RIGHT_4_STRIP = 317
+    public const Int32 RIGHT_5_STRIP = 319
+    public const Int32 RIGHT_STRONG_SIDE = 323
+    public const Int32 LEFT_STRONG_SIDE = 322
+    public const Int32 LEFT_STRONG_SIDE_WITHOUT_BORDER = 326
+    public const Int32 RIGHT_STRONG_SIDE_WITHOUT_BORDER = 327
+    public const Int32 START_POINT_FOR_513_CONTOUR = 200
+    public const String LEFT_SLOPE_FILL_CONTOUR = LeftSlopeFillContour
+    public const String LEFT_SLOPE_DITCH_CUT_CONTOUR = LeftSlopeDitchCutSlopeContour
+    public const String RIGHT_SLOPE_FILL_CONTOUR = RightSlopeFillContour
+    public const String RIGHT_SLOPE_DITCH_CUT_CONTOUR = RightSlopeDitchCutSlopeContour
+    public const Int32 SECTION_AUTO_FIT_URB_MAIN = 1
+    public const Int32 SECTION_AUTO_FIT_URB_SIDE = 2
+    public const Int32 SECTION_AUTO_FIT_URB_INTERSECTION = 4
+    public const Int32 SECTION_AUTO_FIT_URB_BUSSTOPS = 8
+    public const Int32 SECTION_AUTO_FIT_URB_USERSTRIPS = 16
+    public const Int32 SECTION_AUTO_FIT_URB_VIRAGE = 32
+    public const Int32 SECTION_AUTO_FIT_URB_CONSTRUCTION = 64
+    public const Int32 SECTION_AUTO_FIT_URB_TEMPLATES = 128
+    public const Int32 SECTION_AUTO_FIT_URB_DEFAULT = 786687
+    public const Int32 SECTION_AUTO_FIT_CORRECTION_GRASS = 256
+    public const Int32 SECTION_AUTO_FIT_CORRECTION_SLOPEBANK = 512
+    public const Int32 SECTION_AUTO_FIT_CORRECTION_LEFTDITCHBANK = 1024
+    public const Int32 SECTION_AUTO_FIT_CORRECTION_RIGHTDITCHBANK = 2048
+    public const Int32 SECTION_AUTO_FIT_CORRECTION_ROADSIDE = 4096
+    public const Int32 SECTION_AUTO_FIT_CORRECTION_RECONSTRUCTION = 8192
+    public const Int32 SECTION_AUTO_FIT_CORRECTION_EXISTINGROADBED = 16384
+    public const Int32 SECTION_AUTO_FIT_CORRECTION_LEFTSLOPELOOSENING = 24576
+    public const Int32 SECTION_AUTO_FIT_CORRECTION_RIGHTSLOPELOOSENING = 32768
+    public const Int32 SECTION_AUTO_FIT_CORRECTION_DEFAULT = 65280
+    public const Int32 SECTION_AUTO_FIT_PROFILE = 65536
+    public const Int32 SECTION_AUTO_FIT_TRAYS = 131072
+    public const Int32 SECTION_AUTO_FIT_URB_BORDERS = 262144
+    public const Int32 SECTION_AUTO_FIT_URB_TEMPLATE_VARIABLES = 524288
+
+public enum RoadDynamicSurfaceFactor
+    Light = 0
+    Medium = 1
+    Hard = 2
+    User = 3
+
+public enum RoadDynamicSurfaceType
+    Crs = 0
+    Urb = 1
+
+public class RoadTransitions : UndoObject
+    public const Int32 TrasitionsCount = 19
+    public const Int32 trCL = 0
+    public const Int32 trL1 = 1
+    public const Int32 trR1 = 2
+    public const Int32 trL2 = 3
+    public const Int32 trR2 = 4
+    public const Int32 trL3 = 5
+    public const Int32 trR3 = 6
+    public const Int32 trL4 = 7
+    public const Int32 trR4 = 8
+    public const Int32 trL5 = 9
+    public const Int32 trR5 = 10
+    public const Int32 trL6 = 11
+    public const Int32 trR6 = 12
+    public const Int32 trL7 = 13
+    public const Int32 trR7 = 14
+    public const Int32 trL8 = 15
+    public const Int32 trR8 = 16
+    public const Int32 trLD = 17
+    public const Int32 trRD = 18
+    public RoadTransitions(Object owner)
+    public RoadTransitionsRestrictions Restrictions { get; }
+    public Int32 Count { get; }
+    public Transition Item { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void Clear()
+    public void RefreshViolations()
+    public Int32 IndexOf(Transition item)
+    public Int32 GetNext(Int32 index)
+    public Int32 GetPrevious(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Road.Corrections ===
+
+public static class CorrectionExtensions
+    public static void Split(GrassCorrection correction, Double station, GrassCorrection before, GrassCorrection after)
+    public static void Join(GrassCorrection correction, AlignmentJoinType joinType, GrassCorrection first, GrassCorrection second, Double first_length, Double second_length)
+    public static void Split(ReconstructionCorrection correction, Double station, ReconstructionCorrection before, ReconstructionCorrection after)
+    public static void Join(ReconstructionCorrection correction, AlignmentJoinType joinType, ReconstructionCorrection first, ReconstructionCorrection second, Double first_length, Double second_length)
+    public static void Split(SlopeBankCorrection correction, Double station, SlopeBankCorrection before, SlopeBankCorrection after)
+    public static void Join(SlopeBankCorrection correction, AlignmentJoinType joinType, SlopeBankCorrection first, SlopeBankCorrection second, Double first_length, Double second_length)
+    public static void Split(DitchBankCorrection correction, Double station, DitchBankCorrection before, DitchBankCorrection after)
+    public static void Join(DitchBankCorrection correction, AlignmentJoinType joinType, DitchBankCorrection first, DitchBankCorrection second, Double first_length, Double second_length)
+    public static void Split(RoadSideCorrection correction, Double station, RoadSideCorrection before, RoadSideCorrection after)
+    public static void Join(RoadSideCorrection correction, AlignmentJoinType joinType, RoadSideCorrection first, RoadSideCorrection second, Double first_length, Double second_length)
+    public static void Split(RenewCorrection correction, Double station, RenewCorrection before, RenewCorrection after)
+    public static void Join(RenewCorrection correction, AlignmentJoinType joinType, RenewCorrection first, RenewCorrection second, Double first_length, Double second_length)
+    public static void Split(ExistingRoadBedCorrection correction, Double station, ExistingRoadBedCorrection before, ExistingRoadBedCorrection after)
+    public static void Join(ExistingRoadBedCorrection correction, AlignmentJoinType joinType, ExistingRoadBedCorrection first, ExistingRoadBedCorrection second, Double first_length, Double second_length)
+
+public class ExistingRoadBedCorrection.CorrectionItem
+    public Double CutHeight
+    public Double ConstructionHeight
+    public ExistingRoadBedCorrection.CorrectionItem()
+
+public struct GrassCorrection.CorrectionItem
+    public Double SoilThickness
+    public Double SlopeThickness
+    public GrassCorrectionType CorrectionType
+    public Int32 FootCode
+    public Int32 SlopeCode
+
+public struct RoadSideCorrection.CorrectionItem
+    public Double LeftBankThickness
+    public Double LeftStrongBankThickness
+    public Double RightBankThickness
+    public Double RightStrongBankThickness
+
+public enum CorrectionSide
+    Left = 0
+    Right = 1
+
+public class DitchBankCorrection : UpdatableObject
+    public DitchBankCorrection(Object owner, CorrectionSide side)
+    public CorrectionSide Side { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public DitchBankCorrectionItem Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean TryGetValue(Double station, DitchBankCorrectionItem item)
+    public Boolean Contains(Double station)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 IndexOf(DitchBankCorrectionItem item)
+    public void Insert(Int32 index, DitchBankCorrectionItem item)
+    public void RemoveAt(Int32 index)
+    public void Add(DitchBankCorrectionItem item)
+    public void Clear()
+    public Boolean Contains(DitchBankCorrectionItem item)
+    public void CopyTo(DitchBankCorrectionItem[] array, Int32 arrayIndex)
+    public Boolean Remove(DitchBankCorrectionItem item)
+    public IEnumerator<DitchBankCorrectionItem> GetEnumerator()
+
+public struct DitchBankCorrectionItem
+    public Double StartStation
+    public Double EndStation
+    public Double Depth
+    public Double HeightSlope1
+    public Double HeightSlope2
+    public Double HeightSlope3
+    public Double HeightBottom1
+    public Double HeightBottom2
+    public Double HeightBottom3
+    public String MaterialSlope1
+    public String MaterialSlope2
+    public String MaterialSlope3
+    public String MaterialBottom1
+    public String MaterialBottom2
+    public String MaterialBottom3
+    public DitchBankCorrectionType CorrectionType
+    public DitchBankCorrectionItem(DitchBankCorrectionItem item)
+    public static DitchBankCorrectionItem LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+    public Boolean Equals(DitchBankCorrectionItem other)
+
+public enum DitchBankCorrectionType
+    Grassing = 0
+    Paving = 1
+    Concreting = 2
+    RapidFlow = 3
+    Type1 = 4
+    Type2 = 5
+    Type3 = 6
+    Type4 = 7
+
+public class ExistingRoadBedCorrection : UpdatableObject
+    public ExistingRoadBedCorrection(Object owner)
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public ExistingRoadBedCorrectionItem Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean TryGetValue(Double station, ExistingRoadBedCorrection.CorrectionItem item)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 IndexOf(ExistingRoadBedCorrectionItem item)
+    public void Insert(Int32 index, ExistingRoadBedCorrectionItem item)
+    public void RemoveAt(Int32 index)
+    public void Add(ExistingRoadBedCorrectionItem item)
+    public void Clear()
+    public Boolean Contains(ExistingRoadBedCorrectionItem item)
+    public void CopyTo(ExistingRoadBedCorrectionItem[] array, Int32 arrayIndex)
+    public Boolean Remove(ExistingRoadBedCorrectionItem item)
+    public IEnumerator<ExistingRoadBedCorrectionItem> GetEnumerator()
+    nested: CorrectionItem
+
+public struct ExistingRoadBedCorrectionItem
+    public Double StartStation
+    public Double EndStation
+    public Double CutHeight
+    public Double ConstructionHeight
+    public ExistingRoadBedCorrectionItem(ExistingRoadBedCorrectionItem item)
+    public static ExistingRoadBedCorrectionItem LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+    public Boolean Equals(ExistingRoadBedCorrectionItem other)
+
+public class GrassCorrection : UpdatableObject
+    public GrassCorrection(Object owner)
+    public Boolean ByGround { get; set; }
+    public String GroundName { get; set; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public GrassCorrectionItem Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean TryGetValue(Double station, GrassCorrection.CorrectionItem item)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 IndexOf(GrassCorrectionItem item)
+    public void Insert(Int32 index, GrassCorrectionItem item)
+    public void RemoveAt(Int32 index)
+    public void Add(GrassCorrectionItem item)
+    public void Clear()
+    public Boolean Contains(GrassCorrectionItem item)
+    public void CopyTo(GrassCorrectionItem[] array, Int32 arrayIndex)
+    public Boolean Remove(GrassCorrectionItem item)
+    public IEnumerator<GrassCorrectionItem> GetEnumerator()
+    nested: CorrectionItem
+
+public struct GrassCorrectionItem
+    public Double StartStation
+    public Double EndStation
+    public Double StartSoilThickness
+    public Double StartSlopeThickness
+    public Double EndSoilThickness
+    public Double EndSlopeThickness
+    public GrassCorrectionType CorrectionType
+    public Int32 FootCode
+    public Int32 SlopeCode
+    public const Int32 DEFAULT_FOOT = 1
+    public const Int32 DEFAULT_SLOPE = 3
+    public GrassCorrectionItem(GrassCorrectionItem item)
+    public Double Length { get; }
+    public static GrassCorrectionItem LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+    public Boolean Equals(GrassCorrectionItem other)
+
+public enum GrassCorrectionType
+    Dern = 0
+    Torf = 1
+
+public class RenewCorrection.Item
+    public Double Station { get; }
+    public Double MaxFrez { get; }
+    public IList<IRenewLayer> Layers { get; }
+
+public enum ReconstructionBorder
+    Existing = 0
+    Project = 1
+
+public class ReconstructionCorrection : UpdatableObject
+    public ReconstructionCorrection(Object owner)
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public ReconstructionCorrectionItem Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean TryGetValue(Double station, ReconstructionCorrectionItem item)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 IndexOf(ReconstructionCorrectionItem item)
+    public void Insert(Int32 index, ReconstructionCorrectionItem item)
+    public void RemoveAt(Int32 index)
+    public void Add(ReconstructionCorrectionItem item)
+    public void Clear()
+    public Boolean Contains(ReconstructionCorrectionItem item)
+    public void CopyTo(ReconstructionCorrectionItem[] array, Int32 arrayIndex)
+    public Boolean Remove(ReconstructionCorrectionItem item)
+    public IEnumerator<ReconstructionCorrectionItem> GetEnumerator()
+
+public struct ReconstructionCorrectionItem
+    public Double Station
+    public ReconstructionCorrectionType Reconstruction
+    public String Undercut
+    public Double MinTrench
+    public Double EdgeOffset
+    public ReconstructionBorder Border
+    public ReconstructionCorrectionItem(ReconstructionCorrectionItem item)
+    public static void LoadFromOldStg(StgNode stgNode, ReconstructionCorrectionItem left, ReconstructionCorrectionItem right)
+    public static ReconstructionCorrectionItem LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+    public Boolean Equals(ReconstructionCorrectionItem other)
+
+public enum ReconstructionCorrectionType
+    None = 0
+    Broadening = 1
+    Topup = 2
+    TopupByFill = 3
+    TrenchInside = 4
+    TrenchOutside = 5
+
+public class RenewCorrection : UpdatableObject
+    public RenewCorrection(Object owner)
+    public RenewCorrectionSegments Segments { get; }
+    public RenewCorrectionLayers Layers { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public Boolean TryGetValue(Double station, RenewCorrection.Item item)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: Item
+
+public class RenewCorrectionLayerItem : UpdatableObject
+    public CadColor Color { get; set; }
+    public String Name { get; set; }
+    public Double Thick { get; set; }
+    public Double MinThick { get; set; }
+    public RenewLayerType LayerType { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean Equals(RenewCorrectionLayerItem other)
+
+public class RenewCorrectionLayers : UpdatableObject
+    public RenewCorrectionLayers(Object owner)
+    public RenewCorrectionLayers.StationItem Item { get; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public Boolean TryGetValue(Double station, IList<RenewCorrectionLayerItem> layers)
+    public void Clear()
+    public RenewCorrectionLayers.StationItem Add(Double station)
+    public RenewCorrectionLayerItem AddLayer(Double station)
+    public RenewCorrectionLayerItem AddLayer(Double station, RenewCorrectionLayerItem layerItem)
+    public void RemoveAt(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: StationItem
+
+public struct RenewCorrectionSegmentItem
+    public Double StartStation
+    public Double EndStation
+    public Double MaxFrez
+    public RenewCorrectionSegmentItem(RenewCorrectionSegmentItem item)
+    public Double Length { get; }
+    public static RenewCorrectionSegmentItem LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+    public Boolean Equals(RenewCorrectionSegmentItem other)
+
+public class RenewCorrectionSegments : UpdatableObject
+    public RenewCorrectionSegments(Object owner)
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public RenewCorrectionSegmentItem Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean TryGetValue(Double station, RenewCorrectionSegmentItem item)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 IndexOf(RenewCorrectionSegmentItem item)
+    public void Insert(Int32 index, RenewCorrectionSegmentItem item)
+    public void RemoveAt(Int32 index)
+    public void Add(RenewCorrectionSegmentItem item)
+    public void Clear()
+    public Boolean Contains(RenewCorrectionSegmentItem item)
+    public void CopyTo(RenewCorrectionSegmentItem[] array, Int32 arrayIndex)
+    public Boolean Remove(RenewCorrectionSegmentItem item)
+    public IEnumerator<RenewCorrectionSegmentItem> GetEnumerator()
+
+public class RoadSideCorrection : UpdatableObject
+    public RoadSideCorrection(Object owner)
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public RoadSideCorrectionItem Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean TryGetValue(Double station, RoadSideCorrection.CorrectionItem item)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 IndexOf(RoadSideCorrectionItem item)
+    public void Insert(Int32 index, RoadSideCorrectionItem item)
+    public void RemoveAt(Int32 index)
+    public void Add(RoadSideCorrectionItem item)
+    public void Clear()
+    public Boolean Contains(RoadSideCorrectionItem item)
+    public void CopyTo(RoadSideCorrectionItem[] array, Int32 arrayIndex)
+    public Boolean Remove(RoadSideCorrectionItem item)
+    public IEnumerator<RoadSideCorrectionItem> GetEnumerator()
+    nested: CorrectionItem
+
+public struct RoadSideCorrectionItem
+    public Double StartStation
+    public Double EndStation
+    public Double LeftBankThicknessStart
+    public Double LeftStrongBankThicknessStart
+    public Double LeftBankThicknessEnd
+    public Double LeftStrongBankThicknessEnd
+    public Double RightBankThicknessStart
+    public Double RightStrongBankThicknessStart
+    public Double RightBankThicknessEnd
+    public Double RightStrongBankThicknessEnd
+    public RoadSideCorrectionItem(RoadSideCorrectionItem item)
+    public Double Length { get; }
+    public static RoadSideCorrectionItem LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+    public Boolean Equals(RoadSideCorrectionItem other)
+
+public enum RoadSideCorrectionLengthType
+    StrongBank = 0
+    Bank = 1
+
+public class SlopeBankCorrection : UpdatableObject
+    public SlopeBankCorrection(Object owner)
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public SlopeBankCorrectionItem Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean TryGetValue(Double station, SlopeBankCorrectionItem item)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 IndexOf(SlopeBankCorrectionItem item)
+    public void Insert(Int32 index, SlopeBankCorrectionItem item)
+    public void RemoveAt(Int32 index)
+    public void Add(SlopeBankCorrectionItem item)
+    public void Clear()
+    public Boolean Contains(SlopeBankCorrectionItem item)
+    public void CopyTo(SlopeBankCorrectionItem[] array, Int32 arrayIndex)
+    public Boolean Remove(SlopeBankCorrectionItem item)
+    public IEnumerator<SlopeBankCorrectionItem> GetEnumerator()
+
+public struct SlopeBankCorrectionItem
+    public Double StartStation
+    public Double EndStation
+    public Double Depth
+    public Double Elevation
+    public Double HeightTop1
+    public Double HeightTop2
+    public Double HeightTop3
+    public String MaterialTop1
+    public String MaterialTop2
+    public String MaterialTop3
+    public Double HeightBottom1
+    public Double HeightBottom2
+    public Double HeightBottom3
+    public String MaterialBottom1
+    public String MaterialBottom2
+    public String MaterialBottom3
+    public SlopeBankStartType StartType
+    public SlopeBankCorrectionType CorrectionTop
+    public SlopeBankCorrectionType CorrectionBottom
+    public SlopeBankCorrectionItem(SlopeBankCorrectionItem item)
+    public static void LoadFromOldStg(StgNode stgNode, SlopeBankCorrectionItem left, SlopeBankCorrectionItem right)
+    public static SlopeBankCorrectionItem LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+    public Boolean Equals(SlopeBankCorrectionItem other)
+
+public enum SlopeBankCorrectionType
+    Grassing = 0
+    Concreting = 2
+    Type1 = 4
+    Type2 = 5
+    Type3 = 6
+    Type4 = 7
+
+public enum SlopeBankStartType
+    EdgePoint = 0
+    CatchPoint = 1
+    SingleSlope = 2
+    Elevation = 3
+
+public class SlopeLoosening : UpdatableObject
+    public SlopeLoosening(Object owner)
+    public SlopeLooseningItem Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public Boolean TryGetValue(Double station, SlopeLooseningItem item)
+    public Int32 IndexOf(SlopeLooseningItem item)
+    public void Insert(Int32 index, SlopeLooseningItem item)
+    public void RemoveAt(Int32 index)
+    public void Add(SlopeLooseningItem item)
+    public void Clear()
+    public Boolean Contains(SlopeLooseningItem item)
+    public void CopyTo(SlopeLooseningItem[] array, Int32 arrayIndex)
+    public Boolean Remove(SlopeLooseningItem item)
+    public IEnumerator<SlopeLooseningItem> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct SlopeLooseningItem
+    public Double StartStation
+    public Double EndStation
+    public Int32 Code1
+    public Int32 Code2
+    public Int32 Code3
+    public SlopeLooseningItem(SlopeLooseningItem item)
+    public static SlopeLooseningItem LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean Equals(SlopeLooseningItem other)
+
+public class RenewCorrectionLayers.StationItem : UpdatableObject
+    public Double Station { get; }
+    public IList<RenewCorrectionLayerItem> Layers { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean Equals(RenewCorrectionLayers.StationItem other)
+
+=== namespace Topomatic.Alg.Road.Design ===
+
+public sealed class BorderMarkStandardValuesEditor : StandardValueEditor
+    public BorderMarkStandardValuesEditor()
+    public static String ConvertFromOldValue(Int32 oldValue)
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+
+=== namespace Topomatic.Alg.Road.Intensities ===
+
+public class IntensitiesCollection : UpdatableObject
+    public IntensitiesCollection(RoadAlignment alignment)
+    public RoadAlignment Alignment { get; }
+    public Int32 Count { get; }
+    public Intensity Item { get; }
+    public Object Owner { get; set; }
+    public void Clear()
+    public Intensity Add()
+    public void RemoveAt(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class Intensity : UpdatableObject
+    public Intensity(IntensitiesCollection owner)
+    public Intensity(IntensitiesCollection owner, Intensity intensity)
+    public Object Owner { get; set; }
+    public Double Station { get; set; }
+    public Int32 CarsPerDay { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Assign(Intensity other)
+    public Boolean Equals(Intensity other)
+
+=== namespace Topomatic.Alg.Road.Offsets ===
+
+public abstract class BaseRoadOffset : Offset
+    public BaseRoadOffset(Object parent)
+    public BaseRoadOffset(Object parent, OffsetDefinition offsetDefinition, StripPosition stripPosition)
+    public OffsetDefinition Definition { get; set; }
+    public StripPosition StripPosition { get; set; }
+    public Double[] Stations { get; }
+    public Boolean IsEmpty { get; }
+    public Boolean IsReadOnly { get; }
+    protected virtual Double[] GetSectionStations()
+    public virtual Boolean TryGetValue(Double station, Double firstValue, Double lastValue)
+    public virtual void MakeEditable()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum OffsetDefinition
+    Manual = 0
+    UrbDefined = 1
+
+public class RoadOffset : BaseRoadOffset
+    public RoadOffset(Object parent)
+    public RoadOffset(Object parent, OffsetDefinition offsetDefinition, StripPosition stripPosition)
+
+=== namespace Topomatic.Alg.Road.Restrictions ===
+
+public class RoadTransitionsRestrictions : UpdatableObject
+    public RoadTransitionsRestrictions(Object owner)
+    public RoadTransitionsRestrictions(Object owner, RoadTransitionsRestrictions restrictions)
+    public Boolean CheckGeometry { get; set; }
+    public Boolean CheckDeltaGrade { get; set; }
+    public Double DeltaGrade { get; set; }
+    public Boolean CheckRadius { get; set; }
+    public Double InRadius { get; set; }
+    public Double OutRadius { get; set; }
+    public Boolean CheckMaxGrade { get; set; }
+    public Double MaxGrade { get; set; }
+    public Boolean CheckMinGrade { get; set; }
+    public Double MinGrade { get; set; }
+    public Boolean CheckMaxLineLength { get; set; }
+    public Double MaxLineLength { get; set; }
+    public Boolean CheckMinLength { get; set; }
+    public Double MinLineLength { get; set; }
+    public Double MinInLength { get; set; }
+    public Double MinOutLength { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Road.Style ===
+
+public class BordersUrbStyle : AlignmentLayerStyleItem
+    public BordersUrbStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+    public String TextStandardName { get; }
+    public String TopLeaderString { get; set; }
+    public String BottomLeaderString { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class BusStopUrbStyle : AlignmentLayerStyleItem
+    public BusStopUrbStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+    public Boolean ShowNameOnProfileCommunication { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class DefaultUrbStyle : AlignmentLayerStyleItem
+    public DefaultUrbStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+
+public class FortifiedRoadSideUrbStyle : AlignmentLayerStyleItem
+    public FortifiedRoadSideUrbStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+
+public class RenewStyle : AlignmentStyleItem
+    public RenewStyle(AlignmentStyle owner)
+    public Single TextHeight { get; set; }
+    public CadColor MinElevationColor { get; set; }
+    public CadColor MaxElevationColor { get; set; }
+    public CadColor TypesColor { get; set; }
+    public void CopyProperties(RenewStyle style)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class RoadAlignmentStyle : AlignmentStyle
+    public RoadAlignmentStyle(RoadAlignment owner)
+    public DefaultUrbStyle DefaultUrbStyle { get; }
+    public BusStopUrbStyle BusStopStyle { get; }
+    public RoadwayUrbStyle RoadwayStyle { get; }
+    public BordersUrbStyle BordersStyle { get; }
+    public FortifiedRoadSideUrbStyle FortifiedRoadSideUrbStyle { get; }
+    public UnfortifiedRoadSideUrbStyle UnfortifiedRoadSideUrbStyle { get; }
+    public TelescopicTraysStyle TelescopicTraysStyle { get; }
+    public EdgeTraysStyle EdgeTraysStyle { get; }
+    public RenewStyle RenewStyle { get; }
+    public IEnumerable<AlignmentLayerStyleItem> LayerStyles { get; }
+    protected virtual IEnumerable<AlignmentStyleItem> GetStyles()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class RoadwayUrbStyle : AlignmentLayerStyleItem
+    public RoadwayUrbStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+
+public class UnfortifiedRoadSideUrbStyle : AlignmentLayerStyleItem
+    public UnfortifiedRoadSideUrbStyle(AlignmentStyle owner)
+    public String StandardName { get; }
+
+=== namespace Topomatic.Alg.Road.Trays ===
+
+public class EdgeTray : UpdatableObject
+    public EdgeTray(Object owner)
+    public EdgeTray(Object owner, EdgeTray tray)
+    public Object Owner { get; set; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public Double Offset { get; set; }
+    public TrayDirection Direction { get; set; }
+    public TraySide Side { get; set; }
+    public TrayPosition Position { get; set; }
+    public Alignment Alignment { get; }
+    public EdgeTrayType TrayType { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean Equals(EdgeTray other)
+
+public class EdgeTrays : UndoObject
+    public EdgeTrays(Object owner)
+    public EdgeTray Item { get; set; }
+    public Alignment Alignment { get; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    public void Add(EdgeTray item)
+    public void Clear()
+    public Boolean Contains(EdgeTray item)
+    public void CopyTo(EdgeTray[] array, Int32 arrayIndex)
+    public IEnumerator<EdgeTray> GetEnumerator()
+    public Int32 IndexOf(EdgeTray item)

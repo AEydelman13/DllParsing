@@ -1,0 +1,596 @@
+﻿// Topomatic.Culverts.Layers.txt (часть 1)
+// Topomatic.Culverts.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Culverts.Layers ===
+
+public static class AlgCrsCommunicationTestDrawer
+    public static void DrawLastAlgCrsCommuncation(CadPen pen, Vector3D vertex)
+    public static void DrawAlgCrsCommunication(CadView cadView, DeviceContext dc)
+
+public abstract class BaseCulvertLineLayer : CulvertLayer
+    public BaseCulvertLineLayer()
+    public LineWrapperBase Wrapper { get; }
+    public SelectionSet SelectionSet { get; }
+    protected abstract SelectionSet CreateSelectionSet()
+    protected abstract LineWrapperBase CreateWrapper(Culvert culvert)
+    protected abstract CadColor GetColor()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected internal virtual void AfterCulvertChanged()
+    protected internal virtual void BeforeCulvertChanged()
+
+public class CulverSurfaceLayer : CulvertLayer
+    public CulverSurfaceLayer(Boolean isEg)
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected internal virtual void AfterCulvertChanged()
+    protected internal virtual void BeforeCulvertChanged()
+
+public sealed class CulvertCompoundLayer : CompoundLayer
+    public static Guid Guid
+    public CulvertCompoundLayer(String name)
+    public Culvert Culvert { get; set; }
+    public Sections Sections { get; set; }
+    public Drawing Drawing { get; }
+    public ILayer ActiveLayer { get; set; }
+    public static CulvertCompoundLayer GetCulvertCompoundLayer(CadView cadView)
+    public static CulvertCompoundLayer GetCulvertCompoundLayer(CadView cadView, Boolean readOnly)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    public Boolean RemoveLayer(ILayer layer)
+
+public abstract class CulvertLayer : CadViewLayer
+    protected CulvertLayer()
+    public Culvert Culvert { get; }
+    public Sections Sections { get; }
+    protected internal virtual void BeforeCulvertChanged()
+    protected internal virtual void AfterCulvertChanged()
+    protected internal virtual void BeforeSectionsChanged()
+    protected internal virtual void AfterSectionsChanged()
+
+public class CulvertLineLayer : BaseCulvertLineLayer
+    public static Guid Guid
+    public CulvertLineLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    protected virtual SelectionSet CreateSelectionSet()
+    protected virtual LineWrapperBase CreateWrapper(Culvert culvert)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual CadColor GetColor()
+
+public static class GlgHelper
+    public static Boolean TryCalcGlgProfileDx(Culvert culvert, Alignment glgAlignment, Double dx)
+    public static Boolean TryCalcGlgProfileDy(Alignment glgAlignment, Double dx, Double dy)
+
+public class LayerSelectionSet : SelectionSet
+    protected readonly List<Object> m_SelectedObjects
+    public LayerSelectionSet(BaseCulvertLineLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+public abstract class LineWrapperBase
+    protected readonly Culvert m_Culvert
+    public LineWrapperBase(Culvert culvert)
+    public Culvert Culvert { get; }
+    public abstract void Draw(CadPen pen, CadColor color, Boolean enable)
+    public abstract Boolean GetLimits(BoundingBox2D limits)
+    public virtual String ToString()
+
+public sealed class SectionWrapper
+    public SectionWrapper(Section section, CadViewLayer layer, Func<ILayer> dwgLayerProvider)
+    public Section Section { get; }
+    public ILayer Layer { get; set; }
+    public String Name { get; }
+    public Int32 Number { get; set; }
+    public Double Station { get; set; }
+    public Boolean IsSelected { get; set; }
+    public void DrawPlanSection(IList<DwgEntity> container)
+    public void DrawPlanSection(Double station, PaintEntityEventArgs args)
+    public void DrawPlanSection(PaintEntityEventArgs args)
+    public void DrawProfileSection(IList<DwgEntity> container)
+    public void DrawProfileSection(Double station, PaintEntityEventArgs args)
+    public void DrawProfileSection(PaintEntityEventArgs args)
+    public virtual String ToString()
+
+=== namespace Topomatic.Culverts.Layers.ClvConstruction ===
+
+public sealed class CenterLineLayer : CulvertLayer
+    public static Guid Guid
+    public CenterLineLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected internal virtual void AfterCulvertChanged()
+    protected internal virtual void BeforeCulvertChanged()
+
+public sealed class ConstructionSectionsLayer : CulvertLayer
+    public static Guid Guid
+    public ConstructionSectionsLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public List<SectionWrapper> Items { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected internal virtual void BeforeSectionsChanged()
+    protected internal virtual void AfterSectionsChanged()
+
+public class CulvertConstructionLayer : CulvertLayer
+    public static Guid Guid
+    public CulvertConstructionLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected internal virtual void AfterCulvertChanged()
+    protected internal virtual void BeforeCulvertChanged()
+
+public sealed class HillsideTestLayer : CulvertLayer
+    public static Guid Guid
+    public HillsideTestLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected internal virtual void AfterCulvertChanged()
+    protected internal virtual void BeforeCulvertChanged()
+
+public sealed class ProfileGeologyLayer : CulvertLayer
+    public static Guid Guid
+    public ProfileGeologyLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public Double ProfileOffset { get; }
+    public void Invalidate()
+    public List<CommonGeologyDrawerItem> GetGlgDrawerItems()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+
+=== namespace Topomatic.Culverts.Layers.Design ===
+
+public sealed class ClvElementsPropsProvider : PropertyProvider
+    public ClvElementsPropsProvider(HashSet<String> exclude)
+    public Boolean InstanceDependence { get; }
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public sealed class ClvElementsPropsProviderAttribute : PropertyProviderAttribute
+    public ClvElementsPropsProviderAttribute(String[] exclude)
+    public virtual PropertyProvider CreateProvider()
+
+=== namespace Topomatic.Culverts.Layers.Plan ===
+
+public sealed class CaptionGrip : Grip
+    public CaptionGrip(CadView cadview, CaptionLayer layer, CaptionWrapper wrapper)
+    public virtual void OnMove(Vector3D vertex)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+
+public sealed class CaptionLayer : CulvertLayer
+    public static Guid Guid
+    public CaptionLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public CaptionWrapper GetWrapper()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected internal virtual void AfterCulvertChanged()
+    protected internal virtual void BeforeCulvertChanged()
+    public DwgLayer GetDwgLayer()
+    public Boolean GetDwgVisible()
+    public Boolean GetDwgEnable()
+    public void SetDwgVisible(Boolean value)
+    public void SetDwgEnable(Boolean value)
+    public CadColor GetColor()
+
+public sealed class CaptionSelectionSet : SelectionSet
+    public CaptionSelectionSet(CaptionLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public sealed class CaptionWrapper
+    public CaptionWrapper(CadView cadView, Culvert culvert, CaptionLayer layer)
+    public PlanCaptionSide CaptionSide { get; set; }
+    public Boolean Rotated { get; set; }
+    public Double CaptionSta { get; set; }
+    public Culvert Culvert { get; }
+    public ILayer Layer { get; set; }
+    public void Draw(CadPen pen, CadColor cadColor, Boolean resolveEnable, Double stationDelta)
+    public virtual String ToString()
+
+public class CulvertPlanLayer : BaseCulvertLineLayer
+    public static Guid Guid
+    public CulvertPlanLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public Vector3D Pivot { get; }
+    public SelectionSet SelectionSet { get; }
+    GeometryModelsCache VisualizationCache { }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    protected virtual SelectionSet CreateSelectionSet()
+    protected virtual LineWrapperBase CreateWrapper(Culvert culvert)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual Boolean OnGetLimits3d(BoundingBox3D limits)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    public void Invalidate()
+    protected internal virtual void AfterCulvertChanged()
+    protected internal virtual void BeforeCulvertChanged()
+    public DwgLayer GetDwgLayer()
+    public Boolean GetDwgVisible()
+    public Boolean GetDwgEnable()
+    public void SetDwgVisible(Boolean value)
+    public void SetDwgEnable(Boolean value)
+    protected virtual CadColor GetColor()
+
+public sealed class ElevationLayer : CulvertLayer
+    public static Guid Guid
+    public ElevationLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public List<ElevationWrapper> GetWrappers()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected internal virtual void AfterCulvertChanged()
+    protected internal virtual void BeforeCulvertChanged()
+    public DwgLayer GetDwgLayer()
+    public Boolean GetDwgVisible()
+    public Boolean GetDwgEnable()
+    public void SetDwgVisible(Boolean value)
+    public void SetDwgEnable(Boolean value)
+    public CadColor GetColor()
+
+public sealed class ElevationPositionGrip : Grip
+    public ElevationPositionGrip(CadView cadview, ElevationLayer layer, ElevationWrapper wrapper)
+    public virtual void OnMove(Vector3D vertex)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+
+public sealed class ElevationRotationGrip : Grip
+    public ElevationRotationGrip(CadView cadview, ElevationLayer layer, ElevationWrapper wrapper)
+    public virtual void OnMove(Vector3D vertex)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+
+public sealed class ElevationSelectionSet : SelectionSet
+    public ElevationSelectionSet(ElevationLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public enum ElevationSide
+    Left = 0
+    Right = 1
+
+public sealed class ElevationWrapper
+    public ElevationWrapper(CadView cadView, Culvert culvert, ElevationLayer layer, Boolean isStartElevation)
+    public ElevationSide Side { get; set; }
+    public Vector2D Offset { get; set; }
+    public Double Rotation { get; set; }
+    public Culvert Culvert { get; }
+    public ILayer Layer { get; set; }
+    public Boolean IsStartElevation { get; }
+    public void Draw(CadPen pen, CadColor cadColor, Boolean resolveEnable, Vector2D offset, Double rotation)
+    public virtual String ToString()
+
+public sealed class PlanClvAxisLayer : CulvertLayer
+    public static Guid Guid
+    public PlanClvAxisLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected internal virtual void AfterCulvertChanged()
+    protected internal virtual void BeforeCulvertChanged()
+    public DwgLayer GetDwgLayer()
+    public Boolean GetDwgVisible()
+    public Boolean GetDwgEnable()
+    public void SetDwgVisible(Boolean value)
+    public void SetDwgEnable(Boolean value)
+
+public sealed class PlanSectionsLayer : CulvertLayer
+    public static Guid Guid
+    public PlanSectionsLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public List<SectionWrapper> Items { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    public void Refresh()
+    protected internal virtual void BeforeSectionsChanged()
+    protected internal virtual void AfterSectionsChanged()
+    public DwgLayer GetDwgLayer()
+    public Boolean GetDwgVisible()
+    public Boolean GetDwgEnable()
+    public void SetDwgVisible(Boolean value)
+    public void SetDwgEnable(Boolean value)
+
+public sealed class SimplifiedRepresentationLayer : CulvertLayer
+    public static Guid Guid
+    public SimplifiedRepresentationLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public SimplifiedRepresentationWrapper GetWrapper()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected internal virtual void AfterCulvertChanged()
+    protected internal virtual void BeforeCulvertChanged()
+    public DwgLayer GetDwgLayer()
+    public Boolean GetDwgVisible()
+    public Boolean GetDwgEnable()
+    public void SetDwgVisible(Boolean value)
+    public void SetDwgEnable(Boolean value)
+
+public sealed class SimplifiedRepresentationSelectionSet : SelectionSet
+    public SimplifiedRepresentationSelectionSet(SimplifiedRepresentationLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+public sealed class SimplifiedRepresentationWrapper
+    public SimplifiedRepresentationWrapper(CadView cadView, Culvert culvert, SimplifiedRepresentationLayer layer)
+    public String ModelName { get; }
+    public String AlbumName { get; }
+    public Double PipeAlignmentAngle { get; }
+    public Double PipeElevation { get; }
+    public Double PipeGrade { get; }
+    public ILayer Layer { get; set; }
+    public Culvert Culvert { get; }
+    public Boolean GetLimits(BoundingBox2D limits)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void Draw(CadPen pen, CadColor cadColor, Boolean resolveEnable)
+    public virtual String ToString()
+
+=== namespace Topomatic.Culverts.Layers.Prism ===
+
+public abstract class BaseCulvertPrismLayer : CulvertLayer
+    public BaseCulvertPrismLayer()
+    public SelectionSet SelectionSet { get; }
+    protected abstract PrismWrapperBase[] CreateWrappers(Culvert culvert)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected internal virtual void AfterCulvertChanged()
+    protected internal virtual void BeforeCulvertChanged()
+
+public class CulvertHillsideLayer : BaseCulvertPrismLayer
+    public static Guid Guid
+    public CulvertHillsideLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    protected virtual PrismWrapperBase[] CreateWrappers(Culvert culvert)
+
+public class CulvertPrismLayer : BaseCulvertPrismLayer
+    public static Guid Guid
+    public CulvertPrismLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    protected virtual PrismWrapperBase[] CreateWrappers(Culvert culvert)
+
+public class CulvertUrbLayer : BaseCulvertPrismLayer
+    public static Guid Guid
+    public CulvertUrbLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    protected virtual PrismWrapperBase[] CreateWrappers(Culvert culvert)
+
+public enum Position
+    Left = 0
+    Center = 1
+    Right = 2
+
+public abstract class PrismWrapperBase
+    public PrismWrapperBase(Culvert culvert)
+    public Culvert Culvert { get; }
+    public static void DrawAuxiliaryLine3d(DeviceContext dc, Color color, Vector3D position, Vector3D direction)
+    public static void DrawPrism(DeviceContext dc, Vector2D leftTop, Vector2D rightTop, Vector2D leftBottom, Vector2D rightBottom)
+    public static void DrawCenter(DeviceContext dc, Vector2D center)
+    public abstract IEnumerable<IGrip> GetGrips(CadView cadView)
+    public abstract void Draw(CadPen pen, Boolean enable)
+
+=== namespace Topomatic.Culverts.Layers.Section ===
+
+public sealed class SectionCompoundLayer : CompoundLayer
+    public static Guid Guid
+    public SectionCompoundLayer()
+    public EntityCollection<DwgEntity> ConstructionEntities { get; }
+    public List<SectionElement> ConstructionElements { get; }
+    public EntityCollection<DwgEntity> DimensionEntities { get; }
+    public EntityCollection<DwgEntity> LeaderEntities { get; }
+    public EntityCollection<DwgEntity> TextEntities { get; }
+    public EntityCollection<DwgEntity> EgEntities { get; }
+    public EntityCollection<DwgEntity> TsEntities { get; }
+    public Sections Sections { get; set; }
+    public void Invalidate()
+    public Drawing GenerateDrawing()
+
+public sealed class SectionConstructionLayer : CadViewLayer
+    public static Guid Guid
+    public SectionConstructionLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    public void Refresh()
+    public void OnGenerateDrawing(Drawing drawing)
+
+public sealed class SectionDimensionLayer : CadViewLayer
+    public static Guid Guid
+    public SectionDimensionLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public void Refresh()
+    public void OnGenerateDrawing(Drawing drawing)
+
+public sealed class SectionEgLayer : CadViewLayer
+    public static Guid Guid
+    public SectionEgLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public void Refresh()
+    public void OnGenerateDrawing(Drawing drawing)
+
+public sealed class SectionLeaderLayer : CadViewLayer
+    public static Guid Guid
+    public SectionLeaderLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public void Refresh()
+    public void OnGenerateDrawing(Drawing drawing)
+
+public sealed class SectionTextLayer : CadViewLayer
+    public static Guid Guid
+    public SectionTextLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public void Refresh()
+    public void OnGenerateDrawing(Drawing drawing)
+
+public sealed class SectionTsLayer : CadViewLayer
+    public static Guid Guid
+    public SectionTsLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public void Refresh()
+    public void OnGenerateDrawing(Drawing drawing)

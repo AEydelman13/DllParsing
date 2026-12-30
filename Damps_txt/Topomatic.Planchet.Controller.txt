@@ -1,0 +1,20 @@
+﻿// Topomatic.Planchet.Controller.txt (часть 1)
+// Topomatic.Planchet.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Planchet.Controller ===
+
+public class PlanchetControllerPluginHost : PluginHostInitializator
+    public PlanchetControllerPluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public String 
+
+    public String 
+

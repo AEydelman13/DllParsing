@@ -1,0 +1,9 @@
+﻿// Topomatic.Ecs.Core.txt (часть 1)
+// Topomatic.Ecs.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Ecs.Core ===
+
+public sealed class EcsCorePluginHost : PluginHostInitializator
+    public EcsCorePluginHost()
+    public virtual void Initialize(PluginFactory factory)
+    protected virtual Type[] GetTypes()

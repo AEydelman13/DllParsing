@@ -1,0 +1,24 @@
+﻿// Topomatic.ApplicationEnvironment.txt (часть 1)
+// Topomatic.ApplicationEnvironment, версия 16.0.67.40
+
+=== namespace Topomatic.ApplicationEnvironment ===
+
+public enum EnvironmentModifier
+    Process = 0
+    Dynamic = 1
+    Public = 2
+
+public sealed class ProcessEnvironment
+    public ProcessEnvironment Current { get; }
+    public String ExpandEnvironmentVariables(String name)
+    public void Insert(Int32 index, EnvironmentModifier modifier, String key, String path)
+    public Boolean Remove(EnvironmentModifier modifier, String key, String path)
+    public String GetVariable(String key, RegistryValueOptions options)
+    public String GetVariable(String key, RegistryValueOptions options, EnvironmentModifier modifier)
+    public void SetVariable(String key, String value, EnvironmentModifier modifier)
+    public String[] GetDirectories(String key)
+    public String[] SearchFiles(String key, String searchPattern)
+    public void Save(RegistryKey registry, EnvironmentModifier modifier)
+    public void Load(RegistryKey registry, EnvironmentModifier modifier)
+    public String GetTempPath()
+    public String GetTempFileName()

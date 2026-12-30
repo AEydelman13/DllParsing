@@ -1,0 +1,13 @@
+﻿// Topomatic.Arrangements.Layers.txt (часть 1)
+// Topomatic.Arrangements.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Arrangements.Layers ===
+
+public class ArrangementLayer : CompoundLayer
+    public static Guid Guid
+    public ArrangementLayer(String name)
+    public DrawingLayer DrawingLayer { get; }
+    public ArrangementModel ArrangementModel { get; set; }
+    public ILayer ActiveLayer { get; set; }
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    public Boolean RemoveLayer(ILayer layer)

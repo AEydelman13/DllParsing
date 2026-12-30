@@ -1,0 +1,306 @@
+﻿// Topomatic.Road.Trays.Core.txt (часть 1)
+// Topomatic.Road.Trays.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Road.Trays.Core ===
+
+public class ModulePluginHost : PluginHostInitializator
+    public ModulePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public class RoadTraysCoreCommunicationsModule : PluginInitializator
+    public RoadTraysCoreCommunicationsModule()
+
+public class RoadTraysCoreDrawingExportModule : PluginInitializator
+    public RoadTraysCoreDrawingExportModule()
+    public virtual void Initialize(PluginFactory factory)
+
+public class RoadTraysCoreVisualizationModule : PluginInitializator
+    public RoadTraysCoreVisualizationModule()
+
+public class TrayProfileMockupController : PluginInitializator
+    public TrayProfileMockupController()
+
+public class TrayTypeComboItem
+    public TrayTypeComboItem(String name)
+    public String Name { get; }
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public void DrawItem(ComboItemDrawEventArgs e)
+    public void MouseDown(ComboItemMouseEventArgs e)
+
+=== namespace Topomatic.Road.Trays.Core.Communications ===
+
+public class DwgLinearConstructionCrsCommunication
+    public DwgLinearConstructionCrsCommunication()
+    public CadColor Color { get; set; }
+    public String LayerName { get; set; }
+    public Double Elevation { get; }
+    public Double Station { get; }
+    public Boolean IsEditable { get; }
+    public List<Vector2F> Section { get; }
+    public Vector2D Pivot { get; set; }
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+
+=== namespace Topomatic.Road.Trays.Core.Export.Profile ===
+
+public class TrayFieldProvider : TemplateFieldProvider
+    public TrayFieldProvider()
+    public virtual void Provide(TemplateProcessor tp)
+
+public static class TrayProfileConsts
+    public static String Name
+    public static String StartSta
+    public static String EndSta
+    public static String Min
+    public static String Max
+    public static String Template
+    public static String SheetWidth
+    public static String SheetHeight
+
+public class TrayProfileDwgGenerator : TemplateDwgGenerator
+    public String SheetTemplate { get; }
+    public Double SheetWidth { get; }
+    public Double SheetHeight { get; }
+    public String ModelPathId { get; set; }
+    public IProjectModel Model { get; }
+    public UInt32[] EntityIds { get; set; }
+    public DwgLinearConstruction[] Entities { get; }
+    public UInt32 Id { get; }
+    protected virtual Boolean OnGenerateDrawing()
+
+public class TrayProfileDwlEditor : MockupDwlEditor
+    public TrayProfileDwlEditor()
+    protected virtual MockupLayer CreateMockupLayer(IProjectModel model)
+    protected virtual void OnOpenWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual void OnCloseWindow(IFramableDocumentWindow window, IProjectModel model)
+
+public class TrayVariableProvider : PltVariableProvider
+    public TrayVariableProvider()
+    public virtual void Provide(PltVariables variables)
+
+=== namespace Topomatic.Road.Trays.Core.Export.Profile.Fields ===
+
+public enum ArrangementDisplayedInfo
+    ElementName = 0
+    ElementType = 1
+
+public class ArrangementDisplayedInfoEnumConverter : BaseEnumConverter
+    public ArrangementDisplayedInfoEnumConverter()
+
+public class ArrangementsCaptionsField : BaseTrayField
+    public ArrangementsCaptionsField()
+    public ArrangementDisplayedInfo DisplayedInfo { get; set; }
+    protected virtual void OnDrawField()
+
+public class ArrangementsField : BaseTrayField
+    public ArrangementsField()
+    protected virtual void OnDrawField()
+
+public abstract class BaseContourField : BaseVerticesField
+    protected BaseContourField()
+    public Boolean DrawOrdinates { get; set; }
+    protected virtual void OnDrawField()
+
+public abstract class BaseTrayField : TemplateField
+    protected Double m_SH
+    protected BaseTrayField()
+    public DwgLinearConstruction Entity { get; }
+    protected Double HorizontalScale { get; }
+    protected Double VerticalScale { get; }
+    protected Double VerticalOffset { get; }
+    protected Double CurveLength { get; }
+    protected Double Min { get; }
+    protected virtual void OnPrepareField()
+    protected Double ScaleElevation(Double elevation)
+    protected Double ScaleStation(Double station)
+    protected Vector3D ScaleVector(Vector3D vector)
+    protected Vector3D ScaleVector(Double x, Double y, Double z)
+    protected Vector2D ScaleVector(Vector2D vector)
+    protected Vector2D ScaleVector(Double x, Double y)
+    protected Double TryGetDouble(String key)
+    protected DynamicDictionary CreateDefaultKey(Double station)
+    protected DynamicDictionary CreateDefaultKey(Double station, String name)
+
+public abstract class BaseVerticesField : BaseTrayField
+    protected BaseVerticesField()
+    public Int32 Decimals { get; set; }
+    public ElevationMode Mode { get; set; }
+    public Double ElevationStep { get; set; }
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class BottomContourField : BaseContourField
+    public BottomContourField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class DesignSurfaceContourField : BaseContourField
+    public DesignSurfaceContourField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class DissectedSurfacesContoursField : BaseContourField
+    public DissectedSurfacesContoursField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+    protected virtual void OnDrawField()
+
+public class DissectedTraysField : BaseTrayField
+    public DissectedTraysField()
+    protected virtual void OnDrawField()
+
+public class EgContourField : BaseContourField
+    public EgContourField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class FootContourField : BaseContourField
+    public FootContourField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class RedContourField : BaseContourField
+    public RedContourField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class RedElevationCaptionsField : BaseVerticesField
+    public RedElevationCaptionsField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+    protected virtual void OnDrawField()
+
+public class RedInclineCaptionsField : BaseVerticesField
+    public RedInclineCaptionsField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+    protected virtual void OnDrawField()
+
+public class ScaleHField : TemplateField
+    public ScaleHField()
+    protected virtual void OnDrawField()
+
+public class ScaleVField : TemplateField
+    public ScaleVField()
+    protected virtual void OnDrawField()
+
+public class StationingCaptionsField : BaseTrayField
+    public StationingCaptionsField()
+    protected virtual void OnDrawField()
+
+=== namespace Topomatic.Road.Trays.Core.Export.Profile.Fields.Table ===
+
+public class ArrangementsStationsField : BaseTrayField
+    public ArrangementsStationsField()
+    public Double StripHeight { get; set; }
+    public ArrangementDisplayedInfo DisplayedInfo { get; set; }
+    public ArrangementLayer ArrangementLayer { get; set; }
+    protected virtual void OnDrawField()
+
+public abstract class BaseElevationTableField : BaseVerticesField
+    protected BaseElevationTableField()
+    public Boolean ScatterCaptions { get; set; }
+    public Double ScatterKoef { get; set; }
+    protected virtual void OnDrawField()
+
+public abstract class BaseInclineTableField : BaseVerticesField
+    protected BaseInclineTableField()
+    public Double StripHeight { get; set; }
+    protected virtual void OnDrawField()
+
+public class BottomElevationTableField : BaseElevationTableField
+    public BottomElevationTableField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class BottomInclineTableField : BaseInclineTableField
+    public BottomInclineTableField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class DesignSurfaceElevationTableField : BaseElevationTableField
+    public DesignSurfaceElevationTableField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class DesignSurfaceInclineTableField : BaseInclineTableField
+    public DesignSurfaceInclineTableField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class EgElevationTableField : BaseElevationTableField
+    public EgElevationTableField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class EgInclineTableField : BaseInclineTableField
+    public EgInclineTableField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class FootElevationTableField : BaseElevationTableField
+    public FootElevationTableField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class FootInclineTableField : BaseInclineTableField
+    public FootInclineTableField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class LineField : BaseTrayField
+    public LineField()
+    protected virtual void OnDrawField()
+
+public class PlanVerticesField : BaseTrayField
+    public PlanVerticesField()
+    public Double StripHeight { get; set; }
+    public Int32 Decimals { get; set; }
+    protected virtual void OnDrawField()
+
+public class RedElevationTableField : BaseElevationTableField
+    public RedElevationTableField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class RedInclineTableField : BaseInclineTableField
+    public RedInclineTableField()
+    protected TrayFieldVerticesProvider VerticesProvider { get; }
+
+public class StationingTableField : BaseTrayField
+    public StationingTableField()
+    protected virtual void OnDrawField()
+
+=== namespace Topomatic.Road.Trays.Core.Export.Profile.Fields.VerticesProviders ===
+
+public class BottomVerticesProvider : TrayFieldVerticesProvider
+    public BottomVerticesProvider(BaseVerticesField field)
+    protected virtual IEnumerable<Vector2D> GetRawVertices()
+
+public class DesignSurfaceVerticesProvider : TrayFieldVerticesProvider
+    public DesignSurfaceVerticesProvider(BaseVerticesField field)
+    protected virtual IEnumerable<Vector2D> GetRawVertices()
+
+public class EgVerticesProvider : TrayFieldVerticesProvider
+    public EgVerticesProvider(BaseVerticesField field)
+    protected virtual IEnumerable<Vector2D> GetRawVertices()
+
+public class FootVerticesProvider : TrayFieldVerticesProvider
+    public FootVerticesProvider(BaseVerticesField field)
+    protected virtual IEnumerable<Vector2D> GetRawVertices()
+
+public class RedVerticesProvider : TrayFieldVerticesProvider
+    public RedVerticesProvider(BaseVerticesField field)
+    protected virtual IEnumerable<Vector2D> GetRawVertices()
+
+public abstract class TrayFieldVerticesProvider
+    public TrayFieldVerticesProvider(BaseVerticesField field)
+    public BaseVerticesField Field { get; }
+    public DwgLinearConstruction Entity { get; }
+    protected abstract IEnumerable<Vector2D> GetRawVertices()
+    public IEnumerable<Vector2D> GetVertices()
+
+=== namespace Topomatic.Road.Trays.Core.Export.Profile.Mockup ===
+
+public class TrayProfileMockupLayer : MockupLayer
+    public TrayProfileMockupLayer(TemplateDwgGenerator generator)
+    public TrayProfileMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public virtual void Invalidate()
+    protected virtual Boolean DoRefresh()
+    protected virtual void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+=== namespace Topomatic.Road.Trays.Core.View.Controls ===
+
+public class TraysPltParamsFrame : PltParamsFrame
+    public TraysPltParamsFrame()
+    public virtual Boolean OnInitialize(Object arg)
+    public virtual void OnFinallize(Object arg)
+    protected virtual void Dispose(Boolean disposing)

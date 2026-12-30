@@ -1,0 +1,48 @@
+﻿// Topomatic.Cds.Controller.txt (часть 1)
+// Topomatic.Cds.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Cds.Controller ===
+
+public sealed class CdsControllerPluginHost : PluginHostInitializator
+    public CdsControllerPluginHost()
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.Cds.Controller.Libx ===
+
+public class CdsSignLibraryDlg : xLibrayDlg
+    protected Image ItemImage { get; }
+    protected Size DefaultImageSize { get; }
+    public static void Execute()
+    public static Boolean SelectNode(Nullable<Guid> guid)
+    protected virtual void DoInit()
+    protected virtual void OnContextMenuOpening(Object sender, ContextMenuEx contextMenu)
+    protected virtual Boolean InitializeItem(xLibraryNode node)
+    protected virtual Image GetThumbnail(xLibraryNode node, Size size)
+    protected virtual Control CreateCustomControl(xLibraryNode node, Boolean readOnly)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Cds.Controller.ServiceClasses ===
+
+public class CdsLiteralTable
+    public CdsLiteralTable()
+    public Int32 Count { get; }
+    public CdsLiterInfo Item { get; }
+    public IEnumerator<CdsLiterInfo> GetEnumerator()
+    public void Update(IEnumerable<CdsEssence> essences)
+
+public struct CdsLiterInfo
+    public Char Symbol
+    public Double Height
+    public Double Width
+    public Double LeftSpace
+    public Double RightSpace
+    public Boolean Pressured
+    public Boolean Prefix
+    public SymbolType Category
+
+public enum SymbolType
+    Rus = 0
+    En = 1
+    Number = 2
+    Kaz = 3
+    Other = 4

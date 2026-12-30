@@ -1,0 +1,1000 @@
+﻿// Topomatic.Culverts.part002.txt (часть 2)
+    public const String CEMENT_EARTH_HEADER_VALUE = cement_earth_header_value
+    public const String CEMENT_EARTH_HEADER_ROUND = cement_earth_header_round
+    public const String FOUNDATION_CONCRETE_HEADER_VALUE = foundation_concrete_header_value
+    public const String FOUNDATION_CONCRETE_HEADER_ROUND = foundation_concrete_header_round
+    public const String TRAY_CONCRETE_VALUE = tray_concrete_value
+    public const String TRAY_CONCRETE_ROUND = tray_concrete_round
+    public const String CEMENT_M200_HEADER_VALUE = cement_m200_header_value
+    public const String CEMENT_M200_HEADER_ROUND = cement_m200_header_round
+    public const String INFILLSINUSES_HEADER_B20_VALUE = infillsinuses_header_b20_value
+    public const String INFILLSINUSES_HEADER_B20_ROUND = infillsinuses_header_b20_round
+    public const String INFILLSINUSES_HEADER_GRAVEL_SAND_VALUE = infillsinuses_header_gravel_sand_value
+    public const String INFILLSINUSES_HEADER_GRAVEL_SAND_ROUND = infillsinuses_header_gravel_sand_round
+    public const String WATERPROOFING_TAPING_HEADER_VALUE = waterproofing_taping_header_value
+    public const String WATERPROOFING_TAPING_HEADER_ROUND = waterproofing_taping_header_round
+    public const String WATERPROOFING_COATING_HEADER_VALUE = waterproofing_coating_header_value
+    public const String WATERPROOFING_COATING_HEADER_ROUND = waterproofing_coating_header_round
+    public const String FILLING_PIT_HEADER_VALUE = filling_pit_header_value
+    public const String FILLING_PIT_HEADER_ROUND = filling_pit_header_round
+    public const String FILLING_PIT_MIDDLE_PER_METER = filling_pit_middle_per_meter
+    public const String FILLING_PIT_MIDDLE_VALUE = filling_pit_middle_value
+    public const String FILLING_PIT_MIDDLE_ROUND = filling_pit_middle_round
+    public const String PRECAST_CONCRETE_MIDDLE_VALUE = precast_concrete_middle_value
+    public const String PRECAST_CONCRETE_MIDDLE_ROUND = precast_concrete_middle_round
+    public const String FOUNDATION_CONCRETE_MIDDLE_VALUE = foundation_concrete_middle_value
+    public const String FOUNDATION_CONCRETE_MIDDLE_ROUND = foundation_concrete_middle_round
+    public const String CEMENT_M200_MIDDLE_VALUE = cement_m200_middle_value
+    public const String CEMENT_M200_MIDDLE_ROUND = cement_m200_middle_round
+    public const String GRAVEL_MIDDLE_VALUE = gravel_middle_value
+    public const String GRAVEL_MIDDLE_ROUND = gravel_middle_round
+    public const String INFILLSINUSES_MIDDLE_B20_VALUE = infillsinuses_middle_b20_value
+    public const String INFILLSINUSES_MIDDLE_B20_ROUND = infillsinuses_middle_b20_round
+    public const String INFILLSINUSES_MIDDLE_GRAVEL_SAND_VALUE = infillsinuses_middle_gravel_sand_value
+    public const String INFILLSINUSES_MIDDLE_GRAVEL_SAND_ROUND = infillsinuses_middle_gravel_sand_round
+    public const String WATERPROOFING_TAPING_MIDDLE_VALUE = waterproofing_taping_middle_value
+    public const String WATERPROOFING_TAPING_MIDDLE_ROUND = waterproofing_taping_middle_round
+    public const String WATERPROOFING_COATING_MIDDLE_VALUE = waterproofing_coating_middle_value
+    public const String WATERPROOFING_COATING_MIDDLE_ROUND = waterproofing_coating_middle_round
+    public const String CONCRETE_SUMMARY_VALUE = concrete_summary_value
+    public const String CONCRETE_SUMMARY_ROUND = concrete_summary_round
+    public const String PACKLES_VALUE = packles_value
+    public const String PACKLES_ROUND = packles_round
+    public const String INPUT_SLOPE_AREA_VALUE = input_slope_area_value
+    public const String INPUT_SLOPE_AREA_ROUND = input_slope_area_round
+    public const String INPUT_SLOPE_AREA_CHOOSE_VALUE = input_slope_area_choose_value
+    public const String OUTPUT_SLOPE_AREA_CHOOSE_VALUE = output_slope_area_choose_value
+    public const String OUTPUT_SLOPE_AREA_VALUE = output_slope_area_value
+    public const String OUTPUT_SLOPE_AREA_ROUND = output_slope_area_round
+    public const String INPUT_SLOPE_GRAVEL_VALUE = input_slope_gravel_value
+    public const String INPUT_SLOPE_GRAVEL_ROUND = input_slope_gravel_round
+    public const String INPUT_SLOPE_CONCRETE_VALUE = input_slope_concrete_value
+    public const String INPUT_SLOPE_CONCRETE_ROUND = input_slope_concrete_round
+    public const String INPUT_SLOPE_ARMATURE_VALUE = input_slope_armature_value
+    public const String INPUT_SLOPE_ARMATURE_ROUND = input_slope_armature_round
+    public const String INPUT_SLOPE_ASPHALT_VALUE = input_slope_asphalt_value
+    public const String INPUT_SLOPE_ASPHALT_ROUND = input_slope_asphalt_round
+    public const String OUTPUT_SLOPE_GRAVEL_VALUE = output_slope_gravel_value
+    public const String OUTPUT_SLOPE_GRAVEL_ROUND = output_slope_gravel_round
+    public const String OUTPUT_SLOPE_CONCRETE_VALUE = output_slope_concrete_value
+    public const String OUTPUT_SLOPE_CONCRETE_ROUND = output_slope_concrete_round
+    public const String OUTPUT_SLOPE_ARMATURE_VALUE = output_slope_armature_value
+    public const String OUTPUT_SLOPE_ARMATURE_ROUND = output_slope_armature_round
+    public const String OUTPUT_SLOPE_ASPHALT_VALUE = output_slope_asphalt_value
+    public const String OUTPUT_SLOPE_ASPHALT_ROUND = output_slope_asphalt_round
+    public const String INPUT_SLOPE_P1_COUNT = input_slope_p1_count
+    public const String INPUT_SLOPE_CONCRETE_B20_PLATE_P1_VALUE = input_slope_concrete_b20_plate_p1_value
+    public const String INPUT_SLOPE_CONCRETE_B20_PLATE_P1_ROUND = input_slope_concrete_b20_plate_p1_round
+    public const String INPUT_SLOPE_ARMATURE_A1_PLATE_P1_VALUE = input_slope_armature_a1_plate_p1_value
+    public const String INPUT_SLOPE_ARMATURE_A1_PLATE_P1_ROUND = input_slope_armature_a1_plate_p1_round
+    public const String OUTPUT_SLOPE_P1_COUNT = output_slope_p1_count
+    public const String OUTPUT_SLOPE_CONCRETE_B20_PLATE_P1_VALUE = output_slope_concrete_b20_plate_p1_value
+    public const String OUTPUT_SLOPE_CONCRETE_B20_PLATE_P1_ROUND = output_slope_concrete_b20_plate_p1_round
+    public const String OUTPUT_SLOPE_ARMATURE_A1_PLATE_P1_VALUE = output_slope_armature_a1_plate_p1_value
+    public const String OUTPUT_SLOPE_ARMATURE_A1_PLATE_P1_ROUND = output_slope_armature_a1_plate_p1_round
+    public const String INPUT_SLOPE_CEMENT_M200_VALUE = input_slope_cement_m200_value
+    public const String INPUT_SLOPE_CEMENT_M200_ROUND = input_slope_cement_m200_round
+    public const String OUTPUT_SLOPE_CEMENT_M200_VALUE = output_slope_cement_m200_value
+    public const String OUTPUT_SLOPE_CEMENT_M200_ROUND = output_slope_cement_m200_round
+    public const String INPUT_CHANNEL_AREA_VALUE = input_channel_area_value
+    public const String INPUT_CHANNEL_AREA_ROUND = input_channel_area_round
+    public const String OUTPUT_CHANNEL_AREA_VALUE = output_channel_area_value
+    public const String OUTPUT_CHANNEL_AREA_ROUND = output_channel_area_round
+    public const String INPUT_CHANNEL_STONE_VALUE = input_channel_stone_value
+    public const String INPUT_CHANNEL_STONE_ROUND = input_channel_stone_round
+    public const String OUTPUT_CHANNEL_STONE_VALUE = output_channel_stone_value
+    public const String OUTPUT_CHANNEL_STONE_ROUND = output_channel_stone_round
+    public const String INPUT_CHANNEL_FORTIFICATION_B20_VALUE = input_channel_fortification_b20_value
+    public const String INPUT_CHANNEL_FORTIFICATION_B20_ROUND = input_channel_fortification_b20_round
+    public const String OUTPUT_CHANNEL_FORTIFICATION_B20_VALUE = output_channel_fortification_b20_value
+    public const String OUTPUT_CHANNEL_FORTIFICATION_B20_ROUND = output_channel_fortification_b20_round
+    public const String INPUT_CHANNEL_STOP_B20_VALUE = input_channel_stop_b20_value
+    public const String INPUT_CHANNEL_STOP_B20_ROUND = input_channel_stop_b20_round
+    public const String INPUT_CHANNEL_ROCK_VALUE = input_channel_rock_value
+    public const String INPUT_CHANNEL_ROCK_ROUND = input_channel_rock_round
+    public const String OUTPUT_CHANNEL_STOP_B20_VALUE = output_channel_stop_b20_value
+    public const String OUTPUT_CHANNEL_STOP_B20_ROUND = output_channel_stop_b20_round
+    public const String OUTPUT_CHANNEL_ROCK_VALUE = output_channel_rock_value
+    public const String OUTPUT_CHANNEL_ROCK_ROUND = output_channel_rock_round
+    public const String INPUT_CHANNEL_A1_VALUE = input_channel_a1_value
+    public const String INPUT_CHANNEL_A1_ROUND = input_channel_a1_round
+    public const String OUTPUT_CHANNEL_A1_VALUE = output_channel_a1_value
+    public const String OUTPUT_CHANNEL_A1_ROUND = output_channel_a1_round
+    public const String INPUT_CHANNEL_ASPHALT_VALUE = input_channel_asphalt_value
+    public const String INPUT_CHANNEL_ASPHALT_ROUND = input_channel_asphalt_round
+    public const String OUTPUT_CHANNEL_ASPHALT_VALUE = output_channel_asphalt_value
+    public const String OUTPUT_CHANNEL_ASPHALT_ROUND = output_channel_asphalt_round
+    public const String INPUT_CHANNEL_P1_COUNT = input_channel_p1_count
+    public const String INPUT_CHANNEL_CONCRETE_B20_PLATE_P1_VALUE = input_channel_concrete_b20_plate_p1_value
+    public const String INPUT_CHANNEL_CONCRETE_B20_PLATE_P1_ROUND = input_channel_concrete_b20_plate_p1_round
+    public const String INPUT_CHANNEL_ARMATURE_A1_PLATE_P1_VALUE = input_channel_armature_a1_plate_p1_value
+    public const String INPUT_CHANNEL_ARMATURE_A1_PLATE_P1_ROUND = input_channel_armature_a1_plate_p1_round
+    public const String INPUT_CHANNEL_CONCRETE_B20_PLATE_U1_VALUE = input_channel_concrete_b20_plate_u1_value
+    public const String INPUT_CHANNEL_CONCRETE_B20_PLATE_U1_ROUND = input_channel_concrete_b20_plate_u1_round
+    public const String INPUT_CHANNEL_CONCRETE_B20_PLATE_U2_VALUE = input_channel_concrete_b20_plate_u2_value
+    public const String INPUT_CHANNEL_CONCRETE_B20_PLATE_U2_ROUND = input_channel_concrete_b20_plate_u2_round
+    public const String INPUT_CHANNEL_A1_PLATE_U1_VALUE = input_channel_a1_plate_u1_value
+    public const String INPUT_CHANNEL_A1_PLATE_U1_ROUND = input_channel_a1_plate_u1_round
+    public const String INPUT_CHANNEL_A1_PLATE_U2_VALUE = input_channel_a1_plate_u2_value
+    public const String INPUT_CHANNEL_A1_PLATE_U2_ROUND = input_channel_a1_plate_u2_round
+    public const String INPUT_CHANNEL_U1_COUNT = input_channel_u1_count
+    public const String INPUT_CHANNEL_U2_COUNT = input_channel_u2_count
+    public const String INPUT_CHANNEL_CEMENT_M200_VALUE = input_channel_cement_m200_value
+    public const String INPUT_CHANNEL_CEMENT_M200_ROUND = input_channel_cement_m200_round
+    public const String OUTPUT_CHANNEL_U1_COUNT = output_channel_u1_count
+    public const String OUTPUT_CHANNEL_CONCRETE_B20_PLATE_U1_VALUE = output_channel_concrete_b20_plate_u1_value
+    public const String OUTPUT_CHANNEL_CONCRETE_B20_PLATE_U1_ROUND = output_channel_concrete_b20_plate_u1_round
+    public const String OUTPUT_CHANNEL_A1_PLATE_U1_VALUE = output_channel_a1_plate_u1_value
+    public const String OUTPUT_CHANNEL_A1_PLATE_U1_ROUND = output_channel_a1_plate_u1_round
+    public const String OUTPUT_CHANNEL_CONCRETE_B20_VALUE = output_channel_concrete_b20_value
+    public const String OUTPUT_CHANNEL_CONCRETE_B20_ROUND = output_channel_concrete_b20_round
+    public const String OUTPUT_CHANNEL_B20_FORTIFICATION_VALUE = output_channel_b20_fortification_value
+    public const String OUTPUT_CHANNEL_B20_FORTIFICATION_ROUND = output_channel_b20_fortification_round
+    public const String OUTPUT_CHANNEL_B20_STOP_VALUE = output_channel_b20_stop_value
+    public const String OUTPUT_CHANNEL_B20_STOP_ROUND = output_channel_b20_stop_round
+    public const String HEADER_AREA_TOTAL_ROUND = header_area_total_round
+    public const String HEADER_STONE_TOTAL_ROUND = header_stone_total_round
+    public const String HEADER_STOP_B20_TOTAL_ROUND = header_stop_b20_total_round
+    public const String HEADER_CONCRETE_B20_P1_TOTAL_ROUND = header_concrete_b20_p1_total_round
+    public const String HEADER_CONCRETE_B20_U1_TOTAL_ROUND = header_concrete_b20_u1_total_round
+    public const String HEADER_CONCRETE_B20_U1_AND_U2_TOTAL_ROUND = header_concrete_b20_u1_and_u2_total_round
+    public const String HEADER_A1_TOTAL_ROUND = header_a1_total_round
+    public const String HEADER_B20_TOTAL_ROUND = header_b20_total_round
+    public const String HEADER_ROCK_TOTAL_ROUND = header_rock_total_round
+    public const String HEADER_M200_TOTAL_ROUND = header_m200_total_round
+    public const String HEADER_ASPHALT_TOTAL_ROUND = header_asphalt_total_round
+    public const String HEADER_EXCAVATION_EARTH_TOTAL_ROUND = header_excavation_earth_total_round
+    public const String END_AREA_VALUE = end_area_value
+    public const String END_AREA_ROUND = end_area_round
+    public const String END_STONE_VALUE = end_stone_value
+    public const String END_STONE_ROUND = end_stone_round
+    public const String END_ROCK_VALUE = end_rock_value
+    public const String END_ROCK_ROUND = end_rock_round
+    public const String END_B20_VALUE = end_b20_value
+    public const String END_B20_ROUND = end_b20_round
+    public const String END_A1_VALUE = end_a1_value
+    public const String END_A1_ROUND = end_a1_round
+    public const String END_ARMATURE_TOTAL_VALUE = end_armature_total_value
+    public const String END_ARMATURE_TOTAL_ROUND = end_armature_total_round
+    public const String END_ASPHALT_VALUE = end_asphalt_value
+    public const String END_ASPHALT_ROUND = end_asphalt_round
+    public const String END_EARTH_VALUE = end_earth_value
+    public const String END_EARTH_ROUND = end_earth_round
+    public const String MIDDLE_LINK_CONCRETE_VOLUME = middle_link_concrete_volume
+    public const String INPUT_HEADER_CREATED = input_header_created
+    public const String OUTPUT_HEADER_CREATED = output_header_created
+    public const String TRAY_BLOCKS_COUNT = tray_blocks_count
+    public const String CONSTRUCTION_SCHEME = construction_scheme
+    public const String n = n
+    public const String BERM_SLOPE_GRADE = berm_slope_grade
+    public const String BERM_SLOPE_GRADE_ROUND = berm_slope_grade_round
+    public const String L_B = L_b
+    public const String L_B_ROUND = L_b_round
+    public const String X = X
+    public const String X_ROUND = X_round
+    public const String Q_K = Q_k
+    public const String Q_K_ROUND = Q_k_round
+    public const String N = N
+    public const String N_ROUND = N_round
+    public const String B_SPREADING = B_spreading
+    public const String B_SPREADING_ROUND = B_spreading_round
+    public const String INITIAL_N = initial_N
+    public const String INITIAL_B_SPREADING = initial_B_spreading
+    public const String H_FOOT = h_foot
+    public const String H_FOOT_ROUND = h_foot_round
+    public const String V_FOOT = V_foot
+    public const String V_FOOT_ROUND = V_foot_round
+
+=== namespace Topomatic.Culverts.Components ===
+
+public sealed class AllowedSection
+    public AllowedSection()
+    public Double Length { get; set; }
+    public Double LeftInputLengthOffset { get; set; }
+    public Double LeftOutputLengthOffset { get; set; }
+    public Double RightInputLengthOffset { get; set; }
+    public Double RightOutputLengthOffset { get; set; }
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public Double LinksBottomOffset { get; set; }
+    public Double FoundationBottomOffset { get; set; }
+    public Double DistanceBetweenLinks { get; set; }
+    public Boolean IsFullSectionModel { get; set; }
+    public Double LeftInputSectionLeftOffset { get; set; }
+    public Double LeftInputSectionRightOffset { get; set; }
+    public Double RightInputSectionLeftOffset { get; set; }
+    public Double RightInputSectionRightOffset { get; set; }
+    public ClvElement Element { get; set; }
+    public List<ClvElement> LeftInputElements { get; }
+    public List<ClvElement> LeftOutputElements { get; }
+    public List<ClvElement> RightInputElements { get; }
+    public List<ClvElement> RightOutputElements { get; }
+    public List<ClvElement> NegativeSlopeMiddleElements { get; }
+    public List<ClvElement> PositiveSlopeMiddleElements { get; }
+    public List<ClvElement> NegativeSlopeSingleSectionElements { get; }
+    public List<ClvElement> PositiveSlopeSingleSectionElements { get; }
+    public List<Double> LinkOffsets { get; }
+    public Dictionary<String, KeyValuePair<Int32, String>> Links { get; }
+    public Dictionary<String, KeyValuePair<Int32, String>> LecalBlocks { get; }
+    public Dictionary<String, KeyValuePair<Int32, String>> FoundationPlates { get; }
+    public List<Vector2D> PositiveSlopeCuttingContour { get; }
+    public List<Vector2D> NegativeSlopeCuttingContour { get; }
+    public List<DynamicPolyline> Polylines { get; }
+    public List<DynamicPolyline> LeftInputPolylines { get; }
+    public List<DynamicPolyline> LeftOutputPolylines { get; }
+    public List<DynamicPolyline> RightInputPolylines { get; }
+    public List<DynamicPolyline> RightOutputPolylines { get; }
+    public List<DynamicPolyline> PositiveSlopeSingleSectionPolylines { get; }
+    public List<DynamicPolyline> NegativeSlopeSingleSectionPolylines { get; }
+    public List<DynamicPolyline> PositiveSlopeMiddlePolylines { get; }
+    public List<DynamicPolyline> NegativeSlopeMiddlePolylines { get; }
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+
+public struct BaseLayerInfo
+    public String Name
+    public Double Height
+    public Color Color
+    public ImProperties Properties
+    public ImDocuments Documents
+    public IList<String> Tags
+    public AreaSign AreaSign
+    public String HatchName
+    public Double HatchScale
+    public String Text
+    public Boolean UseTextMirror
+    public static BaseLayerInfo LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public sealed class BasePositions
+    public BasePositions(Culvert culvert)
+    public List<Vector2D> LeftInputPositions { get; }
+    public List<Vector2D> LeftOutputPositions { get; }
+    public List<Vector2D> RightInputPositions { get; }
+    public List<Vector2D> RightOutputPositions { get; }
+    public List<Vector2D> LeftPositions { get; }
+    public List<Vector2D> RightPositions { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct BoolOperation
+    public BoolOperationKinds OperationKind
+    public String SourceElementTag
+    public String TargetElementTag
+    public Boolean RemoveTargetElement
+    public Boolean SimplifyResultEdges
+    public Boolean SimplifyResultFaces
+    public static BoolOperation LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum CamberCalcMode
+    Empty = 0
+    BySections = 1
+    ByLinks = 2
+    ByStep = 4
+    ByCount = 8
+    Determining = 16
+    ByTrayOffset = 32
+    ByTransformedX = 64
+    FromInputHeader = 128
+
+public sealed class CamberCalculator
+    public CamberCalculator(Vector2D start, Vector2D end, Double embankmentHeight, Double camberCoeff, Double culvertAngle)
+    public Double StartX { get; }
+    public Double EndX { get; }
+    public Double CamberValue { get; }
+    public Vector2D CalcCamberPoint(Double x)
+
+public struct CamberPoint
+    public Vector2D Value { get; }
+    public Double TrayX { get; }
+    public CamberCalcMode CalcMode { get; set; }
+    public CamberPointVisibility Visibility { get; set; }
+    public Double TrayOffset { get; }
+    public Double TransformedX { get; }
+    public String Caption { get; set; }
+    public static CamberPoint LoadFromStg(StgNode node)
+    public void SetTrayX(Double x, CamberCalculator calculator, Matrix culvertTransform)
+    public void SetTrayOffset(Double offset, CamberCalculator calculator, Matrix culvertTransform)
+    public void SetTransformedX(Double x, CamberCalculator calculator, Matrix culvertTransform)
+    public void RefreshValues(CamberCalculator calculator, Matrix culvertTransform)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public void SaveToStg(StgNode node)
+    public virtual String ToString()
+
+public enum CamberPointVisibility
+    None = 0
+    Construction = 1
+    Profile = 2
+    Scheme = 4
+    Default = 7
+
+public enum CorrugatedArrangement
+    Empty = 0
+    Optimal = 1
+    CutLastSection = 2
+    CombineLastSections = 3
+    Custom = 4
+
+public sealed class CorrugatedSectionEntry
+    public CorrugatedSectionEntry(Object owned)
+    public Object Owner { get; set; }
+    public String Name { get; set; }
+    public Double Length { get; set; }
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public Double InnerRadius { get; set; }
+    public Double OuterRadius { get; set; }
+    public Double GroundWorksVerticalOffset { get; set; }
+    public Double FoundamentBottom { get; set; }
+    public String LinkPropsKey { get; set; }
+    public ImElement Model { get; set; }
+    public void Assign(CorrugatedSectionEntry source)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+
+public sealed class DynamicElementInsert
+    public DynamicElementInsert()
+    public DynamicPositionInfo Position { get; set; }
+    public String BindingTagOX { get; set; }
+    public String BindingTagOY { get; set; }
+    public Vector3D OX { get; set; }
+    public Vector3D OY { get; set; }
+    public ClvElement Element { get; set; }
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public struct DynamicPositionInfo
+    public String BindingTagX
+    public String BindingTagY
+    public String BindingTagZ
+    public Double DeltaX
+    public Double DeltaY
+    public Double DeltaZ
+    public static DynamicPositionInfo LoadFromStg(StgNode node)
+    public static void SaveToStg(DynamicPositionInfo value, StgNode node)
+
+public sealed class ElementInsertion
+    public ElementInsertion()
+    public Boolean IsSystem { get; set; }
+    public ImElement Element { get; set; }
+    public InsertionLocation Location { get; set; }
+    public InsertionOptions Options { get; set; }
+    public Vector3D Offset { get; set; }
+    public Vector3D Ox { get; set; }
+    public Vector3D Oy { get; set; }
+    public String ConstructionPath { get; set; }
+    public ClvView Visibility { get; set; }
+    public ClvView Selection { get; set; }
+    public List<ImPropertyData<Double>> NumericDoublePropertyOverrides { get; set; }
+    public List<ImPropertyDataContext> DataContextPropertyOverrides { get; set; }
+    public AreaSign AreaSign { get; set; }
+    public List<String> Tags { get; set; }
+    public Nullable<Boolean> IsInputElement { get; set; }
+    public static ElementInsertion LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public struct Elevation
+    public Vector2D Value
+    public Vector2D ValueTransformed
+    public String FormatPattern
+    public Boolean IsLowerCaption
+    public Boolean IsRightSideCaption
+    public ElevationVisibility Visibility
+    public Double CaptionYOffsFactor
+    public Elevation Empty { get; }
+    public virtual String ToString()
+
+public enum ElevationVisibility
+    Empty = 0
+    Visible = 1
+    Invisible = 2
+    AlwaysVisible = 4
+
+public enum EmbankmentConfiguration
+    Empty = 0
+    Standart = 1
+    InEmbankmentGaps = 2
+    InEmbankmentCuts = 3
+
+public struct EmbankmentContour
+    public Nullable<Vector3D> TopLeft
+    public Nullable<Vector3D> TopRight
+    public Nullable<Vector3D> MidLeft
+    public Nullable<Vector3D> MidRight
+    public Nullable<Vector3D> BotLeft
+    public Nullable<Vector3D> BotRight
+    public static EmbankmentContour LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct EmbankmentLayerInfo
+    public Double Height
+    public Nullable<Double> TopWidth
+    public Nullable<Double> SlopeGrade
+    public static EmbankmentLayerInfo LoadFromStg(StgNode node)
+    public Boolean HasSlopes()
+    public Boolean IsLayerValid()
+    public void SaveToStg(StgNode node)
+
+public enum EmbankmentType
+    Parallel = 0
+    Horizontal = 1
+    ByUser = 2
+
+public sealed class HeaderBlock
+    public HeaderBlock(Object owned)
+    public Object Owner { get; set; }
+    public String Id { get; set; }
+    public String ProfileBlock { get; set; }
+    public String PlanBlock { get; set; }
+    public Double LecalBlockWidth { get; set; }
+    public Double MiddleToLinkDistance { get; set; }
+    public Double LinkBottom { get; set; }
+    public Double HeaderTotalLength { get; set; }
+    public Double BottomGravelEnd { get; set; }
+    public Dictionary<String, Int32> ElementKeyAndCount { get; set; }
+    public Vector2D PortalTop { get; set; }
+    public Vector2D PortalBottom { get; set; }
+    public Vector2D SlopeOuterTop { get; set; }
+    public Double TrayPortal { get; set; }
+    public TrayBuilderBase TrayBuilder { get; set; }
+    public List<ClvElement> Elements { get; }
+    public List<DynamicElementInsert> DynamicElements { get; }
+    public DynamicComponents Dimensions { get; }
+    public List<Double> SectionOffsets { get; }
+    public List<List<Double>> LinkOffsets { get; }
+    public List<Double> SectionLengths { get; }
+    public List<DynamicPolyline> Polylines { get; }
+    public List<DynamicSectionComponent> SectionDwgComponents { get; }
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public enum HillsideDitchBottomType
+    Empty = 0
+    ByAlbum = 1
+    Horizontal = 2
+
+public struct HillsideElement
+    public String Name
+    public String Tag
+    public Shell Shell
+    public Color Color
+    public AreaSign AreaSign
+    public static HillsideElement LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class HillsideHeaderElements
+    public HillsideHeaderElements(Culvert culvert)
+    public List<HillsideElement> LeftInputElements { get; }
+    public List<HillsideElement> LeftOutputElements { get; }
+    public List<HillsideElement> RightInputElements { get; }
+    public List<HillsideElement> RightOutputElements { get; }
+    public List<HillsideElement> LeftElements { get; }
+    public List<HillsideElement> RightElements { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct HillsideLayerInfo
+    public String Name
+    public String Tag
+    public Color Color
+    public AreaSign AreaSign
+    public String MaterialName
+    public static HillsideLayerInfo LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct HillsideSectionContour
+    public String Name
+    public String Tag
+    public Color Color
+    public AreaSign AreaSign
+    public Boolean Hidden
+    public List<SectionNode> Positions
+    public Boolean CreateSlopes
+    public SectionNode LeftSlope
+    public SectionNode RightSlope
+    public SectionContourBinding Binding
+    public Double Offset
+    public String MaterialName
+    public Boolean CreateProfileLeader
+    public static HillsideSectionContour LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct HillsideStrenLayerInfo
+    public String Name
+    public String Tag
+    public Double Thickness
+    public Color Color
+    public AreaSign AreaSign
+    public String MaterialName
+    public Boolean CutByRiprap
+    public static HillsideStrenLayerInfo LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct ImPropertyDataContext
+    public String Tag
+    public String Name
+    public String DataContextKey
+    public static ImPropertyDataContext LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class ImPropertyDataDouble : ImPropertyData<Double>
+    public ImPropertyDataDouble()
+    public Double Value { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public abstract class ImPropertyData<T>
+    public String Tag
+    public String Name
+    protected ImPropertyData()
+    public T Value { get; set; }
+    protected abstract void OnLoadFromStg(StgNode node)
+    protected abstract void OnSaveToStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public enum InsertionLocation
+    Empty = 0
+    MiddlePartBase = 1
+    InputHeaderSGM = 2
+    OutputHeaderSGM = 3
+
+public struct InsertionOptions
+    public Boolean IncludeSlope
+    public static InsertionOptions LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public interface ISectionsContainer
+    public Boolean SectionsExist { get; }
+    public abstract List<String> GetSectionsKeys()
+    public abstract Double GetSectionOffset(String sectionKey)
+    public abstract List<Double> GetLinksOffsets(String sectionKey)
+
+public enum MiddlePartBuildDirection
+    Left = 0
+    Middle = 1
+    Right = 2
+
+public enum SectionContourBinding
+    Empty = 0
+    Embankment = 1
+    Base = 2
+
+public struct SectionIndex
+    public Int32 Index
+    public Int32 Side
+    public static SectionIndex LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class SectionInsert
+    public SectionInsert()
+    public Int32 Side { get; set; }
+    public AllowedSection Section { get; set; }
+    public List<ClvElement> PlacedElements { get; }
+    public void SetPosition(Vector3D position)
+    public Vector3D GetPosition()
+
+public struct SectionNode
+    public Vector2D Vector
+    public String Tag
+    public SectionNode(Vector2D vector, String tag)
+    public SectionNode(Vector2D vector)
+    public static SectionNode LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class StrengtheningValues
+    public StrengtheningValues()
+    public Double H025 { get; set; }
+    public Double M { get; set; }
+    public StrengtheningBase Strengthening { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Culverts.Components.BaseBuilders ===
+
+public abstract class BaseBuilder
+    public BaseBuilder(BasePart owner)
+    protected String Moniker { get; }
+    protected BasePart FoundationPart { get; }
+    public Double Grade { get; set; }
+    public Double HeightUnderMiddle { get; set; }
+    public Double TopOffset { get; set; }
+    public Double BottomZ { get; set; }
+    public static Boolean TryLoadFromStg(BasePart owner, StgNode node, ISerializationContext context, BaseBuilder builder)
+    protected DynamicComponent GetRotateAndMoveComponent(DynamicComponent baseComponent, Vector2D move, Double angle)
+    protected abstract void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected abstract void OnSaveToStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public struct BaseElementInfo
+    public String Name
+    public IList<Vector2D> SectionContour
+    public Color Color
+    public Boolean IsHidden
+    public Nullable<ClipOptions> SectionClipOptions
+    public IList<String> Tags
+    public ImProperties Properties
+    public ImDocuments Documents
+    public static BaseElementInfo LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public enum ComponentFlags
+    Empty = 0
+    LeftSide = 1
+    RightSide = 2
+
+public struct StepInfo
+    public Double Length
+    public Double Height
+    public Boolean IsVerticalSlope
+    public Double Slope
+    public IList<BaseLayerInfo> BaseLayers
+    public IList<IList<Vector2D>> BaseSectionContours
+    public static StepInfo LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public sealed class SteppedBaseBuilder : BaseBuilder
+    public const String MONIKER = SteppedBaseBuilder
+    public SteppedBaseBuilder(BasePart owner)
+    protected String Moniker { get; }
+    public List<Vector2D> InputHeaderPositions { get; }
+    public List<Vector2D> OutputHeaderPositions { get; }
+    public List<StepInfo> InputSteps { get; }
+    public List<StepInfo> OutputSteps { get; }
+    public List<DynamicComponent> ProfileComponents { get; }
+    public List<ComponentFlags> ProfileComponentFlags { get; }
+    public String MiddleBaseHatchName { get; set; }
+    public Double MiddleBaseHatchScale { get; set; }
+    public AreaSign MiddleBaseAreaSign { get; set; }
+    public Boolean UniteMiddleBase { get; set; }
+    public Boolean SplitVerticallyMiddleBaseAndHeaderBase { get; set; }
+    public List<BaseElementInfo> MiddleBaseElements { get; }
+    public Boolean TrimMiddlePartBase { get; set; }
+    public Boolean DisableProfile { get; set; }
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+
+=== namespace Topomatic.Culverts.Components.Parts ===
+
+public class BasePart : ConstructionComponent
+    public const String MONIKER = BasePart
+    public BasePart(Construction owner)
+    protected String Moniker { get; }
+    public BaseBuilder BaseBuilder { get; set; }
+    public Double HeightUnderInputPortal { get; set; }
+    public Double HeightUnderOutputPortal { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected internal virtual void Refresh(DataContext context)
+    protected internal virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected internal virtual void RefreshClvElements(ClvElement root)
+    protected internal virtual void GetDwgEntities(DwgKeys key, EntityCollection<DwgEntity> entities)
+    protected internal virtual void GetDynamicComponents(DwgKeys key, IList<DynamicComponent> components)
+
+public struct BedPart.BedBlock
+    public String SectionBlock
+    public String PlanBlock
+    public String PropsKey
+    public String Id
+    public List<ClvElement> Elements
+    public DwgComponents Components
+    public static BedPart.BedBlock LoadFromStg(BedPart bedPart, StgNode node, ISerializationContext context)
+    public static void SaveToStg(BedPart.BedBlock block, StgNode node, ISerializationContext context)
+
+public class BedPart : ConstructionComponent
+    public const String MONIKER = BedPart
+    public BedPart(Construction owner)
+    protected String Moniker { get; }
+    public DynamicComponents Dimensions { get; }
+    public BedPart.BedBlock InsideBlockLeft { get; set; }
+    public BedPart.BedBlock InsideBlockRight { get; set; }
+    public BedPart.BedBlock OutsideBlockLeft { get; set; }
+    public BedPart.BedBlock OutsideBlockRight { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected internal virtual void RefreshClvElements(ClvElement root)
+    protected internal virtual void GetDwgEntities(DwgKeys key, EntityCollection<DwgEntity> entities)
+    protected internal virtual void GetDynamicComponents(DwgKeys key, IList<DynamicComponent> components)
+    protected internal virtual void GetDwgComponents(DwgKeys key, IList<DwgComponent> components)
+    nested: BedBlock
+
+public sealed class ElementsPart : ConstructionComponent
+    public const String MONIKER = ElementsPart
+    public ElementsPart(Construction owner)
+    protected String Moniker { get; }
+    public IList<ElementInsertion> Insertions { get; }
+    public List<ImAggregates> CreateSmdxPolyline2D(List<Vector2D> polyline)
+    protected internal virtual void Refresh(DataContext context)
+    protected internal virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected internal virtual void RefreshClvElements(ClvElement root)
+    protected internal virtual void GetPolylines(IList<NamedPolyline> namedPolylines)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public class ElevationsPart : ConstructionComponent
+    public const String MONIKER = ElevationsPart
+    public ElevationsPart(Construction owner)
+    protected String Moniker { get; }
+    public List<CamberPoint> CamberPoints { get; }
+    public Double CamberCoeff { get; set; }
+    public CamberCalcMode CamberCalcMode { get; set; }
+    public Double CamberStep { get; set; }
+    public Int32 CamberCount { get; set; }
+    public Boolean IsCamberDirectionFromInput { get; set; }
+    public Boolean UseUserCamberPoints { get; set; }
+    public IList<CamberPoint> UserCamberPoints { get; }
+    public Boolean SupportsCalcMode(CamberCalcMode mode)
+    public CamberCalculator CreateCalculator()
+    protected internal virtual void Refresh(DataContext context)
+    protected internal virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected internal virtual void GetDwgEntities(DwgKeys key, EntityCollection<DwgEntity> entities)
+    protected internal virtual void GetDwgComponents(DwgKeys key, IList<DwgComponent> components)
+    protected internal virtual void GetDynamicComponents(DwgKeys key, IList<DynamicComponent> components)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public sealed class EmbankmentPart : ConstructionComponent
+    public const String MONIKER = EmbankmentPart
+    public const String POLYLINES_EMBANKMENT_LEFT_TOP = embankment_left_top
+    public const String POLYLINES_EMBANKMENT_RIGHT_TOP = embankment_right_top
+    public const String POLYLINES_EMBANKMENT_LEFT_BOTTOM = embankment_left_bottom
+    public const String POLYLINES_EMBANKMENT_RIGHT_BOTTOM = embankment_right_bottom
+    public const String POLYLINES_EMBANKMENT_LEFT_SLOPE_SECTIONS = embankment_left_slope_sections
+    public const String POLYLINES_EMBANKMENT_RIGHT_SLOPE_SECTIONS = embankment_right_slope_sections
+    public const String POLYLINES_EMBANKMENT_MIDDLEPART_CONSTRUCTION_WIDTH_LEFT = embankment_middlepart_construction_width_left
+    public const String POLYLINES_EMBANKMENT_MIDDLEPART_CONSTRUCTION_WIDTH_RIGHT = embankment_middlepart_construction_width_right
+    public const String POLYLINES_EMBANKMENT_MIDDLEPART_TOP = embankment_middlepart_top
+    public const String POLYLINES_EMBANKMENT_ZERO_LAYER_TOP_RIGHT = embankment_zero_layer_top_right
+    public const String POLYLINES_EMBANKMENT_ZERO_LAYER_BOTTOM_RIGHT = embankment_zero_layer_bottom_right
+    public EmbankmentPart(Construction owner)
+    protected String Moniker { get; }
+    public EmbankmentType EmbankmentType { get; set; }
+    public EmbankmentConfiguration EmbankmentConfiguration { get; set; }
+    public Double EmbankmentSlope { get; set; }
+    public Nullable<Double> AdditionalEmbankmentSlope { get; set; }
+    public Boolean CreateEmbankmentSlope { get; set; }
+    public Double EmbankmentUpperWidth { get; set; }
+    public Double EmbankmentLayerThickness { get; set; }
+    public Double GapWidthFromClvEdge { get; set; }
+    public Double GapWidth { get; set; }
+    public Double GapSlopeGrade { get; set; }
+    public Double InputEmbankmentHeight { get; set; }
+    public Double OutputEmbankmentHeight { get; set; }
+    public Double EmbankmentHeight { get; set; }
+    public Double EmbankmentHeightLevel { get; set; }
+    public Double LinkTopZ { get; set; }
+    public Double CulvertMiddlePartConstructionWidth { get; set; }
+    public String EmbankmentLayerName { get; set; }
+    public Nullable<EmbankmentLayerInfo> ZeroLayerInfo { get; set; }
+    public Nullable<EmbankmentLayerInfo> LayersInfo { get; set; }
+    public Boolean DrawSimplifiedProfileContour { get; set; }
+    public Boolean ApplyLayeringToUnderTrayEmbankment { get; set; }
+    public String EmbankmentMaterialTitle { get; set; }
+    public AreaSign EmbankmentLayerAreaSign { get; set; }
+    public Color EmbankmentLayerMaterialColor { get; set; }
+    public List<DynamicSectionComponent> SectionDwgComponents { get; }
+    protected internal virtual void Refresh(DataContext context)
+    protected internal virtual void RefreshClvElements(ClvElement root)
+    protected internal virtual void GetDwgEntities(DwgKeys key, EntityCollection<DwgEntity> entities)
+    protected internal virtual void GetDwgComponents(DwgKeys key, IList<DwgComponent> components)
+    protected internal virtual void GetPolylines(IList<NamedPolyline> namedPolylines)
+    protected internal virtual void GetSectionComponents(IList<DynamicSectionComponent> sectionComponents)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public sealed class HeaderPart : ConstructionComponent
+    public const String MONIKER = HeaderPart
+    public HeaderPart(Construction owner)
+    protected String Moniker { get; }
+    public HeaderBlock InputLeftBlock { get; }
+    public HeaderBlock InputRightBlock { get; }
+    public HeaderBlock OutputLeftBlock { get; }
+    public HeaderBlock OutputRightBlock { get; }
+    public StrengtheningValues InputLeftStrenValues { get; }
+    public StrengtheningValues InputRightStrenValues { get; }
+    public StrengtheningValues OutputLeftStrenValues { get; }
+    public StrengtheningValues OutputRightStrenValues { get; }
+    public Double LinkHeight { get; set; }
+    public Double LinkLength { get; set; }
+    public Double SandOverPipe { get; set; }
+    public Double SandHatchScale { get; set; }
+    public String SandHatchPattern { get; set; }
+    public Double DimensionOffset { get; set; }
+    public Boolean OutputHFromTray { get; set; }
+    public Boolean HasSlopeWalls { get; set; }
+    public Boolean SectionsExist { get; }
+    public List<String> GetSectionsKeys()
+    public Double GetSectionOffset(String sectionKey)
+    public List<Double> GetLinksOffsets(String sectionKey)
+    protected internal virtual void Refresh(DataContext context)
+    protected internal virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected internal virtual void RefreshClvElements(ClvElement root)
+    protected internal virtual void GetDwgEntities(DwgKeys key, EntityCollection<DwgEntity> entities)
+    protected internal virtual void GetDynamicComponents(DwgKeys key, IList<DynamicComponent> components)
+    protected internal virtual void GetDwgComponents(DwgKeys key, IList<DwgComponent> components)
+    protected internal virtual void PrepareSpecifications(SpecificationType type, IList<ComponentSpecification> values)
+    protected internal virtual void GetPolylines(IList<NamedPolyline> namedPolylines)
+    protected internal virtual void GetSectionComponents(IList<DynamicSectionComponent> sectionComponents)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public sealed class HillsidePart : ConstructionComponent
+    public const String MONIKER = HillsidePart
+    public const String TAGS_PIPE_SHELL = pipe_shell
+    public const String TAGS_INPUT_SLOPE_STREN_SHELL = input_slope_stren_shell
+    public const String TAGS_OUTPUT_SLOPE_STREN_SHELL = output_slope_stren_shell
+    public const String TAGS_OUTPUT_BED_TOP_LAYER = hillside_output_bed_top_layer
+    public const String POLYLINES_MID_RIPRAP_TOP_LEFT = polylines_mid_riprap_top_left
+    public const String POLYLINES_MID_RIPRAP_BOT_LEFT = polylines_mid_riprap_bot_left
+    public const String POLYLINES_MID_RIPRAP_TOP_RIGHT = polylines_mid_riprap_top_right
+    public const String POLYLINES_MID_RIPRAP_BOT_RIGHT = polylines_mid_riprap_bot_right
+    public const Double SECTION_SLOPE_GRADE_DEFAULT = 2
+    public const Double DITCH_OUTER_SLOPE_GRADE_DEFAULT = 1
+    public const Double DITCH_INNER_SLOPE_GRADE_DEFAULT = 1.5
+    public const Double DITCH_BOTTOM_WIDTH_SCH_2_DEFAULT = 0.5
+    public HillsidePart(Construction owner)
+    protected String Moniker { get; }
+    public Double DistBtwAxles { get; set; }
+    public Int32 ConstructionScheme { get; set; }
+    public BasePositions BaseProfile { get; }
+    public Double Consumption { get; set; }
+    public Double MinN { get; set; }
+    public Double L { get; set; }
+    public Double T { get; set; }
+    public Double Tk { get; set; }
+    public Double SectionSlopeGrade { get; set; }
+    public HillsideLayerInfo RiprapLayer { get; set; }
+    public HillsideLayerInfo EndDitchRiprapLayer { get; set; }
+    public List<HillsideStrenLayerInfo> OutputStrenLayers { get; }
+    public Boolean CreateOutputBedStrenCards { get; set; }
+    public Double OutputBedStrenCardLength { get; set; }
+    public Double OutputBedStrenCardWidth { get; set; }
+    public Double PlankThickness { get; set; }
+    public HillsideLayerInfo PlanksLayer { get; set; }
+    public List<HillsideSectionContour> SectionContours { get; }
+    public HillsideHeaderElements HeaderElements { get; }
+    public List<BoolOperation> BoolOperations { get; }
+    public List<DynamicSectionComponent> SectionDwgComponents { get; }
+    public Double InputHeaderSectionOffset { get; set; }
+    public Double HillsideSectionSlopeGrade { get; set; }
+    public Double HillsideDitchInnerSlopeGrade { get; set; }
+    public Double HillsideDitchOuterSlopeGrade { get; set; }
+    public Double HillsideDitchBottomWidthSch2 { get; set; }
+    public HillsideDitchBottomType HillsideDitchBottomTypeSch1 { get; set; }
+    public String Report { get; }
+    public Vector2D AngleAdjustmentGripStart { get; set; }
+    public Vector2D AngleAdjustmentGripEnd { get; set; }
+    public Double DitchSlopeGrade { get; set; }
+    public static void CreateCutouts(Double startX, Double endX, Double width, Double cardLength, Double cardWidth, Int32 side, List<Double> cutoutX, List<Double> cutoutY)
+    protected internal virtual void Refresh(DataContext context)
+    protected internal virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected internal virtual void RefreshClvElements(ClvElement root)
+    public List<DwgEntity> GetTestProfileEntities()
+    protected internal virtual void GetDwgEntities(DwgKeys key, EntityCollection<DwgEntity> entities)
+    protected internal virtual void GetDwgComponents(DwgKeys key, IList<DwgComponent> components)
+    protected internal virtual void GetPolylines(IList<NamedPolyline> namedPolylines)
+    protected internal virtual void GetSectionComponents(IList<DynamicSectionComponent> sectionComponents)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public class HydraulicPart : ConstructionComponent
+    public const String MONIKER = HydraulicPart
+    public HydraulicPart(Construction owner)
+    protected String Moniker { get; }
+    public HydraulicFlowType FlowType { get; set; }
+    public HydraulicCalculationType CalculationType { get; set; }
+    public Boolean IsConicalOrHeightenedHead { get; set; }
+    public Double HeightOrDiameter { get; set; }
+    public Double Width { get; set; }
+    public Double WaterConsumption { get; set; }
+    public HydraulicCalculator CreateCalculator()
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected internal virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+
+public sealed class InfillSinusesPart : ConstructionComponent
+    public const String MONIKER = InfillSinusesPart
+    public const String POLYLINES_TOP_HEIGHT = infill_sinuses_top_height
+    public const String POLYLINES_BOTTOM_HEIGHT = infill_sinuses_bottom_height
+    public InfillSinusesPart(Construction owner)
+    public List<DynamicSectionComponent> SectionDwgComponents { get; }
+    public List<List<List<Vector3D>>> InputHeaderContoursLocal { get; }
+    public List<List<List<Vector3D>>> LeftInputMiddlePartContoursLocal { get; }
+    public List<List<List<Vector3D>>> RightInputMiddlePartContoursLocal { get; }
+    public List<List<List<Vector3D>>> OutputHeaderContoursLocal { get; }
+    public Boolean ConnectHeaderToMiddleSection { get; set; }
+    public Boolean ConnectHeaderSections { get; set; }
+    public Boolean ConnectMiddleSections { get; set; }
+    public Double InfillHeight { get; set; }
+    public Double MiddlePartSectionLeftOffset { get; set; }
+    public Double MiddlePartSectionRightOffset { get; set; }
+    public Color MaterialColor { get; set; }
+    public AreaSign AreaSign { get; set; }
+    public String ElementName { get; set; }
+    public Double LeftHeaderOffsetCutLength { get; set; }
+    public Double RightHeaderOffsetCutLength { get; set; }
+    protected String Moniker { get; }
+    protected internal virtual void Refresh(DataContext context)
+    protected internal virtual void RefreshClvElements(ClvElement root)
+    protected internal virtual void GetSectionComponents(IList<DynamicSectionComponent> sectionComponents)
+    protected internal virtual void GetPolylines(IList<NamedPolyline> namedPolylines)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public class MiddlePart : ConstructionComponent
+    public const String MONIKER = MiddlePart
+    public const Int32 LEFT_SIDE = -1
+    public const Int32 UNKNOW_SIDE = 0
+    public const Int32 RIGHT_SIDE = 1
+    public MiddlePart(Construction owner)
+    protected String Moniker { get; }
+    public IList<AllowedSection> AllowedSections { get; }
+    public Double DistanceBetweenSection { get; set; }
+    public Double DistanceBetweenAxis { get; set; }
+    public Int32 HoleCount { get; set; }
+    public MiddlePartBuildDirection BuildDirection { get; set; }
+    public Boolean CustomBuild { get; set; }
+    public IList<SectionIndex> CustomLinks { get; }
+    public IList<Int32> ExcludedLinks { get; }
+    public IEnumerable<SectionIndex> PlacedLinks { get; }
+    public Double LeftHeaderOffset { get; }
+    public Double RightHeaderOffset { get; }
+    public Double LeftHeaderInside { get; set; }
+    public Double LeftHeaderOutside { get; set; }
+    public Double RightHeaderInside { get; set; }
+    public Double RightHeaderOutside { get; set; }
+    public Double LeftInputAliformLength { get; set; }
+    public Double LeftOutputAliformLength { get; set; }
+    public Double RightInputAliformLength { get; set; }
+    public Double RightOutputAliformLength { get; set; }
+    public List<DynamicElementInsert> DynamicElements { get; }
+    public Shell BoundingShell { get; set; }
+    public Double InletShellExtension { get; set; }
+    public Double OutletShellExtension { get; set; }
+    public List<DynamicSectionComponent> SectionDwgComponents { get; }
+    public Boolean SectionsExist { get; }
+    protected internal virtual void PrepareSpecifications(SpecificationType type, IList<ComponentSpecification> values)
+    protected internal virtual void RefreshClvElements(ClvElement root)
+    protected internal virtual void Refresh(DataContext context)
+    protected internal virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected internal virtual void GetDwgEntities(DwgKeys key, EntityCollection<DwgEntity> entities)
+    protected internal virtual void GetDynamicComponents(DwgKeys key, IList<DynamicComponent> components)
+    protected internal virtual void GetDwgComponents(DwgKeys key, IList<DwgComponent> components)
+    protected internal virtual void GetPolylines(IList<NamedPolyline> namedPolylines)
+    protected internal virtual void GetSectionComponents(IList<DynamicSectionComponent> sectionComponents)
+    public List<String> GetSectionsKeys()
+    public Double GetSectionOffset(String sectionKey)
+    public List<Double> GetLinksOffsets(String sectionKey)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public sealed class MiddlePartGofr : ConstructionComponent
+    public const String MONIKER = MiddlePartGofr
+    public const String POLYLINES_HOLE_TOP_ = mid_part_hole_top_
+    public const String POLYLINES_HOLE_CENTER_ = mid_part_hole_center_
+    public const String POLYLINES_START_HOLE_LEFT = mid_part_start_hole_left
+    public const String POLYLINES_START_HOLE_TRAY = mid_part_start_hole_tray
+    public const String POLYLINES_START_HOLE_RIGHT = mid_part_start_hole_right
+    public MiddlePartGofr(Construction owner)
+    protected String Moniker { get; }
+    public CorrugatedSectionEntry Link { get; }
+    public CorrugatedSectionEntry ConnectingBand { get; }
+    public MiddlePartBuildDirection BuildDirection { get; set; }
+    public TransactableList<Double> CustomSectionLengths { get; }
+    public Double DistanceBetweenAxis { get; set; }
+    public Double ShellRadius { get; set; }
+    public Int32 HoleCount { get; set; }
+    public Double MaxSectionLength { get; set; }
+    public Double SectionZOffset { get; set; }
+    public Double MinOutlet { get; set; }
+    public Double CuttingHeight { get; set; }
+    public CorrugatedArrangement Arrangement { get; set; }
+    public CorrugatedArrangement NonCustomArrangement { get; set; }
+    public Double InputLeftHeaderOffset { get; set; }
+    public Double InputRightHeaderOffset { get; set; }
+    public Double OutputLeftHeaderOffset { get; set; }
+    public Double OutputRightHeaderOffset { get; set; }
+    public Boolean CutOblique { get; set; }
+    public Int32 L1CountInSection { get; set; }

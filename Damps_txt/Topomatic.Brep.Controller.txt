@@ -1,0 +1,11 @@
+﻿// Topomatic.Brep.Controller.txt (часть 1)
+// Topomatic.Brep.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Brep.Controller ===
+
+public class BrepControllerModule : PluginInitializator
+    public BrepControllerModule()
+
+public sealed class BrepControllerModulePluginHost : PluginHostInitializator
+    public BrepControllerModulePluginHost()
+    protected virtual Type[] GetTypes()

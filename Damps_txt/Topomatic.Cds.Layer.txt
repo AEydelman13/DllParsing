@@ -1,0 +1,127 @@
+﻿// Topomatic.Cds.Layer.txt (часть 1)
+// Topomatic.Cds.Layer, версия 16.0.67.40
+
+=== namespace Topomatic.Cds.Layer ===
+
+public sealed class CdsDirectrixLayer : CadViewLayer
+    public CdsDirectrixLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public CdsDrawing Drawing { get; set; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+
+public sealed class CdsLayer : CadViewLayer
+    public static Guid Guid
+    public CdsLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public CdsDrawing Drawing { get; set; }
+    public static CdsLayer GetCdsLayer(CadView cadview)
+    public static CdsLayer GetCdsLayer(CadView cadview, Boolean readOnly)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    public IWrapped<CdsEssence> FindWrapper(CdsEssence essence)
+    public IWrapped<CdsEssence> FindWrapper(Vector3D position, Predicate<CdsEssence> contains)
+
+=== namespace Topomatic.Cds.Layer.Drawers ===
+
+public class EssencesDrawer
+    public EssencesDrawer()
+    public IEnumerable<CdsEssence> Essences { get; set; }
+    public void Invalidate()
+    public void Paint(CadPen pen)
+    public void Layout(Drawing drawing)
+    public void Export(Drawing drawing)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+=== namespace Topomatic.Cds.Layer.Tools ===
+
+public static class CdsDrawingTools
+    public static Matrix PrepareMatrix(CdsEssence essence, Matrix init)
+    public static IList<CdsDrawingTools.ConnectorIndex> PrepareConnectors(IEnumerable<CdsBoard> boards, CdsPointerElem element)
+    public static Vector2D PaintConnectors(IList<CdsDrawingTools.ConnectorIndex> connectors, CadPen pen, CdsPointerElem essence, BoundingBox2D frame, Vector2D position)
+    public static String AssignToSize(CdsEssence essence, CdsSize size, Double value)
+    nested: ConnectorIndex
+
+public struct CdsDrawingTools.ConnectorIndex
+    public CdsPointerElem Element
+    public Int32 Index
+    public Vector2D Position
+
+public class CdsDrawingTools.
+.
+
+    public CdsDrawingTools.
+.
+(Boolean )
+    public Vector2D 
+()
+    public Vector2D 
+()
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public Boolean 
+(Double )
+
+=== namespace Topomatic.Cds.Layer.TypedCollection ===
+
+public sealed class CdsRuntimeTypedCollection
+    public CdsRuntimeTypedCollection()
+    public String LibraryUid { get; }
+    public TypedObject FindObject(String uid)
+    public String FindPath(String uid)
+    public IEnumerable<String> FindUids(String parentType, ImPropertyFilter filter)
+
+public sealed class CdsRuntimeTypedCollectionElement : ImViewElement
+    protected CdsRuntimeTypedCollectionElement()
+    public CdsRuntimeTypedCollectionElement(String pathId, UInt32 boardId)
+    public String Name { get; }
+    public Boolean IsUpdating { get; }
+    protected virtual String GetTypeAlias()
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual ImTypeDescriptor GetObjectType()
+    public virtual void SetObjectType(ImTypeDescriptor type)
+    public virtual ImProperties GetProperties()
+    public virtual ImDocument GetDocument(String name)
+    public virtual GeometryModel3D GetModel()
+    public virtual IEnumerable<String> GetDocuments()
+    public virtual Boolean GetView(Model3DView view, DwgBlock block, Matrix transform, Double mapscale)
+    public virtual Boolean GetLimits(Model3DView view, Matrix transform, BoundingBox2D limits, Double mapscale)
+    public void BeginUpdate()
+    public void EndUpdate()

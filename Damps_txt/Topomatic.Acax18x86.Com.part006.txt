@@ -1,0 +1,1000 @@
+﻿// Topomatic.Acax18x86.Com.part006.txt (часть 6)
+    public Double IAcadDimRadialLarge2_AltUnitsScale { get; set; }
+    public Double IAcadDimRadialLarge2_AltRoundDistance { get; set; }
+    public AcDimPrecision IAcadDimRadialLarge2_AltTolerancePrecision { get; set; }
+    public AcDimUnits IAcadDimRadialLarge2_AltUnitsFormat { get; set; }
+    public String IAcadDimRadialLarge2_AltTextPrefix { get; set; }
+    public String IAcadDimRadialLarge2_AltTextSuffix { get; set; }
+    public AcDimCenterType IAcadDimRadialLarge2_CenterType { get; set; }
+    public Double IAcadDimRadialLarge2_CenterMarkSize { get; set; }
+    public ACAD_COLOR IAcadDimRadialLarge2_DimensionLineColor { get; set; }
+    public AcDimPrecision IAcadDimRadialLarge2_PrimaryUnitsPrecision { get; set; }
+    public AcDimFractionType IAcadDimRadialLarge2_FractionFormat { get; set; }
+    public AcDimFit IAcadDimRadialLarge2_Fit { get; set; }
+    public Double IAcadDimRadialLarge2_LinearScaleFactor { get; set; }
+    public AcDimLUnits IAcadDimRadialLarge2_UnitsFormat { get; set; }
+    public Double IAcadDimRadialLarge2_RoundDistance { get; set; }
+    public Boolean IAcadDimRadialLarge2_DimLineSuppress { get; set; }
+    public Boolean IAcadDimRadialLarge2_TextInsideAlign { get; set; }
+    public Boolean IAcadDimRadialLarge2_TextInside { get; set; }
+    public Boolean IAcadDimRadialLarge2_ForceLineInside { get; set; }
+    public Boolean IAcadDimRadialLarge2_TextOutsideAlign { get; set; }
+    public Boolean IAcadDimRadialLarge2_AltSuppressLeadingZeros { get; set; }
+    public Boolean IAcadDimRadialLarge2_AltSuppressTrailingZeros { get; set; }
+    public Boolean IAcadDimRadialLarge2_AltSuppressZeroFeet { get; set; }
+    public Boolean IAcadDimRadialLarge2_AltSuppressZeroInches { get; set; }
+    public Boolean IAcadDimRadialLarge2_AltToleranceSuppressLeadingZeros { get; set; }
+    public Boolean IAcadDimRadialLarge2_AltToleranceSuppressTrailingZeros { get; set; }
+    public Boolean IAcadDimRadialLarge2_AltToleranceSuppressZeroFeet { get; set; }
+    public Boolean IAcadDimRadialLarge2_AltToleranceSuppressZeroInches { get; set; }
+    public Boolean IAcadDimRadialLarge2_SuppressZeroFeet { get; set; }
+    public Boolean IAcadDimRadialLarge2_SuppressZeroInches { get; set; }
+    public Boolean IAcadDimRadialLarge2_ToleranceSuppressZeroFeet { get; set; }
+    public Boolean IAcadDimRadialLarge2_ToleranceSuppressZeroInches { get; set; }
+    public ACAD_LWEIGHT IAcadDimRadialLarge2_DimensionLineWeight { get; set; }
+    public Double IAcadDimRadialLarge2_ArrowheadSize { get; set; }
+    public AcDimArrowheadType IAcadDimRadialLarge2_ArrowheadType { get; set; }
+    public Double IAcadDimRadialLarge2_Measurement { get; }
+    public String IAcadDimRadialLarge2_ArrowheadBlock { get; set; }
+    public Object IAcadDimRadialLarge2_OverrideCenter { get; set; }
+    public Object IAcadDimRadialLarge2_JogLocation { get; set; }
+    public Double IAcadDimRadialLarge2_JogAngle { get; set; }
+    public Object IAcadDimRadialLarge2_Center { get; set; }
+    public Object IAcadDimRadialLarge2_ChordPoint { get; set; }
+    public String IAcadDimRadialLarge2_DimensionLinetype { get; set; }
+    public String EntityTransparency { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void IAcadDimRadialLarge2_set_JogAngle(Double JogAngle)
+    public virtual Object IAcadDimRadialLarge2_get_Center()
+    public virtual void IAcadDimRadialLarge2_set_Center(Object pVar)
+    public virtual Object IAcadDimRadialLarge2_get_ChordPoint()
+    public virtual void IAcadDimRadialLarge2_set_ChordPoint(Object pVal)
+    public virtual String IAcadDimRadialLarge2_get_DimensionLinetype()
+    public virtual void IAcadDimRadialLarge2_set_DimensionLinetype(String Linetype)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual Double IAcadDimRadialLarge2_get_CenterMarkSize()
+    public virtual void IAcadDimRadialLarge2_set_CenterMarkSize(Double Type)
+    public virtual ACAD_COLOR IAcadDimRadialLarge2_get_DimensionLineColor()
+    public virtual void IAcadDimRadialLarge2_set_DimensionLineColor(ACAD_COLOR Type)
+    public virtual AcDimPrecision IAcadDimRadialLarge2_get_PrimaryUnitsPrecision()
+    public virtual void IAcadDimRadialLarge2_set_PrimaryUnitsPrecision(AcDimPrecision Prec)
+    public virtual AcDimFractionType IAcadDimRadialLarge2_get_FractionFormat()
+    public virtual void IAcadDimRadialLarge2_set_FractionFormat(AcDimFractionType Type)
+    public virtual AcDimFit IAcadDimRadialLarge2_get_Fit()
+    public virtual void IAcadDimRadialLarge2_set_Fit(AcDimFit fittype)
+    public virtual Double IAcadDimRadialLarge2_get_LinearScaleFactor()
+    public virtual void IAcadDimRadialLarge2_set_LinearScaleFactor(Double Type)
+    public virtual AcDimLUnits IAcadDimRadialLarge2_get_UnitsFormat()
+    public virtual void IAcadDimRadialLarge2_set_UnitsFormat(AcDimLUnits format)
+    public virtual Double IAcadDimRadialLarge2_get_RoundDistance()
+    public virtual void IAcadDimRadialLarge2_set_RoundDistance(Double Distance)
+    public virtual Boolean IAcadDimRadialLarge2_get_DimLineSuppress()
+    public virtual void IAcadDimRadialLarge2_set_DimLineSuppress(Boolean bSuppress)
+    public virtual Boolean IAcadDimRadialLarge2_get_TextInsideAlign()
+    public virtual void IAcadDimRadialLarge2_set_TextInsideAlign(Boolean bInside)
+    public virtual Boolean IAcadDimRadialLarge2_get_TextInside()
+    public virtual void IAcadDimRadialLarge2_set_TextInside(Boolean bInside)
+    public virtual Boolean IAcadDimRadialLarge2_get_ForceLineInside()
+    public virtual void IAcadDimRadialLarge2_set_ForceLineInside(Boolean bInside)
+    public virtual Boolean IAcadDimRadialLarge2_get_TextOutsideAlign()
+    public virtual void IAcadDimRadialLarge2_set_TextOutsideAlign(Boolean bInside)
+    public virtual Boolean IAcadDimRadialLarge2_get_AltSuppressLeadingZeros()
+    public virtual void IAcadDimRadialLarge2_set_AltSuppressLeadingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_AltSuppressTrailingZeros()
+    public virtual void IAcadDimRadialLarge2_set_AltSuppressTrailingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_AltSuppressZeroFeet()
+    public virtual void IAcadDimRadialLarge2_set_AltSuppressZeroFeet(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_AltSuppressZeroInches()
+    public virtual void IAcadDimRadialLarge2_set_AltSuppressZeroInches(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_AltToleranceSuppressLeadingZeros()
+    public virtual void IAcadDimRadialLarge2_set_AltToleranceSuppressLeadingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_AltToleranceSuppressTrailingZeros()
+    public virtual void IAcadDimRadialLarge2_set_AltToleranceSuppressTrailingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_AltToleranceSuppressZeroFeet()
+    public virtual void IAcadDimRadialLarge2_set_AltToleranceSuppressZeroFeet(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_AltToleranceSuppressZeroInches()
+    public virtual void IAcadDimRadialLarge2_set_AltToleranceSuppressZeroInches(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_SuppressZeroFeet()
+    public virtual void IAcadDimRadialLarge2_set_SuppressZeroFeet(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_SuppressZeroInches()
+    public virtual void IAcadDimRadialLarge2_set_SuppressZeroInches(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_ToleranceSuppressZeroFeet()
+    public virtual void IAcadDimRadialLarge2_set_ToleranceSuppressZeroFeet(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_ToleranceSuppressZeroInches()
+    public virtual void IAcadDimRadialLarge2_set_ToleranceSuppressZeroInches(Boolean bVal)
+    public virtual ACAD_LWEIGHT IAcadDimRadialLarge2_get_DimensionLineWeight()
+    public virtual void IAcadDimRadialLarge2_set_DimensionLineWeight(ACAD_LWEIGHT weight)
+    public virtual Double IAcadDimRadialLarge2_get_ArrowheadSize()
+    public virtual void IAcadDimRadialLarge2_set_ArrowheadSize(Double size)
+    public virtual AcDimArrowheadType IAcadDimRadialLarge2_get_ArrowheadType()
+    public virtual void IAcadDimRadialLarge2_set_ArrowheadType(AcDimArrowheadType Type)
+    public virtual Double IAcadDimRadialLarge2_get_Measurement()
+    public virtual String IAcadDimRadialLarge2_get_ArrowheadBlock()
+    public virtual void IAcadDimRadialLarge2_set_ArrowheadBlock(String BlockName)
+    public virtual Object IAcadDimRadialLarge2_get_OverrideCenter()
+    public virtual void IAcadDimRadialLarge2_set_OverrideCenter(Object overrideCenterPos)
+    public virtual Object IAcadDimRadialLarge2_get_JogLocation()
+    public virtual void IAcadDimRadialLarge2_set_JogLocation(Object jogPos)
+    public virtual Double IAcadDimRadialLarge2_get_JogAngle()
+    public virtual ACAD_COLOR IAcadDimRadialLarge2_get_TextColor()
+    public virtual void IAcadDimRadialLarge2_set_TextColor(ACAD_COLOR color)
+    public virtual String IAcadDimRadialLarge2_get_DecimalSeparator()
+    public virtual void IAcadDimRadialLarge2_set_DecimalSeparator(String character)
+    public virtual Double IAcadDimRadialLarge2_get_TextGap()
+    public virtual void IAcadDimRadialLarge2_set_TextGap(Double Offset)
+    public virtual String IAcadDimRadialLarge2_get_TextPrefix()
+    public virtual void IAcadDimRadialLarge2_set_TextPrefix(String prefix)
+    public virtual String IAcadDimRadialLarge2_get_TextSuffix()
+    public virtual void IAcadDimRadialLarge2_set_TextSuffix(String suffix)
+    public virtual Double IAcadDimRadialLarge2_get_ScaleFactor()
+    public virtual void IAcadDimRadialLarge2_set_ScaleFactor(Double factor)
+    public virtual AcDimVerticalJustification IAcadDimRadialLarge2_get_VerticalTextPosition()
+    public virtual void IAcadDimRadialLarge2_set_VerticalTextPosition(AcDimVerticalJustification Type)
+    public virtual AcDimPrecision IAcadDimRadialLarge2_get_TolerancePrecision()
+    public virtual void IAcadDimRadialLarge2_set_TolerancePrecision(AcDimPrecision precision)
+    public virtual Double IAcadDimRadialLarge2_get_ToleranceHeightScale()
+    public virtual void IAcadDimRadialLarge2_set_ToleranceHeightScale(Double scale)
+    public virtual Double IAcadDimRadialLarge2_get_ToleranceLowerLimit()
+    public virtual void IAcadDimRadialLarge2_set_ToleranceLowerLimit(Double lower)
+    public virtual AcDimTextMovement IAcadDimRadialLarge2_get_TextMovement()
+    public virtual void IAcadDimRadialLarge2_set_TextMovement(AcDimTextMovement Move)
+    public virtual AcDimToleranceMethod IAcadDimRadialLarge2_get_ToleranceDisplay()
+    public virtual void IAcadDimRadialLarge2_set_ToleranceDisplay(AcDimToleranceMethod method)
+    public virtual AcDimToleranceJustify IAcadDimRadialLarge2_get_ToleranceJustification()
+    public virtual void IAcadDimRadialLarge2_set_ToleranceJustification(AcDimToleranceJustify method)
+    public virtual Double IAcadDimRadialLarge2_get_ToleranceUpperLimit()
+    public virtual void IAcadDimRadialLarge2_set_ToleranceUpperLimit(Double upper)
+    public virtual String IAcadDimRadialLarge2_get_TextStyle()
+    public virtual void IAcadDimRadialLarge2_set_TextStyle(String style)
+    public virtual Double IAcadDimRadialLarge2_get_TextHeight()
+    public virtual void IAcadDimRadialLarge2_set_TextHeight(Double Height)
+    public virtual Boolean IAcadDimRadialLarge2_get_SuppressLeadingZeros()
+    public virtual void IAcadDimRadialLarge2_set_SuppressLeadingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_SuppressTrailingZeros()
+    public virtual void IAcadDimRadialLarge2_set_SuppressTrailingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_ToleranceSuppressLeadingZeros()
+    public virtual void IAcadDimRadialLarge2_set_ToleranceSuppressLeadingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_ToleranceSuppressTrailingZeros()
+    public virtual void IAcadDimRadialLarge2_set_ToleranceSuppressTrailingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_TextFill()
+    public virtual void IAcadDimRadialLarge2_set_TextFill(Boolean bVal)
+    public virtual ACAD_COLOR IAcadDimRadialLarge2_get_TextFillColor()
+    public virtual void IAcadDimRadialLarge2_set_TextFillColor(ACAD_COLOR color)
+    public virtual Boolean IAcadDimRadialLarge2_get_DimTxtDirection()
+    public virtual void IAcadDimRadialLarge2_set_DimTxtDirection(Boolean bVal)
+    public virtual Boolean IAcadDimRadialLarge2_get_AltUnits()
+    public virtual void IAcadDimRadialLarge2_set_AltUnits(Boolean bAlternate)
+    public virtual AcDimPrecision IAcadDimRadialLarge2_get_AltUnitsPrecision()
+    public virtual void IAcadDimRadialLarge2_set_AltUnitsPrecision(AcDimPrecision precision)
+    public virtual Double IAcadDimRadialLarge2_get_AltUnitsScale()
+    public virtual void IAcadDimRadialLarge2_set_AltUnitsScale(Double scale)
+    public virtual Double IAcadDimRadialLarge2_get_AltRoundDistance()
+    public virtual void IAcadDimRadialLarge2_set_AltRoundDistance(Double Distance)
+    public virtual AcDimPrecision IAcadDimRadialLarge2_get_AltTolerancePrecision()
+    public virtual void IAcadDimRadialLarge2_set_AltTolerancePrecision(AcDimPrecision Distance)
+    public virtual AcDimUnits IAcadDimRadialLarge2_get_AltUnitsFormat()
+    public virtual void IAcadDimRadialLarge2_set_AltUnitsFormat(AcDimUnits Units)
+    public virtual String IAcadDimRadialLarge2_get_AltTextPrefix()
+    public virtual void IAcadDimRadialLarge2_set_AltTextPrefix(String prefix)
+    public virtual String IAcadDimRadialLarge2_get_AltTextSuffix()
+    public virtual void IAcadDimRadialLarge2_set_AltTextSuffix(String prefix)
+    public virtual AcDimCenterType IAcadDimRadialLarge2_get_CenterType()
+    public virtual void IAcadDimRadialLarge2_set_CenterType(AcDimCenterType Type)
+    public virtual String IAcadDimRadialLarge2_get_Handle()
+    public virtual String IAcadDimRadialLarge2_get_ObjectName()
+    public virtual void IAcadDimRadialLarge2_GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void IAcadDimRadialLarge2_SetXData(Object XDataType, Object XDataValue)
+    public virtual void IAcadDimRadialLarge2_Delete()
+    public virtual Int32 IAcadDimRadialLarge2_get_ObjectID()
+    public virtual Object IAcadDimRadialLarge2_get_Application()
+    public virtual AcadDatabase IAcadDimRadialLarge2_get_Database()
+    public virtual Boolean IAcadDimRadialLarge2_get_HasExtensionDictionary()
+    public virtual AcadDictionary IAcadDimRadialLarge2_GetExtensionDictionary()
+    public virtual Int32 IAcadDimRadialLarge2_get_OwnerID()
+    public virtual Object IAcadDimRadialLarge2_get_Document()
+    public virtual void IAcadDimRadialLarge2_Erase()
+    public virtual AcadAcCmColor IAcadDimRadialLarge2_get_TrueColor()
+    public virtual void IAcadDimRadialLarge2_set_TrueColor(AcadAcCmColor pColor)
+    public virtual String IAcadDimRadialLarge2_get_Layer()
+    public virtual void IAcadDimRadialLarge2_set_Layer(String Layer)
+    public virtual String IAcadDimRadialLarge2_get_Linetype()
+    public virtual void IAcadDimRadialLarge2_set_Linetype(String Linetype)
+    public virtual Double IAcadDimRadialLarge2_get_LinetypeScale()
+    public virtual void IAcadDimRadialLarge2_set_LinetypeScale(Double ltScale)
+    public virtual Boolean IAcadDimRadialLarge2_get_Visible()
+    public virtual void IAcadDimRadialLarge2_set_Visible(Boolean bVisible)
+    public virtual Object IAcadDimRadialLarge2_ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object IAcadDimRadialLarge2_ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void IAcadDimRadialLarge2_Highlight(Boolean HighlightFlag)
+    public virtual Object IAcadDimRadialLarge2_Copy()
+    public virtual void IAcadDimRadialLarge2_Move(Object FromPoint, Object ToPoint)
+    public virtual void IAcadDimRadialLarge2_Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void IAcadDimRadialLarge2_Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object IAcadDimRadialLarge2_Mirror(Object Point1, Object Point2)
+    public virtual Object IAcadDimRadialLarge2_Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void IAcadDimRadialLarge2_ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void IAcadDimRadialLarge2_TransformBy(Object TransformationMatrix)
+    public virtual void IAcadDimRadialLarge2_Update()
+    public virtual void IAcadDimRadialLarge2_GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IAcadDimRadialLarge2_IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual String IAcadDimRadialLarge2_get_PlotStyleName()
+    public virtual void IAcadDimRadialLarge2_set_PlotStyleName(String plotStyle)
+    public virtual ACAD_LWEIGHT IAcadDimRadialLarge2_get_Lineweight()
+    public virtual void IAcadDimRadialLarge2_set_Lineweight(ACAD_LWEIGHT Lineweight)
+    public virtual AcadHyperlinks IAcadDimRadialLarge2_get_Hyperlinks()
+    public virtual String IAcadDimRadialLarge2_get_Material()
+    public virtual void IAcadDimRadialLarge2_set_Material(String Material)
+    public virtual String IAcadDimRadialLarge2_get_EntityName()
+    public virtual Int32 IAcadDimRadialLarge2_get_EntityType()
+    public virtual ACAD_COLOR IAcadDimRadialLarge2_get_color()
+    public virtual void IAcadDimRadialLarge2_set_color(ACAD_COLOR color)
+    public virtual Object IAcadDimRadialLarge2_get_Normal()
+    public virtual void IAcadDimRadialLarge2_set_Normal(Object Normal)
+    public virtual Double IAcadDimRadialLarge2_get_Rotation()
+    public virtual void IAcadDimRadialLarge2_set_Rotation(Double rotAngle)
+    public virtual Object IAcadDimRadialLarge2_get_TextPosition()
+    public virtual void IAcadDimRadialLarge2_set_TextPosition(Object textPos)
+    public virtual Double IAcadDimRadialLarge2_get_TextRotation()
+    public virtual void IAcadDimRadialLarge2_set_TextRotation(Double rotAngle)
+    public virtual String IAcadDimRadialLarge2_get_TextOverride()
+    public virtual void IAcadDimRadialLarge2_set_TextOverride(String bstrText)
+    public virtual String IAcadDimRadialLarge2_get_StyleName()
+    public virtual void IAcadDimRadialLarge2_set_StyleName(String bstrName)
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface AcadDimRotated
+
+public class AcadDimRotatedClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object Normal { get; set; }
+    public Double Rotation { get; set; }
+    public Object TextPosition { get; set; }
+    public Double TextRotation { get; set; }
+    public String TextOverride { get; set; }
+    public String StyleName { get; set; }
+    public ACAD_COLOR TextColor { get; set; }
+    public String DecimalSeparator { get; set; }
+    public Double TextGap { get; set; }
+    public String TextPrefix { get; set; }
+    public String TextSuffix { get; set; }
+    public Double ScaleFactor { get; set; }
+    public AcDimVerticalJustification VerticalTextPosition { get; set; }
+    public AcDimPrecision TolerancePrecision { get; set; }
+    public Double ToleranceHeightScale { get; set; }
+    public Double ToleranceLowerLimit { get; set; }
+    public AcDimTextMovement TextMovement { get; set; }
+    public AcDimToleranceMethod ToleranceDisplay { get; set; }
+    public AcDimToleranceJustify ToleranceJustification { get; set; }
+    public Double ToleranceUpperLimit { get; set; }
+    public String TextStyle { get; set; }
+    public Double TextHeight { get; set; }
+    public Boolean SuppressLeadingZeros { get; set; }
+    public Boolean SuppressTrailingZeros { get; set; }
+    public Boolean ToleranceSuppressLeadingZeros { get; set; }
+    public Boolean ToleranceSuppressTrailingZeros { get; set; }
+    public Boolean TextFill { get; set; }
+    public ACAD_COLOR TextFillColor { get; set; }
+    public Boolean DimTxtDirection { get; set; }
+    public Boolean AltUnits { get; set; }
+    public AcDimPrecision AltUnitsPrecision { get; set; }
+    public Double AltUnitsScale { get; set; }
+    public Double AltRoundDistance { get; set; }
+    public AcDimPrecision AltTolerancePrecision { get; set; }
+    public AcDimUnits AltUnitsFormat { get; set; }
+    public String AltTextPrefix { get; set; }
+    public String AltTextSuffix { get; set; }
+    public ACAD_COLOR DimensionLineColor { get; set; }
+    public ACAD_COLOR ExtensionLineColor { get; set; }
+    public AcDimPrecision PrimaryUnitsPrecision { get; set; }
+    public Double DimensionLineExtend { get; set; }
+    public Double ExtensionLineExtend { get; set; }
+    public AcDimFit Fit { get; set; }
+    public AcDimFractionType FractionFormat { get; set; }
+    public AcDimHorizontalJustification HorizontalTextPosition { get; set; }
+    public Double LinearScaleFactor { get; set; }
+    public AcDimLUnits UnitsFormat { get; set; }
+    public ACAD_LWEIGHT ExtensionLineWeight { get; set; }
+    public Double RoundDistance { get; set; }
+    public Boolean DimLine1Suppress { get; set; }
+    public Boolean DimLine2Suppress { get; set; }
+    public Boolean ExtLine1Suppress { get; set; }
+    public Boolean ExtLine2Suppress { get; set; }
+    public Boolean DimLineInside { get; set; }
+    public Boolean TextInsideAlign { get; set; }
+    public Boolean TextInside { get; set; }
+    public Boolean ForceLineInside { get; set; }
+    public Boolean TextOutsideAlign { get; set; }
+    public Double ExtensionLineOffset { get; set; }
+    public Boolean AltSuppressLeadingZeros { get; set; }
+    public Boolean AltSuppressTrailingZeros { get; set; }
+    public Boolean AltSuppressZeroFeet { get; set; }
+    public Boolean AltSuppressZeroInches { get; set; }
+    public Boolean AltToleranceSuppressLeadingZeros { get; set; }
+    public Boolean AltToleranceSuppressTrailingZeros { get; set; }
+    public Boolean AltToleranceSuppressZeroFeet { get; set; }
+    public Boolean AltToleranceSuppressZeroInches { get; set; }
+    public Boolean SuppressZeroFeet { get; set; }
+    public Boolean SuppressZeroInches { get; set; }
+    public Boolean ToleranceSuppressZeroFeet { get; set; }
+    public Boolean ToleranceSuppressZeroInches { get; set; }
+    public ACAD_LWEIGHT DimensionLineWeight { get; set; }
+    public Double ArrowheadSize { get; set; }
+    public AcDimArrowheadType Arrowhead1Type { get; set; }
+    public AcDimArrowheadType Arrowhead2Type { get; set; }
+    public Double Measurement { get; }
+    public String Arrowhead1Block { get; set; }
+    public String Arrowhead2Block { get; set; }
+    public String DimensionLinetype { get; set; }
+    public String ExtLine1Linetype { get; set; }
+    public String ExtLine2Linetype { get; set; }
+    public Boolean ExtLineFixedLenSuppress { get; set; }
+    public Double ExtLineFixedLen { get; set; }
+    public Boolean DimConstrForm { get; set; }
+    public Boolean DimConstrReference { get; set; }
+    public String DimConstrName { get; set; }
+    public String DimConstrExpression { get; set; }
+    public String DimConstrValue { get; set; }
+    public String DimConstrDesc { get; set; }
+    public String SubUnitsSuffix { get; set; }
+    public Double SubUnitsFactor { get; set; }
+    public String AltSubUnitsSuffix { get; set; }
+    public Double AltSubUnitsFactor { get; set; }
+    public String IAcadDimRotated2_Handle { get; }
+    public String IAcadDimRotated2_ObjectName { get; }
+    public Int32 IAcadDimRotated2_ObjectID { get; }
+    public Object IAcadDimRotated2_Application { get; }
+    public AcadDatabase IAcadDimRotated2_Database { get; }
+    public Boolean IAcadDimRotated2_HasExtensionDictionary { get; }
+    public Int32 IAcadDimRotated2_OwnerID { get; }
+    public Object IAcadDimRotated2_Document { get; }
+    public AcadAcCmColor IAcadDimRotated2_TrueColor { get; set; }
+    public String IAcadDimRotated2_Layer { get; set; }
+    public String IAcadDimRotated2_Linetype { get; set; }
+    public Double IAcadDimRotated2_LinetypeScale { get; set; }
+    public Boolean IAcadDimRotated2_Visible { get; set; }
+    public String IAcadDimRotated2_PlotStyleName { get; set; }
+    public ACAD_LWEIGHT IAcadDimRotated2_Lineweight { get; set; }
+    public AcadHyperlinks IAcadDimRotated2_Hyperlinks { get; }
+    public String IAcadDimRotated2_Material { get; set; }
+    public String IAcadDimRotated2_EntityName { get; }
+    public Int32 IAcadDimRotated2_EntityType { get; }
+    public ACAD_COLOR IAcadDimRotated2_color { get; set; }
+    public Object IAcadDimRotated2_Normal { get; set; }
+    public Double IAcadDimRotated2_Rotation { get; set; }
+    public Object IAcadDimRotated2_TextPosition { get; set; }
+    public Double IAcadDimRotated2_TextRotation { get; set; }
+    public String IAcadDimRotated2_TextOverride { get; set; }
+    public String IAcadDimRotated2_StyleName { get; set; }
+    public ACAD_COLOR IAcadDimRotated2_TextColor { get; set; }
+    public String IAcadDimRotated2_DecimalSeparator { get; set; }
+    public Double IAcadDimRotated2_TextGap { get; set; }
+    public String IAcadDimRotated2_TextPrefix { get; set; }
+    public String IAcadDimRotated2_TextSuffix { get; set; }
+    public Double IAcadDimRotated2_ScaleFactor { get; set; }
+    public AcDimVerticalJustification IAcadDimRotated2_VerticalTextPosition { get; set; }
+    public AcDimPrecision IAcadDimRotated2_TolerancePrecision { get; set; }
+    public Double IAcadDimRotated2_ToleranceHeightScale { get; set; }
+    public Double IAcadDimRotated2_ToleranceLowerLimit { get; set; }
+    public AcDimTextMovement IAcadDimRotated2_TextMovement { get; set; }
+    public AcDimToleranceMethod IAcadDimRotated2_ToleranceDisplay { get; set; }
+    public AcDimToleranceJustify IAcadDimRotated2_ToleranceJustification { get; set; }
+    public Double IAcadDimRotated2_ToleranceUpperLimit { get; set; }
+    public String IAcadDimRotated2_TextStyle { get; set; }
+    public Double IAcadDimRotated2_TextHeight { get; set; }
+    public Boolean IAcadDimRotated2_SuppressLeadingZeros { get; set; }
+    public Boolean IAcadDimRotated2_SuppressTrailingZeros { get; set; }
+    public Boolean IAcadDimRotated2_ToleranceSuppressLeadingZeros { get; set; }
+    public Boolean IAcadDimRotated2_ToleranceSuppressTrailingZeros { get; set; }
+    public Boolean IAcadDimRotated2_TextFill { get; set; }
+    public ACAD_COLOR IAcadDimRotated2_TextFillColor { get; set; }
+    public Boolean IAcadDimRotated2_DimTxtDirection { get; set; }
+    public Boolean IAcadDimRotated2_AltUnits { get; set; }
+    public AcDimPrecision IAcadDimRotated2_AltUnitsPrecision { get; set; }
+    public Double IAcadDimRotated2_AltUnitsScale { get; set; }
+    public Double IAcadDimRotated2_AltRoundDistance { get; set; }
+    public AcDimPrecision IAcadDimRotated2_AltTolerancePrecision { get; set; }
+    public AcDimUnits IAcadDimRotated2_AltUnitsFormat { get; set; }
+    public String IAcadDimRotated2_AltTextPrefix { get; set; }
+    public String IAcadDimRotated2_AltTextSuffix { get; set; }
+    public ACAD_COLOR IAcadDimRotated2_DimensionLineColor { get; set; }
+    public ACAD_COLOR IAcadDimRotated2_ExtensionLineColor { get; set; }
+    public AcDimPrecision IAcadDimRotated2_PrimaryUnitsPrecision { get; set; }
+    public Double IAcadDimRotated2_DimensionLineExtend { get; set; }
+    public Double IAcadDimRotated2_ExtensionLineExtend { get; set; }
+    public AcDimFit IAcadDimRotated2_Fit { get; set; }
+    public AcDimFractionType IAcadDimRotated2_FractionFormat { get; set; }
+    public AcDimHorizontalJustification IAcadDimRotated2_HorizontalTextPosition { get; set; }
+    public Double IAcadDimRotated2_LinearScaleFactor { get; set; }
+    public AcDimLUnits IAcadDimRotated2_UnitsFormat { get; set; }
+    public ACAD_LWEIGHT IAcadDimRotated2_ExtensionLineWeight { get; set; }
+    public Double IAcadDimRotated2_RoundDistance { get; set; }
+    public Boolean IAcadDimRotated2_DimLine1Suppress { get; set; }
+    public Boolean IAcadDimRotated2_DimLine2Suppress { get; set; }
+    public Boolean IAcadDimRotated2_ExtLine1Suppress { get; set; }
+    public Boolean IAcadDimRotated2_ExtLine2Suppress { get; set; }
+    public Boolean IAcadDimRotated2_DimLineInside { get; set; }
+    public Boolean IAcadDimRotated2_TextInsideAlign { get; set; }
+    public Boolean IAcadDimRotated2_TextInside { get; set; }
+    public Boolean IAcadDimRotated2_ForceLineInside { get; set; }
+    public Boolean IAcadDimRotated2_TextOutsideAlign { get; set; }
+    public Double IAcadDimRotated2_ExtensionLineOffset { get; set; }
+    public Boolean IAcadDimRotated2_AltSuppressLeadingZeros { get; set; }
+    public Boolean IAcadDimRotated2_AltSuppressTrailingZeros { get; set; }
+    public Boolean IAcadDimRotated2_AltSuppressZeroFeet { get; set; }
+    public Boolean IAcadDimRotated2_AltSuppressZeroInches { get; set; }
+    public Boolean IAcadDimRotated2_AltToleranceSuppressLeadingZeros { get; set; }
+    public Boolean IAcadDimRotated2_AltToleranceSuppressTrailingZeros { get; set; }
+    public Boolean IAcadDimRotated2_AltToleranceSuppressZeroFeet { get; set; }
+    public Boolean IAcadDimRotated2_AltToleranceSuppressZeroInches { get; set; }
+    public Boolean IAcadDimRotated2_SuppressZeroFeet { get; set; }
+    public Boolean IAcadDimRotated2_SuppressZeroInches { get; set; }
+    public Boolean IAcadDimRotated2_ToleranceSuppressZeroFeet { get; set; }
+    public Boolean IAcadDimRotated2_ToleranceSuppressZeroInches { get; set; }
+    public ACAD_LWEIGHT IAcadDimRotated2_DimensionLineWeight { get; set; }
+    public Double IAcadDimRotated2_ArrowheadSize { get; set; }
+    public AcDimArrowheadType IAcadDimRotated2_Arrowhead1Type { get; set; }
+    public AcDimArrowheadType IAcadDimRotated2_Arrowhead2Type { get; set; }
+    public Double IAcadDimRotated2_Measurement { get; }
+    public String IAcadDimRotated2_Arrowhead1Block { get; set; }
+    public String IAcadDimRotated2_Arrowhead2Block { get; set; }
+    public String IAcadDimRotated2_DimensionLinetype { get; set; }
+    public String IAcadDimRotated2_ExtLine1Linetype { get; set; }
+    public String IAcadDimRotated2_ExtLine2Linetype { get; set; }
+    public Boolean IAcadDimRotated2_ExtLineFixedLenSuppress { get; set; }
+    public Double IAcadDimRotated2_ExtLineFixedLen { get; set; }
+    public Boolean IAcadDimRotated2_DimConstrForm { get; set; }
+    public Boolean IAcadDimRotated2_DimConstrReference { get; set; }
+    public String IAcadDimRotated2_DimConstrName { get; set; }
+    public String IAcadDimRotated2_DimConstrExpression { get; set; }
+    public String IAcadDimRotated2_DimConstrValue { get; set; }
+    public String IAcadDimRotated2_DimConstrDesc { get; set; }
+    public String IAcadDimRotated2_SubUnitsSuffix { get; set; }
+    public Double IAcadDimRotated2_SubUnitsFactor { get; set; }
+    public String IAcadDimRotated2_AltSubUnitsSuffix { get; set; }
+    public Double IAcadDimRotated2_AltSubUnitsFactor { get; set; }
+    public String EntityTransparency { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void IAcadDimRotated2_set_DimConstrForm(Boolean bIsDynamic)
+    public virtual Boolean IAcadDimRotated2_get_DimConstrReference()
+    public virtual void IAcadDimRotated2_set_DimConstrReference(Boolean bIsReference)
+    public virtual String IAcadDimRotated2_get_DimConstrName()
+    public virtual void IAcadDimRotated2_set_DimConstrName(String bstrName)
+    public virtual String IAcadDimRotated2_get_DimConstrExpression()
+    public virtual void IAcadDimRotated2_set_DimConstrExpression(String bstrExpression)
+    public virtual String IAcadDimRotated2_get_DimConstrValue()
+    public virtual void IAcadDimRotated2_set_DimConstrValue(String Value)
+    public virtual String IAcadDimRotated2_get_DimConstrDesc()
+    public virtual void IAcadDimRotated2_set_DimConstrDesc(String bstrDescription)
+    public virtual String IAcadDimRotated2_get_SubUnitsSuffix()
+    public virtual void IAcadDimRotated2_set_SubUnitsSuffix(String suffix)
+    public virtual Double IAcadDimRotated2_get_SubUnitsFactor()
+    public virtual void IAcadDimRotated2_set_SubUnitsFactor(Double factor)
+    public virtual String IAcadDimRotated2_get_AltSubUnitsSuffix()
+    public virtual void IAcadDimRotated2_set_AltSubUnitsSuffix(String suffix)
+    public virtual Double IAcadDimRotated2_get_AltSubUnitsFactor()
+    public virtual void IAcadDimRotated2_set_AltSubUnitsFactor(Double factor)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual Boolean IAcadDimRotated2_get_ExtLine1Suppress()
+    public virtual void IAcadDimRotated2_set_ExtLine1Suppress(Boolean bSuppress)
+    public virtual Boolean IAcadDimRotated2_get_ExtLine2Suppress()
+    public virtual void IAcadDimRotated2_set_ExtLine2Suppress(Boolean bSuppress)
+    public virtual Boolean IAcadDimRotated2_get_DimLineInside()
+    public virtual void IAcadDimRotated2_set_DimLineInside(Boolean bInside)
+    public virtual Boolean IAcadDimRotated2_get_TextInsideAlign()
+    public virtual void IAcadDimRotated2_set_TextInsideAlign(Boolean bInside)
+    public virtual Boolean IAcadDimRotated2_get_TextInside()
+    public virtual void IAcadDimRotated2_set_TextInside(Boolean bInside)
+    public virtual Boolean IAcadDimRotated2_get_ForceLineInside()
+    public virtual void IAcadDimRotated2_set_ForceLineInside(Boolean bInside)
+    public virtual Boolean IAcadDimRotated2_get_TextOutsideAlign()
+    public virtual void IAcadDimRotated2_set_TextOutsideAlign(Boolean bInside)
+    public virtual Double IAcadDimRotated2_get_ExtensionLineOffset()
+    public virtual void IAcadDimRotated2_set_ExtensionLineOffset(Double Offset)
+    public virtual Boolean IAcadDimRotated2_get_AltSuppressLeadingZeros()
+    public virtual void IAcadDimRotated2_set_AltSuppressLeadingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_AltSuppressTrailingZeros()
+    public virtual void IAcadDimRotated2_set_AltSuppressTrailingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_AltSuppressZeroFeet()
+    public virtual void IAcadDimRotated2_set_AltSuppressZeroFeet(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_AltSuppressZeroInches()
+    public virtual void IAcadDimRotated2_set_AltSuppressZeroInches(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_AltToleranceSuppressLeadingZeros()
+    public virtual void IAcadDimRotated2_set_AltToleranceSuppressLeadingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_AltToleranceSuppressTrailingZeros()
+    public virtual void IAcadDimRotated2_set_AltToleranceSuppressTrailingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_AltToleranceSuppressZeroFeet()
+    public virtual void IAcadDimRotated2_set_AltToleranceSuppressZeroFeet(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_AltToleranceSuppressZeroInches()
+    public virtual void IAcadDimRotated2_set_AltToleranceSuppressZeroInches(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_SuppressZeroFeet()
+    public virtual void IAcadDimRotated2_set_SuppressZeroFeet(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_SuppressZeroInches()
+    public virtual void IAcadDimRotated2_set_SuppressZeroInches(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_ToleranceSuppressZeroFeet()
+    public virtual void IAcadDimRotated2_set_ToleranceSuppressZeroFeet(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_ToleranceSuppressZeroInches()
+    public virtual void IAcadDimRotated2_set_ToleranceSuppressZeroInches(Boolean bVal)
+    public virtual ACAD_LWEIGHT IAcadDimRotated2_get_DimensionLineWeight()
+    public virtual void IAcadDimRotated2_set_DimensionLineWeight(ACAD_LWEIGHT weight)
+    public virtual Double IAcadDimRotated2_get_ArrowheadSize()
+    public virtual void IAcadDimRotated2_set_ArrowheadSize(Double size)
+    public virtual AcDimArrowheadType IAcadDimRotated2_get_Arrowhead1Type()
+    public virtual void IAcadDimRotated2_set_Arrowhead1Type(AcDimArrowheadType Type)
+    public virtual AcDimArrowheadType IAcadDimRotated2_get_Arrowhead2Type()
+    public virtual void IAcadDimRotated2_set_Arrowhead2Type(AcDimArrowheadType Type)
+    public virtual Double IAcadDimRotated2_get_Measurement()
+    public virtual String IAcadDimRotated2_get_Arrowhead1Block()
+    public virtual void IAcadDimRotated2_set_Arrowhead1Block(String BlockName)
+    public virtual String IAcadDimRotated2_get_Arrowhead2Block()
+    public virtual void IAcadDimRotated2_set_Arrowhead2Block(String BlockName)
+    public virtual String IAcadDimRotated2_get_DimensionLinetype()
+    public virtual void IAcadDimRotated2_set_DimensionLinetype(String Linetype)
+    public virtual String IAcadDimRotated2_get_ExtLine1Linetype()
+    public virtual void IAcadDimRotated2_set_ExtLine1Linetype(String Linetype)
+    public virtual String IAcadDimRotated2_get_ExtLine2Linetype()
+    public virtual void IAcadDimRotated2_set_ExtLine2Linetype(String Linetype)
+    public virtual Boolean IAcadDimRotated2_get_ExtLineFixedLenSuppress()
+    public virtual void IAcadDimRotated2_set_ExtLineFixedLenSuppress(Boolean bFixedLen)
+    public virtual Double IAcadDimRotated2_get_ExtLineFixedLen()
+    public virtual void IAcadDimRotated2_set_ExtLineFixedLen(Double FixedLen)
+    public virtual Boolean IAcadDimRotated2_get_DimConstrForm()
+    public virtual Double IAcadDimRotated2_get_ToleranceUpperLimit()
+    public virtual void IAcadDimRotated2_set_ToleranceUpperLimit(Double upper)
+    public virtual String IAcadDimRotated2_get_TextStyle()
+    public virtual void IAcadDimRotated2_set_TextStyle(String style)
+    public virtual Double IAcadDimRotated2_get_TextHeight()
+    public virtual void IAcadDimRotated2_set_TextHeight(Double Height)
+    public virtual Boolean IAcadDimRotated2_get_SuppressLeadingZeros()
+    public virtual void IAcadDimRotated2_set_SuppressLeadingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_SuppressTrailingZeros()
+    public virtual void IAcadDimRotated2_set_SuppressTrailingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_ToleranceSuppressLeadingZeros()
+    public virtual void IAcadDimRotated2_set_ToleranceSuppressLeadingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_ToleranceSuppressTrailingZeros()
+    public virtual void IAcadDimRotated2_set_ToleranceSuppressTrailingZeros(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_TextFill()
+    public virtual void IAcadDimRotated2_set_TextFill(Boolean bVal)
+    public virtual ACAD_COLOR IAcadDimRotated2_get_TextFillColor()
+    public virtual void IAcadDimRotated2_set_TextFillColor(ACAD_COLOR color)
+    public virtual Boolean IAcadDimRotated2_get_DimTxtDirection()
+    public virtual void IAcadDimRotated2_set_DimTxtDirection(Boolean bVal)
+    public virtual Boolean IAcadDimRotated2_get_AltUnits()
+    public virtual void IAcadDimRotated2_set_AltUnits(Boolean bAlternate)
+    public virtual AcDimPrecision IAcadDimRotated2_get_AltUnitsPrecision()
+    public virtual void IAcadDimRotated2_set_AltUnitsPrecision(AcDimPrecision precision)
+    public virtual Double IAcadDimRotated2_get_AltUnitsScale()
+    public virtual void IAcadDimRotated2_set_AltUnitsScale(Double scale)
+    public virtual Double IAcadDimRotated2_get_AltRoundDistance()
+    public virtual void IAcadDimRotated2_set_AltRoundDistance(Double Distance)
+    public virtual AcDimPrecision IAcadDimRotated2_get_AltTolerancePrecision()
+    public virtual void IAcadDimRotated2_set_AltTolerancePrecision(AcDimPrecision Distance)
+    public virtual AcDimUnits IAcadDimRotated2_get_AltUnitsFormat()
+    public virtual void IAcadDimRotated2_set_AltUnitsFormat(AcDimUnits Units)
+    public virtual String IAcadDimRotated2_get_AltTextPrefix()
+    public virtual void IAcadDimRotated2_set_AltTextPrefix(String prefix)
+    public virtual String IAcadDimRotated2_get_AltTextSuffix()
+    public virtual void IAcadDimRotated2_set_AltTextSuffix(String prefix)
+    public virtual ACAD_COLOR IAcadDimRotated2_get_DimensionLineColor()
+    public virtual void IAcadDimRotated2_set_DimensionLineColor(ACAD_COLOR Type)
+    public virtual ACAD_COLOR IAcadDimRotated2_get_ExtensionLineColor()
+    public virtual void IAcadDimRotated2_set_ExtensionLineColor(ACAD_COLOR Type)
+    public virtual AcDimPrecision IAcadDimRotated2_get_PrimaryUnitsPrecision()
+    public virtual void IAcadDimRotated2_set_PrimaryUnitsPrecision(AcDimPrecision Prec)
+    public virtual Double IAcadDimRotated2_get_DimensionLineExtend()
+    public virtual void IAcadDimRotated2_set_DimensionLineExtend(Double extend)
+    public virtual Double IAcadDimRotated2_get_ExtensionLineExtend()
+    public virtual void IAcadDimRotated2_set_ExtensionLineExtend(Double extend)
+    public virtual AcDimFit IAcadDimRotated2_get_Fit()
+    public virtual void IAcadDimRotated2_set_Fit(AcDimFit fittype)
+    public virtual AcDimFractionType IAcadDimRotated2_get_FractionFormat()
+    public virtual void IAcadDimRotated2_set_FractionFormat(AcDimFractionType Type)
+    public virtual AcDimHorizontalJustification IAcadDimRotated2_get_HorizontalTextPosition()
+    public virtual void IAcadDimRotated2_set_HorizontalTextPosition(AcDimHorizontalJustification Type)
+    public virtual Double IAcadDimRotated2_get_LinearScaleFactor()
+    public virtual void IAcadDimRotated2_set_LinearScaleFactor(Double Type)
+    public virtual AcDimLUnits IAcadDimRotated2_get_UnitsFormat()
+    public virtual void IAcadDimRotated2_set_UnitsFormat(AcDimLUnits format)
+    public virtual ACAD_LWEIGHT IAcadDimRotated2_get_ExtensionLineWeight()
+    public virtual void IAcadDimRotated2_set_ExtensionLineWeight(ACAD_LWEIGHT lweight)
+    public virtual Double IAcadDimRotated2_get_RoundDistance()
+    public virtual void IAcadDimRotated2_set_RoundDistance(Double Distance)
+    public virtual Boolean IAcadDimRotated2_get_DimLine1Suppress()
+    public virtual void IAcadDimRotated2_set_DimLine1Suppress(Boolean bSuppress)
+    public virtual Boolean IAcadDimRotated2_get_DimLine2Suppress()
+    public virtual void IAcadDimRotated2_set_DimLine2Suppress(Boolean bSuppress)
+    public virtual void IAcadDimRotated2_set_Visible(Boolean bVisible)
+    public virtual Object IAcadDimRotated2_ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object IAcadDimRotated2_ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void IAcadDimRotated2_Highlight(Boolean HighlightFlag)
+    public virtual Object IAcadDimRotated2_Copy()
+    public virtual void IAcadDimRotated2_Move(Object FromPoint, Object ToPoint)
+    public virtual void IAcadDimRotated2_Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void IAcadDimRotated2_Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object IAcadDimRotated2_Mirror(Object Point1, Object Point2)
+    public virtual Object IAcadDimRotated2_Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void IAcadDimRotated2_ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void IAcadDimRotated2_TransformBy(Object TransformationMatrix)
+    public virtual void IAcadDimRotated2_Update()
+    public virtual void IAcadDimRotated2_GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IAcadDimRotated2_IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual String IAcadDimRotated2_get_PlotStyleName()
+    public virtual void IAcadDimRotated2_set_PlotStyleName(String plotStyle)
+    public virtual ACAD_LWEIGHT IAcadDimRotated2_get_Lineweight()
+    public virtual void IAcadDimRotated2_set_Lineweight(ACAD_LWEIGHT Lineweight)
+    public virtual AcadHyperlinks IAcadDimRotated2_get_Hyperlinks()
+    public virtual String IAcadDimRotated2_get_Material()
+    public virtual void IAcadDimRotated2_set_Material(String Material)
+    public virtual String IAcadDimRotated2_get_EntityName()
+    public virtual Int32 IAcadDimRotated2_get_EntityType()
+    public virtual ACAD_COLOR IAcadDimRotated2_get_color()
+    public virtual void IAcadDimRotated2_set_color(ACAD_COLOR color)
+    public virtual Object IAcadDimRotated2_get_Normal()
+    public virtual void IAcadDimRotated2_set_Normal(Object Normal)
+    public virtual Double IAcadDimRotated2_get_Rotation()
+    public virtual void IAcadDimRotated2_set_Rotation(Double rotAngle)
+    public virtual Object IAcadDimRotated2_get_TextPosition()
+    public virtual void IAcadDimRotated2_set_TextPosition(Object textPos)
+    public virtual Double IAcadDimRotated2_get_TextRotation()
+    public virtual void IAcadDimRotated2_set_TextRotation(Double rotAngle)
+    public virtual String IAcadDimRotated2_get_TextOverride()
+    public virtual void IAcadDimRotated2_set_TextOverride(String bstrText)
+    public virtual String IAcadDimRotated2_get_StyleName()
+    public virtual void IAcadDimRotated2_set_StyleName(String bstrName)
+    public virtual ACAD_COLOR IAcadDimRotated2_get_TextColor()
+    public virtual void IAcadDimRotated2_set_TextColor(ACAD_COLOR color)
+    public virtual String IAcadDimRotated2_get_DecimalSeparator()
+    public virtual void IAcadDimRotated2_set_DecimalSeparator(String character)
+    public virtual Double IAcadDimRotated2_get_TextGap()
+    public virtual void IAcadDimRotated2_set_TextGap(Double Offset)
+    public virtual String IAcadDimRotated2_get_TextPrefix()
+    public virtual void IAcadDimRotated2_set_TextPrefix(String prefix)
+    public virtual String IAcadDimRotated2_get_TextSuffix()
+    public virtual void IAcadDimRotated2_set_TextSuffix(String suffix)
+    public virtual Double IAcadDimRotated2_get_ScaleFactor()
+    public virtual void IAcadDimRotated2_set_ScaleFactor(Double factor)
+    public virtual AcDimVerticalJustification IAcadDimRotated2_get_VerticalTextPosition()
+    public virtual void IAcadDimRotated2_set_VerticalTextPosition(AcDimVerticalJustification Type)
+    public virtual AcDimPrecision IAcadDimRotated2_get_TolerancePrecision()
+    public virtual void IAcadDimRotated2_set_TolerancePrecision(AcDimPrecision precision)
+    public virtual Double IAcadDimRotated2_get_ToleranceHeightScale()
+    public virtual void IAcadDimRotated2_set_ToleranceHeightScale(Double scale)
+    public virtual Double IAcadDimRotated2_get_ToleranceLowerLimit()
+    public virtual void IAcadDimRotated2_set_ToleranceLowerLimit(Double lower)
+    public virtual AcDimTextMovement IAcadDimRotated2_get_TextMovement()
+    public virtual void IAcadDimRotated2_set_TextMovement(AcDimTextMovement Move)
+    public virtual AcDimToleranceMethod IAcadDimRotated2_get_ToleranceDisplay()
+    public virtual void IAcadDimRotated2_set_ToleranceDisplay(AcDimToleranceMethod method)
+    public virtual AcDimToleranceJustify IAcadDimRotated2_get_ToleranceJustification()
+    public virtual void IAcadDimRotated2_set_ToleranceJustification(AcDimToleranceJustify method)
+    public virtual String IAcadDimRotated2_get_Handle()
+    public virtual String IAcadDimRotated2_get_ObjectName()
+    public virtual void IAcadDimRotated2_GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void IAcadDimRotated2_SetXData(Object XDataType, Object XDataValue)
+    public virtual void IAcadDimRotated2_Delete()
+    public virtual Int32 IAcadDimRotated2_get_ObjectID()
+    public virtual Object IAcadDimRotated2_get_Application()
+    public virtual AcadDatabase IAcadDimRotated2_get_Database()
+    public virtual Boolean IAcadDimRotated2_get_HasExtensionDictionary()
+    public virtual AcadDictionary IAcadDimRotated2_GetExtensionDictionary()
+    public virtual Int32 IAcadDimRotated2_get_OwnerID()
+    public virtual Object IAcadDimRotated2_get_Document()
+    public virtual void IAcadDimRotated2_Erase()
+    public virtual AcadAcCmColor IAcadDimRotated2_get_TrueColor()
+    public virtual void IAcadDimRotated2_set_TrueColor(AcadAcCmColor pColor)
+    public virtual String IAcadDimRotated2_get_Layer()
+    public virtual void IAcadDimRotated2_set_Layer(String Layer)
+    public virtual String IAcadDimRotated2_get_Linetype()
+    public virtual void IAcadDimRotated2_set_Linetype(String Linetype)
+    public virtual Double IAcadDimRotated2_get_LinetypeScale()
+    public virtual void IAcadDimRotated2_set_LinetypeScale(Double ltScale)
+    public virtual Boolean IAcadDimRotated2_get_Visible()
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface AcadDimStyle
+
+public class AcadDimStyleClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public String Name { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual void CopyFrom(Object StyleSource)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public interface AcadDimStyles
+
+public class AcadDimStylesClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual AcadDimStyle Item(Object Index)
+    public virtual IEnumerator GetEnumerator()
+    public virtual AcadDimStyle Add(String Name)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public interface AcadDocument
+
+public class AcadDocumentClass : __ComObject
+    public AcadDocumentClass()
+    public AcadModelSpace ModelSpace { get; }
+    public AcadPaperSpace PaperSpace { get; }
+    public AcadBlocks Blocks { get; }
+    public AcadGroups Groups { get; }
+    public AcadDimStyles DimStyles { get; }
+    public AcadLayers Layers { get; }
+    public AcadLineTypes Linetypes { get; }
+    public AcadDictionaries Dictionaries { get; }
+    public AcadRegisteredApplications RegisteredApplications { get; }
+    public AcadTextStyles TextStyles { get; }
+    public AcadUCSs UserCoordinateSystems { get; }
+    public AcadViews Views { get; }
+    public AcadViewports Viewports { get; }
+    public Double ElevationModelSpace { get; set; }
+    public Double ElevationPaperSpace { get; set; }
+    public Object Limits { get; set; }
+    public AcadLayouts Layouts { get; }
+    public AcadPlotConfigurations PlotConfigurations { get; }
+    public AcadDatabasePreferences Preferences { get; }
+    public AcadFileDependencies FileDependencies { get; }
+    public AcadSummaryInfo SummaryInfo { get; }
+    public AcadSectionManager SectionManager { get; }
+    public AcadMaterials Materials { get; }
+    public AcadPlot Plot { get; }
+    public AcadLayer ActiveLayer { get; set; }
+    public AcadLineType ActiveLinetype { get; set; }
+    public AcadDimStyle ActiveDimStyle { get; set; }
+    public AcadTextStyle ActiveTextStyle { get; set; }
+    public AcadUCS ActiveUCS { get; set; }
+    public AcadViewport ActiveViewport { get; set; }
+    public AcadPViewport ActivePViewport { get; set; }
+    public AcActiveSpace ActiveSpace { get; set; }
+    public AcadSelectionSets SelectionSets { get; }
+    public AcadSelectionSet ActiveSelectionSet { get; }
+    public String FullName { get; }
+    public String Name { get; }
+    public String Path { get; }
+    public Boolean ObjectSnapMode { get; set; }
+    public Boolean ReadOnly { get; }
+    public Boolean Saved { get; }
+    public Boolean MSpace { get; set; }
+    public AcadUtility Utility { get; }
+    public AcadSelectionSet PickfirstSelectionSet { get; }
+    public Boolean Active { get; }
+    public AcWindowState WindowState { get; set; }
+    public Int32 Width { get; set; }
+    public Int32 Height { get; set; }
+    public AcadLayout ActiveLayout { get; set; }
+    public Int32 HWND { get; }
+    public String WindowTitle { get; }
+    public IAcadApplication Application { get; }
+    public AcadDatabase Database { get; }
+    public AcadMaterial ActiveMaterial { get; set; }
+    public event _DAcadDocumentEvents_BeginSaveEventHandler BeginSave
+    public event _DAcadDocumentEvents_EndSaveEventHandler EndSave
+    public event _DAcadDocumentEvents_BeginCommandEventHandler BeginCommand
+    public event _DAcadDocumentEvents_EndCommandEventHandler EndCommand
+    public event _DAcadDocumentEvents_BeginLispEventHandler BeginLisp
+    public event _DAcadDocumentEvents_EndLispEventHandler EndLisp
+    public event _DAcadDocumentEvents_LispCancelledEventHandler LispCancelled
+    public event _DAcadDocumentEvents_SelectionChangedEventHandler SelectionChanged
+    public event _DAcadDocumentEvents_ActivateEventHandler _DAcadDocumentEvents_Event_Activate
+    public event _DAcadDocumentEvents_DeactivateEventHandler Deactivate
+    public event _DAcadDocumentEvents_BeginRightClickEventHandler BeginRightClick
+    public event _DAcadDocumentEvents_BeginShortcutMenuDefaultEventHandler BeginShortcutMenuDefault
+    public event _DAcadDocumentEvents_BeginShortcutMenuEditEventHandler BeginShortcutMenuEdit
+    public event _DAcadDocumentEvents_BeginShortcutMenuCommandEventHandler BeginShortcutMenuCommand
+    public event _DAcadDocumentEvents_BeginShortcutMenuGripEventHandler BeginShortcutMenuGrip
+    public event _DAcadDocumentEvents_BeginShortcutMenuOsnapEventHandler BeginShortcutMenuOsnap
+    public event _DAcadDocumentEvents_EndShortcutMenuEventHandler EndShortcutMenu
+    public event _DAcadDocumentEvents_BeginDoubleClickEventHandler BeginDoubleClick
+    public event _DAcadDocumentEvents_ObjectAddedEventHandler ObjectAdded
+    public event _DAcadDocumentEvents_ObjectErasedEventHandler ObjectErased
+    public event _DAcadDocumentEvents_ObjectModifiedEventHandler ObjectModified
+    public event _DAcadDocumentEvents_BeginPlotEventHandler BeginPlot
+    public event _DAcadDocumentEvents_EndPlotEventHandler EndPlot
+    public event _DAcadDocumentEvents_WindowMovedOrResizedEventHandler WindowMovedOrResized
+    public event _DAcadDocumentEvents_LayoutSwitchedEventHandler LayoutSwitched
+    public event _DAcadDocumentEvents_WindowChangedEventHandler WindowChanged
+    public event _DAcadDocumentEvents_BeginCloseEventHandler BeginClose
+    public event _DAcadDocumentEvents_BeginDocCloseEventHandler BeginDocClose
+    public virtual void remove_BeginDoubleClick(_DAcadDocumentEvents_BeginDoubleClickEventHandler )
+    public virtual void add_ObjectAdded(_DAcadDocumentEvents_ObjectAddedEventHandler )
+    public virtual void remove_ObjectAdded(_DAcadDocumentEvents_ObjectAddedEventHandler )
+    public virtual void add_ObjectErased(_DAcadDocumentEvents_ObjectErasedEventHandler )
+    public virtual void remove_ObjectErased(_DAcadDocumentEvents_ObjectErasedEventHandler )
+    public virtual void add_ObjectModified(_DAcadDocumentEvents_ObjectModifiedEventHandler )
+    public virtual void remove_ObjectModified(_DAcadDocumentEvents_ObjectModifiedEventHandler )
+    public virtual void add_BeginPlot(_DAcadDocumentEvents_BeginPlotEventHandler )
+    public virtual void remove_BeginPlot(_DAcadDocumentEvents_BeginPlotEventHandler )
+    public virtual void add_EndPlot(_DAcadDocumentEvents_EndPlotEventHandler )
+    public virtual void remove_EndPlot(_DAcadDocumentEvents_EndPlotEventHandler )
+    public virtual void add_WindowMovedOrResized(_DAcadDocumentEvents_WindowMovedOrResizedEventHandler )
+    public virtual void remove_WindowMovedOrResized(_DAcadDocumentEvents_WindowMovedOrResizedEventHandler )
+    public virtual void add_LayoutSwitched(_DAcadDocumentEvents_LayoutSwitchedEventHandler )
+    public virtual void remove_LayoutSwitched(_DAcadDocumentEvents_LayoutSwitchedEventHandler )
+    public virtual void add_WindowChanged(_DAcadDocumentEvents_WindowChangedEventHandler )
+    public virtual void remove_WindowChanged(_DAcadDocumentEvents_WindowChangedEventHandler )
+    public virtual void add_BeginClose(_DAcadDocumentEvents_BeginCloseEventHandler )
+    public virtual void remove_BeginClose(_DAcadDocumentEvents_BeginCloseEventHandler )
+    public virtual void add_BeginDocClose(_DAcadDocumentEvents_BeginDocCloseEventHandler )
+    public virtual void remove_BeginDocClose(_DAcadDocumentEvents_BeginDocCloseEventHandler )
+    public virtual void Save()
+    public virtual void SaveAs(String FullFileName, Object SaveAsType = ..., Object vSecurityParams = ...)
+    public virtual void Wblock(String FileName, AcadSelectionSet SelectionSet)
+    public virtual void PurgeAll()
+    public virtual Object GetVariable(String Name)
+    public virtual void SetVariable(String Name, Object Value)
+    public virtual void LoadShapeFile(String FullName)
+    public virtual void Regen(AcRegenType WhichViewports)
+    public virtual void Activate()
+    public virtual void Close(Object SaveChanges = ..., Object FileName = ...)
+    public virtual void SendCommand(String Command)
+    public virtual void StartUndoMark()
+    public virtual void EndUndoMark()
+    public virtual void add_BeginSave(_DAcadDocumentEvents_BeginSaveEventHandler )
+    public virtual void remove_BeginSave(_DAcadDocumentEvents_BeginSaveEventHandler )
+    public virtual void add_EndSave(_DAcadDocumentEvents_EndSaveEventHandler )
+    public virtual void remove_EndSave(_DAcadDocumentEvents_EndSaveEventHandler )
+    public virtual void add_BeginCommand(_DAcadDocumentEvents_BeginCommandEventHandler )
+    public virtual void remove_BeginCommand(_DAcadDocumentEvents_BeginCommandEventHandler )
+    public virtual void add_EndCommand(_DAcadDocumentEvents_EndCommandEventHandler )
+    public virtual void remove_EndCommand(_DAcadDocumentEvents_EndCommandEventHandler )
+    public virtual void add_BeginLisp(_DAcadDocumentEvents_BeginLispEventHandler )
+    public virtual void remove_BeginLisp(_DAcadDocumentEvents_BeginLispEventHandler )
+    public virtual void add_EndLisp(_DAcadDocumentEvents_EndLispEventHandler )
+    public virtual void remove_EndLisp(_DAcadDocumentEvents_EndLispEventHandler )
+    public virtual void add_LispCancelled(_DAcadDocumentEvents_LispCancelledEventHandler )
+    public virtual void remove_LispCancelled(_DAcadDocumentEvents_LispCancelledEventHandler )
+    public virtual void add_SelectionChanged(_DAcadDocumentEvents_SelectionChangedEventHandler )
+    public virtual void remove_SelectionChanged(_DAcadDocumentEvents_SelectionChangedEventHandler )
+    public virtual void add_Activate(_DAcadDocumentEvents_ActivateEventHandler )
+    public virtual void remove_Activate(_DAcadDocumentEvents_ActivateEventHandler )
+    public virtual void add_Deactivate(_DAcadDocumentEvents_DeactivateEventHandler )
+    public virtual void remove_Deactivate(_DAcadDocumentEvents_DeactivateEventHandler )
+    public virtual void add_BeginRightClick(_DAcadDocumentEvents_BeginRightClickEventHandler )
+    public virtual void remove_BeginRightClick(_DAcadDocumentEvents_BeginRightClickEventHandler )
+    public virtual void add_BeginShortcutMenuDefault(_DAcadDocumentEvents_BeginShortcutMenuDefaultEventHandler )
+    public virtual void remove_BeginShortcutMenuDefault(_DAcadDocumentEvents_BeginShortcutMenuDefaultEventHandler )
+    public virtual void add_BeginShortcutMenuEdit(_DAcadDocumentEvents_BeginShortcutMenuEditEventHandler )
+    public virtual void remove_BeginShortcutMenuEdit(_DAcadDocumentEvents_BeginShortcutMenuEditEventHandler )
+    public virtual void add_BeginShortcutMenuCommand(_DAcadDocumentEvents_BeginShortcutMenuCommandEventHandler )
+    public virtual void remove_BeginShortcutMenuCommand(_DAcadDocumentEvents_BeginShortcutMenuCommandEventHandler )
+    public virtual void add_BeginShortcutMenuGrip(_DAcadDocumentEvents_BeginShortcutMenuGripEventHandler )
+    public virtual void remove_BeginShortcutMenuGrip(_DAcadDocumentEvents_BeginShortcutMenuGripEventHandler )
+    public virtual void add_BeginShortcutMenuOsnap(_DAcadDocumentEvents_BeginShortcutMenuOsnapEventHandler )
+    public virtual void remove_BeginShortcutMenuOsnap(_DAcadDocumentEvents_BeginShortcutMenuOsnapEventHandler )
+    public virtual void add_EndShortcutMenu(_DAcadDocumentEvents_EndShortcutMenuEventHandler )
+    public virtual void remove_EndShortcutMenu(_DAcadDocumentEvents_EndShortcutMenuEventHandler )
+    public virtual void add_BeginDoubleClick(_DAcadDocumentEvents_BeginDoubleClickEventHandler )
+    public virtual Object CopyObjects(Object Objects, Object Owner = ..., Object IdPairs = ...)
+    public virtual Object HandleToObject(String Handle)
+    public virtual Object ObjectIdToObject(Int32 ObjectID)
+    public virtual AcadDocument Open(String FullName, Object Password = ...)
+    public virtual void AuditInfo(Boolean FixErr)
+    public virtual Object Import(String FileName, Object InsertionPoint, Double ScaleFactor)
+    public virtual void Export(String FileName, String Extension, AcadSelectionSet SelectionSet)
+    public virtual AcadDocument New(String TemplateFileName)
+
+public interface AcadDocuments
+
+public class AcadDocumentsClass : __ComObject
+    public Int32 Count { get; }
+    public IAcadApplication Application { get; }
+    public virtual AcadDocument Item(Object Index)
+    public virtual IEnumerator GetEnumerator()
+    public virtual AcadDocument Add(Object TemplateName = ...)
+    public virtual AcadDocument Open(String Name, Object ReadOnly = ..., Object Password = ...)
+    public virtual void Close()
+
+public interface AcadDwfUnderlay
+
+public class AcadDwfUnderlayClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int32 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int32 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Int32 Contrast { get; set; }
+    public Int32 Fade { get; set; }
+    public Object Position { get; set; }
+    public Double Rotation { get; set; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public String UnderlayName { get; set; }
+    public String ItemName { get; set; }

@@ -1,0 +1,265 @@
+﻿// Topomatic.Alg.Road.Layers.txt (часть 1)
+// Topomatic.Alg.Road.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Road.Layers ===
+
+public class AlgRoadUrbLayer : AlgLayer
+    public static Guid Guid
+    public AlgRoadUrbLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public RoadAlignment RoadAlignment { get; }
+    public UrbParams Urb { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    nested: UrbSelectionSet
+
+public class EdgeTraysLayer : TraysLayer
+    public static Guid Guid
+    public EdgeTraysLayer(String name)
+    public Guid LayerGuid { get; }
+    protected TraysLayer.TrayCache Cache { get; }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+public class RoadPlanLayer : AlgPlanLayer
+    public RoadPlanLayer(String name)
+    protected virtual Boolean AddNewVertex(Vector2D point)
+
+public class RoadRenewSectionLayer : AlgBaseCrossSectionLayer
+    public static Guid Guid
+    public RoadRenewSectionLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public Boolean Visible { get; set; }
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+
+public class RoadSectionLayer : BaseSectionLayer
+    public RoadSectionLayer(String name)
+
+public class RoadTransitionsLayer : ProjectTransitionsLayer
+    public RoadTransitionsLayer(String name)
+    protected virtual void DrawProjectTransition(CadPen pen)
+    protected virtual void OnPaint(CadPen pen)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+
+public static class ServiceConsts
+    public const Int32 LeftRotationRadius = 1
+    public const Int32 DescentRadius = 2
+    public const Int32 DescentL1 = 3
+    public const Int32 DescentL2 = 4
+    public const Int32 DirectionStripLength = 5
+    public const Int32 DirectionStripWidth = 6
+    public const Int32 DirectionStripDividerLength = 7
+    public const Int32 DirectionStripDividerWidth = 8
+    public const Int32 DirectionStripDividerOtgon = 9
+    public const Int32 DirectionStripMiddleWidth = 10
+    public const Int32 DirectionStripLengthBefore = 11
+    public const Int32 DirectionStripLengthAfter = 12
+    public const Int32 DropShapedIslandLength = 13
+    public const Int32 DropShapedIslandWidth = 14
+    public const Int32 PspLength = 15
+    public const Int32 PspWidth = 16
+    public const Int32 PspGrade = 17
+    public const Int32 PspOtgon = 18
+    public const Int32 DividerLength = 19
+    public const Int32 DividerWidth = 20
+    public const Int32 DividerOtgon = 21
+    public const Int32 SideWidthStart = 22
+    public const Int32 Side1WidthStart = 23
+    public const Int32 Side3WidthStart = 24
+    public const Int32 SideWidthMiddle = 25
+    public const Int32 Side1WidthMiddle = 26
+    public const Int32 Side3WidthMiddle = 27
+    public const Int32 SideWidthEnd = 28
+    public const Int32 Side1WidthEnd = 29
+    public const Int32 Side3WidthEnd = 30
+    public const Int32 StripColor = 31
+    public const Int32 StripHatch = 32
+    public const Int32 DividerColor = 33
+    public const Int32 DividerHatch = 34
+    public const Int32 PspJump = 35
+    public const Int32 IslandBroadeningLength = 36
+    public const Int32 IslandBroadeningWidthLeft = 37
+    public const Int32 IslandBroadeningWidthRight = 38
+    public const Int32 ExtendedPspLength = 39
+    public const Int32 ExtendedPspWidth = 40
+    public const Int32 ExtendedPspOtgon = 41
+
+public class TelescopicTraysLayer : TraysLayer
+    public static Guid Guid
+    public TelescopicTraysLayer(String name)
+    public Guid LayerGuid { get; }
+    protected TraysLayer.TrayCache Cache { get; }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+public abstract class TraysLayer : AlgLayer
+    public TraysLayer(String name)
+    protected TraysLayer.TrayCache Cache { get; }
+    public String Name { get; }
+    public RoadAlignment RoadAlignment { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+
+public class AlgRoadUrbLayer.UrbSelectionSet : SelectionSet
+    public AlgRoadUrbLayer.UrbSelectionSet(AlgRoadUrbLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+
+=== namespace Topomatic.Alg.Road.Layers.Design ===
+
+public class BorderPositionEnumConverter : BaseEnumConverter
+    public BorderPositionEnumConverter()
+
+public sealed class DescentDirectionPositionEnumConverter : BaseEnumConverter
+    public DescentDirectionPositionEnumConverter()
+
+public sealed class DescentExcludedPositionEnumConverter : BaseEnumConverter
+    public DescentExcludedPositionEnumConverter()
+
+public sealed class DescentPositionEnumConverter : BaseEnumConverter
+    public DescentPositionEnumConverter()
+
+public sealed class DropShapedIslandRadiusPositionEnumConverter : BaseEnumConverter
+    public DropShapedIslandRadiusPositionEnumConverter()
+
+public sealed class EdgeTrayTypeConverter : BaseEnumConverter
+    public EdgeTrayTypeConverter()
+
+public sealed class HolePositionEnumConverter : BaseEnumConverter
+    public HolePositionEnumConverter()
+
+public sealed class IslandDirectionEnumConverter : BaseEnumConverter
+    public IslandDirectionEnumConverter()
+
+public sealed class ReversalAreaTypeEnumConverter : BaseEnumConverter
+    public ReversalAreaTypeEnumConverter()
+
+public sealed class StopPositionEnumConverter : BaseEnumConverter
+    public StopPositionEnumConverter()
+
+public sealed class StripExtensionEnumConverter : BaseEnumConverter
+    public StripExtensionEnumConverter()
+
+public sealed class StripHatchEnumConverter : BaseEnumConverter
+    public StripHatchEnumConverter()
+
+public sealed class StripPositionEnumConverter : BaseEnumConverter
+    public StripPositionEnumConverter()
+
+public sealed class TelescopicTrayTypeConverter : BaseEnumConverter
+    public TelescopicTrayTypeConverter()
+
+public sealed class TrayBottomTypeConverter : BaseEnumConverter
+    public TrayBottomTypeConverter()
+
+public sealed class TrayDirectionConverter : BaseEnumConverter
+    public TrayDirectionConverter()
+
+public sealed class TrayHeadTypeConverter : BaseEnumConverter
+    public TrayHeadTypeConverter()
+
+public sealed class TrayHeadWaterTypeConverter : BaseEnumConverter
+    public TrayHeadWaterTypeConverter()
+
+public sealed class TrayPositionConverter : BaseEnumConverter
+    public TrayPositionConverter()
+
+public sealed class TraySideConverter : BaseEnumConverter
+    public TraySideConverter()
+
+public sealed class TriangleIslandPositionEnumConverter : BaseEnumConverter
+    public TriangleIslandPositionEnumConverter()
+
+public sealed class UserStripAppointmentEnumConverter : BaseEnumConverter
+    public UserStripAppointmentEnumConverter()
+
+public sealed class UserStripPositionEnumConverter : BaseEnumConverter
+    public UserStripPositionEnumConverter()
+
+public sealed class UserStripPriorityEnumConverter : BaseEnumConverter
+    public UserStripPriorityEnumConverter()
+
+=== namespace Topomatic.Alg.Road.Layers.Wrappers ===
+
+public abstract class BaseTrayWrapper
+    public BaseTrayWrapper(ILayer layer)
+    public Object WrappedObject { get; set; }
+    public ILayer Layer { get; set; }
+    protected static DwgBlock GetBlock(RoadAlignment alignment, String name)
+    public abstract void Draw(CadPen pen, Double annotationScale, Boolean enable)
+    public abstract Boolean GetLimits(BoundingBox2D limits)
+    public abstract IEnumerable<IGrip> GetGrips(CadView cadView)
+    public abstract IObjectDisjoiner GetDisjoiner()
+
+public class EdgeTrayWrapper : BaseTrayWrapper
+    public EdgeTrayWrapper(ILayer layer, EdgeTray tray)
+    public Object WrappedObject { get; set; }
+    public String StartStation { get; set; }
+    public String EndStation { get; set; }
+    public EdgeTrayType TrayType { get; set; }
+    public TraySide Side { get; set; }
+    public TrayDirection Direction { get; set; }
+    public TrayPosition Position { get; set; }
+    public Double Offset { get; set; }
+    public static Polyline3D CreatePolyline3D(RoadAlignment alignment, TraySide side, TrayPosition position, Double from, Double to, Double trayOffset)
+    public static DwgPolyline CreatePolyline(RoadAlignment alignment, TraySide side, TrayPosition position, Double from, Double to, Double trayOffset)
+    public static List<DwgEntity> CreateEntitys(RoadAlignment alignment, EdgeTraysStyle style, TraySide side, TrayPosition position, TrayDirection direction, Double from, Double to, Double trayOffset)
+    public virtual void Draw(CadPen pen, Double annotationScale, Boolean enable)
+    public virtual Boolean GetLimits(BoundingBox2D limits)
+    public virtual IEnumerable<IGrip> GetGrips(CadView cadView)
+    public virtual String ToString()
+    public virtual IObjectDisjoiner GetDisjoiner()
+
+public class TelescopicTrayWrapper : BaseTrayWrapper
+    public TelescopicTrayWrapper(ILayer layer, TelescopicTray tray)
+    public Object WrappedObject { get; set; }
+    public String Station { get; set; }
+    public Double Offset { get; set; }
+    public Double Rotation { get; set; }
+    public TelescopicTrayType TrayType { get; set; }
+    public TrayHeadType HeadType { get; set; }
+    public TelescopicTrayWaterType WaterType { get; set; }
+    public TrayBottomType BottomType { get; set; }
+    public TraySide Side { get; set; }
+    public Double Angle { get; }
+    public Vector3D BasePoint { get; }
+    public static Vector2D GetDefaultTextPositions(RoadAlignment alignment, TextStandard standard, TraySide side, Vector2D start, Vector2D end)
+    public static Vector2D GetDefaultLinePositions(RoadAlignment alignment, TextStandard standard, Vector2D start, Vector2D end)
+    public static List<DwgEntity> CreateEntitys(RoadAlignment alignment, TelescopicTraysStyle style, TraySide side, TrayHeadType headType, TelescopicTrayWaterType waterType, TrayBottomType bottomType, Double station, Double length, Vector2D textOffset, Vector2D axis, Vector2D head, Vector2D start, Vector2D end)
+    public virtual void Draw(CadPen pen, Double annotationScale, Boolean enable)
+    public virtual Boolean GetLimits(BoundingBox2D limits)
+    public virtual IEnumerable<IGrip> GetGrips(CadView cadView)
+    public virtual String ToString()
+    public virtual IObjectDisjoiner GetDisjoiner()
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)

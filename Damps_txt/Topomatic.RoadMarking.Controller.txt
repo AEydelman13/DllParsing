@@ -1,0 +1,213 @@
+﻿// Topomatic.RoadMarking.Controller.txt (часть 1)
+// Topomatic.RoadMarking.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.RoadMarking.Controller ===
+
+public sealed class RoadMarkingControllerPluginHost : PluginHostInitializator
+    public RoadMarkingControllerPluginHost()
+    public virtual void Initialize(PluginFactory factory)
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.RoadMarking.Controller.Design ===
+
+public class StationPropertyProviderEx : StationPropertyProvider
+    public StationPropertyProviderEx()
+    protected virtual StationProviderPkEditor GetPkEditor(StationProviderPkProperty property)
+
+=== namespace Topomatic.RoadMarking.Controller.Dialog ===
+
+public class AddParkingDlg : SimpleDlg
+    public static ImElement Marking
+    public static Double ItemWidth
+    public static Double ItemHeight
+    public static Double Angle
+    public static Boolean DoubleSide
+    public static Boolean Faces
+    public static Boolean StraightEdge
+    public static Boolean Edge
+    public AddParkingDlg()
+    public static Boolean Execute()
+    protected virtual void Dispose(Boolean disposing)
+
+public class AddParkingSmdxDlg : SimpleDlg
+    public static ImElement Marking
+    public static Double ItemWidth
+    public static Double ItemHeight
+    public static Double Angle
+    public static Int32 AngleIdx
+    public static ParkingSide Side
+    public static Boolean Faces
+    public static Boolean StraightEdge
+    public static Boolean Edge
+    public AddParkingSmdxDlg()
+    public static Boolean Execute()
+    protected virtual void Dispose(Boolean disposing)
+
+public struct RoadMarkingPointSignInsDlg.
+
+    public Guid 
+
+    public String 
+
+    public String 
+
+    public Boolean 
+
+    public Double 
+
+    public void 
+(RoadMarkingPointSignInsDlg.
+ )
+
+=== namespace Topomatic.RoadMarking.Controller.ReserveMarkingSignsLibrary ===
+
+public sealed class RmPointSignInfo
+    public RmPointSignInfo(xLibraryNode node)
+    public String Filename { get; }
+    public void LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+
+public sealed class RmPointSignxLibrary : xLibraryCollection<RmPointSignxLibraryNode>
+    public RmPointSignxLibrary(String environment)
+    public RmPointSignxLibrary Current { get; }
+    public String LibraryName { get; }
+    protected String DefaultContentExtention { get; }
+
+public sealed class RmPointSignxLibraryNode : RmPointSignxNode
+    public const String RoadSignDefaultTag = RmPointSign
+    public const String MissingSignGuidBlockName = MissingSign
+    public RmPointSignxLibraryNode()
+    public static Drawing CreateMissingSign()
+
+public abstract class RmPointSignxNode : xLibraryNode
+    public RmPointSignxNode()
+    public Int32 SignsCount { get; }
+    public String MarkingNumber { get; set; }
+    public String MarkingName { get; set; }
+    public Boolean IsColored { get; set; }
+    public Double Square { get; set; }
+    public Drawing GetDefaultData()
+    public void SetDefaultData(Drawing value)
+    public RmPointSignInfo AddSign(Drawing data)
+    public void SetSign(Int32 index, Drawing data)
+    public Drawing GetSign(Int32 index)
+    public void RemoveSignAt(Int32 index)
+    public RmPointSignInfo GetRmPointSignInfo(Int32 index)
+    public Drawing SelectSign(Double scale)
+    protected virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    protected virtual Boolean GetIsFolder()
+    protected virtual IEnumerable<String> GetResources()
+
+=== namespace Topomatic.RoadMarking.Controller.Sheets ===
+
+public class ParkingSheet : TemplateSheet
+    public ParkingSheet(String name, Drawing drawing)
+    protected virtual IDictionary<String, TemplateSheetSymbols> GetSheetSymbols()
+    public List<IGrouping<String, DwgParkingSmdxMarking>> GetSortedList()
+
+=== namespace Topomatic.RoadMarking.Controller.Wrappers ===
+
+public delegate LinearRoadMarkingRecWrappersCollection.FillSelectedListHandler
+    public virtual void Invoke(Object sender, List<Int32> list)
+
+public sealed class LinearRoadMarkingRecWrapper
+    public LinearRoadMarkingRecWrapper(Object owner, DwgLinearRoadMarking rec)
+    public DwgLinearRoadMarking Rec { get; set; }
+    Boolean IsManual { }
+    public Double PkS { get; set; }
+    public Double PkE { get; set; }
+    public MarkingPosition Location { get; set; }
+    public Double Offset { get; set; }
+    public LinearMarkingType MarkingType { get; set; }
+    public Double Length { get; }
+    public Double Width { get; set; }
+    public Double Speed { get; set; }
+    public Boolean AltVariant { get; set; }
+    public IStationing Stationing { get; }
+    public IKilometers Kilometers { get; }
+    public Object Owner { get; set; }
+    public event EventHandler PropertySetEvent
+    public virtual String ToString()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class LinearRoadMarkingRecWrappersCollection : List<LinearRoadMarkingRecWrapper>
+    public LinearRoadMarkingRecWrappersCollection(Drawing drawing, EventHandler propertySetEventHandler, Object[] selected)
+    public Drawing Drawing { get; }
+    public Boolean CanCreateInstance { get; }
+    public String AliasName { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public Object Owner { get; set; }
+    public event LinearRoadMarkingRecWrappersCollection.PickRecordHandler PickRecord
+    public event LinearRoadMarkingRecWrappersCollection.RefreshCacheHandler RefreshCache
+    public event LinearRoadMarkingRecWrappersCollection.FillSelectedListHandler FillSelectedList
+    public Object CreateInstance()
+    public void GetIndexesForSelectedObjects(IList<Int32> list)
+    public void DoOnPickRecord(Object sender, Object data)
+    public void DoOnRefreshCache(Object sender, Int32 index)
+    public void DoOnFillSelectedList(Object sender, List<Int32> list)
+    public void Load(Object obj, StgNode node)
+    public void Save(Object obj, StgNode node)
+    nested: PickRecordHandler
+    nested: RefreshCacheHandler
+    nested: FillSelectedListHandler
+
+public delegate LinearRoadMarkingRecWrappersCollection.PickRecordHandler
+    public virtual void Invoke(Object sender, Object data)
+
+public delegate LinearRoadMarkingRecWrappersCollection.RefreshCacheHandler
+    public virtual void Invoke(Object sender, Int32 index)
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ , DwgLinearSmdxRoadMarking )
+    public IStationing Stationing { get; }
+    public IKilometers 
+ { get; }
+    public DwgLinearSmdxRoadMarking 
+ { get; }
+    Boolean IsManual { }
+    Boolean EmptyAlignment { }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public MarkingPosition 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public ImElement 
+ { get; set; }
+    public IKilometers 
+()
+    public DwgLinearSmdxRoadMarking 
+()
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public MarkingPosition 
+()
+    public void 
+(MarkingPosition )
+    public Double 
+()
+    public void 
+(Double )
+    public ImElement 
+()
+    public void 
+(ImElement )

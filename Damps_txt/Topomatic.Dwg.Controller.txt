@@ -1,0 +1,90 @@
+﻿// Topomatic.Dwg.Controller.txt (часть 1)
+// Topomatic.Dwg.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Dwg.Controller ===
+
+public sealed class DwgControllerPluginHost : PluginHostInitializator
+    public DwgControllerPluginHost()
+    protected virtual Type[] GetTypes()
+
+public sealed class PropertyGridDrawingInsertExportService : PropertyGridExportService
+    public PropertyGridDrawingInsertExportService()
+    public Boolean IsEnhancementSettings { get; }
+    public Boolean IsExportToFile { get; }
+    protected Boolean TextOnly { get; }
+    public Boolean Enable { get; }
+    public TableStyle Style { get; }
+    protected virtual SizeF GetHeaderSize(String s)
+    protected virtual SizeF GetDataSize(String s)
+    protected virtual void OnExport(PropertyGridHeader header)
+    public virtual String ToString()
+    protected virtual void ShowEnhancementSettings()
+
+=== namespace 
+ ===
+
+public class 
+.
+ : Dictionary<String, 
+.
+>
+    public 
+.
+(CadView )
+    public ILayer ActiveLayer { get; set; }
+    public Boolean Enable { get; set; }
+    public String Name { get; }
+    public Boolean Visible { get; set; }
+    public Boolean RemoveLayer(ILayer )
+    public IEnumerable<ILayer> GetSubLayers()
+    public void 
+(CadView )
+    public Boolean 
+(ILayer )
+    public virtual String ToString()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+()
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Polyline2DCurveOffsetConnect 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Polyline2DCurveOffsetConnect 
+()
+    public void 
+(Polyline2DCurveOffsetConnect )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )

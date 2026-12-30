@@ -1,0 +1,15 @@
+﻿// Topomatic.Alg.Helpers.Controller.txt (часть 1)
+// Topomatic.Alg.Helpers.Controller, версия 1.0.0.0
+
+=== namespace Topomatic.Alg.Helpers.Controller ===
+
+public sealed class AlgHelpersControllerPluginHost : PluginHostInitializator
+    public AlgHelpersControllerPluginHost()
+    protected virtual Type[] GetTypes()
+
+=== namespace 
+ ===
+
+public enum 
+.
+

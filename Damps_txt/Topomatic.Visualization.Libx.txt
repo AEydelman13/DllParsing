@@ -1,0 +1,98 @@
+﻿// Topomatic.Visualization.Libx.txt (часть 1)
+// Topomatic.Visualization.Libx, версия 16.0.67.40
+// частично: не загрузились 1 типов
+
+=== namespace Topomatic.Visualization.Libx ===
+
+public class Model3DLibraryItemReference : ImViewElement
+    public Model3DLibraryItemReference()
+    public Model3DLibraryItemReference(Guid guid)
+    public String Name { get; }
+    Guid Topomatic.FoundationClasses.IHandledObject.Id { }
+    public VisualizationModelNode GetNode()
+    public virtual ImTypeDescriptor GetObjectType()
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    protected virtual String GetTypeAlias()
+    public virtual IEnumerable<String> GetDocuments()
+    public virtual GeometryModel3D GetModel()
+    public virtual ImDocument GetDocument(String name)
+    public virtual ImProperties GetProperties()
+    public virtual void SetObjectType(ImTypeDescriptor type)
+
+public class VisualizationModelCustomControl : UserControl
+    public VisualizationModelCustomControl(VisualizationModelNode node, MethodInvoker onRefresh, Boolean readOnly)
+    public VisualizationModelCustomControl(VisualizationModelNode node, CustomVisualisationNodeProperties props, MethodInvoker onRefresh, Boolean readOnly)
+    protected virtual void CreateHandle()
+    protected virtual void Dispose(Boolean disposing)
+
+public class VisualizationModelNode : xLibraryNode
+    protected VisualizationModelNode()
+    public IList<ModelPropertyItem> Properties { get; }
+    public IEnumerable<String> Documents { get; }
+    public String Content { get; }
+    public String ModelFileName { get; }
+    public VisualizationModelNodeMeasure Measure { get; set; }
+    public Vector3D Position { get; set; }
+    public Vector3D Ox { get; set; }
+    public Vector3D Oy { get; set; }
+    public ImTypeDescriptor Type { get; set; }
+    public GeometryModel3D GetOriginalModel()
+    public GeometryModel3D GetModel()
+    public IEnumerable<ImDocument> GetDocuments()
+    public void InnerSetModel(GeometryModel3D model)
+    public void Assign(VisualizationModelNode node)
+    public void Optimize()
+    public void SetModel(String filename)
+    protected virtual Boolean GetIsFolder()
+    public void AddDocument(String documentName, String fileName)
+    public void AddDocument(String documentName, Stream ms)
+    public Boolean RemoveDocument(String fileName)
+    public String GetTemporaryDocumentFileName(String documentName)
+    public void ExtractToFolder(String folder, Func<String, String> parseName)
+    protected virtual IEnumerable<String> GetResources()
+    protected virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public enum VisualizationModelNodeMeasure
+    Metres = 0
+    Centimeters = 1
+    Millimeters = 2
+
+public sealed class VisualizationModelsLibrary : xLibraryCollection<VisualizationModelNode>
+    public VisualizationModelsLibrary(String environment)
+    public VisualizationModelsLibrary Current { get; }
+    public Panel3d.RenderMode RenderMode { get; set; }
+    public String LibraryName { get; }
+    protected String DefaultContentExtention { get; }
+    public String LibraryUid { get; }
+    public IEnumerable<String> FindUids(String parentType, ImPropertyFilter filter)
+    public TypedObject FindObject(String uid)
+    public String FindPath(String uid)
+
+=== namespace Topomatic.Visualization.Libx.Design ===
+
+public class VisualizationModelNodeMeasureEnumConverter : BaseEnumConverter
+    public VisualizationModelNodeMeasureEnumConverter()
+
+=== namespace Topomatic.Visualization.Libx.Tools ===
+
+public class CSVImportExportProvider : ImportExportProvider
+    public CSVImportExportProvider()
+    public static void Export(IEnumerable<xLibraryNode> nodes, String fileName)
+    public static void ImportFromFolder(xLibraryNode folderNode, String fileName)
+    public static void ImportFromFile(VisualizationModelNode node, String fileName)
+
+public class IfcImportExportProvider : ImportExportProvider
+    public IfcImportExportProvider()
+    public static void Export(IEnumerable<xLibraryNode> nodes, String folder)
+    public static void ImportFromFolder(xLibraryNode folderNode, String folder)
+    public static void ImportFromFile(VisualizationModelNode node, String file)
+
+public class ImportExportProvider
+    public ImportExportProvider()
+    protected static VisualizationModelNodeMeasure ConvertToMeasure(String value)
+    protected static String ConvertFromMeasure(VisualizationModelNodeMeasure measure)
+    protected static void ParseNode(IEnumerable<xLibraryNode> nodes, ImportExportProvider.Finder<ImportExportProvider.Property> propFinder, ImportExportProvider.Finder<List<VisualizationModelNode>> pathes, String path, Func<String, String> replace)

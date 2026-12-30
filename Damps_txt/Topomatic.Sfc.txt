@@ -1,0 +1,957 @@
+﻿// Topomatic.Sfc.txt (часть 1)
+// Topomatic.Sfc, версия 16.0.67.40
+
+=== namespace Topomatic.Sfc ===
+
+public struct StructureLinesIntersectionBuilder.ActiveEdge
+    public Int32 A
+    public Int32 B
+    public Int32 Line
+
+public enum DirectrixFlags
+    None = 0
+    ThickOnly = 1
+
+public enum ElevationBehaviour
+    Relative = 0
+    Absolute = 1
+
+public class ExplorationCodeChangedEventArgs : IndexerEventArgs
+    public ExplorationCodeChangedEventArgs(Int32 index, String code)
+    public String Code { get; }
+
+public interface IEgContainer
+    public IEnumerable<Surface> EgSurfaces { get; }
+
+public interface ISurfaceContainer
+    public Surface Surface { get; }
+
+public interface ITerrainModel
+
+public class PatchCodeModifyEventArgs : EventArgs
+    public PatchCodeModifyEventArgs(SurfacePatch patch, Int32 oldValue)
+    public SurfacePatch Patch { get; }
+    public Int32 OldValue { get; }
+
+public enum PatchFlags
+    None = 0
+    NoHorizontals = 1
+    NoRibs = 2
+    NoInclinations = 4
+
+public class PatchFlagsModifyEventArgs : EventArgs
+    public PatchFlagsModifyEventArgs(PatchFlags oldValue, PatchFlags newValue)
+    public PatchFlags OldValue { get; set; }
+    public PatchFlags NewValue { get; set; }
+
+public class PointCell
+    public Boolean IsCell { get; }
+    Object Tag { }
+    public List<PointCell> SubCells { get; }
+    public List<Int32> Indexes { get; }
+    public BoundingBox2D Bounds2d { get; }
+    public BoundingBox3D Bounds3d { get; }
+    public Int32 GetIndexesCount()
+
+public sealed class PointEditor
+    public PointEditor(Surface surface)
+    public Int32 Add(SurfacePoint point)
+    public void SetVertex(Int32 index, Vector3D vertex)
+    public void SetValue(Int32 index, SurfacePoint point)
+    protected void HandleProviderPointModified(Int32 index, SurfacePoint point)
+    public void Transform(IEnumerable<Int32> indexes, Matrix transform)
+    public void Remove(Int32 index)
+
+public enum PointFlags
+    None = 0
+    Situation = 1
+    Extended = 2
+    Locked = 4
+    DrawLeader = 8
+    Reserved1 = 16
+    DataFlags = 31
+    Dynamic = 32
+    Reserved2 = 64
+    Reserved3 = 128
+    DataFlagsMask = 255
+    Highlighted = 256
+    Hidden = 512
+    Disable = 1024
+    StatesCached = 2048
+    Proxy = 4096
+    Unconnected = 8192
+    Removed = 16384
+    Selected = 32768
+
+public sealed class PointIndexer : PointCell
+    public PointIndexer(Surface surface)
+    public void Update()
+    public void Invalidate()
+
+public sealed class PointModifyEventArgs : EventArgs
+    public PointModifyEventArgs(SurfacePoint oldValue, Int32 index)
+    public SurfacePoint OldValue { get; }
+    public Int32 Index { get; }
+
+public class PointRemoveEventArgs : EventArgs
+    public PointRemoveEventArgs(Int32 index)
+    public Int32 Index { get; }
+
+public class SimpleArray<T> : List<T>
+    public SimpleArray()
+    public void LoadFromFile(String path)
+    public virtual void LoadFromStream(Stream stream)
+    public void SaveToFile(String path)
+    public virtual void SaveToStream(Stream stream)
+
+public sealed class StructureLine
+    public StructureLine()
+    List<StructureLineNode> Indexes { }
+    public Int32 LinearCode { get; set; }
+    public Int32 AreaCode { get; set; }
+    public UInt32 Layer { get; set; }
+    public UInt32 LinearSign { get; set; }
+    public UInt32 AreaSign { get; set; }
+    public Int32 Uid { get; }
+    public String Description { get; set; }
+    public ElevationBehaviour ElevationBehaviour { get; set; }
+    public Boolean IsClosed { get; set; }
+    public Boolean IsSituation { get; set; }
+    public Boolean IsLimitation { get; set; }
+    public Boolean IsPolygon { get; }
+    public BoundingBox3D Bounds3d { get; }
+    public BoundingBox2D Bounds2d { get; }
+    public SemanticDataHolder LinearDataHolder { get; }
+    public SemanticDataHolder AreaDataHolder { get; }
+    public SemanticDataSet LinearSemantic { get; }
+    public SemanticDataSet AreaSemantic { get; }
+    public Int32 Density { get; set; }
+    public Surface Surface { get; }
+    public StructureLineNode Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public void CopySemantic(StructureLine source)
+    public void CopyProperty(StructureLine source)
+    public List<Vector3D> ToPolyline()
+    public void ToPolyline(IList<Vector3D> polyline)
+    public Vector3D GetPosition(Int32 index)
+    public Int32 IndexOf(StructureLineNode item)
+    public void Insert(Int32 index, StructureLineNode item)
+    public void RemoveAt(Int32 index)
+    public void Add(StructureLineNode item)
+    public void Add(Int32 index)
+    public void Clear()
+    public Boolean Contains(StructureLineNode item)
+    public Boolean Contains(Int32 index)
+    public void CopyTo(StructureLineNode[] array, Int32 arrayIndex)
+    public Boolean Remove(StructureLineNode item)
+    public IEnumerator<StructureLineNode> GetEnumerator()
+    public void BeginUpdate()
+    public void EndUpdate()
+    public Object Clone()
+    public Boolean Equals(StructureLine other)
+
+public enum StructureLineFlags
+    Closed = 1
+    Situation = 2
+
+public struct StructureLineNode
+    public Int32 Index
+    public Double Elevation
+    public StructureLineNode(Int32 index)
+    public StructureLineNode(Int32 index, Double elevation)
+    public virtual String ToString()
+    public Boolean Equals(StructureLineNode other)
+
+public sealed class StructureLines
+    public StructureLine Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    IDictionary<Edge, Int32> Limitations { }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public Surface Surface { get; }
+    public event EventHandler<IndexerEventArgs> AddLine
+    public event EventHandler<IndexerEventArgs> RemoveLine
+    public event EventHandler ModifyLine
+    public event EventHandler<IndexerEventArgs> AddNode
+    public event EventHandler<IndexerEventArgs> RemoveNode
+    public Int32 IndexOf(StructureLine item)
+    public void RemoveAt(Int32 index)
+    public void Add(StructureLine line)
+    public Boolean Contains(StructureLine item)
+    public void CopyTo(StructureLine[] array, Int32 arrayIndex)
+    public Boolean Remove(StructureLine item)
+    public IEnumerator<StructureLine> GetEnumerator()
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public sealed class Surface : UndoObject
+    public Surface()
+    public Surface(Object owner, Boolean emptyTransactionManager)
+    public Drawing Situation { get; }
+    public SurfacePointArray Points { get; }
+    public SurfaceTriangleArray Triangles { get; }
+    public StructureLines StructureLines { get; }
+    public SurfacePatchArray Patchs { get; }
+    public SurfacePointsGroupArray Groups { get; }
+    public SurfaceDirectrixArray HachureDirectrix { get; }
+    public SurfaceDirectrixArray HorizontalDirectrix { get; }
+    public SurfaceStyle Style { get; }
+    public IDictionary<String, UInt32> LayersMapping { get; }
+    public String Codifier { get; set; }
+    public BoundingBox3D Bounds3d { get; }
+    public BoundingBox2D Bounds2d { get; }
+    public ProxySourceProviderCollection ProxySourceProviders { get; }
+    public PointSigns PointSigns { get; }
+    public LinearSigns LinearSigns { get; }
+    public AreaSigns AreaSigns { get; }
+    public SurfaceState SurfaceState { get; }
+    public Int32 Code { get; set; }
+    public Boolean Designed { get; set; }
+    public Boolean Hidden { get; set; }
+    public PointIndexer PointIndexer { get; }
+    public TriangleIndexer TriangleIndexer { get; }
+    public ITransactionManager TransactionManager { get; }
+    Drawing Topomatic.Dwg.IDrawingContainer.Drawing { }
+    Surface Topomatic.Sfc.ISurfaceContainer.Surface { }
+    public Object Owner { get; set; }
+    public event EventHandler Invalidated
+    public event EventHandler<IndexerEventArgs> PointAdd
+    public event EventHandler<PointModifyEventArgs> PointModify
+    public event EventHandler<PointRemoveEventArgs> PointRemoved
+    public event EventHandler<SurfaceSemanticModify> PointSemanticModify
+    public event EventHandler<IndexerEventArgs> PointLayerChanged
+    public event EventHandler<IndexerEventArgs> PointSignChanged
+    public event EventHandler<IndexerEventArgs> PointCodeChanged
+    public event EventHandler<ExplorationCodeChangedEventArgs> PointExplorationCodeChanged
+    public event EventHandler<IndexerEventArgs> TriangleAdd
+    public event EventHandler<TriangleModifyEventArgs> TriangleModify
+    public event EventHandler<TriangleRemoveEventArgs> TriangleRemoved
+    public event EventHandler<SurfaceSemanticModify> PatchSemanticModify
+    public event EventHandler<IndexerEventArgs> PatchModify
+    public event EventHandler<PatchFlagsModifyEventArgs> PatchFlagsModify
+    public event StgDocumentOperationEventHandler SaveToStg
+    public event StgDocumentOperationEventHandler LoadFromStg
+    public List<IList<Vector3D>> CreateSections(Vector3D a, Vector3D b, Vector3D c)
+    public virtual void BeginUpdate()
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    protected virtual void OnSetInternalModified()
+    public void Dispose()
+    public void LoadFromFile(String path)
+    public void LoadFromStream(Stream stream)
+    public void SaveToStreamSfcx(Stream stream)
+    public void SaveToStreamSfcx(Stream stream, UInt16 version)
+    public void SaveToStreamSfc(Stream stream)
+    public void SaveToStreamSfc(Stream stream, UInt16 version)
+    public void SaveToFileSfcx(String path)
+    public void SaveToFileSfc(String path)
+    public void SaveToFileSfc(String path, UInt16 version)
+    public void CheckConnectivity()
+    protected void UpdateProxyEntityes()
+    public void Regen()
+    public void Invalidate(Boolean noundo)
+    public void Invalidate()
+    public Surface Clone()
+    public Int32 FindPoint(Vector2D point, Double eps)
+    public void FindPoints(BoundingBox2D box, List<Int32> list)
+    public void FindPoints(BoundingBox2D box, List<Int32> list, Predicate<Int32> match)
+    public void FindPoints(BoundingBox2D box, List<Int32> list, Int32 maximum)
+    public void FindPoints(BoundingBox2D box, List<Int32> list, Predicate<Int32> match, Int32 maximum)
+    public void FindPoints(BoundingFrustum frustum, List<KeyValuePair<Vector3D, Int32>> list)
+    public Int32 FindTriangle(Vector2D point)
+    public void FindTriangles(BoundingBox2D box, List<Int32> list)
+    public void FindTriangles(BoundingBox2D box, List<Int32> list, Int32 maximum)
+    public void FindTriangles(BoundingBox2D box, List<Int32> list, Predicate<Int32> match)
+    public void FindTriangles(Ray3D ray, List<KeyValuePair<Double, Int32>> list)
+    public void FindTriangles(Vector3D a, Vector3D b, Vector3D c, List<Int32> list)
+    public Nullable<Double> GetElevation(Vector2D point)
+    public void ClearTriangulation()
+    public void Clear()
+    public void CreateSection(IList<Vector2D> polyline, IList<SectionNode> section, SectionFlags flags)
+    public List<IList<SectionNode>> CreateSections(IList<Vector2D> polyline, SectionFlags flags)
+    public Section CreateSection(IList<Vector2D> polyline, SectionFlags flags)
+
+public sealed class SurfaceDirectrix
+    public Vector2D StartPoint { get; }
+    public Vector2D EndPoint { get; }
+    public DirectrixFlags Flags { get; }
+    public Boolean ThickOnly { get; }
+    public Boolean Equals(SurfaceDirectrix other)
+
+public sealed class SurfaceDirectrixArray
+    public Int32 Count { get; }
+    public SurfaceDirectrix Item { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public Surface Surface { get; }
+    public event EventHandler AddDirectrix
+    public event EventHandler RemoveDirectrix
+    public void Clear()
+    public SurfaceDirectrix Add(Vector2D a, Vector2D b, DirectrixFlags flags)
+    public Boolean Remove(SurfaceDirectrix directrix)
+    public void RemoveAt(Int32 index)
+    public IEnumerator<SurfaceDirectrix> GetEnumerator()
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public sealed class SurfacePatch
+    public Int32 Code { get; set; }
+    public SemanticDataSet Semantic { get; }
+    public SemanticDataHolder DataHolder { get; }
+    public PatchFlags Flags { get; set; }
+    public UInt32 Layer { get; set; }
+    public UInt32 Sign { get; set; }
+    public Int32 Density { get; set; }
+    public CadColor Color { get; set; }
+    public Int32 Handle { get; }
+    public Boolean IsNoHorizontals { get; set; }
+    public Boolean IsNoRibs { get; set; }
+    public Boolean IsNoInclinations { get; set; }
+    public Surface Surface { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public void CopySemantic(SurfacePatch source)
+    public void CopyProperty(SurfacePatch source)
+    public void BeginUpdate()
+    public void EndUpdate()
+    public Boolean Equals(SurfacePatch other)
+
+public sealed class SurfacePatchArray
+    Dictionary<Int32, SurfacePatch> Dictionary { }
+    public ICollection<Int32> Keys { get; }
+    public ICollection<SurfacePatch> Values { get; }
+    public SurfacePatch Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public Surface Surface { get; }
+    public void GetTriangles(Int32 handle, List<Int32> list)
+    public void GetContours(Int32 handle, List<IList<Int32>> contours)
+    public void GetContours(List<IList<Int32>> contours, List<Int32> indexes)
+    public void GetContours(Int32 handle, List<List<Vector3D>> contours)
+    public SurfacePatch Add()
+    public Boolean ContainsKey(Int32 key)
+    public Boolean Remove(Int32 handle)
+    public Boolean TryGetValue(Int32 handle, SurfacePatch value)
+    public void Add(KeyValuePair<Int32, SurfacePatch> item)
+    public void Clear()
+    public Boolean Contains(KeyValuePair<Int32, SurfacePatch> item)
+    public void CopyTo(KeyValuePair<Int32, SurfacePatch>[] array, Int32 arrayIndex)
+    public Boolean Remove(KeyValuePair<Int32, SurfacePatch> item)
+    public IEnumerator<KeyValuePair<Int32, SurfacePatch>> GetEnumerator()
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public struct SurfacePoint
+    public Vector3D Vertex
+    public PointFlags Flags
+    public SurfacePoint(Vector3D vertex)
+    public Boolean IsRemoved { get; }
+    public Boolean IsSelected { get; set; }
+    public Boolean IsHighlighted { get; set; }
+    public Boolean IsSituation { get; set; }
+    public Boolean IsDrawLeader { get; set; }
+    public Boolean IsLocked { get; set; }
+    public Boolean IsExtended { get; set; }
+    public Boolean IsDynamic { get; set; }
+    public Boolean IsProxy { get; set; }
+    public Boolean IsUnconnected { get; set; }
+    public Int32 Code { get; }
+    public Boolean HasExtensiveInformation { get; }
+    public String ExplorationCode { get; }
+    public Double Rotation { get; }
+    public Double Scale { get; }
+    public String Number { get; }
+    public String Description { get; }
+    public UInt32 Layer { get; }
+    public UInt32 Sign { get; }
+    public SemanticDataSet Semantic { get; }
+    public Boolean HasSemantic()
+    public void CopySemantic(SurfacePoint surfacePoint)
+    public void GetStringMoveing(Int32 index, Double x, Double y, Double r)
+    public void GetStringMoveing(Int32 index, Double x, Double y, Double r, Boolean visible)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public Boolean Equals(SurfacePoint other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public SurfacePoint Clone()
+    public virtual String ToString()
+
+public sealed class SurfacePointArray
+    public Surface Surface { get; }
+    public SurfacePoint Item { get; set; }
+    public Int32 Count { get; }
+    public Int32 Capacity { get; set; }
+    List<Int32> ActiveHoles { }
+    Int32 NextHole { }
+    List<SurfacePoint> InnerList { }
+    public SurfacePointExtensiveInformation GetExtensiveInformation(Int32 index)
+    public static SurfacePointExtensiveInformation GetExtensiveInformation(SurfacePoint point)
+    public void ConnectPoints()
+    public void RemoveAt(Int32 index)
+    public void Add(SurfacePoint item)
+    public void Clear()
+    public Boolean IsEmpty()
+    public Boolean IsRemovedExists()
+    public Int32 GetNotRemovedCount()
+    public void GenerateHoles()
+
+public sealed class SurfacePointExtensiveInformation : UpdatableObject
+    public SemanticDataHolder DataHolder { get; }
+    public Boolean IsDataHolderEmpty { get; }
+    public SemanticDataSet Semantic { get; }
+    public String NumberDescription { get; set; }
+    public String ExplorationCode { get; set; }
+    public String Number { get; set; }
+    public String Description { get; set; }
+    public UInt32 Layer { get; set; }
+    public UInt32 Sign { get; set; }
+    public Int32 Code { get; set; }
+    public Double Rotation { get; set; }
+    public Double Scale { get; set; }
+    public Int32 StringMoveingCount { get; }
+    Int32 Index { }
+    public Boolean IsEmpty { get; }
+    public Object Owner { get; set; }
+    public void GetStringMoveing(Int32 index, Double x, Double y, Double r)
+    public void GetStringMoveing(Int32 index, Double x, Double y, Double r, Boolean visible)
+    public void SetStringMoveing(Int32 index, Double x, Double y, Double r)
+    public void SetStringMoveing(Int32 index, Double x, Double y, Double r, Boolean visible)
+    public Boolean Equals(SurfacePointExtensiveInformation other)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Copy(SurfacePointExtensiveInformation other)
+    public void Assign(SurfacePointExtensiveInformation other)
+    public Object Clone()
+
+public sealed class SurfacePointsGroup
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public Int32 Handle { get; }
+    public Surface Surface { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public void CopyProperty(SurfacePointsGroup source)
+    public virtual String ToString()
+    public void BeginUpdate()
+    public void EndUpdate()
+    public Boolean Equals(SurfacePointsGroup other)
+
+public sealed class SurfacePointsGroupArray
+    Dictionary<Int32, SurfacePointsGroup> Dictionary { }
+    public ICollection<Int32> Keys { get; }
+    public ICollection<SurfacePointsGroup> Values { get; }
+    public SurfacePointsGroup Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public Surface Surface { get; }
+    public SurfacePointsGroup Add()
+    public SurfacePointsGroup Add(String name)
+    public Boolean ContainsKey(Int32 key)
+    public Boolean Remove(Int32 handle)
+    public Boolean TryGetValue(Int32 handle, SurfacePointsGroup value)
+    public void Add(KeyValuePair<Int32, SurfacePointsGroup> item)
+    public void Clear()
+    public Boolean Contains(KeyValuePair<Int32, SurfacePointsGroup> item)
+    public void CopyTo(KeyValuePair<Int32, SurfacePointsGroup>[] array, Int32 arrayIndex)
+    public Boolean Remove(KeyValuePair<Int32, SurfacePointsGroup> item)
+    public IEnumerator<KeyValuePair<Int32, SurfacePointsGroup>> GetEnumerator()
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public class SurfaceSemanticModify : DataSetModifyEventArgs
+    public SurfaceSemanticModify(Int32 index, SemanticNode node, Object oldValue, Object newValue)
+    public Int32 Index { get; }
+
+public enum SurfaceState
+    None = 0
+    HasUnconnectedPoints = 1
+
+public static class SurfaceTools
+    public static void UpdateLimitations(StructureLine line)
+    public static void UpdateLimitations(Surface surface, Int32 aIndex, Int32 bIndex)
+    public static void RemoveLimitations(StructureLine line)
+    public static void RemovePointFromTriangulation(Surface surface, Int32 index)
+    public static void AddPointToTriangulation(Surface surface, Int32 pointIndex)
+    public static void UpdateTriangulationUnderPoint(Surface surface, Int32 index)
+    public static Int32 GetLinkedTriangle(Surface surface, Int32 a, Int32 b, List<Int32> temporary, Int32 except)
+    public static void GetExternalRibs(Surface surface, List<Edge> edges)
+    public static void GetExternalRibs(Surface surface, List<Edge> edges, Dictionary<Edge, Boolean> temporary)
+    public static void InsertOverPoints(Surface surface, ProgressChangedEventHandler progress)
+    public static void InsertOverPoints(StructureLine line)
+    public static IDictionary<Edge, Int32> GetLimitationDictionary(Surface surface)
+    public static Int64 CheckStructureLinesCross(Surface surface, ProgressChangedEventHandler progress)
+    public static void CheckStructureLinesCross(Surface surface, Int32 index)
+    public static void RemoveStructureLine(Surface surface, Int32 index)
+    public static void RemoveStructureLine(Surface surface, Int32 index, Boolean keepUsedDynamics)
+    public static Boolean IsTriangleCrossedSegment(Vector2D a, Vector2D b, Vector2D c, Vector2D pos1, Vector2D pos2)
+    public static void MergeSurfaces(Surface result, Surface bottom, Surface upper, Double slope, Boolean smooth)
+    public static String DoubleToString(Double value)
+    public static String DoubleToStringNoTrim(Double value, Int32 digits)
+    public static String ParsePointTags(SurfacePoint point, PointsStyle style, String tag, Nullable<Double> ez)
+    public static String ParsePointTags(SurfacePoint point, Int32 digits, Boolean trimzero, String tag, Nullable<Double> ez)
+    public static Double GetEz(Surface surface, Vector2D pt)
+
+public struct SurfaceTriangle
+    public Int32 A
+    public Int32 B
+    public Int32 C
+    public Int32 Patch
+    public TriangleFlags Flags
+    public Boolean IsRemoved { get; }
+    public Boolean IsSelected { get; set; }
+
+public sealed class SurfaceTriangleArray
+    public SurfaceTriangleArray(Surface surface)
+    Int32 NextHole { }
+    List<Int32> ActiveHoles { }
+    public Surface Surface { get; }
+    public SurfaceTriangle Item { get; set; }
+    public Int32 Count { get; }
+    public Int32 Capacity { get; set; }
+    List<SurfaceTriangle> InnerList { }
+    public void RemoveAt(Int32 index)
+    public void Add(SurfaceTriangle item)
+    public void Clear()
+    public Boolean IsEmpty()
+    public Boolean IsRemovedExists()
+    public Int32 GetNotRemovedCount()
+    public void TrimExcess()
+
+public class TriangleCell
+    public Boolean IsCell { get; }
+    Object Tag { }
+    public BoundingBox3D Bounds3d { get; }
+    public BoundingBox2D Bounds2d { get; }
+    public List<TriangleCell> SubCells { get; }
+    public List<Int32> Indexes { get; }
+    public void UpdateBounds()
+    public Int32 GetIndexesCount()
+
+public sealed class TriangleEditor
+    public TriangleEditor(Surface surface)
+    public Int32 Add(SurfaceTriangle triangle)
+    public void OnAdd(Int32 index, SurfaceTriangle triangle)
+    public void SetValue(Int32 index, SurfaceTriangle triangle)
+    public void Remove(Int32 index)
+
+public enum TriangleFlags
+    None = 0
+    Removed = 16384
+    Selected = 32768
+
+public sealed class TriangleIndexer : TriangleCell
+    public TriangleIndexer(Surface surface)
+    public void Update()
+    public void Invalidate()
+
+public class TriangleModifyEventArgs : EventArgs
+    public TriangleModifyEventArgs(SurfaceTriangle oldValue, Int32 index)
+    public SurfaceTriangle OldValue { get; }
+    public Int32 Index { get; }
+
+public class TriangleRemoveEventArgs : EventArgs
+    public TriangleRemoveEventArgs(Int32 index)
+    public Int32 Index { get; }
+
+public class UnsupportedArrayVersionException : InvalidOperationException
+    public UnsupportedArrayVersionException()
+    public UnsupportedArrayVersionException(String message)
+    public UnsupportedArrayVersionException(String message, Exception inner)
+    protected UnsupportedArrayVersionException(SerializationInfo info, StreamingContext context)
+
+=== namespace Topomatic.Sfc.Entites ===
+
+public interface ISurfaceProxyEntity
+    public abstract void SurfaceModified()
+
+=== namespace Topomatic.Sfc.Proxy ===
+
+public abstract class FileProxySourceProvider : ProxySourceProvider
+    protected FileProxySourceProvider()
+    public String FileName { get; }
+
+public sealed class GuidMoniker : ProxyMoniker
+    public GuidMoniker()
+    public Guid Guid { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public abstract class GuidProxySourceProvider : ProxySourceProvider
+    protected GuidProxySourceProvider()
+    protected virtual ProxyMoniker CreateMoniker()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ProviderEventArgs : EventArgs
+    public ProviderEventArgs(ProxySourceProvider provider)
+    public ProxySourceProvider Provider { get; }
+
+public abstract class ProxyMoniker
+    protected ProxyMoniker()
+    public abstract void LoadFromStg(StgNode node)
+    public abstract void SaveToStg(StgNode node)
+
+public abstract class ProxySourceProvider
+    protected ProxySourceProvider()
+    public Guid Uid { get; }
+    public ProxySourceProviderCollection SourceCollection { get; }
+    public Surface Surface { get; }
+    public Boolean IsConnected { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsSynchronized { get; set; }
+    public ProxyMoniker Item { get; set; }
+    IDictionary<Int32, ProxyMoniker> Dictionary { }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public Boolean TryGetID(ProxyMoniker moniker, Int32 id)
+    protected abstract ProxyMoniker CreateMoniker()
+    public abstract Boolean TryUpdateValue(Int32 id, SurfacePoint point, SurfacePointExtensiveInformation information)
+    protected virtual void OnPointModifed(ProxyMoniker moniker, SurfacePoint point)
+    public abstract IEnumerable<ProxyMoniker> GetSupportedMonikers()
+    public virtual void Synchronize()
+    public Int32 Add(ProxyMoniker moniker)
+    protected internal virtual Boolean CanRemove(Int32 id)
+    public void InvokeUpdate(ProxyMoniker moniker)
+    public void Update(ProxyMoniker moniker)
+    protected void Remove(ProxyMoniker moniker)
+    protected void Remove(Int32 id)
+    public Boolean ContainsKey(Int32 id)
+    public Boolean TryGetValue(Int32 id, ProxyMoniker moniker)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public IEnumerator<KeyValuePair<Int32, ProxyMoniker>> GetEnumerator()
+    public void BeginUpdate()
+    public void EndUpdate()
+    public void BeginUpdate(String caption)
+
+public sealed class ProxySourceProviderCollection
+    public Surface Surface { get; }
+    public event EventHandler<ProviderEventArgs> AfterAdd
+    public event EventHandler<ProviderEventArgs> BeforeRemove
+    public void Synchronize()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void RegisterProvider(ProxySourceProvider provider)
+    public void UnregisterProvider(ProxySourceProvider provider)
+    public IEnumerator<ProxySourceProvider> GetEnumerator()
+    public void Dispose()
+
+public sealed class TextFileMoniker : ProxyMoniker
+    public TextFileMoniker()
+    public Int32 Line { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public sealed class TextFileSourceProvider : ProxySourceProvider
+    public TextFileSourceProvider()
+    public String Filename { get; set; }
+    public Boolean IsConnected { get; }
+    protected virtual ProxyMoniker CreateMoniker()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual Boolean TryUpdateValue(Int32 id, SurfacePoint point, SurfacePointExtensiveInformation information)
+    public void Initialize()
+    public virtual void Synchronize()
+    public virtual IEnumerable<ProxyMoniker> GetSupportedMonikers()
+
+=== namespace Topomatic.Sfc.Sections ===
+
+public sealed class Section
+    public Section(IEnumerable<SectionNode> collection, Int32 code)
+    public Int32 Code { get; }
+    public Double EpsilonX { get; set; }
+    public Double EpsilonY { get; set; }
+    public Int32 Count { get; }
+    public IEnumerable<SectionNode> SourceLine()
+    public IEnumerator<SectionNode> GetEnumerator()
+
+public enum SectionFlags
+    None = 0
+    InsertEnds = 1
+    OnlyStrucLines = 2
+    FilterRibs = 8
+    FilterStructureLines = 16
+    IncludeHiddenPatches = 32
+    Default = 9
+
+public struct SectionNode
+    public Vector2D Vertex
+    public Int32 Code
+    public SemanticDataHolder DataHolder
+    public SectionNodeSource Source
+
+public enum SectionNodeSource
+    Other = 0
+    StructureLine = 1
+    Rib = 2
+    Patch = 3
+    Projection = 4
+
+public class SectionsLinker
+    public SectionsLinker()
+    public void Link(IList<IList<SectionNode>> sourceSections, IList<SectionNode> destSection)
+
+=== namespace Topomatic.Sfc.Style ===
+
+public sealed class AdditionalHorizontal
+    public AdditionalHorizontal()
+    public Double Elevation { get; set; }
+    public Single Width { get; set; }
+    public Int32 Color { get; set; }
+    public AdditionalHorizontalStyle Style { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class AdditionalHorizontalList
+    public AdditionalHorizontalList()
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public AdditionalHorizontal Item { get; set; }
+    public void Add(AdditionalHorizontal item)
+    public void Clear()
+    public Boolean Contains(AdditionalHorizontal item)
+    public void CopyTo(AdditionalHorizontal[] array, Int32 arrayIndex)
+    public Boolean Remove(AdditionalHorizontal item)
+    public IEnumerator<AdditionalHorizontal> GetEnumerator()
+    public Int32 IndexOf(AdditionalHorizontal item)
+    public void Insert(Int32 index, AdditionalHorizontal item)
+    public void RemoveAt(Int32 index)
+
+public enum AdditionalHorizontalStyle
+    Additional = 1
+    Auxiliary = 2
+    Overhang = 3
+
+public sealed class CommonStyle : StyleObject
+    public Boolean ShowElevationHint { get; set; }
+    public Boolean ShowInclinationHint { get; set; }
+    public Boolean ShowPointsHint { get; set; }
+    public Boolean ShowLinesHint { get; set; }
+    public Boolean ShowPatchesHint { get; set; }
+    public Double TgFilterAngle { get; set; }
+    public Double MaxHordeIndent { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum HorizontalSmoothing
+    None = 0
+    Spline = 1
+    Polyline = 2
+
+public sealed class HorizontalsStyle : StyleObject
+    public UInt32 Layer { get; set; }
+    public Double Step { get; set; }
+    public Int32 ThickDivider { get; set; }
+    public Int32 ThickColor { get; set; }
+    public Int32 ThinColor { get; set; }
+    public Single ThickWidth { get; set; }
+    public Single ThinWidth { get; set; }
+    public HorizontalSmoothing Smoothing { get; set; }
+    public String FontName { get; set; }
+    public Single TextHeight { get; set; }
+    public Single TextRatio { get; set; }
+    public Single TextOblique { get; set; }
+    public Int32 Digits { get; set; }
+    public Boolean AutoRotate { get; set; }
+    public Single Rotation { get; set; }
+    public Int32 MaximumTrianglesCount { get; set; }
+    public Boolean SupportInclinationsFilter { get; set; }
+    public Single InclinationFilter { get; set; }
+    public AdditionalHorizontalList AdditionalHorizontals { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public Boolean ThickVisible { get; set; }
+    public Boolean ThinVisible { get; set; }
+    public Boolean AdditionalVisible { get; set; }
+    public Boolean AuxiliaryVisible { get; set; }
+    public Boolean KeepHorizontalsLayerVisible { get; set; }
+    public Boolean OverhangVisible { get; set; }
+    public Boolean TextVisible { get; set; }
+    public Boolean TrimZeros { get; set; }
+    public Boolean TrimIntegers { get; set; }
+    public Boolean TextAbove { get; set; }
+    public Boolean HachureTextAbove { get; set; }
+    public Double BaseElevation { get; set; }
+    public Single HachureLength { get; set; }
+    public Int32 SmoothingFactor { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public DwgLayer GetLayer()
+
+public sealed class InclinationsStyle : StyleObject
+    public UInt32 Layer { get; set; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public Boolean GreenVisible { get; set; }
+    public Boolean BlueVisible { get; set; }
+    public Boolean PurpleVisible { get; set; }
+    public Boolean RedVisible { get; set; }
+    public Boolean TextVisible { get; set; }
+    public Boolean SymbolVisible { get; set; }
+    public Boolean MixColors { get; set; }
+    public Int32 GreenColor { get; set; }
+    public Int32 BlueColor { get; set; }
+    public Int32 PurpleColor { get; set; }
+    public Int32 RedColor { get; set; }
+    public Int32 TextColor { get; set; }
+    public Single ArrowSize { get; set; }
+    public Boolean ArrowSizeDependent { get; set; }
+    public String FontName { get; set; }
+    public Single TextHeight { get; set; }
+    public Single TextRatio { get; set; }
+    public Single TextOblique { get; set; }
+    public Int32 Digits { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public DwgLayer GetLayer()
+
+public sealed class PointsStyle : StyleObject
+    public UInt32 GroundLayer { get; set; }
+    public UInt32 ExtendedLayer { get; set; }
+    public String FontName { get; set; }
+    public Single TextHeight { get; set; }
+    public Single TextRatio { get; set; }
+    public Single TextOblique { get; set; }
+    public Int32 Digits { get; set; }
+    public Boolean Visible { get; set; }
+    public Boolean GroundPointsVisible { get; set; }
+    public Boolean SituationPointsVisible { get; set; }
+    public Boolean ElevationVisible { get; set; }
+    public Boolean NumberVisible { get; set; }
+    public Boolean CodesVisible { get; set; }
+    public Boolean DescriptionVisible { get; set; }
+    public Boolean WipeoutElevations { get; set; }
+    public Boolean MapSignsVisible { get; set; }
+    public Boolean TrimZeros { get; set; }
+    public Int32 GroundPointsColor { get; set; }
+    public Int32 SituationPointsColor { get; set; }
+    public Int32 TextColor { get; set; }
+    public Int32 SelectedPointsColor { get; set; }
+    public Int32 HighlightedPointsColor { get; set; }
+    public Single PointsSize { get; set; }
+    public Boolean ScalableMode { get; set; }
+    public Double WipeoutScale { get; set; }
+    public Int32 Transparency { get; set; }
+    public IDictionary<TextStyle, TextStyle> TextStylesAdaptation { get; }
+    public Boolean Mapsigns3d { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public DwgLayer GetGroundLayer()
+    public DwgLayer GetExtendedLayer()
+
+public sealed class StructureLinesStyle : StyleObject
+    public StructureLinesStyle(SurfaceStyle owner)
+    public UInt32 Layer { get; set; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public IDictionary<TextStyle, TextStyle> TextStylesAdaptation { get; }
+    public CadColor SituationColor { get; set; }
+    public CadColor LimitationColor { get; set; }
+    public Boolean ExtendedGrips { get; set; }
+    public Int32 Transparency { get; set; }
+    public Boolean NotAskForMerge { get; set; }
+    public Boolean AutoMerge { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public DwgLayer GetLayer()
+
+public abstract class StyleObject
+    public StyleObject(SurfaceStyle owner)
+    public SurfaceStyle Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public event EventHandler Modify
+    public abstract void LoadFromStg(StgNode node)
+    public abstract void SaveToStg(StgNode node)
+    protected virtual void OnModify(EventArgs e)
+
+public sealed class SurfaceStyle
+    public Boolean Dynamic { get; set; }
+    public HorizontalsStyle HorizontalsStyle { get; }
+    public PointsStyle PointsStyle { get; }
+    public InclinationsStyle InclinationsStyle { get; }
+    public TrianglesStyle TrianglesStyle { get; set; }
+    public StructureLinesStyle StructureLinesStyle { get; }
+    public CommonStyle CommonStyle { get; }
+    public Surface Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Assign(SurfaceStyle source)
+    public Object Clone()
+
+public sealed class TextStyle
+    public TextStyle()
+    public String FontName { get; set; }
+    public Double Height { get; set; }
+    public Double Ratio { get; set; }
+    public Double Oblique { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual String ToString()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Object Clone()
+
+public sealed class TrianglesStyle : StyleObject
+    public TrianglesStyle(SurfaceStyle owner)
+    public UInt32 TrianglesLayer { get; set; }
+    public UInt32 RibsLayer { get; set; }
+    public Int32 GroundColor { get; set; }
+    public Boolean TrianglesVisible { get; set; }
+    public Boolean RibsVisible { get; set; }
+    public Boolean TrianglesEnable { get; set; }
+    public Boolean RibsEnable { get; set; }
+    public Boolean Realistic { get; set; }
+    public Int32 RibsColor { get; set; }
+    public Single Azimuth { get; set; }
+    public Single Vertical { get; set; }
+    public Vector3D SunDirection { get; }
+    public Byte[] Gradient { get; set; }
+    public Int32 Transparency { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public DwgLayer GetTrianglesLayer()
+    public DwgLayer GetRibsLayer()
+
+=== namespace Topomatic.Sfc.Utils ===
+
+public class AreaBetweenSurfacesCalculator : BrepDelauney
+    public AreaBetweenSurfacesCalculator()
+    protected IList<Vector2D> Nodes { get; }
+    protected IList<Triangle> Triangles { get; }
+    protected IList<Int32> SelectedTriangles { get; }
+    protected Boolean CancelationPending { get; }
+    protected static Vector2D Project(Vector2D basePoint, Vector2D vector)
+    protected static Vector2D Unproject(Vector2D basePoint, Vector2D vector)
+    protected Double GetFg(Int32 index)
+    protected Double GetEg(Int32 index)
+    protected Boolean UnresolvedVertex(Int32 index)
+    public static Boolean FindNewNode(Vector2D pos1, Double fg1, Double eg1, Vector2D pos2, Double fg2, Double eg2, Vector2D pos, Double elevation)
+    public static Boolean TrySectLines(Line2D l1, Line2D l2, Vector2D point)
+    protected virtual void PrepareSurface(Surface fg, Surface eg, BoundingBox2D bounds, Vector2D basis)
+    protected virtual Boolean DoExecute(Surface fg, Surface eg, List<Vector2D> contour, List<Vector2D> additional, Vector2D basis)
+    public void Execute(Surface fg, Surface eg, List<Vector2D> contour, List<Vector2D> additional, Double fillArea, Double fillVolume, Double cutArea, Double cutVolume)
+    public static Boolean CalculateElevations(Surface fg, Surface eg, Vector2D position, Double fgElevation, Double egElevation)
+
+=== namespace Topomatic.Sfc.Vcs ===
+
+public sealed class SfcConflictResolver : DwgConflictResolver
+    public SfcConflictResolver(Surface origin, Surface local, Surface remote, Surface result, VcsContext context)
+    protected virtual Boolean LockedCollection(String name)
+    public static Vector2D PreparePoints(Surface surface, Vector3D[] points, SurfaceTriangle triangle)
+    public static Boolean ResolveConflict(Surface origin, Surface local, Surface remote, Surface result, VcsContext context)

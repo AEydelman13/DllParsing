@@ -1,0 +1,20 @@
+﻿// Topomatic.Alg.Survey.Layers.txt (часть 1)
+// Topomatic.Alg.Survey.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Survey.Layers ===
+
+public class SurveyTransitionLayer : AlgBaseProfileLayer
+    public static Guid Guid
+    public SurveyTransitionLayer(String name)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)

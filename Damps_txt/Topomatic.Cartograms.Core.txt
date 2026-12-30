@@ -1,0 +1,8 @@
+﻿// Topomatic.Cartograms.Core.txt (часть 1)
+// Topomatic.Cartograms.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Cartograms.Core ===
+
+public sealed class CartogramCorePluginHost : PluginHostInitializator
+    public CartogramCorePluginHost()
+    protected virtual Type[] GetTypes()

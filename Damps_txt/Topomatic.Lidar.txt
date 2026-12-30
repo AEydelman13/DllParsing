@@ -1,0 +1,92 @@
+﻿// Topomatic.Lidar.txt (часть 1)
+// Topomatic.Lidar, версия 16.0.67.40
+
+=== namespace Topomatic.Lidar ===
+
+public class ChunkedArray<T>
+    public const Int32 CHUNK_SIZE = 32000000
+    public ChunkedArray(Int32 size)
+    public T Item { get; set; }
+    public Int32 Count { get; set; }
+    public T[][] Buffer { get; }
+
+public interface ILidarBufferContainer
+    public Boolean Visible { get; }
+    public abstract LidarBuffer GetBuffer()
+
+public interface ILidarSettings
+    public Single PlanThickness { get; }
+    public Boolean DisplayCrsSection { get; }
+    public Single CrsThickness { get; }
+    public Double SectionWidth { get; }
+    public Boolean DisplayStructureProfile { get; }
+    public Double StructureProfileWidth { get; }
+    public abstract void ApplyCrsSettings(LidarBuffer buffer)
+    public abstract void ApplyStructureProfileSettings(LidarBuffer buffer)
+
+public interface IProgressArgs
+    public abstract void Step(Int64 value)
+
+public class LiDAR
+    public LiDAR()
+    public Vector3D Scale { get; set; }
+    public Vector3D Position { get; set; }
+    public BoundingBox3D Bounds { get; set; }
+    public Boolean Colored { get; set; }
+    public ChunkedArray<PointDataRecord> Records { get; set; }
+    public void Dispose()
+
+public class LidarBuffer
+    public QuadTreeIndexer[] indexers
+    public Single maxz
+    public Single minz
+    public String fullpath
+    public LidarBuffer(LiDAR model, IProgressArgs args, Int32 classification)
+    public LidarBuffer()
+    public Boolean Colored { get; }
+    public void SaveToFile(String filename)
+    public void LoadFromFile(String filename)
+    public void FindPoints(BoundingBox2D bounds, Action<LidarPoint> action)
+    public void Transform(Matrix matrix)
+    public void Dispose()
+
+public struct LidarPoint
+    public Double X
+    public Double Y
+    public Double Z
+    public Double Weight
+    public Byte Red
+    public Byte Green
+    public Byte Blue
+
+public struct PointDataRecord
+    public Int32 x
+    public Int32 y
+    public Int32 z
+    public UInt32 intensity
+    public Byte classification
+    public Byte red
+    public Byte green
+    public Byte blue
+
+public class QuadTreeIndexer : QuadTreeLeaf
+    public ManagedBuffer<Vector3F> points
+    public ManagedBuffer<Byte> weights
+    public ManagedBuffer<Byte> colors
+    public ManagedBuffer<Byte> texture
+    public Vector3D position
+    public Vector3D scale
+    public void Transform(Matrix matrix)
+    public void Dispose()
+
+public class QuadTreeLeaf
+    public Int32 start
+    public Int32 count
+    public Single minx
+    public Single maxx
+    public Single miny
+    public Single maxy
+    public Single minz
+    public Single maxz
+    public QuadTreeLeaf[] leafs
+    public QuadTreeLeaf()

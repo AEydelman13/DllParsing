@@ -1,0 +1,220 @@
+﻿// Topomatic.Crs.Runtime.txt (часть 1)
+// Topomatic.Crs.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.Crs.Runtime ===
+
+public class ConstructionItem
+    public ConstructionItem(String algAliace, String group, ComponentType compType, String module, String className, String name, String displayName, String description, String icon)
+    public String AlgAliace { get; }
+    public String Group { get; }
+    public ComponentType CompType { get; }
+    public String Module { get; }
+    public String Class { get; }
+    public String Name { get; }
+    public String DislpayName { get; }
+    public String Icon { get; }
+    public String Description { get; }
+    public static void LoadConstructionItems(String fileName, List<ConstructionItem> items)
+    public static void SaveConstructionItmes(String fileName, List<ConstructionItem> items)
+
+public class CrsComponentPropertyProvider : PropertyProvider
+    public CrsComponentPropertyProvider()
+    public Boolean InstanceDependence { get; }
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public abstract class CrsTemplatePythonBuilder : CrsTemplateBuilder
+    public CrsTemplatePythonBuilder()
+    protected internal virtual void BuildConstruction(ActConstruction construction, CrsDesignContext context, Double station, Boolean clipContours, Boolean buildVolumes, ICrsBuilderListener listener)
+    protected virtual IDictionary<String, Object> GetVariables()
+
+public class SemanticExpressionProperty : CustomProperty
+    public SemanticExpressionProperty(SemanticProperty semanticProperty, PropertyList semanticEx)
+    public String DisplayName { get; }
+    public String Description { get; }
+    public String Category { get; set; }
+    public VisualStyle VisualStyle { get; }
+    public PropertyUpdateSequence UpdateSequence { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsBrowsable { get; }
+    public Boolean IsEditable { get; }
+    public PropertyTypeConverter Converter { get; }
+    public PropertyEditor Editor { get; }
+    public Type PropertyType { get; }
+    public SemanticDataSet DataSet { get; set; }
+    public PropertyList SemanticEx { get; set; }
+    public virtual void SetValue(Object value)
+    public virtual Object GetValue()
+
+public struct VolumeCalcer.Volume
+    public Int32 Code
+    public String Cipher
+    public String Description
+    public String GroundId
+    public CrsVolumeMode Mode
+    public Double Left
+    public Double Right
+    public Nullable<Double> LeftOffset
+    public Nullable<Double> RightOffset
+    public CrsVolume[] Items
+    public VolumeCalcer.Volume(String cipher, String groundId, String description, Double left, Double right, Nullable<Double> loffs, Nullable<Double> roffs, Int32 code, CrsVolumeMode mode)
+    public Double Value { get; }
+
+public static class VolumeCalcer
+    public static void CalcVolumes(List<VolumeCalcer.Volume> result, CrsContainer container, Action<List<CrsModifiedVolume>> modify, Boolean hasOffsets)
+    public static String GetVolumeString(VolumeCalcer.Volume v)
+    nested: Volume
+
+=== namespace Topomatic.Crs.Runtime.Initializer ===
+
+public class ActConstructionInitializer : DesignInitializer
+    public ActConstructionInitializer(String file)
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent crsComponent, CrsComponent owner)
+
+public class ContourInitializer : DesignInitializer
+    public ContourInitializer(CadView cadView)
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent component, CrsComponent owner)
+
+public class ContourSegmentInitializer : DesignInitializer
+    public ContourSegmentInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent crsComponent, CrsComponent owner)
+
+public class ContourUnionInitializer : DesignInitializer
+    public ContourUnionInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent crsComponent, CrsComponent owner)
+
+public class CrossNodeInitializer : DesignInitializer
+    public CrossNodeInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent component, CrsComponent owner)
+
+public class PythonInitializer.CrsDesignHostDecorator
+    public PythonInitializer.CrsDesignHostDecorator(ICrsDesignHost host, CrsComponent owner)
+    public AstExpression Item { get; }
+    public CrsComponent SelectComponent(String message, SelectionType type)
+    public Boolean Contains(CrsComponent key)
+    public Boolean ComponentExist(String typeName)
+
+public class LayerListInitializer : DesignInitializer
+    public LayerListInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent crsComponent, CrsComponent owner)
+
+public class NodeAlongRayInitializer : DesignInitializer
+    public NodeAlongRayInitializer(Boolean useStation, Boolean useOffset)
+    public CrsRay Ray { get; }
+    public AstExpression NodeExpression { get; }
+    public AstExpression RayExpression { get; }
+    public Vector2D NodePosition { get; }
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent crsComponent, CrsComponent owner)
+
+public class ParallelRayInitializer : DesignInitializer
+    public ParallelRayInitializer(AstExpression baseRay, AstExpression baseNode)
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent crsComponent, CrsComponent owner)
+
+public class PythonInitializer
+    public PythonInitializer()
+    public ActComponent InitializeComponent(ICrsDesignHost host, CrsComponent instance, String fullTypeName, CrsComponent owner)
+    nested: CrsDesignHostDecorator
+
+public class RelativeNodeInitializer : DesignInitializer
+    public RelativeNodeInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent component, CrsComponent owner)
+
+public class RelativeRayIntializer : DesignInitializer
+    public RelativeRayIntializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent component, CrsComponent owner)
+
+public class SegmentListInitializer : DesignInitializer
+    public SegmentListInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent crsComponent, CrsComponent owner)
+
+public class SimpleNodeInitializer : DesignInitializer
+    public SimpleNodeInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent component, CrsComponent owner)
+
+public class SimpleRayInitializer : DesignInitializer
+    public SimpleRayInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent component, CrsComponent owner)
+
+public class TwoNodesRayInitializer : DesignInitializer
+    public TwoNodesRayInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent component, CrsComponent owner)
+
+public class VolumeInitializer : DesignInitializer
+    public VolumeInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent crsComponent, CrsComponent owner)
+
+public class VolumeIntersectionInitializer : DesignInitializer
+    public VolumeIntersectionInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent crsComponent, CrsComponent owner)
+
+public class VolumeSegmentInitializer : DesignInitializer
+    public VolumeSegmentInitializer()
+    public virtual ActBaseComponent InitializeComponent(ICrsDesignHost host, CrsComponent crsComponent, CrsComponent owner)
+
+=== namespace Topomatic.Crs.Runtime.Interpreter ===
+
+public class ActBuilder : AstWalker
+    public ActBuilder(CrsDesignContext dc, IDictionary<String, Object> variables, List<CrsConstruction> volumeConstructions, ICrsBuilderListener listener)
+    public Object Result { get; }
+    public ActBuilder.Context CurrentContext { get; }
+    public virtual Boolean Walk(ActSequence sequence)
+    public virtual Boolean Walk(ActCondition condition)
+    public virtual Boolean Walk(ActSwitch aswitch)
+    public virtual Boolean Walk(ActReport report)
+    public virtual Boolean Walk(ActComponent component)
+    public virtual Boolean Walk(ActSimpleNode node)
+    public virtual Boolean Walk(ActRelativeNode node)
+    public virtual Boolean Walk(ActTwoRayNode node)
+    public virtual Boolean Walk(ActRayContourNode node)
+    public virtual Boolean Walk(ActRayContainerNode node)
+    public virtual Boolean Walk(ActSimpleRay ray)
+    public virtual Boolean Walk(ActTwoNodeRay ray)
+    public virtual Boolean Walk(ActSimpleContour contour)
+    public virtual Boolean Walk(ActSegmentContour contour)
+    public virtual Boolean Walk(ActUnionContour contour)
+    public virtual Boolean Walk(ActSimpleVolume volume)
+    public virtual Boolean Walk(ActSegmentVolume volume)
+    public virtual Boolean Walk(ActSectVolume volume)
+    public Boolean WalkPython(ActComponent component)
+    public Boolean WalkDotNet(ActComponent component)
+    public Boolean WalkAct(ActComponent component)
+    public virtual Boolean Walk(AstConstantExpression node)
+    public virtual Boolean Walk(AstNameExpression node)
+    public virtual Boolean Walk(AstIndexExpression node)
+    public virtual Boolean Walk(AstMemberExpression node)
+    public virtual Boolean Walk(AstUnaryExpression node)
+    public virtual Boolean Walk(AstBinaryExpression node)
+    public virtual Boolean Walk(AstAndExpression node)
+    public virtual Boolean Walk(AstOrExpression node)
+    public virtual Boolean Walk(AstConditionalExpression node)
+    public virtual Boolean Walk(AstCallExpression node)
+    public virtual Boolean Walk(AstArg node)
+    nested: Context
+
+public static class ActBuiltinFunctions
+    public IDictionary<String, ActFunction> Functions { get; }
+    public static void AddBuildinVariables(IDictionary<String, Object> variables)
+    public static void AddBuildinFunctions(IDictionary<String, ActFunction> functions)
+    public static Object Iff(Object cond, Object trueValue, Object falseValue)
+    public static Object DrainX(CrsDesignContext context, Int32 transition, Object value)
+    public static Object DrainY(CrsDesignContext context, Int32 transition, Object value)
+    public static Object Min(Object value1, Object value2, Object[] values)
+    public static Object Max(Object value1, Object value2, Object[] values)
+
+public abstract class ActFunction
+    protected ActFunction()
+    public abstract Object Invoke(AstObjectCollection<AstArg> expression, ActBuilder evaluator)
+
+public class ActStaticFunction : ActFunction
+    public ActStaticFunction(MethodInfo info)
+    public void AddOverload(MethodInfo info)
+    public virtual Object Invoke(AstObjectCollection<AstArg> expression, ActBuilder evaluator)
+
+public class ActBuilder.Context
+    public ActBuilder.Context(IDictionary<String, Object> names)
+    public ActBuilder.Context(CrsContainer container, ActBuilder.Context parent)
+    public Object Item { get; set; }
+    public CrsContainer Container { get; }
+    public ActBuilder.Context Parent { get; }
+    public Boolean TryGetValue(String key, Object value)
+    public void Add(CrsComponent component)
+    public IEnumerator<KeyValuePair<String, Object>> GetEnumerator()

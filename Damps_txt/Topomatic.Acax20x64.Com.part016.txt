@@ -1,0 +1,694 @@
+﻿// Topomatic.Acax20x64.Com.part016.txt (часть 16)
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Object Center { get; set; }
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public Object Target { get; set; }
+    public Object Direction { get; set; }
+    public String Name { get; set; }
+    public String CategoryName { get; set; }
+    public Int64 LayoutId { get; set; }
+    public String LayerState { get; set; }
+    public Boolean HasVpAssociation { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+
+public interface IAcadViewport
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Object Center { get; set; }
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public Object Target { get; set; }
+    public Object Direction { get; set; }
+    public String Name { get; set; }
+    public Boolean GridOn { get; set; }
+    public Boolean OrthoOn { get; set; }
+    public Object SnapBasePoint { get; set; }
+    public Boolean SnapOn { get; set; }
+    public Double SnapRotationAngle { get; set; }
+    public Boolean UCSIconOn { get; set; }
+    public Boolean UCSIconAtOrigin { get; set; }
+    public Object LowerLeftCorner { get; }
+    public Object UpperRightCorner { get; }
+    public Int32 ArcSmoothness { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract void Split(AcViewportSplitType NumWins)
+    public abstract void GetGridSpacing(Double XSpacing, Double YSpacing)
+    public abstract void SetGridSpacing(Double XSpacing, Double YSpacing)
+    public abstract void GetSnapSpacing(Double XSpacing, Double YSpacing)
+    public abstract void SetSnapSpacing(Double XSpacing, Double YSpacing)
+    public abstract void SetView(AcadView View)
+
+public interface IAcadViewports
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract AcadViewport Item(Object Index)
+    public abstract IEnumerator GetEnumerator()
+    public abstract AcadViewport Add(String Name)
+    public abstract void DeleteConfiguration(String Name)
+
+public interface IAcadViews
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract AcadView Item(Object Index)
+    public abstract IEnumerator GetEnumerator()
+    public abstract AcadView Add(String Name)
+
+public interface IAcadWipeout
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Int32 Brightness { get; set; }
+    public Int32 Contrast { get; set; }
+    public Int32 Fade { get; set; }
+    public Object Origin { get; set; }
+    public Double Rotation { get; set; }
+    public Double ImageWidth { get; set; }
+    public Double ImageHeight { get; set; }
+    public String Name { get; set; }
+    public String ImageFile { get; set; }
+    public Boolean ImageVisibility { get; set; }
+    public Boolean ClippingEnabled { get; set; }
+    public Boolean transparency { get; set; }
+    public Double Height { get; }
+    public Double Width { get; }
+    public Boolean ShowRotation { get; set; }
+    public Double ScaleFactor { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public abstract void ClipBoundary(Object boundry)
+
+public interface IAcadXline
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object BasePoint { get; set; }
+    public Object SecondPoint { get; set; }
+    public Object DirectionVector { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public abstract Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public abstract void Highlight(Boolean HighlightFlag)
+    public abstract Object Copy()
+    public abstract void Move(Object FromPoint, Object ToPoint)
+    public abstract void Rotate(Object BasePoint, Double RotationAngle)
+    public abstract void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public abstract Object Mirror(Object Point1, Object Point2)
+    public abstract Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public abstract void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public abstract void TransformBy(Object TransformationMatrix)
+    public abstract void Update()
+    public abstract void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public abstract Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public abstract Object Offset(Double Distance)
+
+public interface IAcadXRecord
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public String Name { get; set; }
+    public Boolean TranslateIDs { get; set; }
+    public abstract void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public abstract void SetXData(Object XDataType, Object XDataValue)
+    public abstract void Delete()
+    public abstract AcadDictionary GetExtensionDictionary()
+    public abstract void Erase()
+    public abstract void GetXRecordData(Object XRecordDataType, Object XRecordDataValue)
+    public abstract void SetXRecordData(Object XRecordDataType, Object XRecordDataValue)
+
+public interface _DAcadApplicationEvents
+    public abstract void SysVarChanged(String SysvarName, Object newVal)
+    public abstract void NewDrawing()
+    public abstract void AppActivate()
+    public abstract void AppDeactivate()
+    public abstract void WindowMovedOrResized(Int32 HWNDFrame, Boolean bMoved)
+    public abstract void BeginModal()
+    public abstract void EndModal()
+    public abstract void BeginQuit(Boolean Cancel)
+    public abstract void BeginFileDrop(String FileName, Boolean Cancel)
+    public abstract void ARXLoaded(String AppName)
+    public abstract void ARXUnloaded(String AppName)
+    public abstract void BeginPlot(String DrawingName)
+    public abstract void EndPlot(String DrawingName)
+    public abstract void BeginSave(String FileName)
+    public abstract void EndSave(String FileName)
+    public abstract void BeginOpen(String FileName)
+    public abstract void EndOpen(String FileName)
+    public abstract void BeginCommand(String CommandName)
+    public abstract void EndCommand(String CommandName)
+    public abstract void BeginLisp(String FirstLine)
+    public abstract void EndLisp()
+    public abstract void LispCancelled()
+    public abstract void WindowChanged(AcWindowState WindowState)
+
+public delegate _DAcadApplicationEvents_AppActivateEventHandler
+    public virtual void Invoke()
+
+public delegate _DAcadApplicationEvents_AppDeactivateEventHandler
+    public virtual void Invoke()
+
+public delegate _DAcadApplicationEvents_ARXLoadedEventHandler
+    public virtual void Invoke(String AppName)
+
+public delegate _DAcadApplicationEvents_ARXUnloadedEventHandler
+    public virtual void Invoke(String AppName)
+
+public delegate _DAcadApplicationEvents_BeginCommandEventHandler
+    public virtual void Invoke(String CommandName)
+
+public delegate _DAcadApplicationEvents_BeginFileDropEventHandler
+    public virtual void Invoke(String FileName, Boolean Cancel)
+
+public delegate _DAcadApplicationEvents_BeginLispEventHandler
+    public virtual void Invoke(String FirstLine)
+
+public delegate _DAcadApplicationEvents_BeginModalEventHandler
+    public virtual void Invoke()
+
+public delegate _DAcadApplicationEvents_BeginOpenEventHandler
+    public virtual void Invoke(String FileName)
+
+public delegate _DAcadApplicationEvents_BeginPlotEventHandler
+    public virtual void Invoke(String DrawingName)
+
+public delegate _DAcadApplicationEvents_BeginQuitEventHandler
+    public virtual void Invoke(Boolean Cancel)
+
+public delegate _DAcadApplicationEvents_BeginSaveEventHandler
+    public virtual void Invoke(String FileName)
+
+public delegate _DAcadApplicationEvents_EndCommandEventHandler
+    public virtual void Invoke(String CommandName)
+
+public delegate _DAcadApplicationEvents_EndLispEventHandler
+    public virtual void Invoke()
+
+public delegate _DAcadApplicationEvents_EndModalEventHandler
+    public virtual void Invoke()
+
+public delegate _DAcadApplicationEvents_EndOpenEventHandler
+    public virtual void Invoke(String FileName)
+
+public delegate _DAcadApplicationEvents_EndPlotEventHandler
+    public virtual void Invoke(String DrawingName)
+
+public delegate _DAcadApplicationEvents_EndSaveEventHandler
+    public virtual void Invoke(String FileName)
+
+public interface _DAcadApplicationEvents_Event
+    public event _DAcadApplicationEvents_SysVarChangedEventHandler SysVarChanged
+    public event _DAcadApplicationEvents_NewDrawingEventHandler NewDrawing
+    public event _DAcadApplicationEvents_AppActivateEventHandler AppActivate
+    public event _DAcadApplicationEvents_AppDeactivateEventHandler AppDeactivate
+    public event _DAcadApplicationEvents_WindowMovedOrResizedEventHandler WindowMovedOrResized
+    public event _DAcadApplicationEvents_BeginModalEventHandler BeginModal
+    public event _DAcadApplicationEvents_EndModalEventHandler EndModal
+    public event _DAcadApplicationEvents_BeginQuitEventHandler BeginQuit
+    public event _DAcadApplicationEvents_BeginFileDropEventHandler BeginFileDrop
+    public event _DAcadApplicationEvents_ARXLoadedEventHandler ARXLoaded
+    public event _DAcadApplicationEvents_ARXUnloadedEventHandler ARXUnloaded
+    public event _DAcadApplicationEvents_BeginPlotEventHandler BeginPlot
+    public event _DAcadApplicationEvents_EndPlotEventHandler EndPlot
+    public event _DAcadApplicationEvents_BeginSaveEventHandler BeginSave
+    public event _DAcadApplicationEvents_EndSaveEventHandler EndSave
+    public event _DAcadApplicationEvents_BeginOpenEventHandler BeginOpen
+    public event _DAcadApplicationEvents_EndOpenEventHandler EndOpen
+    public event _DAcadApplicationEvents_BeginCommandEventHandler BeginCommand
+    public event _DAcadApplicationEvents_EndCommandEventHandler EndCommand
+    public event _DAcadApplicationEvents_BeginLispEventHandler BeginLisp
+    public event _DAcadApplicationEvents_EndLispEventHandler EndLisp
+    public event _DAcadApplicationEvents_LispCancelledEventHandler LispCancelled
+    public event _DAcadApplicationEvents_WindowChangedEventHandler WindowChanged
+    public abstract void add_SysVarChanged(_DAcadApplicationEvents_SysVarChangedEventHandler )
+    public abstract void remove_SysVarChanged(_DAcadApplicationEvents_SysVarChangedEventHandler )
+    public abstract void add_NewDrawing(_DAcadApplicationEvents_NewDrawingEventHandler )
+    public abstract void remove_NewDrawing(_DAcadApplicationEvents_NewDrawingEventHandler )
+    public abstract void add_AppActivate(_DAcadApplicationEvents_AppActivateEventHandler )
+    public abstract void remove_AppActivate(_DAcadApplicationEvents_AppActivateEventHandler )
+    public abstract void add_AppDeactivate(_DAcadApplicationEvents_AppDeactivateEventHandler )
+    public abstract void remove_AppDeactivate(_DAcadApplicationEvents_AppDeactivateEventHandler )
+    public abstract void add_WindowMovedOrResized(_DAcadApplicationEvents_WindowMovedOrResizedEventHandler )
+    public abstract void remove_WindowMovedOrResized(_DAcadApplicationEvents_WindowMovedOrResizedEventHandler )
+    public abstract void add_BeginModal(_DAcadApplicationEvents_BeginModalEventHandler )
+    public abstract void remove_BeginModal(_DAcadApplicationEvents_BeginModalEventHandler )
+    public abstract void add_EndModal(_DAcadApplicationEvents_EndModalEventHandler )
+    public abstract void remove_EndModal(_DAcadApplicationEvents_EndModalEventHandler )
+    public abstract void add_BeginQuit(_DAcadApplicationEvents_BeginQuitEventHandler )
+    public abstract void remove_BeginQuit(_DAcadApplicationEvents_BeginQuitEventHandler )
+    public abstract void add_BeginFileDrop(_DAcadApplicationEvents_BeginFileDropEventHandler )
+    public abstract void remove_BeginFileDrop(_DAcadApplicationEvents_BeginFileDropEventHandler )
+    public abstract void add_ARXLoaded(_DAcadApplicationEvents_ARXLoadedEventHandler )
+    public abstract void remove_ARXLoaded(_DAcadApplicationEvents_ARXLoadedEventHandler )
+    public abstract void add_ARXUnloaded(_DAcadApplicationEvents_ARXUnloadedEventHandler )
+    public abstract void remove_ARXUnloaded(_DAcadApplicationEvents_ARXUnloadedEventHandler )
+    public abstract void add_BeginPlot(_DAcadApplicationEvents_BeginPlotEventHandler )
+    public abstract void remove_BeginPlot(_DAcadApplicationEvents_BeginPlotEventHandler )
+    public abstract void add_EndPlot(_DAcadApplicationEvents_EndPlotEventHandler )
+    public abstract void remove_EndPlot(_DAcadApplicationEvents_EndPlotEventHandler )
+    public abstract void add_BeginSave(_DAcadApplicationEvents_BeginSaveEventHandler )
+    public abstract void remove_BeginSave(_DAcadApplicationEvents_BeginSaveEventHandler )
+    public abstract void add_EndSave(_DAcadApplicationEvents_EndSaveEventHandler )
+    public abstract void remove_EndSave(_DAcadApplicationEvents_EndSaveEventHandler )
+    public abstract void add_BeginOpen(_DAcadApplicationEvents_BeginOpenEventHandler )
+    public abstract void remove_BeginOpen(_DAcadApplicationEvents_BeginOpenEventHandler )
+    public abstract void add_EndOpen(_DAcadApplicationEvents_EndOpenEventHandler )
+    public abstract void remove_EndOpen(_DAcadApplicationEvents_EndOpenEventHandler )
+    public abstract void add_BeginCommand(_DAcadApplicationEvents_BeginCommandEventHandler )
+    public abstract void remove_BeginCommand(_DAcadApplicationEvents_BeginCommandEventHandler )
+    public abstract void add_EndCommand(_DAcadApplicationEvents_EndCommandEventHandler )
+    public abstract void remove_EndCommand(_DAcadApplicationEvents_EndCommandEventHandler )
+    public abstract void add_BeginLisp(_DAcadApplicationEvents_BeginLispEventHandler )
+    public abstract void remove_BeginLisp(_DAcadApplicationEvents_BeginLispEventHandler )
+    public abstract void add_EndLisp(_DAcadApplicationEvents_EndLispEventHandler )
+    public abstract void remove_EndLisp(_DAcadApplicationEvents_EndLispEventHandler )
+    public abstract void add_LispCancelled(_DAcadApplicationEvents_LispCancelledEventHandler )
+    public abstract void remove_LispCancelled(_DAcadApplicationEvents_LispCancelledEventHandler )
+    public abstract void add_WindowChanged(_DAcadApplicationEvents_WindowChangedEventHandler )
+    public abstract void remove_WindowChanged(_DAcadApplicationEvents_WindowChangedEventHandler )
+
+public delegate _DAcadApplicationEvents_LispCancelledEventHandler
+    public virtual void Invoke()
+
+public delegate _DAcadApplicationEvents_NewDrawingEventHandler
+    public virtual void Invoke()
+
+public sealed class _DAcadApplicationEvents_SinkHelper
+    public _DAcadApplicationEvents_SysVarChangedEventHandler m_SysVarChangedDelegate
+    public _DAcadApplicationEvents_NewDrawingEventHandler m_NewDrawingDelegate
+    public _DAcadApplicationEvents_AppActivateEventHandler m_AppActivateDelegate
+    public _DAcadApplicationEvents_AppDeactivateEventHandler m_AppDeactivateDelegate
+    public _DAcadApplicationEvents_WindowMovedOrResizedEventHandler m_WindowMovedOrResizedDelegate
+    public _DAcadApplicationEvents_BeginModalEventHandler m_BeginModalDelegate
+    public _DAcadApplicationEvents_EndModalEventHandler m_EndModalDelegate
+    public _DAcadApplicationEvents_BeginQuitEventHandler m_BeginQuitDelegate
+    public _DAcadApplicationEvents_BeginFileDropEventHandler m_BeginFileDropDelegate
+    public _DAcadApplicationEvents_ARXLoadedEventHandler m_ARXLoadedDelegate
+    public _DAcadApplicationEvents_ARXUnloadedEventHandler m_ARXUnloadedDelegate
+    public _DAcadApplicationEvents_BeginPlotEventHandler m_BeginPlotDelegate
+    public _DAcadApplicationEvents_EndPlotEventHandler m_EndPlotDelegate
+    public _DAcadApplicationEvents_BeginSaveEventHandler m_BeginSaveDelegate
+    public _DAcadApplicationEvents_EndSaveEventHandler m_EndSaveDelegate
+    public _DAcadApplicationEvents_BeginOpenEventHandler m_BeginOpenDelegate
+    public _DAcadApplicationEvents_EndOpenEventHandler m_EndOpenDelegate
+    public _DAcadApplicationEvents_BeginCommandEventHandler m_BeginCommandDelegate
+    public _DAcadApplicationEvents_EndCommandEventHandler m_EndCommandDelegate
+    public _DAcadApplicationEvents_BeginLispEventHandler m_BeginLispDelegate
+    public _DAcadApplicationEvents_EndLispEventHandler m_EndLispDelegate
+    public _DAcadApplicationEvents_LispCancelledEventHandler m_LispCancelledDelegate
+    public _DAcadApplicationEvents_WindowChangedEventHandler m_WindowChangedDelegate
+    public Int32 m_dwCookie
+    public virtual void SysVarChanged(String , Object )
+    public virtual void NewDrawing()
+    public virtual void AppActivate()
+    public virtual void AppDeactivate()
+    public virtual void WindowMovedOrResized(Int32 , Boolean )
+    public virtual void BeginModal()
+    public virtual void EndModal()
+    public virtual void BeginQuit(Boolean )
+    public virtual void BeginFileDrop(String , Boolean )
+    public virtual void ARXLoaded(String )
+    public virtual void ARXUnloaded(String )
+    public virtual void BeginPlot(String )
+    public virtual void EndPlot(String )
+    public virtual void BeginSave(String )
+    public virtual void EndSave(String )
+    public virtual void BeginOpen(String )
+    public virtual void EndOpen(String )
+    public virtual void BeginCommand(String )
+    public virtual void EndCommand(String )
+    public virtual void BeginLisp(String )
+    public virtual void EndLisp()
+    public virtual void LispCancelled()
+    public virtual void WindowChanged(AcWindowState )
+
+public delegate _DAcadApplicationEvents_SysVarChangedEventHandler
+    public virtual void Invoke(String SysvarName, Object newVal)
+
+public delegate _DAcadApplicationEvents_WindowChangedEventHandler
+    public virtual void Invoke(AcWindowState WindowState)
+
+public delegate _DAcadApplicationEvents_WindowMovedOrResizedEventHandler
+    public virtual void Invoke(Int32 HWNDFrame, Boolean bMoved)
+
+public interface _DAcadDocumentEvents
+    public abstract void BeginSave(String FileName)
+    public abstract void EndSave(String FileName)
+    public abstract void BeginCommand(String CommandName)
+    public abstract void EndCommand(String CommandName)
+    public abstract void BeginLisp(String FirstLine)
+    public abstract void EndLisp()
+    public abstract void LispCancelled()
+    public abstract void SelectionChanged()
+    public abstract void Activate()
+    public abstract void Deactivate()
+    public abstract void BeginRightClick(Object PickPoint)
+    public abstract void BeginShortcutMenuDefault(AcadPopupMenu ShortcutMenu)
+    public abstract void BeginShortcutMenuEdit(AcadPopupMenu ShortcutMenu, AcadSelectionSet SelectionSet)
+    public abstract void BeginShortcutMenuCommand(AcadPopupMenu ShortcutMenu, String Command)
+    public abstract void BeginShortcutMenuGrip(AcadPopupMenu ShortcutMenu)
+    public abstract void BeginShortcutMenuOsnap(AcadPopupMenu ShortcutMenu)
+    public abstract void EndShortcutMenu(AcadPopupMenu ShortcutMenu)
+    public abstract void BeginDoubleClick(Object PickPoint)
+    public abstract void ObjectAdded(Object Object)
+    public abstract void ObjectErased(Int64 ObjectID)
+    public abstract void ObjectModified(Object Object)
+    public abstract void BeginPlot(String DrawingName)
+    public abstract void EndPlot(String DrawingName)
+    public abstract void WindowMovedOrResized(Int64 HWNDFrame, Boolean bMoved)
+    public abstract void LayoutSwitched(String LayoutName)
+    public abstract void WindowChanged(AcWindowState WindowState)
+    public abstract void BeginClose()
+    public abstract void BeginDocClose(Boolean Cancel)
+
+public delegate _DAcadDocumentEvents_ActivateEventHandler
+    public virtual void Invoke()
+
+public delegate _DAcadDocumentEvents_BeginCloseEventHandler
+    public virtual void Invoke()
+
+public delegate _DAcadDocumentEvents_BeginCommandEventHandler
+    public virtual void Invoke(String CommandName)
+
+public delegate _DAcadDocumentEvents_BeginDocCloseEventHandler
+    public virtual void Invoke(Boolean Cancel)
+
+public delegate _DAcadDocumentEvents_BeginDoubleClickEventHandler
+    public virtual void Invoke(Object PickPoint)
+
+public delegate _DAcadDocumentEvents_BeginLispEventHandler
+    public virtual void Invoke(String FirstLine)
+
+public delegate _DAcadDocumentEvents_BeginPlotEventHandler
+    public virtual void Invoke(String DrawingName)
+
+public delegate _DAcadDocumentEvents_BeginRightClickEventHandler
+    public virtual void Invoke(Object PickPoint)
+
+public delegate _DAcadDocumentEvents_BeginSaveEventHandler
+    public virtual void Invoke(String FileName)
+
+public delegate _DAcadDocumentEvents_BeginShortcutMenuCommandEventHandler
+    public virtual void Invoke(AcadPopupMenu ShortcutMenu, String Command)
+
+public delegate _DAcadDocumentEvents_BeginShortcutMenuDefaultEventHandler
+    public virtual void Invoke(AcadPopupMenu ShortcutMenu)
+
+public delegate _DAcadDocumentEvents_BeginShortcutMenuEditEventHandler
+    public virtual void Invoke(AcadPopupMenu ShortcutMenu, AcadSelectionSet SelectionSet)
+
+public delegate _DAcadDocumentEvents_BeginShortcutMenuGripEventHandler
+    public virtual void Invoke(AcadPopupMenu ShortcutMenu)
+
+public delegate _DAcadDocumentEvents_BeginShortcutMenuOsnapEventHandler
+    public virtual void Invoke(AcadPopupMenu ShortcutMenu)
+
+public delegate _DAcadDocumentEvents_DeactivateEventHandler
+    public virtual void Invoke()
+
+public delegate _DAcadDocumentEvents_EndCommandEventHandler
+    public virtual void Invoke(String CommandName)
+
+public delegate _DAcadDocumentEvents_EndLispEventHandler
+    public virtual void Invoke()
+
+public delegate _DAcadDocumentEvents_EndPlotEventHandler
+    public virtual void Invoke(String DrawingName)
+
+public delegate _DAcadDocumentEvents_EndSaveEventHandler
+    public virtual void Invoke(String FileName)
+
+public delegate _DAcadDocumentEvents_EndShortcutMenuEventHandler
+    public virtual void Invoke(AcadPopupMenu ShortcutMenu)
+
+public interface _DAcadDocumentEvents_Event
+    public event _DAcadDocumentEvents_BeginSaveEventHandler BeginSave
+    public event _DAcadDocumentEvents_EndSaveEventHandler EndSave
+    public event _DAcadDocumentEvents_BeginCommandEventHandler BeginCommand
+    public event _DAcadDocumentEvents_EndCommandEventHandler EndCommand
+    public event _DAcadDocumentEvents_BeginLispEventHandler BeginLisp
+    public event _DAcadDocumentEvents_EndLispEventHandler EndLisp
+    public event _DAcadDocumentEvents_LispCancelledEventHandler LispCancelled
+    public event _DAcadDocumentEvents_SelectionChangedEventHandler SelectionChanged
+    public event _DAcadDocumentEvents_ActivateEventHandler Activate
+    public event _DAcadDocumentEvents_DeactivateEventHandler Deactivate
+    public event _DAcadDocumentEvents_BeginRightClickEventHandler BeginRightClick
+    public event _DAcadDocumentEvents_BeginShortcutMenuDefaultEventHandler BeginShortcutMenuDefault
+    public event _DAcadDocumentEvents_BeginShortcutMenuEditEventHandler BeginShortcutMenuEdit
+    public event _DAcadDocumentEvents_BeginShortcutMenuCommandEventHandler BeginShortcutMenuCommand
+    public event _DAcadDocumentEvents_BeginShortcutMenuGripEventHandler BeginShortcutMenuGrip
+    public event _DAcadDocumentEvents_BeginShortcutMenuOsnapEventHandler BeginShortcutMenuOsnap
+    public event _DAcadDocumentEvents_EndShortcutMenuEventHandler EndShortcutMenu
+    public event _DAcadDocumentEvents_BeginDoubleClickEventHandler BeginDoubleClick
+    public event _DAcadDocumentEvents_ObjectAddedEventHandler ObjectAdded
+    public event _DAcadDocumentEvents_ObjectErasedEventHandler ObjectErased
+    public event _DAcadDocumentEvents_ObjectModifiedEventHandler ObjectModified
+    public event _DAcadDocumentEvents_BeginPlotEventHandler BeginPlot
+    public event _DAcadDocumentEvents_EndPlotEventHandler EndPlot
+    public event _DAcadDocumentEvents_WindowMovedOrResizedEventHandler WindowMovedOrResized
+    public event _DAcadDocumentEvents_LayoutSwitchedEventHandler LayoutSwitched
+    public event _DAcadDocumentEvents_WindowChangedEventHandler WindowChanged
+    public event _DAcadDocumentEvents_BeginCloseEventHandler BeginClose
+    public event _DAcadDocumentEvents_BeginDocCloseEventHandler BeginDocClose
+    public abstract void add_BeginSave(_DAcadDocumentEvents_BeginSaveEventHandler )
+    public abstract void remove_BeginSave(_DAcadDocumentEvents_BeginSaveEventHandler )
+    public abstract void add_EndSave(_DAcadDocumentEvents_EndSaveEventHandler )
+    public abstract void remove_EndSave(_DAcadDocumentEvents_EndSaveEventHandler )
+    public abstract void add_BeginCommand(_DAcadDocumentEvents_BeginCommandEventHandler )
+    public abstract void remove_BeginCommand(_DAcadDocumentEvents_BeginCommandEventHandler )
+    public abstract void add_EndCommand(_DAcadDocumentEvents_EndCommandEventHandler )
+    public abstract void remove_EndCommand(_DAcadDocumentEvents_EndCommandEventHandler )
+    public abstract void add_BeginLisp(_DAcadDocumentEvents_BeginLispEventHandler )
+    public abstract void remove_BeginLisp(_DAcadDocumentEvents_BeginLispEventHandler )
+    public abstract void add_EndLisp(_DAcadDocumentEvents_EndLispEventHandler )
+    public abstract void remove_EndLisp(_DAcadDocumentEvents_EndLispEventHandler )
+    public abstract void add_LispCancelled(_DAcadDocumentEvents_LispCancelledEventHandler )
+    public abstract void remove_LispCancelled(_DAcadDocumentEvents_LispCancelledEventHandler )
+    public abstract void add_SelectionChanged(_DAcadDocumentEvents_SelectionChangedEventHandler )
+    public abstract void remove_SelectionChanged(_DAcadDocumentEvents_SelectionChangedEventHandler )
+    public abstract void add_Activate(_DAcadDocumentEvents_ActivateEventHandler )
+    public abstract void remove_Activate(_DAcadDocumentEvents_ActivateEventHandler )
+    public abstract void add_Deactivate(_DAcadDocumentEvents_DeactivateEventHandler )
+    public abstract void remove_Deactivate(_DAcadDocumentEvents_DeactivateEventHandler )
+    public abstract void add_BeginRightClick(_DAcadDocumentEvents_BeginRightClickEventHandler )
+    public abstract void remove_BeginRightClick(_DAcadDocumentEvents_BeginRightClickEventHandler )
+    public abstract void add_BeginShortcutMenuDefault(_DAcadDocumentEvents_BeginShortcutMenuDefaultEventHandler )
+    public abstract void remove_BeginShortcutMenuDefault(_DAcadDocumentEvents_BeginShortcutMenuDefaultEventHandler )
+    public abstract void add_BeginShortcutMenuEdit(_DAcadDocumentEvents_BeginShortcutMenuEditEventHandler )
+    public abstract void remove_BeginShortcutMenuEdit(_DAcadDocumentEvents_BeginShortcutMenuEditEventHandler )
+    public abstract void add_BeginShortcutMenuCommand(_DAcadDocumentEvents_BeginShortcutMenuCommandEventHandler )
+    public abstract void remove_BeginShortcutMenuCommand(_DAcadDocumentEvents_BeginShortcutMenuCommandEventHandler )
+    public abstract void add_BeginShortcutMenuGrip(_DAcadDocumentEvents_BeginShortcutMenuGripEventHandler )
+    public abstract void remove_BeginShortcutMenuGrip(_DAcadDocumentEvents_BeginShortcutMenuGripEventHandler )
+    public abstract void add_BeginShortcutMenuOsnap(_DAcadDocumentEvents_BeginShortcutMenuOsnapEventHandler )
+    public abstract void remove_BeginShortcutMenuOsnap(_DAcadDocumentEvents_BeginShortcutMenuOsnapEventHandler )
+    public abstract void add_EndShortcutMenu(_DAcadDocumentEvents_EndShortcutMenuEventHandler )
+    public abstract void remove_EndShortcutMenu(_DAcadDocumentEvents_EndShortcutMenuEventHandler )
+    public abstract void add_BeginDoubleClick(_DAcadDocumentEvents_BeginDoubleClickEventHandler )
+    public abstract void remove_BeginDoubleClick(_DAcadDocumentEvents_BeginDoubleClickEventHandler )
+    public abstract void add_ObjectAdded(_DAcadDocumentEvents_ObjectAddedEventHandler )
+    public abstract void remove_ObjectAdded(_DAcadDocumentEvents_ObjectAddedEventHandler )
+    public abstract void add_ObjectErased(_DAcadDocumentEvents_ObjectErasedEventHandler )
+    public abstract void remove_ObjectErased(_DAcadDocumentEvents_ObjectErasedEventHandler )
+    public abstract void add_ObjectModified(_DAcadDocumentEvents_ObjectModifiedEventHandler )
+    public abstract void remove_ObjectModified(_DAcadDocumentEvents_ObjectModifiedEventHandler )
+    public abstract void add_BeginPlot(_DAcadDocumentEvents_BeginPlotEventHandler )
+    public abstract void remove_BeginPlot(_DAcadDocumentEvents_BeginPlotEventHandler )
+    public abstract void add_EndPlot(_DAcadDocumentEvents_EndPlotEventHandler )
+    public abstract void remove_EndPlot(_DAcadDocumentEvents_EndPlotEventHandler )
+    public abstract void add_WindowMovedOrResized(_DAcadDocumentEvents_WindowMovedOrResizedEventHandler )
+    public abstract void remove_WindowMovedOrResized(_DAcadDocumentEvents_WindowMovedOrResizedEventHandler )
+    public abstract void add_LayoutSwitched(_DAcadDocumentEvents_LayoutSwitchedEventHandler )
+    public abstract void remove_LayoutSwitched(_DAcadDocumentEvents_LayoutSwitchedEventHandler )
+    public abstract void add_WindowChanged(_DAcadDocumentEvents_WindowChangedEventHandler )
+    public abstract void remove_WindowChanged(_DAcadDocumentEvents_WindowChangedEventHandler )
+    public abstract void add_BeginClose(_DAcadDocumentEvents_BeginCloseEventHandler )
+    public abstract void remove_BeginClose(_DAcadDocumentEvents_BeginCloseEventHandler )
+    public abstract void add_BeginDocClose(_DAcadDocumentEvents_BeginDocCloseEventHandler )
+    public abstract void remove_BeginDocClose(_DAcadDocumentEvents_BeginDocCloseEventHandler )
+
+public delegate _DAcadDocumentEvents_LayoutSwitchedEventHandler
+    public virtual void Invoke(String LayoutName)
+
+public delegate _DAcadDocumentEvents_LispCancelledEventHandler
+    public virtual void Invoke()
+
+public delegate _DAcadDocumentEvents_ObjectAddedEventHandler
+    public virtual void Invoke(Object Object)
+
+public delegate _DAcadDocumentEvents_ObjectErasedEventHandler
+    public virtual void Invoke(Int64 ObjectID)
+
+public delegate _DAcadDocumentEvents_ObjectModifiedEventHandler
+    public virtual void Invoke(Object Object)
+
+public delegate _DAcadDocumentEvents_SelectionChangedEventHandler
+    public virtual void Invoke()
+
+public sealed class _DAcadDocumentEvents_SinkHelper
+    public _DAcadDocumentEvents_BeginSaveEventHandler m_BeginSaveDelegate
+    public _DAcadDocumentEvents_EndSaveEventHandler m_EndSaveDelegate
+    public _DAcadDocumentEvents_BeginCommandEventHandler m_BeginCommandDelegate
+    public _DAcadDocumentEvents_EndCommandEventHandler m_EndCommandDelegate
+    public _DAcadDocumentEvents_BeginLispEventHandler m_BeginLispDelegate
+    public _DAcadDocumentEvents_EndLispEventHandler m_EndLispDelegate
+    public _DAcadDocumentEvents_LispCancelledEventHandler m_LispCancelledDelegate
+    public _DAcadDocumentEvents_SelectionChangedEventHandler m_SelectionChangedDelegate
+    public _DAcadDocumentEvents_ActivateEventHandler m_ActivateDelegate
+    public _DAcadDocumentEvents_DeactivateEventHandler m_DeactivateDelegate
+    public _DAcadDocumentEvents_BeginRightClickEventHandler m_BeginRightClickDelegate
+    public _DAcadDocumentEvents_BeginShortcutMenuDefaultEventHandler m_BeginShortcutMenuDefaultDelegate
+    public _DAcadDocumentEvents_BeginShortcutMenuEditEventHandler m_BeginShortcutMenuEditDelegate
+    public _DAcadDocumentEvents_BeginShortcutMenuCommandEventHandler m_BeginShortcutMenuCommandDelegate
+    public _DAcadDocumentEvents_BeginShortcutMenuGripEventHandler m_BeginShortcutMenuGripDelegate
+    public _DAcadDocumentEvents_BeginShortcutMenuOsnapEventHandler m_BeginShortcutMenuOsnapDelegate
+    public _DAcadDocumentEvents_EndShortcutMenuEventHandler m_EndShortcutMenuDelegate
+    public _DAcadDocumentEvents_BeginDoubleClickEventHandler m_BeginDoubleClickDelegate
+    public _DAcadDocumentEvents_ObjectAddedEventHandler m_ObjectAddedDelegate
+    public _DAcadDocumentEvents_ObjectErasedEventHandler m_ObjectErasedDelegate
+    public _DAcadDocumentEvents_ObjectModifiedEventHandler m_ObjectModifiedDelegate
+    public _DAcadDocumentEvents_BeginPlotEventHandler m_BeginPlotDelegate
+    public _DAcadDocumentEvents_EndPlotEventHandler m_EndPlotDelegate
+    public _DAcadDocumentEvents_WindowMovedOrResizedEventHandler m_WindowMovedOrResizedDelegate
+    public _DAcadDocumentEvents_LayoutSwitchedEventHandler m_LayoutSwitchedDelegate
+    public _DAcadDocumentEvents_WindowChangedEventHandler m_WindowChangedDelegate
+    public _DAcadDocumentEvents_BeginCloseEventHandler m_BeginCloseDelegate
+    public _DAcadDocumentEvents_BeginDocCloseEventHandler m_BeginDocCloseDelegate
+    public Int32 m_dwCookie
+    public virtual void BeginSave(String )
+    public virtual void EndSave(String )
+    public virtual void BeginCommand(String )
+    public virtual void EndCommand(String )
+    public virtual void BeginLisp(String )
+    public virtual void EndLisp()
+    public virtual void LispCancelled()
+    public virtual void SelectionChanged()
+    public virtual void Activate()
+    public virtual void Deactivate()
+    public virtual void BeginRightClick(Object )
+    public virtual void BeginShortcutMenuDefault(AcadPopupMenu )
+    public virtual void BeginShortcutMenuEdit(AcadPopupMenu , AcadSelectionSet )
+    public virtual void BeginShortcutMenuCommand(AcadPopupMenu , String )
+    public virtual void BeginShortcutMenuGrip(AcadPopupMenu )
+    public virtual void BeginShortcutMenuOsnap(AcadPopupMenu )
+    public virtual void EndShortcutMenu(AcadPopupMenu )
+    public virtual void BeginDoubleClick(Object )
+    public virtual void ObjectAdded(Object )
+    public virtual void ObjectErased(Int64 )
+    public virtual void ObjectModified(Object )
+    public virtual void BeginPlot(String )
+    public virtual void EndPlot(String )
+    public virtual void WindowMovedOrResized(Int64 , Boolean )
+    public virtual void LayoutSwitched(String )
+    public virtual void WindowChanged(AcWindowState )
+    public virtual void BeginClose()
+    public virtual void BeginDocClose(Boolean )
+
+public delegate _DAcadDocumentEvents_WindowChangedEventHandler
+    public virtual void Invoke(AcWindowState WindowState)
+
+public delegate _DAcadDocumentEvents_WindowMovedOrResizedEventHandler
+    public virtual void Invoke(Int64 HWNDFrame, Boolean bMoved)

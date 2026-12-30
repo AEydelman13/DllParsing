@@ -1,0 +1,949 @@
+﻿// Topomatic.Pipes.Runtime.txt (часть 1)
+// Topomatic.Pipes.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.Pipes.Runtime ===
+
+public enum ArcPrepareType
+    HeightChord = 0
+    StepLength = 1
+
+public struct LandAllotmentZone.ContourLabelsInfo
+    public Boolean Forward
+    public Int32 StartIndex
+    public Int32 StartNumber
+    public LandAllotmentZone.ContourLabelsInfo(Boolean forward)
+
+public sealed class DwgPipeLeaderController : DwgEntityController
+    public DwgPipeLeaderController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+    public static PnSegment FindTruePipe(PnLine line, Int32 index, Vector2D linePos)
+
+public enum IsSimpleComplexType
+    IsSimple = 0
+    IsComplex = 1
+    IsAny = 2
+
+public sealed class LandAllotmentSignEditor : PropertyEditor
+    public LandAllotmentSignEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public sealed class LandAllotmentZone : DwgEntity
+    public static String UndefinedBlock
+    public const Int32 StartNumbering = 1
+    public const String VertexNumderTag = %VertexNumber%
+    public const String VertexXTag = %VertexX%
+    public const String VertexYTag = %VertexY%
+    public const Double DefaultHeightChord = 0.01
+    public const Double DefaultStepLength = 1
+    public const Double EPSILON_PRECISION = 0.01
+    public LandAllotmentZone()
+    public LandAllotmentZone(List<LineInfo> axis, Double offset, Double screenRotation)
+    public Double OffsetLeft { get; set; }
+    public Double OffsetRight { get; set; }
+    public Double OffsetForward { get; set; }
+    public Double OffsetBackward { get; set; }
+    public Boolean CalcPipeRadius { get; set; }
+    public ArcPrepareType ArcPrepareType { get; set; }
+    public Double ArcPreparePrecision { get; set; }
+    public Double Area { get; }
+    public String Note { get; set; }
+    public String Name { get; set; }
+    public Int32 ResultContourAlpha { get; set; }
+    public Int32 TrimContourAlpha { get; set; }
+    public CadColor ResultZoneColor { get; set; }
+    public CadColor TrimContourColor { get; set; }
+    public CadColor ParentLineColor { get; set; }
+    public CadColor IncludingLineColor { get; set; }
+    public CadColor TrimLineColor { get; set; }
+    public Boolean DrawAuxiliary { get; set; }
+    public String PlanSignName { get; set; }
+    public Double HeightChord { get; }
+    public Double StepLength { get; }
+    public Int32 ResultContourAlphaValue { get; }
+    public Int32 TrimContourAlphaValue { get; }
+    public Vector2D Pivot { get; }
+    public Double ScreenRotation { get; set; }
+    public Vector2F[] ResultContourStrip { get; }
+    public Vector2F[] TrimContourStrip { get; }
+    public List<List<Vector2D>> Contours { get; }
+    public List<List<Vector2D>> TrimContours { get; }
+    public List<LineInfo> Axis { get; }
+    public IsSimpleComplexType SimpleOrComplexZone { get; }
+    List<LandAllotmentZone.
+> 
+ { }
+    Dictionary<Vector2D, Dictionary<Int32, LandAllotmentZone.
+>> 
+ { }
+    public Dictionary<Int32, LandAllotmentZone.ContourLabelsInfo> NumberingInfo { get; }
+    public Boolean ShowOffset { get; set; }
+    Boolean ShowArcPrepare { }
+    public Boolean ShowDiameter { get; set; }
+    public String EntityName { get; }
+    public void UpdateLineStrip()
+    public void AddAxleLines(List<LineInfo> lines)
+    public void AddAxleLine(LineInfo info)
+    public static Double CalcArea(Vector2F[] resultContourStrip)
+    public void SetBounds(BoundingBox2D bounds)
+    public virtual String ToString()
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    public void InvalidateCache()
+    public Vector2D GetVertexPosition(Int32 m_Index)
+    public String ParseTextString(String s, Vector2D pos, Int32 index, Int32 count, LandAllotmentZone.ContourLabelsInfo info)
+    public static List<ZoneContours> GetZones(List<LineInfo> axis)
+    public static IsSimpleComplexType IsSimpleZone(List<LineInfo> axis)
+    public static void AddPositions(List<BugleVector2D> positions, List<List<Vector2D>> contours)
+    public static void AddPositions(List<Vector2D> positions, List<List<Vector2D>> contours)
+    nested: ContourLabelsInfo
+
+public sealed class LandAllotmentZoneController : DwgEntityController
+    public LandAllotmentZoneController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public static class LandCalculator
+    public static Boolean CalcContours(LandAllotmentZone zone)
+
+public static class RuntimeTools
+    public static PlanLayerCacheContainer CreateCacheContainer(PipeNetwork network)
+    public static List<KeyValuePair<String, Surface>> GetSurfaces(PipeNetwork pipeNetwork, IList<String> surfaceIDs)
+    public static BasisPointInfo GetBasisInfoByPos(Object obj, Vector2D pos)
+    public static Alignment GetBasisAlignment(PipeNetwork pipeNetwork)
+    public static Alignment GetAlignmentById(PipeNetwork pipeNetwork, String algId)
+    public static List<PipeNetworkInfo> GetAllPipeNetworks(Boolean openedOnly)
+    public static Object GetNodeReference(ReferenceNodeData referenceData)
+    public static Boolean TryGetPlanCadViewIfNull(CadView cadView)
+    public static IFramableDocumentWindow GetPlanWindow()
+    public static PlanLayer GetPlanLayer()
+    public static ProfileCompoundLayer GetProfileLayer()
+    public static IFramableDocumentWindow GetProfileWindow()
+    public static Double GetMin(IDictionary<String, Object> dataManager, ProfilePltSheetKey key)
+    public static Double GetMax(IDictionary<String, Object> dataManager, ProfilePltSheetKey key)
+    public static void PrepareGeology(IDictionary<String, Object> dataManager, PipeNetwork network, ProfileNetworkCachesDictionary cachesDict, PnLine line)
+    public static String GetModelName(Object obj)
+    public static String GetModelName(IOwned obj)
+    public static String GetModelUid(PipeNetworkItem networkItem)
+    public static String GetModelUid(IModelFinder imf)
+    public static Int32 CombineHash(Object[] values)
+    public static Double GetSurfaceMaxElevation(Surface surface)
+    public static Boolean TryGetCrossSectionWindow(IDocumentWindow window)
+    public static Boolean TryGetCrossSectionCompoundLayer(CrossSectionsCompoundLayer sectionCompoundLayer)
+    public static List<Double> CollectAllStations(Int32 startNodeIndex, Int32 endNodeIndex, PnLine line, Func<Int32, ProfileNodeCache> getNodeCacheFunc, Func<PnLineCrossCache> getLineCrossCacheFunc)
+    public static List<Surface> GetEgSurfaces(PipeNetwork pipeNetwork, CadView cadView)
+    public static List<Surface> GetPgSurfaces(PipeNetwork pipeNetwork, CadView cadView)
+    public static List<PipeNetwork> GetOtherActiveNetworks(PipeNetwork pipeNetwork, CadView cadView)
+    public static Boolean CheckIsActiveWindowIsPlan()
+    public static Boolean CheckIsActiveWindowIsProfile()
+
+public class SurfaceFill : BrepDelauney
+    public SurfaceFill()
+    public Boolean CalcSimpleParentContours(List<List<Vector2D>> inputContours, List<List<Vector2D>> trimContours, List<List<Vector2D>> resultContours, List<List<Vector2D>> trims)
+    public void CalcSimpleLineStrips(List<List<Vector2D>> inputContours, List<List<Vector2D>> trimContours, List<Vector2F> parentStrip, List<Vector2F> trimStrip, Vector2D pivot)
+    public Boolean CalcComplexLandAllotment(List<ZoneContours> zones, List<List<Vector2D>> resultContours, List<List<Vector2D>> trims)
+    public void CalcComplexLineStrip(List<List<Vector2D>> inputContours, List<ZoneContours> zones, List<Vector2F> parentStrip, Vector2D pivot)
+
+public class ZoneContours
+    public List<List<Vector2D>> Contours
+    public ZoneContours(List<List<Vector2D>> contours)
+
+public class LandAllotmentZone.
+.
+
+    public Double 
+
+    public List<DwgEntity> 
+
+    public Vector2D 
+
+    public LandAllotmentZone.
+.
+()
+
+public struct LandAllotmentZone.
+.
+
+    public Vector2D 
+
+    public Double 
+
+    public Boolean 
+
+    public TextAlignment 
+
+    public LandAllotmentZone.
+.
+(StgNode )
+    public void 
+(StgNode )
+
+=== namespace Topomatic.Pipes.Runtime.Communication ===
+
+public class PipeNetworkCommunication
+    public PipeNetworkCommunication(PipeNetwork pipeNetwork, Double station, Double elevation, ConstructionChunkLong mainChunk, List<ConstructionChunkLong> longs, List<ConstructionChunkShell> shells, ITagsParser parser)
+    public CadColor Color { get; }
+    public Double Station { get; }
+    public Double Elevation { get; }
+    public Boolean IsEditable { get; }
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public class PipeNetworkLayoutCrutchCommunications : Communications
+    public PipeNetworkLayoutCrutchCommunications(PnLine pnLine, ProfileNodeCacheDict nodeCacheDict)
+    public PipeNetwork PipeNetwork { get; }
+    public String Id { get; }
+    public BoundingBox2D Bounds { get; }
+    public virtual void GetIntersections(Vector2D a, Vector2D b, IList<Double> stations)
+    public virtual void GetIntersections(Vector2D center, Double radius, Double sangle, Double eangle, IList<Double> stations)
+    public virtual Double GetElevation(Double station)
+    public virtual Vector2D StationToPos(Double station)
+    public void GetPolyline(IPolyline3D polyline)
+
+public class PipeNetworkProfileCommunication : Communications
+    public PipeNetworkProfileCommunication(PnLine line)
+    public PnLine Line { get; }
+    public PipeNetwork PipeNetwork { get; }
+    public String Id { get; }
+    public BoundingBox2D Bounds { get; }
+    public virtual void GetIntersections(Vector2D a, Vector2D b, IList<Double> stations)
+    public virtual void GetIntersections(Vector2D center, Double radius, Double sangle, Double eangle, IList<Double> stations)
+    public virtual Double GetElevation(Double station)
+    public virtual Vector2D StationToPos(Double station)
+    public void GetPolyline(IPolyline3D polyline)
+
+=== namespace Topomatic.Pipes.Runtime.ContourInfo ===
+
+public class AlgInfo : LineInfo
+    public AlgInfo()
+    public AlgInfo(String relativePath, Boolean closed, AxleType axleType)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class Axle
+    public List<BugleVector2D> ParentPositions
+    public List<Vector2D> Positions
+    public Double Offset
+    public Axle()
+    public Axle(List<BugleVector2D> positions, Double offset)
+
+public enum AxleType
+    Parent = 0
+    Including = 1
+    Trim = 2
+    Zone = 3
+
+public class CopyGeometryInfo : LineInfo
+    public CopyGeometryInfo()
+    public CopyGeometryInfo(String relativePath, Boolean closed, AxleType axleType)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class DwgPolylineInfo : LineInfo
+    public DwgPolylineInfo()
+    public DwgPolylineInfo(String relativePath, UInt32 DwgObjectId, Boolean closed, AxleType axleType)
+    public UInt32 Id { get; }
+    public virtual void Assign(LineInfo info)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public enum InfoType
+    Alignment = 0
+    DwgPolyline = 1
+    PnLine = 2
+    CopyGeometry = 3
+    LandAllotmentZone = 4
+
+public abstract class LineInfo
+    public Boolean IsClosed
+    public Boolean IsSavedGeometry
+    public LineInfo(String relativePath, Boolean closed, InfoType contourType, AxleType axleType)
+    public String RelativePath { get; }
+    public List<Axle> Axis { get; }
+    public InfoType ContourType { get; }
+    public AxleType AxleType { get; set; }
+    public virtual void Assign(LineInfo info)
+    public virtual void AssignAxis(List<Axle> axis, Boolean closed)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public static Boolean IsSimpleAxle(LineInfo axle)
+
+public class PnLineInfo : LineInfo
+    public PnLineInfo()
+    public PnLineInfo(String relativePath, UInt32 Id, AxleType axleType)
+    public UInt32 Id { get; }
+    public virtual void Assign(LineInfo info)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class ZoneInfo : LineInfo
+    public ZoneInfo()
+    public ZoneInfo(String relativePath, UInt32 DwgObjectId, Boolean closed, AxleType axleType)
+    public UInt32 Id { get; }
+    public virtual void Assign(LineInfo info)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+=== namespace Topomatic.Pipes.Runtime.DwgPipeLeaderFolder ===
+
+public class DwgPipeLeader : DwgEntity
+    public String OuterDiameter
+    public String InnerDiameter
+    public String NetworkTypeDesignation
+    public String SegmentPlanName
+    public String CharacterPoint
+    public String ElevationCharacterPoint
+    public String ETopOuter
+    public String ETopInner
+    public String EMiddle
+    public String EBotInner
+    public String EBotOuter
+    public String EgElevation
+    public String PgElevation
+    public String PgThenEgElevation
+    public String Station
+    public String StationPrefix
+    public String StationFull
+    public Boolean ValidData
+    public DwgPipeLeader()
+    public DwgPipeLeader(Vector2D pos, Double rotation)
+    public String EntityName { get; }
+    public String NetworkName { get; set; }
+    public String LineName { get; set; }
+    public String SegmentName { get; set; }
+    public String PositionX { get; }
+    public String PositionY { get; }
+    public IDictionary<Int32, EditedLabel> EditedLabelsInSign { get; }
+    public UInt32 LayerId { get; set; }
+    public Vector2D Position { get; set; }
+    public Double Rotation { get; set; }
+    public String ModelUid { get; set; }
+    public UInt32 LineId { get; set; }
+    public Int32 SegmentId { get; set; }
+    public String PlanSignName { get; set; }
+    public PipeNetwork PipeNetwork { get; }
+    public virtual String ToString()
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public void InvalidateCache()
+    public List<DwgEntity> GetLabels(Double annotationScale)
+    public List<DwgEntity> GetRegulars(Double annotationScale)
+    public void RefreshCache(Double annotationScale)
+    public String ParseTextString(String s)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    public static void RefreshAllPipesLeader()
+    public static Boolean RefreshPipeLeader(PipeNetwork pn, DwgPipeLeader leader)
+    public static Boolean TryGetPipe(PnLine line, Double station, PnSegment pipe)
+    public static void GetPipeElevations(PnSegment pipe, Double sta, String eTopOuter, String eTopInner, String eMiddle, String eBotInner, String eBotOuter)
+    public static void GetDiamemetrs(PnSegment pipe, String outer, String inner)
+    public static void GetSurfaceElevations(PnSegment segment, Double station, String egElevation, String pgElevation, String pgThenEgElevation)
+
+=== namespace Topomatic.Pipes.Runtime.InvokeWrapper ===
+
+public class ActionInvokeArgs
+    public readonly CadView CadView
+    public readonly PipeNetworkReceiver Receiver
+    public readonly Object[] Args
+    public ActionInvokeArgs(CadView cadView, PipeNetworkReceiver receiver, Object[] args)
+    public PipeNetwork Network { get; }
+
+public abstract class ActionInvokeDlg : Form
+    public ActionInvokeDlg(CadView cadView, PipeNetwork pipeNetwork)
+
+public static class ActionInvoker
+    public static void InvokeControllerAction(CadView cadView, Action<ActionInvokeArgs> action)
+    public static void InvokeControllerAction(CadView cadView, Action<ActionInvokeArgs> action, Object[] args)
+    public static T InvokeControllerFunc<...>(CadView cadView, Func<ActionInvokeArgs, T> func)
+    public static T InvokeControllerFunc<...>(CadView cadView, Func<ActionInvokeArgs, T> func, Object[] args)
+    public static void InvokeControllerBoolAction(CadView cadView, Func<ActionInvokeArgs, Boolean> action)
+    public static void InvokeControllerBoolAction(CadView cadView, Func<ActionInvokeArgs, Boolean> action, Object[] args)
+    public static void InvokeStructureAction(Object[] args, Func<ActionStructureArgs, Boolean> action)
+    public static void InvokeControllActionWithDlg<...>(CadView cadView, Action<ActionInvokeArgs, TDlg> action)
+    public static void InvokeControllActionWithDlg<...>(CadView cadView, Action<ActionInvokeArgs, TDlg> action, Object[] args)
+
+public class ActionStructureArgs
+    public readonly PipeNetwork Network
+    public readonly Boolean IsActive
+    public ActionStructureArgs(PipeNetwork network, Boolean isActive)
+
+=== namespace Topomatic.Pipes.Runtime.Mockup ===
+
+public class CrossSectionsMockupLayer : MockupLayer
+    public CrossSectionsMockupLayer(TemplateDwgGenerator generator)
+    public CrossSectionsMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public virtual void Invalidate()
+    protected virtual Boolean DoRefresh()
+    protected virtual void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+public class GnbMockupLayer : PipeNetworkMockupLayer
+    public GnbMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public virtual void Invalidate()
+    protected virtual Boolean DoRefresh()
+    protected virtual void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+public abstract class PipeNetworkMockupLayer : MockupLayer
+    protected PipeNetworkMockupLayer(TemplateDwgGenerator generator)
+    protected PipeNetworkMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+
+public class PipeProfileMockupLayer : PipeNetworkMockupLayer
+    public PipeProfileMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public virtual void Invalidate()
+    protected virtual Boolean DoRefresh()
+    protected virtual void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+public class PlanCrossMockupLayer : PipeNetworkMockupLayer
+    public PlanCrossMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public virtual void Invalidate()
+    protected virtual Boolean DoRefresh()
+    protected virtual void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+=== namespace Topomatic.Pipes.Runtime.Plt ===
+
+public class PipeNetworkField : TemplateField
+    protected Double m_SH
+    protected Double m_SV
+    public PipeNetworkField()
+    public Double ScreenRatio { get; }
+    public Double HorizontalScale { get; }
+    public Double VerticalScale { get; }
+    public Double VerticalOffset { get; }
+    protected Double Min { get; }
+    protected Double Max { get; }
+    protected PipeNetwork PipeNetwork { get; }
+    protected TextStyle TagStyle { get; }
+    protected DrawingDataParams GetDrawingDataParams()
+    protected virtual void OnPrepareField()
+    protected CadView GetCadView()
+
+public class PipeNetworkShaftField : PipeNetworkField
+    public PipeNetworkShaftField()
+    protected PnNode Node { get; }
+    protected PlanNodeCache PlanNodeCache { get; }
+
+public abstract class PipeNetworkTemplateDwgGenerator : TemplateDwgGenerator
+    public PipeNetworkTemplateDwgGenerator()
+    public PipeNetwork PipeNetwork { get; set; }
+    protected UInt32 SectionId { get; }
+    protected void BeforeProcessTemplate()
+
+public static class PltConsts
+    public const Int32 BOUNDS_OFFSET = 5
+    public const Int32 FRAME_OFFSET = 20
+    public const String PLT_TITLE_TAG = NAME
+    public const String TEXT_HEIGHT_SCALE_TAG = TEXT_HEIGHT_SCALE
+    public const String HEADER_OFFSET_TAG = HO
+    public const String HORIZONTAL_SCALE_TAG = SH
+    public const String VERTICAL_SCALE_TAG = SV
+    public const String START_SHEET_NUMBER_TAG = NUM0
+    public const String SHEET_HEIGHT_TAG = SHEET_HEIGHT
+    public const String PIPE_NETWORK = PIPE_NETWORK
+    public const String LINE_KEY = LINE_KEY
+    public const String LINE_ID = LINE_ID
+    public const String PROFILE_STA = PROFILE_STA
+    public const String PLT_KEYS = PLT_KEYS
+    public const String PROFILE_STEP = PROFILE_STEP
+    public const String NETWORK_PROFILE_CACHE_DICT = NETWORK_PROFILE_CACHE_DICT
+    public const String SFC_CACHE_DICT = SFC_CACHE_DICT
+    public const String PROFILE_NODES_CACHE_DICT = PROFILE_NODES_CACHE_DICT
+    public const String PLAN_NODES_CACHE_DICT = PLAN_NODES_CACHE_DICT
+    public const String CROSS_CACHE_DICT = CROSS_CACHE_DICT
+    public const String PIPE_NETWORK_UID = PIPE_NETWORK_UID
+    public const String SEGMENT_CACHES_DICT = SEGMENT_CACHES_DICT
+    public const String NODE_ID = NODE_ID
+    public const String PIPE_INDEX = PIPE_INDEX
+    public const String DRAW_ONLY_ONE_RULER = DRAW_RULER_ONLY_BEFORE_FIRST_PROFILE
+    public const String SHEET_MIN = SHEET_MIN
+    public const String SHEET_MAX = SHEET_MAX
+    public const String PLT_CONTEXT_ITEMS = PLT_CONTEXT_ITEMS
+    public const String END_SHEET_LINE_ID = END_SHEET_LINE_KEY
+    public const String TYPE_DESCRIPTION = TYPE_DESCRIPTION
+    public const String PIPES_DICT = PIPES_DICT
+    public const String SHELLS_DICT = SHELLS_DICT
+    public const String SHEET_PIPE_KEY = SHEET_PIPE_KEY
+    public const String SHEET_PIPE_DICTIONARY = SHEET_PIPE_DICTIONARY
+    public const String SHEET_MIN_DICTIONARY = SHEET_MIN_DICTIONARY
+    public const String SHEET_MAX_DICTIONARY = SHEET_MAX_DICTIONARY
+    public const String MOCKUP_ITEMS = MOCKUP_ITEMS
+    public const String TEMPLATE_POSITION = TemplatePosition
+
+public static class PltExtensions
+    public static BoundingBox2D GetFormatBounds(TemplateDwgGenerator templateDwgGenerator, BoundingBox2D bounds, Double boundsOffset, Double frameOffset, Boolean smallStamp)
+    public static BoundingBox2D GetFormatBounds(TemplateDwgGenerator templateDwgGenerator, BoundingBox2D bounds, Double boundsOffset, Double frameOffset, Boolean smallStamp, Boolean ensureStamp)
+    public static void DrawFormat(TemplateDwgGenerator templateDwgGenerator, BoundingBox2D bounds, BoundingBox2D fbounds, StampData stampData, Boolean smallStamp)
+    public static BoundingBox2D GetBounds(TemplateDwgGenerator templateDwgGenerator, Int32 fromEntity)
+
+=== namespace Topomatic.Pipes.Runtime.Plt.CommonFileds ===
+
+public class RulerField : PipeNetworkField
+    public RulerField()
+    public RulerTypeEnum RulerType { get; set; }
+    protected virtual void OnDrawField()
+
+public class ScaleH : TemplateField
+    public ScaleH()
+    protected virtual void OnDrawField()
+
+public class ScaleV : TemplateField
+    public ScaleV()
+    protected virtual void OnDrawField()
+
+=== namespace Topomatic.Pipes.Runtime.Plt.CrossSections ===
+
+public sealed class CrossSectionsTemplateDwgGenerator : TemplateDwgGenerator
+    public CrossSectionsTemplateDwgGenerator()
+    public UInt32 Id { get; }
+    protected virtual Boolean OnGenerateDrawing()
+
+public sealed class FieldProvider : TemplateFieldProvider
+    public FieldProvider()
+    public virtual void Provide(TemplateProcessor templateProcessor)
+
+public static class PltCrossSectionsConsts
+    public const Double HORIZONTAL_DEFAULT_SCALE = 1000
+    public const Double VERTICAL_DEFAULT_SCALE = 1000
+    public const String EG_SURFACES = EG_SURFACES
+    public const String PG_SURFACES = PG_SURFACES
+    public const String OTHER_ACTIVE_NETWORKS = OTHER_ACTIVE_NETWORKS
+    public const String ACTIVE_CROSS_SECTION_CONSTRUCTION_ENTITIES = ACTIVE_CROSS_SECTION_CONSTRUCTION_ENTITIES
+    public const String ACTIVE_CROSS_SECTION_EG_ENTITIES = ACTIVE_CROSS_SECTION_EG_ENTITIES
+    public const String ACTIVE_CROSS_SECTION_PG_ENTITIES = ACTIVE_CROSS_SECTION_PG_ENTITIES
+    public const String ACTIVE_CROSS_SECTION_CR_ENTITIES = ACTIVE_CROSS_SECTION_CR_ENTITIES
+    public const String ACTIVE_CROSS_SECTION_DITCH_LAYERS_ENTITIES = ACTIVE_CROSS_SECTION_DITCH_LAYERS_ENTITIES
+    public const String ACTIVE_CROSS_SECTION_USER_ENTITIES = ACTIVE_CROSS_SECTION_USER_ENTITIES
+    public const String ACTIVE_CROSS_SECTION_CAPTURED_NETWORKS_ENTITIES = ACTIVE_CROSS_SECTION_CAPTURED_NETWORKS_ENTITIES
+    public const String ACTIVE_CROSS_SECTION_BOUNDS_HEIGHT_TAG = ACTIVE_CROSS_SECTION_BOUNDS_HEIGHT
+    public const String ACTIVE_CROSS_SECTION_BOUNDS_WIDTH_TAG = ACTIVE_CROSS_SECTION_BOUNDS_WIDTH
+    public const String MOCKUP_LEADER_BASE_POSITION = MOCKUP_LEADER_BASE_POSITION
+    public const String MOCKUP_LEADER_TEXT_POSITION = MOCKUP_LEADER_TEXT_POSITION
+    public const String MOCKUP_DIMENSION_TEXT_POSITION = MOCKUP_DIMENSION_TEXT_POSITION
+
+public class VariablesProvider : PltVariableProvider
+    public VariablesProvider()
+    public virtual void Provide(PltVariables variables)
+
+=== namespace Topomatic.Pipes.Runtime.Plt.Enum ===
+
+public enum DepthSourceEnum
+    PIPE_TOP_OUTER = 0
+    PIPE_TOP_INNER = 1
+    PIPE_MIDDLE = 2
+    PIPE_BOT_INNER = 3
+    PIPE_BOT_OUTER = 4
+    NOMINAL_DITCH_BOT = 5
+    DITCH_BOT = 6
+    EG = 7
+    PG = 8
+    PG_THAN_EG = 9
+    PG_AND_EG = 10
+    SHAFT_TOP = 11
+    SHAFT_BOT = 12
+    SHELL_TOP_OUTER = 13
+    SHELL_TOP_INNER = 14
+    SHELL_MIDDLE = 15
+    SHELL_BOT_INNER = 16
+    SHELL_BOT_OUTER = 17
+    CONSTRUCTION_TOP = 18
+    SEGMENT_PROFILE_1 = 20
+    SEGMENT_PROFILE_2 = 21
+    SEGMENT_PROFILE_3 = 22
+    SEGMENT_PROFILE_4 = 23
+    SEGMENT_PROFILE_5 = 24
+    SEGMENT_PROFILE_6 = 25
+    SEGMENT_PROFILE_7 = 26
+    SEGMENT_PROFILE_8 = 27
+    SEGMENT_PROFILE_9 = 28
+    SEGMENT_PROFILE_10 = 29
+
+public enum ElevationSourceEnum
+    PIPE_TOP_OUTER = 0
+    PIPE_TOP_INNER = 1
+    PIPE_MIDDLE = 2
+    PIPE_BOT_INNER = 3
+    PIPE_BOT_OUTER = 4
+    EG = 5
+    PG = 6
+    NOMINAL_DITCH_BOT = 7
+    SHAFT_TOP = 8
+    SHAFT_BOT = 9
+    DICTH_BOT = 11
+    SHELL_TOP_OUTER = 12
+    SHELL_TOP_INNER = 13
+    SHELL_MIDDLE = 14
+    SHELL_BOT_INNER = 15
+    SHELL_BOT_OUTER = 16
+    CONSTRUCTION_TOP = 17
+    SEGMENT_PROFILE_1 = 20
+    SEGMENT_PROFILE_2 = 21
+    SEGMENT_PROFILE_3 = 22
+    SEGMENT_PROFILE_4 = 23
+    SEGMENT_PROFILE_5 = 24
+    SEGMENT_PROFILE_6 = 25
+    SEGMENT_PROFILE_7 = 26
+    SEGMENT_PROFILE_8 = 27
+    SEGMENT_PROFILE_9 = 28
+    SEGMENT_PROFILE_10 = 29
+
+=== namespace Topomatic.Pipes.Runtime.Plt.Fields.Profile ===
+
+public class FieldProvider : TemplateFieldProvider
+    public FieldProvider()
+    public virtual void Provide(TemplateProcessor templateProcessor)
+
+public class PltCommonVariablesProvider : PltVariableProvider
+    public PltCommonVariablesProvider()
+    public virtual void Provide(PltVariables variables)
+
+public class ProfileTemplateDwgGenerator : PipeNetworkTemplateDwgGenerator
+    public ProfileTemplateDwgGenerator()
+    public UInt32 Id { get; }
+    public IEnumerable<ProfilePltSheetKey> PltKeys { get; set; }
+    protected virtual Boolean OnGenerateDrawing()
+
+=== namespace Topomatic.Pipes.Runtime.Plt.Gnb ===
+
+public class FieldProvider : TemplateFieldProvider
+    public FieldProvider()
+    public virtual void Provide(TemplateProcessor templateProcessor)
+
+public struct GnbPipeInfo
+    public UInt32 LineId
+    public Int32 PipeIndex
+    public GnbPipeInfo(UInt32 id, Int32 index)
+
+public class GnbTemplateDwgGenerator : PipeNetworkTemplateDwgGenerator
+    public GnbTemplateDwgGenerator()
+    public UInt32 Id { get; }
+    public List<GnbPipeInfo> GnbSegments { get; set; }
+    protected virtual Boolean OnGenerateDrawing()
+    public static Object GetNodeReference(ReferenceNodeData referenceData)
+
+public class PltGnbConsts
+    public static String GnbSegments
+    public PltGnbConsts()
+
+public class VariablesProvider : PltVariableProvider
+    public VariablesProvider()
+    public virtual void Provide(PltVariables variables)
+
+=== namespace Topomatic.Pipes.Runtime.Plt.Gnb.DescrEnumConverters ===
+
+public enum ProfileTypeEnum
+    Eg = 0
+    Pg = 1
+    Cr = 2
+    Fd = 3
+
+=== namespace Topomatic.Pipes.Runtime.Plt.PlanCross ===
+
+public class FieldProvider : TemplateFieldProvider
+    public FieldProvider()
+    public virtual void Provide(TemplateProcessor templateProcessor)
+
+public class LineSurfaceKey
+    public String ModelUid
+    public LineSurfaceKey(String relativePath, UInt32 lineId)
+    public UInt32 LineId { get; }
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+
+public class PlanCrossDwgGenerator : TemplateDwgGenerator
+    public PlanCrossDwgGenerator()
+    public PipeNetwork PipeNetwork { get; set; }
+    public List<PlanCrossSurfaceData> PlanCrossItems { get; set; }
+    public UInt32 Id { get; }
+    protected UInt32 SectionId { get; }
+    protected virtual Boolean OnGenerateDrawing()
+
+public class PlanCrossPltConsts
+    public static Double[] SCALES
+    public const String PLAN_CROSS_TITLE_NAME = NAME
+    public const String TEXT_HEIGHT_SCALE = TEXT_HEIGHT_SCALE
+    public const String ONE_CROSS_ON_DRAWING = ONE_CROSS_ON_DRAWING
+    public const String SCALE = SCALE
+    public const String PADDING_LEFT = PADDING_LEFT
+    public const String PADDING_RIGHT = PADDING_RIGHT
+    public const String PADDING_TOP = PADDING_TOP
+    public const String PADDING_BOT = PADDING_BOT
+    public const String PLAN_PNLINE_CROSS_CACHE_DICT = PLAN_PNLINE_CROSS_CACHE_DICT
+    public const String LINE_SURFACE_DICT = LINE_SURFACE_DICT
+    public const String PLAN_CROSS_ITEMS = PLAN_CROSS_ITEMS
+    public const String PLAN_CROSS_ITEM = PLAN_CROSS_ITEM
+    public const String PLAN_CROSS_INDEX = PLAN_CROSS_INDEX
+    public const String TemplateFirst = LT1
+    public const String SheetWidthFirst = LH1
+    public const String SheetHeightFirst = LV1
+    public const String TemplateSecond = LT2
+    public const String SheetWidthSecond = LH2
+    public const String SheetHeightSecond = LV2
+    public const String PaddingLeft = PaddingLeft
+    public const String PaddingRight = PaddingRight
+    public const String PaddingTop = PaddingTop
+    public const String PaddingBottom = PaddingBottom
+    public const String SectionWidth = SectionWidth
+    public const String SectionStartStation = SectionStartStation
+    public const String SectionEndStation = SectionEndStation
+    public const String ProfileWidth = ProfileWidth
+    public const String ProfileStartStation = ProfileStartStation
+    public const String ProfileEndStation = ProfileEndStation
+    public const String SECTION_SPACE = SECTION_SPACE
+    public const String HORIZONTAL_SCALE = HORIZONTAL_SCALE
+    public const String VERTICAL_SCALE = VERTICAL_SCALE
+    public const String DEFAULT_MINIMAL_SECTION_WIDTH = DEFAULT_MINIMAL_SECTION_WIDTH
+    public const String SECTION_WIDTH_INFLATE = SECTION_WIDTH_INFLATE
+    public const String BASE_SECTION_START_STATION = BASE_SECTION_START_STATION
+    public const String BASE_SECTION_END_STATION = BASE_SECTION_END_STATION
+    public const String BASE_SECTION_CENTER = BASE_SECTION_CENTER
+    public const String BASE_SECTION_WIDTH = BASE_SECTION_WIDTH
+    public const String CROSS_SECTION_START_STATION = CROSS_SECTION_START_STATION
+    public const String CROSS_SECTION_END_STATION = CROSS_SECTION_END_STATION
+    public const String CROSS_SECTION_CENTER = CROSS_SECTION_CENTER
+    public const String CROSS_SECTION_WIDTH = CROSS_SECTION_WIDTH
+    public PlanCrossPltConsts()
+
+public class PlanCrossSurfaceData
+    public CrossAtSegmentPlanKey Key
+    public CrossAtSegmentPlanItem Item
+    public IList<LineSurfacePoint> ProfilePg
+    public IList<LineSurfacePoint> ProfileEg
+    public IList<LineSurfacePoint> SectionPg
+    public IList<LineSurfacePoint> SectionEg
+    public PlanCrossCacheData PlanCrossPipeDataCache
+    public Double ProfileWidth
+    public Double SectionWidth
+    public String Name
+    public PlanCrossSurfaceData(CrossAtSegmentPlanKey key, CrossAtSegmentPlanItem item, IList<LineSurfacePoint> profilePg, IList<LineSurfacePoint> profileEg, IList<LineSurfacePoint> sectionPg, IList<LineSurfacePoint> sectionEg, PlanCrossCacheData dataCahe, Double profileWidth, Double sectionWidth, String name)
+
+public static class PlanCrossTools
+    public static void CheckPipeStartStationAndEndStation(PnSegment pipe, Double ss, Double es)
+    public static void CheckPipeInLineStartStationAndEndStation(PnSegment pipe, Double ss, Double es)
+    public static List<PlanCrossSurfaceData> GetPlanCrossItems(PipeNetwork pipeNetwork)
+
+public class VariablesProvider : PltVariableProvider
+    public VariablesProvider()
+    public virtual void Provide(PltVariables variables)
+
+=== namespace Topomatic.Pipes.Runtime.Plt.PlanCross.DescrEnumConverters ===
+
+public enum ElevationPipeProfileEnum
+    PIPE_CP = 0
+    PIPE_TOP_OUTER = 1
+    PIPE_TOP_INNER = 2
+    PIPE_MIDDLE = 3
+    PIPE_BOT_INNER = 4
+    PIPE_BOT_OUTER = 5
+
+public enum ElevationSourcePipeEnum
+    MAIN = 0
+    CROSS = 1
+
+public enum SurfaceEnum
+    EG = 0
+    PG = 1
+
+=== namespace Topomatic.Pipes.Runtime.Plt.PlanCross.Fields ===
+
+public abstract class BasePlanCrossField : TemplateField
+    protected Double m_SH
+    protected Double m_SV
+    protected BasePlanCrossField()
+    public Double HorizontalScale { get; }
+    public Double VerticalScale { get; }
+    public Double VerticalOffset { get; }
+    protected Double Scale { get; }
+    protected Double Min { get; }
+    protected Double Max { get; }
+    protected PipeNetwork PipeNetwork { get; }
+    protected PlanCrossSurfaceData PlanCrossSurfaceData { get; }
+    protected SegmentProfileCacheDict SegmentProfileCacheDict { get; }
+    protected Double SectionSpace { get; }
+    protected Double OneCrossOnDrawing { get; }
+    protected Double BaseSectionStartStation { get; }
+    protected Double BaseSectionEndStation { get; }
+    protected Double BaseSectionWidth { get; }
+    protected Vector2D BaseSectionCenter { get; }
+    protected Double CrossSectionStartStation { get; }
+    protected Double CrossSectionEndStation { get; }
+    protected Double CrossSectionWidth { get; }
+    protected Vector2D CrossSectionCenter { get; }
+    protected DwgStyle TagStyle { get; }
+    protected CrossAtSegmentPlanKey Key { get; }
+    protected CrossAtSegmentPlanItem Item { get; }
+    protected PnLineCrossCache CrossCache { get; }
+    protected Double TextHeight { get; }
+    protected virtual void OnPrepareField()
+    protected static DynamicDictionary GenerateSimpleKey(TemplateField field, String name)
+    protected static DynamicDictionary GenerateSimpleKey(TemplateField field, String name, Int32 chunkHashCode)
+    protected static DynamicDictionary SimpleEditableItemsKey(String name, Int32 chunkHashCode)
+    protected static void PrepareSimpleKey(TemplateField field, DynamicDictionary key)
+    protected Vector2D GetOffset(DynamicDictionary key, Vector2D baseItemPos, MockupItem item)
+    protected SegmentProfileCache GetSegmentProfileCache(PnSegment segment)
+    protected DrawingDataParams GetDrawingDataParams()
+    protected CadView GetCadView()
+
+public class CrossConstructionField : BasePlanCrossField
+    public CrossConstructionField()
+    protected virtual void OnDrawField()
+
+public class PipeField : BasePlanCrossField
+    public PipeField()
+    protected virtual void OnDrawField()
+
+=== namespace Topomatic.Pipes.Runtime.Plt.Profile.DescrEnumConverters ===
+
+public enum DepthSurfaceEnum
+    PG_EG = 0
+    EG = 1
+    PG = 2
+    PG_AND_EG = 3
+
+public enum ElevationSourceEnum
+    PIPE_TOP_OUTER = 0
+    PIPE_TOP_INNER = 1
+    PIPE_MIDDLE = 2
+    PIPE_BOT_INNER = 3
+    PIPE_BOT_OUTER = 4
+    EG = 5
+    PG = 6
+    NOMINAL_DITCH_BOT = 7
+    SHAFT_TOP = 8
+    SHAFT_BOT = 9
+    DICTH_BOT = 11
+    SEGMENT_PROFILE_1 = 20
+    SEGMENT_PROFILE_2 = 21
+    SEGMENT_PROFILE_3 = 22
+    SEGMENT_PROFILE_4 = 23
+    SEGMENT_PROFILE_5 = 24
+    SEGMENT_PROFILE_6 = 25
+    SEGMENT_PROFILE_7 = 26
+    SEGMENT_PROFILE_8 = 27
+    SEGMENT_PROFILE_9 = 28
+    SEGMENT_PROFILE_10 = 29
+
+public enum GradeLengthEnum
+    LENGTH2D = 0
+    LENGTH3D = 1
+
+public sealed class GradeLengthEnumConverter : BaseEnumConverter
+    public GradeLengthEnumConverter()
+
+public enum GradeSource
+    PIPE_MIDDLE = 0
+    EG = 1
+    PG = 2
+    LongChunk = 3
+
+public enum LengthGradeFormatEnum
+    PERMILLE = 0
+    FULL = 1
+
+public sealed class LengthGradeFormatEnumConverter : BaseEnumConverter
+    public LengthGradeFormatEnumConverter()
+
+public enum LengthSourceEnum
+    PIPE_MIDDLE = 0
+    PIPE_MIDDLE_CROSS = 1
+    EG = 2
+    PG = 3
+
+public enum NodeVertexNameSourceEnum
+    Node = 0
+    Vertex = 1
+    NodeVertex = 2
+
+public enum PipeFieldDrawTypeEnum
+    Default = 0
+    Segment = 1
+    Construction = 2
+
+public enum PipeNameLengthEnum
+    NO_LENGTH = 0
+    WITH_LENGTH = 1
+
+public enum PipeNameSourceEnum
+    Catalogue = 0
+    Identifier = 1
+    Specification = 2
+    TemplateMark = 3
+
+public enum PkFieldSourceEnum
+    Network = 0
+    NetworkWithCrossings = 1
+    BasisAlignment = 2
+    BasisAlignmentWithCrossings = 3
+
+public enum RulerTypeEnum
+    METER = 0
+    DECIMETER = 1
+    GOST_21_705 = 2
+
+public enum ShellNameLengthEnum
+    NO_LENGTH = 0
+    WITH_LENGTH = 1
+
+public enum ShellNameSourceEnum
+    Catalogue = 0
+    Identifier = 1
+    Specification = 2
+
+public enum SimplifiedPlanDisplayTypeEnum
+    Default = 0
+    Detailed = 1
+
+public enum StandardSourceEnum
+    Specification = 0
+    No = 1
+
+public enum SurfaceSourceEnum
+    EG = 0
+    PG = 1
+    CR = 2
+    FD = 3
+
+=== namespace Topomatic.Pipes.Runtime.ServiceClasses ===
+
+public static class DictionaryExtensions
+    public static TValue GetValue<...>(IDictionary<String, Object> dictionary, String key)
+    public static TValue GetValue<...>(IDictionary<String, Object> dictionary, String key, TValue defaultValue)
+
+public static class ModelsResolver
+    public static PipeNetwork GetNetworkFromObject(Object obj)
+    public static Boolean GetAlignmentById(IModelFinder modelFinder, String id, Alignment alignment)
+    public static Boolean GetNetworkById(IModelFinder modelFinder, String id, PipeNetwork network)
+    public static Boolean GetSurfaceById(IModelFinder modelFinder, String id, Surface surface)
+    public static Boolean GetDrawingById(IModelFinder modelFinder, String id, Drawing drawing)
+
+public class PipeNetworkReceiver : ActiveModelReceiver
+    public PipeNetworkReceiver(Boolean readOnly)
+    public PipeNetwork PipeNetwork { get; }
+    public virtual void Dispose()
+
+public class RailContactNetworkModelsResolver
+    public RailContactNetworkModelsResolver()
+    public static Boolean FillBasisInfo(IModelFinder modelFinder, Object obj, Vector2D pos, BasisPointInfo info)
+
+public static class WinFormsHelper
+    public static void MoveTo(Control control, Control newParent)

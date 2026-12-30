@@ -1,0 +1,318 @@
+﻿// Topomatic.Analysis.Controller.txt (часть 1)
+// Topomatic.Analysis.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Analysis.Controller ===
+
+public sealed class AnalysisPluginHost : PluginHostInitializator
+    public AnalysisPluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace Topomatic.Analysis.Controller.Alg ===
+
+public class Visibility3DFrame : UserSheetWizardFrame
+    public Visibility3DFrame()
+    public String Title { get; }
+    public virtual void OnInitialize(UserSheet sheet)
+    public virtual Boolean OnFinallize(UserSheet sheet)
+    protected virtual void Dispose(Boolean disposing)
+
+public class RailProjectProfileDynamicControlSettingsDlg.
+.
+
+    public RailProjectProfileDynamicControlSettingsDlg.
+.
+(IAlgStationing , TransitionViolation.Violation , Double )
+    public Double 
+ { get; }
+    public TransitionViolationType 
+ { get; }
+    public String 
+ { get; }
+    public IAlgStationing Stationing { get; }
+    public Double 
+()
+    public TransitionViolationType 
+()
+    public String 
+()
+
+public class RoadProjectProfileDynamicControlSettingsDlg.
+.
+
+    public RoadProjectProfileDynamicControlSettingsDlg.
+.
+(IAlgStationing , TransitionViolation.Violation , Double )
+    public Double 
+ { get; }
+    public TransitionViolationType 
+ { get; }
+    public String 
+ { get; }
+    public IAlgStationing Stationing { get; }
+    public Double 
+()
+    public TransitionViolationType 
+()
+    public String 
+()
+
+=== namespace Topomatic.Analysis.Controller.Common.Styles ===
+
+public class CommonProfileLayerStyle
+    public CommonProfileLayerStyle()
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class PrecisionStyle : UndoObject
+    public PrecisionStyle(Object owner)
+    public Object Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public Int32 CoordinateDigits { get; set; }
+    public Int32 ElevationDigits { get; set; }
+    public Int32 LengthDigits { get; set; }
+    public Int32 GradeDigits { get; set; }
+    public Int32 RadiusDigits { get; set; }
+    public Int32 FloatDigits { get; set; }
+    public Boolean ShowEndZeroFeet { get; set; }
+    public AngleUnits AngleUnit { get; set; }
+    public Int32 AngleDigits { get; set; }
+    public Boolean ShowAngleEndZeroFeet { get; set; }
+    public Boolean RoundGrades { get; set; }
+    public void CopyProperties(PrecisionStyle style)
+    public String CoordinateToStr(Double value)
+    public String ElevationToStr(Double value)
+    public String LengthToStr(Double value)
+    public String GradeToStr(Double value)
+    public String RadiusToStr(Double value)
+    public String AngleToStr(Double value)
+    public String FloatToStr(Double value)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Analysis.Controller.Plc ===
+
+public class PowerLineMockupLayer : MockupLayer
+    public PowerLineMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public PowerLine PowerLine { get; }
+    public virtual void Invalidate()
+    protected virtual Boolean DoRefresh()
+    protected virtual void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+=== namespace Topomatic.Analysis.Controller.Plc.Communications ===
+
+public class PowerLineCommunications : Communications
+    public PowerLineCommunications(PowerLine powerLine)
+    public PowerLine PowerLine { get; }
+    public String Id { get; }
+    public BoundingBox2D Bounds { get; }
+    public virtual void GetIntersections(Vector2D a, Vector2D b, IList<Double> stations)
+    public virtual void GetIntersections(Vector2D center, Double radius, Double sangle, Double eangle, IList<Double> stations)
+    public virtual Double GetElevation(Double station)
+    public virtual Vector2D StationToPos(Double station)
+
+=== namespace Topomatic.Analysis.Controller.Plc.PowerLineClasses ===
+
+public class PowerLine : UndoObject
+    public const String StgTag = <StgNode>
+    public PowerLine(Object parent, List<PowerLineNode> line)
+    public Section EgProfile { get; set; }
+    public CommonProfileLayerStyle CommunicationsStyle { get; }
+    public Object Owner { get; set; }
+    public Double GetElevation(Double station)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class PowerLineNode
+    public Vector3D Vertex
+    public Int32 SurfaceIndex
+    public PowerLineNode()
+    public static PowerLineNode LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Analysis.Controller.PlcMockup ===
+
+public class PowerLineMockupLayer : MockupLayer
+    public PowerLineMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public PowerLine PowerLine { get; }
+    public virtual void Invalidate()
+    protected virtual Boolean DoRefresh()
+    protected virtual void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+=== namespace Topomatic.Analysis.Controller.Sfc ===
+
+public interface ISfcSection
+    public ILinearObject LinearObject { get; set; }
+    public IList<SfcSectionProfile> StaticSections { get; }
+    public Boolean IsStatic { get; set; }
+
+public class SfcSection : UndoObject
+    public String ProjectPath
+    public String ExistingPath
+    public static String AllSource
+    public SfcSection(Object parent, ProjectStateConfiguration сonfiguration)
+    public ProjectStateConfiguration Configuration { get; }
+    public ILinearObject LinearObject { get; set; }
+    public MockupCollection Mockups { get; }
+    public PrecisionStyle PrecisionStyle { get; }
+    public IList<SfcSectionProfile> StaticSections { get; }
+    public Boolean IsStatic { get; set; }
+    public Guid Guid { get; }
+    public Object Owner { get; set; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public static class SfcSectionConsts
+    public const String MODEL_TYPE = sfcsectionmodel
+    public const String WindowID = id_sfc_section_window
+    public const String DWL_MODEL_TYPE = application/sfc-section-dwl
+    public const String RemoveSection = remove_sfc_section
+    public const String GetSfcSectionData = get_sfc_section_data
+    public const String GetStructureLineSfcSectionProfile = get_structure_line_sfc_section_profile
+
+public class SfcSectionModel : StateControllerObject
+    public SfcSectionModel()
+    public SfcSectionModel(ProjectStateConfiguration сonfiguration)
+    public SfcSection Section { get; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public struct SfcSectionProfile
+    public SfcSectionProfile(Section section, String nameSurface, String relativePath)
+    public Section Section { get; }
+    public String NameSurface { get; }
+    public String RelativePath { get; }
+
+=== namespace Topomatic.Analysis.Controller.Sfc.Layers ===
+
+public static class LayerTools
+    public static LinetypePattern GetDashPattern(Double penScale)
+
+public class StrucrureLineLidarLayer : CadViewLayer
+    public static Guid Guid
+    public StrucrureLineLidarLayer(StructureLine line)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public LidarBuffer GetBuffer()
+    public void Invalidate()
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+
+=== namespace Topomatic.Analysis.Controller.Sfc.Plt ===
+
+public class SfcSectionFieldProvider : TemplateFieldProvider
+    public SfcSectionFieldProvider()
+    public virtual void Provide(TemplateProcessor templateProcessor)
+
+public class SfcSectionPltCommonVariablesProvider : PltVariableProvider
+    public SfcSectionPltCommonVariablesProvider()
+    public virtual void Provide(PltVariables variables)
+
+=== namespace Topomatic.Analysis.Controller.Sfc.Plt.Fields ===
+
+public class BaseSectionField : TemplateField
+    protected Double m_SH
+    protected const Int32 m_ProfileThick = 20
+    public BaseSectionField()
+    protected PrecisionStyle PrecisionStyle { get; }
+    protected List<SfcSectionProfile> Sections { get; }
+    protected List<Vector2D> Profile { get; }
+    protected Double HO { get; }
+    protected Double HorizontalScale { get; }
+    protected Double VerticalScale { get; }
+    protected Double StartSta { get; }
+    protected Double EndSta { get; }
+    protected Double Min { get; }
+    protected Double Max { get; }
+    Boolean HasAllSourceSurface { }
+    Boolean HasStructureLineSourceSurface { }
+    protected List<List<Vector2D>> GetLines(Int32 code)
+    protected Double ScaleElevation(Double elevation)
+    protected Double ScaleStation(Double station)
+    protected virtual void OnPrepareField()
+    protected void ScaleText(MockupText text, Double length)
+    protected static DynamicDictionary SimpleEditableItemsKey(Double station, String name)
+    protected static DynamicDictionary GenerateSimpleKey(TemplateField field, Double station, String name)
+    protected static DynamicDictionary GenerateSimpleKey(TemplateField field, Double station)
+    protected static void PrepareSimpleKey(TemplateField field, DynamicDictionary key)
+    protected void MockupPosition(Double station, Vector3D pos)
+    protected void MockupPosition(Double station, String name, Vector3D pos)
+    protected void MockupPosition(Double station, String name, Vector3D pos, Boolean hidden)
+    protected void MockupPosition(Double station, String name, Vector3D pos, Boolean hidden, Boolean flipped)
+    protected Vector2D GetOffset(DynamicDictionary key, Vector2D baseModelOffset, Vector2D baseItemPos)
+
+public class ScaleHField : TemplateField
+    public ScaleHField()
+    protected virtual void OnDrawField()
+
+public class ScaleVField : TemplateField
+    public ScaleVField()
+    protected virtual void OnDrawField()
+
+=== namespace Topomatic.Analysis.Controller.SfcMockup ===
+
+public class SectionMockupLayer : MockupLayer
+    public SectionMockupLayer(TemplateDwgGenerator generator, MockupGenerator templateGenerator)
+    public SfcSection Section { get; }
+    public virtual void Invalidate()
+    protected virtual Boolean DoRefresh()
+    protected virtual void OnPrepareDataManager(TemplateDwgGenerator generator)
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+public enum 
+.
+
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(SfcSection )
+    public SfcSection 
+ { get; }
+    public String 
+ { get; }
+    public SfcSection 
+()
+    public String 
+()
+    public virtual String ToString()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(Surface , Int32 )
+    public Object Owner { get; set; }
+    public StructureLine 
+()
+    public void GetPolyline(IPolyline3D )

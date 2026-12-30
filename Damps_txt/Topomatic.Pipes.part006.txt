@@ -1,0 +1,665 @@
+﻿// Topomatic.Pipes.part006.txt (часть 6)
+    public const String DiameterSymbol = %%c
+    public const String DegreeSymbol = %%d
+    public const String LpNextLine = \P
+    public TextStyle()
+    public CadFont Font { get; }
+    public String FileName { get; }
+    public Drawing Drawing { get; }
+    public void SetToDwgText(DwgText text)
+    public void SetToDwgMText(DwgMText mText)
+
+=== namespace Topomatic.Pipes.Style.CrossSections ===
+
+public sealed class CrossSectionsLabelStyle : PipeNetworkStyleItem
+    public CrossSectionsLabelStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public DwgStyle TextStyle { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Pipes.Style.Plan ===
+
+public class PlanAdditionalLeadersStyle : PlanLabelStyle
+    public PlanAdditionalLeadersStyle(PipeNetworkStyle owner)
+    public String LayerStandardName { get; }
+    String StgNodeName { }
+    protected String DefaultTextStyleName { get; }
+
+public sealed class PlanCrossSectionsStyle : PipesPlanLayerStyleItem
+    public PlanCrossSectionsStyle(PipeNetworkStyle owner)
+    public String LayerStandardName { get; }
+    String StgNodeName { }
+
+public class PlanDitchLayersStyle : PipesPlanLayerStyleItem
+    public static CadColor[] LayersColorList
+    public PlanDitchLayersStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    public CadColor GetDitchLayerColor(Int32 index)
+
+public class PlanDitchStyle : PipesPlanLayerStyleItem
+    public PlanDitchStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+
+public abstract class PlanLabelStyle : PipesPlanLayerStyleItem
+    public PlanLabelStyle(PipeNetworkStyle owner)
+    protected String DefaultTextStyleName { get; }
+    public DwgStyle TextStyle { get; }
+    public TextStandard TextStandard { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanLineLabelStyle : PlanLabelStyle
+    public PlanLineLabelStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    protected String DefaultTextStyleName { get; }
+
+public class PlanLineStationingStyle : PlanLabelStyle
+    public PlanLineStationingStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    protected String DefaultTextStyleName { get; }
+    public Boolean AlternativeLineStationoningDraw { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanLineStyle : PipesPlanLayerStyleItem
+    public Boolean RemoveShaftsWhenRemoveLine
+    public PlanLineStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanMassiveElementStyle : PipesPlanLayerStyleItem
+    public PlanMassiveElementStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+
+public class PlanMassiveStyle : PipesPlanLayerStyleItem
+    public PlanMassiveStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+
+public class PlanNetworkCrossesStyle : PlanLabelStyle
+    public PlanNetworkCrossesStyle(PipeNetworkStyle owner)
+    public String CrossAtPipeDefaultString { get; }
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    protected String DefaultTextStyleName { get; }
+    public String CrossAtPipeString { get; set; }
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class PlanNetworkSchemeStyle : PipesPlanLayerStyleItem
+    public PlanNetworkSchemeStyle(PipeNetworkStyle owner)
+    public String DefaultString { get; }
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    public String LabelString { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanNodeConstructionConnectionsStyle : PipesPlanLayerStyleItem
+    public PlanNodeConstructionConnectionsStyle(PipeNetworkStyle owner)
+    public String LayerStandardName { get; }
+    String StgNodeName { }
+
+public class PlanNodeDismantleStyle : PipesPlanLayerStyleItem
+    public PlanNodeDismantleStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+
+public class PlanNodeElementStyle : PipesPlanLayerStyleItem
+    public PlanNodeElementStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+
+public class PlanNodeLabelStyle : PlanLabelStyle
+    public PlanNodeLabelStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    protected String DefaultTextStyleName { get; }
+
+public class PlanNodeStyle : PipesPlanLayerStyleItem
+    public PlanNodeStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    public Boolean ShowExtendedGrips { get; set; }
+
+public class PlanRealSizeStyle : PipesPlanLayerStyleItem
+    public PlanRealSizeStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+
+public class PlanSegmentDismantleStyle : PipesPlanLayerStyleItem
+    public PlanSegmentDismantleStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+
+public class PlanSegmentLabelStyle : PlanLabelStyle
+    public PlanSegmentLabelStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    protected String DefaultTextStyleName { get; }
+
+public class PlanSegmentLongChunkLabelStyle : PipesPlanLayerStyleItem
+    public PlanSegmentLongChunkLabelStyle(PipeNetworkStyle owner)
+    public String DefaultString { get; }
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    public String LabelString { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanSegmentLongChunkStyle : PipesPlanLayerStyleItem
+    public PlanSegmentLongChunkStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+
+public class PlanSegmentPointChunkStyle : PipesPlanLayerStyleItem
+    public PlanSegmentPointChunkStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+
+public class PlanSegmentStyle : PipesPlanLayerStyleItem
+    public PlanSegmentStyle(PipeNetworkStyle owner)
+    public String DefaultString { get; }
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    public Boolean DefaultSegmentReserveRoundingCeil { get; set; }
+    public String LabelString { get; set; }
+    public Boolean ShowDoubleLineByDiameter { get; set; }
+    public Double DoubleLineDiameterThreshold { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanSegmentVertexElementStyle : PipesPlanLayerStyleItem
+    public PlanSegmentVertexElementStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+
+public class PlanSegmentVertexStyle : PlanLabelStyle
+    public PlanSegmentVertexStyle(PipeNetworkStyle owner)
+    public String PlanVertexDefaultString { get; }
+    public String ProfileVertexDefaultString { get; }
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    protected String DefaultTextStyleName { get; }
+    public String PlanVertexString { get; set; }
+    public String ProfileVertexString { get; set; }
+    public CadColor GripCurveColor { get; }
+    public CadColor GripLineColor { get; }
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class PlanShellLabelStyle : PlanLabelStyle
+    public PlanShellLabelStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    protected String DefaultTextStyleName { get; }
+
+public class PlanShellStationingStyle : PlanLabelStyle
+    public PlanShellStationingStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    protected String DefaultTextStyleName { get; }
+
+public class PlanShellStyle : PipesPlanLayerStyleItem
+    public PlanShellStyle(PipeNetworkStyle owner)
+    public String DefaultString { get; }
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+    public String LabelString { get; set; }
+    public Boolean ShowRealShellSize { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PlanTLCStyle : PipesPlanLayerStyleItem
+    public PlanTLCStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerStandardName { get; }
+
+=== namespace Topomatic.Pipes.Style.Profile ===
+
+public enum ProfilePipeStyle.AnchorPosition
+    Start = 0
+    Middle = 1
+    End = 2
+
+public enum ProfileSurfaceStyle.LineTypePatternStored
+    Continious = 0
+    Dashed = 1
+    LongDashed = 2
+    DashDot = 3
+
+public class ProfileAcceptableDistanceStyle : CustomFrameLayerStyleItem
+    public ProfileAcceptableDistanceStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public class ProfileCrossPipeStyle : CustomFrameLayerStyleItem
+    public ProfileCrossPipeStyle(PipeNetworkStyle owner)
+    public String DefaultLabelString { get; }
+    public String DefaultOrdinateString { get; }
+    String StgNodeName { }
+    public String LayerName { get; }
+    public CrossAtPipeCharacterPoint CrossCharacterPoint { get; set; }
+    public CrossDrawType CrossDrawType { get; set; }
+    public CrossDrawContour ShowDiameters { get; set; }
+    public String LabelString { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ProfileCrossShaftStyle : CustomFrameLayerStyleItem
+    public ProfileCrossShaftStyle(PipeNetworkStyle owner)
+    public String DefaultLabelString { get; }
+    String StgNodeName { }
+    public String LayerName { get; }
+    public CadColor ExistColor { get; set; }
+    public CadColor ProjectColor { get; set; }
+    public CrossAtNodeCharacterPoint CrossCharacterPoint { get; set; }
+    public CrossDrawType CrossDrawType { get; set; }
+    public CrossDrawContour ShowDiameters { get; set; }
+    public String LabelString { get; set; }
+    public Boolean ShowFromToLabels { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ProfileCrossStyle : CustomFrameLayerStyleItem
+    public ProfileCrossStyle(PipeNetworkStyle owner)
+    public String LayerName { get; }
+    String StgNodeName { }
+    public Boolean HideModel { get; set; }
+    public Boolean HideInProfile { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ProfileDimensionStyle : CustomFrameLayerStyleItem
+    public ProfileDimensionStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public class ProfileLineNameStyle : CustomFrameLayerStyleItem
+    public ProfileLineNameStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public class ProfileLongChunkStyle : CustomFrameLayerStyleItem
+    public ProfileLongChunkStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ProfileNodeElementStyle : CustomFrameLayerStyleItem
+    public ProfileNodeElementStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public class ProfileNodeStyle : CustomFrameLayerStyleItem
+    public static CadColor DefaultShaftSectionsColor
+    public static CadColor DefaultShaftSectionsSelectedColor
+    public ProfileNodeStyle(PipeNetworkStyle owner)
+    public Int32 ShaftSectionsHeightDelta { get; set; }
+    public CadColor ShaftSectionsColor { get; set; }
+    public SegmentDepthCharacterPointType SegmentDepthCharacterPointType { get; set; }
+    public SegmentDepthCharacterPointType PipeSurplusCharacterPointType { get; set; }
+    String StgNodeName { }
+    public String LayerName { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ProfileOrdinatesStyle : CustomFrameLayerStyleItem
+    public ProfileOrdinatesStyle(PipeNetworkStyle owner)
+    public String DefaultOrdinateString { get; }
+    public String SegmentOrdinateString { get; set; }
+    public String NodeOrdinateString { get; set; }
+    public String LayerName { get; }
+    String StgNodeName { }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ProfilePipeStyle : CustomFrameLayerStyleItem
+    public ProfilePipeStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+    public ProfilePipeStyle.AnchorPosition GradeAnchor { get; set; }
+    public PipeRadiusForPlt RadiusForPlt { get; set; }
+    public SegmentLayoutType DefaultLayoutType { get; set; }
+    public SegmentVertexCharacterPointType SegmentVertexCharacterPointType { get; set; }
+    public HashSet<ProfileSegmentDrawType> SegmentDrawType { get; set; }
+    public Boolean ShowSegmentHatch { get; set; }
+    public Boolean ConjugatedEndsForceElevations { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    nested: AnchorPosition
+
+public class ProfileReferenceLineStyle : CustomFrameLayerStyleItem
+    public ProfileReferenceLineStyle(PipeNetworkStyle owner)
+    public String LayerName { get; }
+    String StgNodeName { }
+
+public class ProfileReferenceVectorImageStyle : CustomFrameLayerStyleItem
+    public ProfileReferenceVectorImageStyle(PipeNetworkStyle owner)
+    public String LayerName { get; }
+    String StgNodeName { }
+
+public class ProfileSectionsStyle : CustomFrameLayerStyleItem
+    public ProfileSectionsStyle(PipeNetworkStyle owner)
+    public String LayerName { get; }
+    String StgNodeName { }
+
+public class ProfileSegmentVerticesStyle : CustomFrameLayerStyleItem
+    public ProfileSegmentVerticesStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public class ProfileShellChunkStyle : CustomFrameLayerStyleItem
+    public static Double SHELL_REALSIZE_ENDINGS_DRAW_OFFSET
+    public ProfileShellChunkStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+    public ProfileShellDrawingType DrawingType { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ProfileShellStyle : CustomFrameLayerStyleItem
+    public ProfileShellStyle(PipeNetworkStyle owner)
+    public String DefaultString { get; }
+    public String DefaultFullPlanLabel { get; }
+    String StgNodeName { }
+    public String LayerName { get; }
+    public String LabelString { get; set; }
+    public String FullPlanLabel { get; set; }
+    public String DefaultControlPipePlanSignName { get; set; }
+    public String DefaultControlPipeSimplifiedPlanSignName { get; set; }
+    public String DefaultControlPipeProfileBotSignName { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ProfileSurfaceStyle : PipeNetworkStyleItem
+    public static CadColor EgDefaultColor
+    public static CadColor PgDefaultColor
+    public static CadColor CrDefaultColor
+    public static CadColor FdDefaultColor
+    public static String EgDefaultLayerName
+    public static String PgDefaultLayerName
+    public static String CrDefaultLayerName
+    public static String FdDefaultLayerName
+    public static String EgStgNodeName
+    public static String PgStgNodeName
+    public static String CrStgNodeName
+    public static String FdStgNodeName
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    String StgNodeName { }
+    public String LayerName { get; }
+    public CadColor Color { get; set; }
+    public ProfileSurfaceStyle.LineTypePatternStored LinePattern { get; set; }
+    public LinetypePattern GetLinetypePattern { get; }
+    public Lineweight Lineweight { get; set; }
+    public static ProfileSurfaceStyle CreateEgStyle(PipeNetworkStyle owner)
+    public static ProfileSurfaceStyle CreatePgStyle(PipeNetworkStyle owner)
+    public static ProfileSurfaceStyle CreateCrStyle(PipeNetworkStyle owner)
+    public static ProfileSurfaceStyle CreateFdStyle(PipeNetworkStyle owner)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    nested: LineTypePatternStored
+
+public class ProfileTLCChunkStyle : CustomFrameLayerStyleItem
+    public ProfileTLCChunkStyle(PipeNetworkStyle owner)
+    public String LayerName { get; }
+    String StgNodeName { }
+
+public class ProfileUserEntitiesStyle : CustomFrameLayerStyleItem
+    public ProfileUserEntitiesStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public class ProfileWaterLevelStyle : CustomFrameLayerStyleItem
+    public ProfileWaterLevelStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+    public CadColor Color { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Pipes.Style.SegmentCrs ===
+
+public class SegmentCrsBordersStyle : SegmentCrsStyleItem
+    public SegmentCrsBordersStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public class SegmentCrsCenterStyle : SegmentCrsStyleItem
+    public SegmentCrsCenterStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public class SegmentCrsContourStyle : SegmentCrsStyleItem
+    public SegmentCrsContourStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public class SegmentCrsElevationProfileStyle : SegmentCrsStyleItem
+    public SegmentCrsElevationProfileStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public class SegmentCrsFarmStyle : SegmentCrsStyleItem
+    public SegmentCrsFarmStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public class SegmentCrsSlotStyle : SegmentCrsStyleItem
+    public SegmentCrsSlotStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public abstract class SegmentCrsStyleItem : CustomFrameLayerStyleItem
+    public SegmentCrsStyleItem(PipeNetworkStyle owner)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class SegmentCrsUnderlayStyle : SegmentCrsStyleItem
+    public SegmentCrsUnderlayStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+public class SegmentCrsUserEntityStyle : SegmentCrsStyleItem
+    public SegmentCrsUserEntityStyle(PipeNetworkStyle owner)
+    String StgNodeName { }
+    public String LayerName { get; }
+
+=== namespace Topomatic.Pipes.Tags ===
+
+public static class PipeNetworkTagsMap
+    public static IDictionary<String, String> Map
+    public static IDictionary<String, String> CrossMap
+    public const String ChunkInnerDiameterTag = %InnerDiameter%
+    public const String ChunkOuterDiameterTag = %OuterDiameter%
+    public const String ShellChunkInnerDiameterTag = %ShellChunkInnerDiameter%
+    public const String ShellChunkOuterDiameterTag = %ShellChunkOuterDiameter%
+    public const String SegmentThroughPlanLengthTag = %Length2D%
+    public const String SegmentThroughProfileLengthTag = %Length3D%
+    public const String PlanNameTag = %PlanName%
+    public const String ChunkNominalDiameterTag = %NominalDiameter%
+    public const String ChunkSteelMarkTag = %SteelMark%
+    public const String LineStartStationTag = %StartStation%
+    public const String LineEndStationTag = %EndStation%
+    public const String LineNetworkTypeDesignationTag = %DesignationType%
+    public const String ChunkThicknessTag = %Thickness%
+    public const String LineNameTag = %LineName%
+    public const String LineLength2DTag = %LineLength2D%
+    public const String LineLength3DTag = %LineLength3D%
+    public const String SegmentGradeTag = %Grade%
+    public const String SegmentNetworkNameTag = %NetworkName%
+    public const String LineStationingPrefixTag = %StationingPrefix%
+    public const String ReserveLengthTag = %ReserveLength%
+    public const String SegmentConstructionTemplateMarkTag = %TemplateMark%
+    public const String SegmentConstructionLongsCountTag = %LongCount%
+    public const String SegmentConstructionShellsCountTag = %ShellCount%
+    public const String SegmentElementDocumentTag = %Document%
+    public const String SegmentCharacterPointAtStartTag = %SegmentCPAtStart%
+    public const String SegmentDepthEgAtStartTag = %SegmentDepthEgAtStart%
+    public const String SegmentDepthPgAtStartTag = %SegmentDepthPgAtStart%
+    public const String SegmentCharacterPointAtEndTag = %SegmentCPAtEnd%
+    public const String SegmentDepthEgAtEndTag = %SegmentDepthEgAtEnd%
+    public const String SegmentDepthPgAtEndTag = %SegmentDepthPgAtEnd%
+    public const String SegmentCharacterPointTypeTag = %SegmentCPTypeTag%
+    public const String ChunkInnerDiameterOldTag = {0}
+    public const String ChunkOuterDiameterOldTag = {1}
+    public const String SegmentThroughPlanLengthOldTag = {2}
+    public const String SegmentThroughProfileLengthOldTag = {3}
+    public const String PlanNameOldTag = {4}
+    public const String ChunkNominalDiameterOldTag = {5}
+    public const String ChunkSteelMarkrOldTag = {6}
+    public const String LineStartStationOldTag = {7}
+    public const String LineEndStationOldTag = {8}
+    public const String LineNetworkTypeDesignationOldTag = {9}
+    public const String ChunkThicknessOldTag = {10}
+    public const String LineNameOldTag = {11}
+    public const String SegmentGradeOldTag = {12}
+    public const String SegmentNetworkNameOldTag = {13}
+    public const String LineStationingPrefixOldTag = {14}
+    public const String ReserveLengthOldTag = {15}
+    public const String SegmentConstructionTemplateMarkOldTag = {16}
+    public const String SegmentConstructionLongsCountOldTag = {17}
+    public const String SegmentConstructionShellsCountOldTag = {18}
+    public const String SegmentElementDocumentOldTag = {19}
+    public const String CrossElevationTag = %Elevation%
+    public const String CrossDimensionsTag = %Dimensions%
+    public const String CrossNetworkTypeTag = %NetworkType%
+    public const String CrossDeterminationTypeCutTag = %DetTypeCut%
+    public const String CrossDeterminationTypeFullTag = %DetTypeFull%
+    public const String CrossDimensionOuterTag = %OuterDim%
+    public const String CrossDimensionInnerTag = %InnerDim%
+    public const String CrossDimensionThicknessTag = %Thickness%
+    public const String CrossCharacterPointTag = %CharacterPoint%
+    public const String CrossCharacterPointElevationTag = %CpElevation%
+    public const String CrossPipeMaterialTag = %ElementPipeMaterial%
+    public const String CrossStationTag = %Station%
+    public const String CrossInShellTag = %InShell%
+    public const String CrossInDitchTag = %InDicth%
+    public const String SegmentElevationCharacterPointAtStartTag = %ElevationStartCP%
+    public const String SegmentElevationCharacterPointAtEndTag = %ElevationEndCP%
+    public const String ElevationPgTag = %ElevationPg%
+    public const String ElevationEgTag = %ElevationEg%
+    public const String ElevationPgEgTag = %ElevationPgEg%
+    public const String SegmentDepthEg = %SegmentDepthEg%
+    public const String SegmentDepthPg = %SegmentDepthPg%
+
+public class TagLists
+    public static String[] SegmentTags
+    public static String[] SegmentTags_old
+    public static String[] SchemeTags
+    public static String[] LongChunksTags
+    public static String[] ShellChunkTags
+    public static String[] CrossTags
+    public TagLists()
+    public IEnumerable<KeyValuePair<String, String>> MultiLeaderAndTechnicalTags { get; }
+    public IEnumerable<KeyValuePair<String, String>> MultiLeaderTags { get; }
+    public IEnumerable<KeyValuePair<String, String>> TechnicalTags { get; }
+    public IEnumerable<KeyValuePair<String, String>> OneLineTechnicalTags { get; }
+    public IEnumerable<KeyValuePair<String, String>> PlanVertexTags { get; }
+    public IEnumerable<KeyValuePair<String, String>> CrossParserTags { get; }
+
+=== namespace Topomatic.Pipes.UserEntities ===
+
+public class CircleUserEntity : UserEntity
+    public CircleUserEntity(Object parent)
+    public Vector2D Center { get; set; }
+    public Double Radius { get; set; }
+    protected virtual UserEntity CreateNewInstance()
+    protected virtual void CloneTo(UserEntity entity)
+    public virtual void Transform(Matrix transformMatrix)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, Vector2D offset, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, Vector2D offset, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public class DimensionUserEntity : UserEntity
+    public DimensionUserEntity(Object parent)
+    public Vector2D StartPos { get; set; }
+    public Vector2D EndPos { get; set; }
+    public Vector2D DefPos { get; set; }
+    public Double NotchSize { get; set; }
+    public static Boolean DimensionIsHorizontal(Vector2D p0, Vector2D p1, Vector2D def)
+    protected virtual UserEntity CreateNewInstance()
+    protected virtual void CloneTo(UserEntity entity)
+    public virtual void Transform(Matrix transformMatrix)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, Vector2D offset, IList<Vector3D> list)
+
+public class ElevationUserEntity : UserEntity
+    public ElevationUserEntity(Object parent)
+    public Vector2D Position { get; set; }
+    public Vector2D TextOffset { get; set; }
+    public Boolean Flip { get; set; }
+    public Boolean Orthogonal { get; set; }
+    public LeaderType LeaderType { get; set; }
+    protected virtual UserEntity CreateNewInstance()
+    protected virtual void CloneTo(UserEntity entity)
+    public virtual void Transform(Matrix transformMatrix)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, Vector2D offset, IList<Vector3D> list)
+
+public class LeaderUserEntity : UserEntity
+    public LeaderUserEntity(Object parent)
+    public Vector2D BasePosition { get; set; }
+    public Vector2D TextOffset { get; set; }
+    public Boolean Flip { get; set; }
+    public Boolean Orthogonal { get; set; }
+    public LeaderType LeaderType { get; set; }
+    public String UpperText { get; set; }
+    public String BottomText { get; set; }
+    protected virtual UserEntity CreateNewInstance()
+    protected virtual void CloneTo(UserEntity entity)
+    public virtual void Transform(Matrix transformMatrix)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, Vector2D offset, IList<Vector3D> list)
+
+public class LineUserEntity : UserEntity
+    public LineUserEntity(Object parent)
+    public IList<Vector2D> Positions { get; }
+    protected virtual UserEntity CreateNewInstance()
+    protected virtual void CloneTo(UserEntity entity)
+    public virtual void Transform(Matrix transformMatrix)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, Vector2D offset, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, Vector2D offset, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, Vector2D offset, IList<Vector3D> list)
+
+public abstract class UserEntity : UpdatableObject
+    public UserEntity(Object parent, UserEntityType entityType)
+    public Object Owner { get; set; }
+    public CadColor ProfileColor { get; set; }
+    protected abstract UserEntity CreateNewInstance()
+    public void LabelChanged()
+    public Object Clone()
+    protected virtual void CloneTo(UserEntity entity)
+    public abstract void Transform(Matrix transformMatrix)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    protected abstract void OnLoadFromStg(StgNode node)
+    protected abstract void OnSaveToStg(StgNode node)
+    public static Boolean TryLoadFromStg(StgNode node, Object parent, UserEntity userEntity)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, Vector2D offset, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, Vector2D offset, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, Vector2D offset, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, Vector2D offset, IList<Vector3D> list)
+
+public enum UserEntityType
+    Line = 0
+    Circle = 1
+    Elevation = 2
+    Dimension = 3
+    Leader = 4

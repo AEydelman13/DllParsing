@@ -1,0 +1,102 @@
+﻿// Topomatic.Libx.txt (часть 1)
+// Topomatic.Libx, версия 16.0.67.40
+
+=== namespace Topomatic.Libx ===
+
+public sealed class xLibrary
+    public Boolean IsSatelite { get; }
+    public String SateliteName { get; }
+    public String FileName { get; }
+    public Boolean Modified { get; }
+    public Boolean Readonly { get; }
+    public xLibraryNode Root { get; }
+    public xLibraryNode Item { get; }
+    protected virtual void Finalize()
+    public void Modify()
+    public Stream GetStream(String name)
+    public Byte[] GetData(String name)
+    public void AddStream(String name, Stream stream)
+    public void RemoveStream(String name)
+    public Stream GetThumbnail(Guid id, Single scale)
+    public Boolean TryGetValue(Guid key, xLibraryNode value)
+    public IEnumerator<KeyValuePair<Guid, xLibraryNode>> GetEnumerator()
+
+public abstract class xLibraryCollection
+    protected Object SyncRoot { get; }
+    Type NodeType { }
+    String DefaultContentExtention { }
+    public String ActiveSatelite { get; set; }
+    public String LibraryName { get; }
+    public String Environment { get; }
+    protected static void StaticInitializator()
+    public IEnumerable<String> FetchSatelites()
+    public void SynchronizeLibraries()
+    public Boolean RemoveLibrary(xLibrary library)
+    public xLibrary AddLibrary(String fileName)
+    public xLibrary AddLibrary(String fileName, String env)
+    public xLibrary AddLibrary(String fileName, String env, Boolean readOnly)
+    public void CommitChanges()
+    public void RallbackChanges()
+    public IEnumerator<xLibrary> GetEnumerator()
+    public Guid[] GetLastSelected()
+    public void AddLastSelected(Guid guid)
+
+public abstract class xLibraryCollection<T> : xLibraryCollection
+    public xLibraryCollection(String environment)
+    Type NodeType { }
+    public Boolean TryGetValue(Guid key, T value)
+
+public abstract class xLibraryNode
+    protected xLibraryNode()
+    public xLibrary Library { get; }
+    public String Caption { get; set; }
+    public Guid Guid { get; }
+    public xLibraryNode Parent { get; }
+    public Boolean IsFolder { get; }
+    public Int32 Count { get; }
+    protected static void CopyStream(Stream source, Stream destination)
+    public xLibraryNode Add(String caption)
+    public Boolean Remove(xLibraryNode node)
+    public void RemoveAt(Int32 index)
+    protected abstract Boolean GetIsFolder()
+    protected abstract IEnumerable<String> GetResources()
+    public IEnumerable<xLibraryNode> GetAllSubNodes()
+    protected internal virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    protected internal virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    public void Dispose()
+    public IEnumerator<xLibraryNode> GetEnumerator()
+    public virtual String ToString()
+
+=== namespace Topomatic.Libx.Gui ===
+
+public class xLibrayDlg : StoredDlg
+    protected Boolean m_PickMode
+    public TreeViewEx treeView
+    public SplitContainer splitContainer
+    public ListViewEx listView
+    public ToolStripEx toolStrip
+    public xLibrayDlg()
+    public xLibraryCollection LibraryCollection { get; set; }
+    protected Size DefaultImageSize { get; }
+    protected Boolean DisplayEmptyNodes { get; }
+    protected Image ItemImage { get; }
+    protected xLibraryNode SelectedNode { get; }
+    protected virtual void OnShown(EventArgs e)
+    protected Boolean SelectStructureNode(Nullable<Guid> guid)
+    protected virtual void DoInit()
+    protected virtual void DoRollback()
+    protected virtual Boolean DoCommit()
+    protected xLibrary AddLibrary(String path)
+    protected void RefreshLibrary(xLibrary library)
+    protected void RefreshFolder(xLibraryNode folder)
+    protected void RefreshFolder(xLibraryNode folder, xLibraryNode selected)
+    protected virtual void OnContextMenuOpening(Object sender, ContextMenuEx contextMenu)
+    protected virtual Boolean InitializeItem(xLibraryNode node)
+    protected virtual Boolean InitializeGroup(xLibraryNode node)
+    protected virtual Boolean IsSupportClipboard()
+    protected virtual Boolean InitializeClipboard(xLibraryNode source, xLibraryNode destination)
+    protected virtual Image GetThumbnail(xLibraryNode node, Size size)
+    protected virtual Control CreateCustomControl(xLibraryNode node, Boolean readOnly)
+    protected virtual void Refresh(xLibraryNode node)
+    protected virtual Boolean VisibleNode(xLibraryNode node)
+    protected virtual void Dispose(Boolean disposing)

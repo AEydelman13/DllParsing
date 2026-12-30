@@ -1,0 +1,1000 @@
+﻿// Topomatic.Acax18x64.Com.part014.txt (часть 14)
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual String IAcadSurface2_get_Handle()
+    public virtual String IAcadSurface2_get_ObjectName()
+    public virtual void IAcadSurface2_GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void IAcadSurface2_SetXData(Object XDataType, Object XDataValue)
+    public virtual void IAcadSurface2_Delete()
+    public virtual Int64 IAcadSurface2_get_ObjectID()
+    public virtual Object IAcadSurface2_get_Application()
+    public virtual AcadDatabase IAcadSurface2_get_Database()
+
+public interface AcadSweptSurface
+
+public class AcadSweptSurfaceClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public String SurfaceType { get; }
+    public Int32 UIsolineDensity { get; set; }
+    public Int32 VIsolineDensity { get; set; }
+    public Double ProfileRotation { get; set; }
+    public Boolean Bank { get; set; }
+    public Double Twist { get; set; }
+    public Double scale { get; set; }
+    public Double Length { get; }
+    public String IAcadSweptSurface2_Handle { get; }
+    public String IAcadSweptSurface2_ObjectName { get; }
+    public Int64 IAcadSweptSurface2_ObjectID { get; }
+    public Object IAcadSweptSurface2_Application { get; }
+    public AcadDatabase IAcadSweptSurface2_Database { get; }
+    public Boolean IAcadSweptSurface2_HasExtensionDictionary { get; }
+    public Int64 IAcadSweptSurface2_OwnerID { get; }
+    public Object IAcadSweptSurface2_Document { get; }
+    public Int32 IAcadSweptSurface2_ObjectID32 { get; }
+    public Int32 IAcadSweptSurface2_OwnerID32 { get; }
+    public AcadAcCmColor IAcadSweptSurface2_TrueColor { get; set; }
+    public String IAcadSweptSurface2_Layer { get; set; }
+    public String IAcadSweptSurface2_Linetype { get; set; }
+    public Double IAcadSweptSurface2_LinetypeScale { get; set; }
+    public Boolean IAcadSweptSurface2_Visible { get; set; }
+    public String IAcadSweptSurface2_PlotStyleName { get; set; }
+    public ACAD_LWEIGHT IAcadSweptSurface2_Lineweight { get; set; }
+    public AcadHyperlinks IAcadSweptSurface2_Hyperlinks { get; }
+    public String IAcadSweptSurface2_Material { get; set; }
+    public String IAcadSweptSurface2_EntityName { get; }
+    public Int32 IAcadSweptSurface2_EntityType { get; }
+    public ACAD_COLOR IAcadSweptSurface2_color { get; set; }
+    public String IAcadSweptSurface2_SurfaceType { get; }
+    public Int32 IAcadSweptSurface2_UIsolineDensity { get; set; }
+    public Int32 IAcadSweptSurface2_VIsolineDensity { get; set; }
+    public Double IAcadSweptSurface2_ProfileRotation { get; set; }
+    public Boolean IAcadSweptSurface2_Bank { get; set; }
+    public Double IAcadSweptSurface2_Twist { get; set; }
+    public Double IAcadSweptSurface2_scale { get; set; }
+    public Double IAcadSweptSurface2_Length { get; }
+    public AcWireframeType WireframeType { get; set; }
+    public Int32 MaintainAssociativity { get; set; }
+    public Boolean ShowAssociativity { get; set; }
+    public Object EdgeExtensionDistances { get; set; }
+    public String EntityTransparency { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual Double IAcadSweptSurface2_get_Length()
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual String IAcadSweptSurface2_get_Handle()
+    public virtual String IAcadSweptSurface2_get_ObjectName()
+    public virtual void IAcadSweptSurface2_GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void IAcadSweptSurface2_SetXData(Object XDataType, Object XDataValue)
+    public virtual void IAcadSweptSurface2_Delete()
+    public virtual Int64 IAcadSweptSurface2_get_ObjectID()
+    public virtual Object IAcadSweptSurface2_get_Application()
+    public virtual AcadDatabase IAcadSweptSurface2_get_Database()
+    public virtual Boolean IAcadSweptSurface2_get_HasExtensionDictionary()
+    public virtual AcadDictionary IAcadSweptSurface2_GetExtensionDictionary()
+    public virtual Int64 IAcadSweptSurface2_get_OwnerID()
+    public virtual Object IAcadSweptSurface2_get_Document()
+    public virtual void IAcadSweptSurface2_Erase()
+    public virtual Int32 IAcadSweptSurface2_get_ObjectID32()
+    public virtual Int32 IAcadSweptSurface2_get_OwnerID32()
+    public virtual AcadAcCmColor IAcadSweptSurface2_get_TrueColor()
+    public virtual void IAcadSweptSurface2_set_TrueColor(AcadAcCmColor pColor)
+    public virtual String IAcadSweptSurface2_get_Layer()
+    public virtual void IAcadSweptSurface2_set_Layer(String Layer)
+    public virtual String IAcadSweptSurface2_get_Linetype()
+    public virtual void IAcadSweptSurface2_set_Linetype(String Linetype)
+    public virtual Double IAcadSweptSurface2_get_LinetypeScale()
+    public virtual void IAcadSweptSurface2_set_LinetypeScale(Double ltScale)
+    public virtual Boolean IAcadSweptSurface2_get_Visible()
+    public virtual void IAcadSweptSurface2_set_Visible(Boolean bVisible)
+    public virtual Object IAcadSweptSurface2_ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object IAcadSweptSurface2_ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void IAcadSweptSurface2_Highlight(Boolean HighlightFlag)
+    public virtual Object IAcadSweptSurface2_Copy()
+    public virtual void IAcadSweptSurface2_Move(Object FromPoint, Object ToPoint)
+    public virtual void IAcadSweptSurface2_Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void IAcadSweptSurface2_Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object IAcadSweptSurface2_Mirror(Object Point1, Object Point2)
+    public virtual Object IAcadSweptSurface2_Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void IAcadSweptSurface2_ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void IAcadSweptSurface2_TransformBy(Object TransformationMatrix)
+    public virtual void IAcadSweptSurface2_Update()
+    public virtual void IAcadSweptSurface2_GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IAcadSweptSurface2_IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual String IAcadSweptSurface2_get_PlotStyleName()
+    public virtual void IAcadSweptSurface2_set_PlotStyleName(String plotStyle)
+    public virtual ACAD_LWEIGHT IAcadSweptSurface2_get_Lineweight()
+    public virtual void IAcadSweptSurface2_set_Lineweight(ACAD_LWEIGHT Lineweight)
+    public virtual AcadHyperlinks IAcadSweptSurface2_get_Hyperlinks()
+    public virtual String IAcadSweptSurface2_get_Material()
+    public virtual void IAcadSweptSurface2_set_Material(String Material)
+    public virtual String IAcadSweptSurface2_get_EntityName()
+    public virtual Int32 IAcadSweptSurface2_get_EntityType()
+    public virtual ACAD_COLOR IAcadSweptSurface2_get_color()
+    public virtual void IAcadSweptSurface2_set_color(ACAD_COLOR color)
+    public virtual String IAcadSweptSurface2_get_SurfaceType()
+    public virtual Int32 IAcadSweptSurface2_get_UIsolineDensity()
+    public virtual void IAcadSweptSurface2_set_UIsolineDensity(Int32 density)
+    public virtual Int32 IAcadSweptSurface2_get_VIsolineDensity()
+    public virtual void IAcadSweptSurface2_set_VIsolineDensity(Int32 density)
+    public virtual Double IAcadSweptSurface2_get_ProfileRotation()
+    public virtual void IAcadSweptSurface2_set_ProfileRotation(Double profileRotationAngle)
+    public virtual Boolean IAcadSweptSurface2_get_Bank()
+    public virtual void IAcadSweptSurface2_set_Bank(Boolean bBank)
+    public virtual Double IAcadSweptSurface2_get_Twist()
+    public virtual void IAcadSweptSurface2_set_Twist(Double TwistAngle)
+    public virtual Double IAcadSweptSurface2_get_scale()
+    public virtual void IAcadSweptSurface2_set_scale(Double scale)
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface AcadTable
+
+public class AcadTableClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public String StyleName { get; set; }
+    public Int32 Rows { get; set; }
+    public Int32 Columns { get; set; }
+    public AcTableDirection FlowDirection { get; set; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public Double VertCellMargin { get; set; }
+    public Double HorzCellMargin { get; set; }
+    public Object InsertionPoint { get; set; }
+    public Double ColumnWidth { set; }
+    public Double RowHeight { set; }
+    public Double MinimumTableWidth { get; }
+    public Double MinimumTableHeight { get; }
+    public Object Direction { get; set; }
+    public Boolean TitleSuppressed { get; set; }
+    public Boolean HeaderSuppressed { get; set; }
+    public Object TableStyleOverrides { get; }
+    public Boolean HasSubSelection { get; }
+    public Boolean RegenerateTableSuppressed { get; set; }
+    public Boolean EnableBreak { set; }
+    public Boolean BreaksEnabled { get; set; }
+    public Boolean RepeatTopLabels { get; set; }
+    public Boolean RepeatBottomLabels { get; set; }
+    public AcTableFlowDirection TableBreakFlowDirection { get; set; }
+    public Boolean AllowManualPositions { get; set; }
+    public Boolean AllowManualHeights { get; set; }
+    public Double TableBreakHeight { get; set; }
+    public Double BreakSpacing { get; set; }
+    public String IAcadTable2_Handle { get; }
+    public String IAcadTable2_ObjectName { get; }
+    public Int64 IAcadTable2_ObjectID { get; }
+    public Object IAcadTable2_Application { get; }
+    public AcadDatabase IAcadTable2_Database { get; }
+    public Boolean IAcadTable2_HasExtensionDictionary { get; }
+    public Int64 IAcadTable2_OwnerID { get; }
+    public Object IAcadTable2_Document { get; }
+    public Int32 IAcadTable2_ObjectID32 { get; }
+    public Int32 IAcadTable2_OwnerID32 { get; }
+    public AcadAcCmColor IAcadTable2_TrueColor { get; set; }
+    public String IAcadTable2_Layer { get; set; }
+    public String IAcadTable2_Linetype { get; set; }
+    public Double IAcadTable2_LinetypeScale { get; set; }
+    public Boolean IAcadTable2_Visible { get; set; }
+    public String IAcadTable2_PlotStyleName { get; set; }
+    public ACAD_LWEIGHT IAcadTable2_Lineweight { get; set; }
+    public AcadHyperlinks IAcadTable2_Hyperlinks { get; }
+    public String IAcadTable2_Material { get; set; }
+    public String IAcadTable2_EntityName { get; }
+    public Int32 IAcadTable2_EntityType { get; }
+    public ACAD_COLOR IAcadTable2_color { get; set; }
+    public String IAcadTable2_StyleName { get; set; }
+    public Int32 IAcadTable2_Rows { get; set; }
+    public Int32 IAcadTable2_Columns { get; set; }
+    public AcTableDirection IAcadTable2_FlowDirection { get; set; }
+    public Double IAcadTable2_Width { get; set; }
+    public Double IAcadTable2_Height { get; set; }
+    public Double IAcadTable2_VertCellMargin { get; set; }
+    public Double IAcadTable2_HorzCellMargin { get; set; }
+    public Object IAcadTable2_InsertionPoint { get; set; }
+    public Double IAcadTable2_ColumnWidth { set; }
+    public Double IAcadTable2_RowHeight { set; }
+    public Double IAcadTable2_MinimumTableWidth { get; }
+    public Double IAcadTable2_MinimumTableHeight { get; }
+    public Object IAcadTable2_Direction { get; set; }
+    public Boolean IAcadTable2_TitleSuppressed { get; set; }
+    public Boolean IAcadTable2_HeaderSuppressed { get; set; }
+    public Object IAcadTable2_TableStyleOverrides { get; }
+    public Boolean IAcadTable2_HasSubSelection { get; }
+    public Boolean IAcadTable2_RegenerateTableSuppressed { get; set; }
+    public Boolean IAcadTable2_EnableBreak { set; }
+    public Boolean IAcadTable2_BreaksEnabled { get; set; }
+    public Boolean IAcadTable2_RepeatTopLabels { get; set; }
+    public Boolean IAcadTable2_RepeatBottomLabels { get; set; }
+    public AcTableFlowDirection IAcadTable2_TableBreakFlowDirection { get; set; }
+    public Boolean IAcadTable2_AllowManualPositions { get; set; }
+    public Boolean IAcadTable2_AllowManualHeights { get; set; }
+    public Double IAcadTable2_TableBreakHeight { get; set; }
+    public Double IAcadTable2_BreakSpacing { get; set; }
+    public String EntityTransparency { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual AcCellContentType IAcadTable2_GetContentType(Int32 nRow, Int32 nCol)
+    public virtual Double IAcadTable2_GetMargin(Int32 nRow, Int32 nCol, AcCellMargin nMargin)
+    public virtual void IAcadTable2_SetMargin(Int32 nRow, Int32 nCol, AcCellMargin nMargins, Double fMargin)
+    public virtual AcCellContentLayout IAcadTable2_GetContentLayout(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetContentLayout(Int32 row, Int32 col, AcCellContentLayout nLayout)
+    public virtual AcCellProperty IAcadTable2_GetOverride(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetOverride(Int32 nRow, Int32 nCol, Int32 nContent, AcCellProperty nProp)
+    public virtual AcGridLineStyle IAcadTable2_GetGridLineStyle(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void IAcadTable2_SetGridLineStyle(Int32 nRow, Int32 nCol, AcGridLineType nGridLineTypes, AcGridLineStyle nLineStyle)
+    public virtual void IAcadTable2_InsertRowsAndInherit(Int32 nIndex, Int32 nInheritFrom, Int32 nNumRows)
+    public virtual void IAcadTable2_InsertColumnsAndInherit(Int32 col, Int32 nInheritFrom, Int32 nNumCols)
+    public virtual Boolean IAcadTable2_GetHasFormula(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual String IAcadTable2_GetFormula(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetFormula(Int32 nRow, Int32 nCol, Int32 nContent, String pszFormula)
+    public virtual Boolean IAcadTable2_IsContentEditable(Int32 nRow, Int32 nCol)
+    public virtual Boolean IAcadTable2_IsFormatEditable(Int32 nRow, Int32 nCol)
+    public virtual AcCellState IAcadTable2_GetCellState(Int32 nRow, Int32 nCol)
+    public virtual void IAcadTable2_SetCellState(Int32 nRow, Int32 nCol, AcCellState nLock)
+    public virtual void IAcadTable2_EnableMergeAll(Int32 nRow, Int32 nCol, Boolean bEnable)
+    public virtual Boolean IAcadTable2_IsMergeAllEnabled(Int32 nRow, Int32 nCol)
+    public virtual Boolean IAcadTable2_get_BreaksEnabled()
+    public virtual void IAcadTable2_set_BreaksEnabled(Boolean bEnabled)
+    public virtual Boolean IAcadTable2_get_RepeatTopLabels()
+    public virtual void IAcadTable2_set_RepeatTopLabels(Boolean bEnabled)
+    public virtual Boolean IAcadTable2_get_RepeatBottomLabels()
+    public virtual void IAcadTable2_set_RepeatBottomLabels(Boolean bEnabled)
+    public virtual AcTableFlowDirection IAcadTable2_get_TableBreakFlowDirection()
+    public virtual void IAcadTable2_set_TableBreakFlowDirection(AcTableFlowDirection pDir)
+    public virtual Boolean IAcadTable2_get_AllowManualPositions()
+    public virtual void IAcadTable2_set_AllowManualPositions(Boolean bEnabled)
+    public virtual Boolean IAcadTable2_get_AllowManualHeights()
+    public virtual void IAcadTable2_set_AllowManualHeights(Boolean bEnabled)
+    public virtual Double IAcadTable2_get_TableBreakHeight()
+    public virtual void IAcadTable2_set_TableBreakHeight(Double pHeight)
+    public virtual Double IAcadTable2_get_BreakSpacing()
+    public virtual void IAcadTable2_set_BreakSpacing(Double pSpacing)
+    public virtual String IAcadTable2_GetColumnName(Int32 nIndex)
+    public virtual void IAcadTable2_SetColumnName(Int32 nIndex, String Name)
+    public virtual void IAcadTable2_SetToolTip(Int32 nRow, Int32 nCol, String tip)
+    public virtual Int32 IAcadTable2_GetFieldId232(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetFieldId232(Int32 nRow, Int32 nCol, Int32 nContent, Int32 acDbObjectId, AcCellOption nflag)
+    public virtual Int32 IAcadTable2_GetBlockTableRecordId232(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetBlockTableRecordId232(Int32 nRow, Int32 nCol, Int32 nContent, Int32 blkId, Boolean autoFit)
+    public virtual String IAcadTable2_GetBlockAttributeValue232(Int32 nRow, Int32 nCol, Int32 nContent, Int32 blkId)
+    public virtual void IAcadTable2_SetBlockAttributeValue232(Int32 nRow, Int32 nCol, Int32 nContent, Int32 blkId, String Value)
+    public virtual Int32 IAcadTable2_GetGridLinetype32(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void IAcadTable2_SetGridLinetype32(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, Int32 idLinetype)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void IAcadTable2_FormatValue(Int32 row, Int32 col, AcFormatOption nOption, String pVal)
+    public virtual void IAcadTable2_GetCellDataType(Int32 row, Int32 col, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public virtual void IAcadTable2_SetCellDataType(Int32 row, Int32 col, AcValueDataType dataType, AcValueUnitType unitType)
+    public virtual String IAcadTable2_GetCellFormat(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetCellFormat(Int32 row, Int32 col, String pFormat)
+    public virtual Object IAcadTable2_GetCellValue(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetCellValue(Int32 row, Int32 col, Object val)
+    public virtual void IAcadTable2_SetCellValueFromText(Int32 row, Int32 col, String val, AcParseOption nOption)
+    public virtual void IAcadTable2_ResetCellValue(Int32 row, Int32 col)
+    public virtual Int32 IAcadTable2_GetBlockTableRecordId32(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetBlockTableRecordId32(Int32 row, Int32 col, Int32 blkId, Boolean bAutoFit)
+    public virtual String IAcadTable2_GetBlockAttributeValue32(Int32 row, Int32 col, Int32 attdefId)
+    public virtual void IAcadTable2_SetBlockAttributeValue32(Int32 row, Int32 col, Int32 attdefId, String bstrValue)
+    public virtual Int32 IAcadTable2_GetFieldId32(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetFieldId32(Int32 row, Int32 col, Int32 fieldId)
+    public virtual Boolean IAcadTable2_IsEmpty(Int32 nRow, Int32 nCol)
+    public virtual Int32 IAcadTable2_CreateContent(Int32 nRow, Int32 nCol, Int32 nIndex)
+    public virtual void IAcadTable2_MoveContent(Int32 nRow, Int32 nCol, Int32 nFromIndex, Int32 nToIndex)
+    public virtual void IAcadTable2_DeleteContent(Int32 nRow, Int32 nCol)
+    public virtual Object IAcadTable2_GetValue(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetValue(Int32 nRow, Int32 nCol, Int32 nContent, Object acValue)
+    public virtual void IAcadTable2_SetValueFromText(Int32 nRow, Int32 nCol, Int32 nContent, String szText, AcParseOption nOption)
+    public virtual String IAcadTable2_GetDataFormat(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetDataFormat(Int32 nRow, Int32 nCol, Int32 nContent, String szFormat)
+    public virtual String IAcadTable2_GetTextString(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetTextString(Int32 nRow, Int32 nCol, Int32 nContent, String Text)
+    public virtual Int64 IAcadTable2_GetFieldId2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetFieldId2(Int32 nRow, Int32 nCol, Int32 nContent, Int64 acDbObjectId, AcCellOption nflag)
+    public virtual Int64 IAcadTable2_GetBlockTableRecordId2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetBlockTableRecordId2(Int32 nRow, Int32 nCol, Int32 nContent, Int64 blkId, Boolean autoFit)
+    public virtual String IAcadTable2_GetBlockAttributeValue2(Int32 nRow, Int32 nCol, Int32 nContent, Int64 blkId)
+    public virtual void IAcadTable2_SetBlockAttributeValue2(Int32 nRow, Int32 nCol, Int32 nContent, Int64 blkId, String Value)
+    public virtual void IAcadTable2_GetCustomData(Int32 nRow, Int32 nCol, String szKey, Object pData)
+    public virtual void IAcadTable2_SetCustomData(Int32 nRow, Int32 nCol, String szKey, Object data)
+    public virtual String IAcadTable2_GetCellStyle(Int32 nRow, Int32 nCol)
+    public virtual void IAcadTable2_SetCellStyle(Int32 nRow, Int32 nCol, String szCellStyle)
+    public virtual AcadAcCmColor IAcadTable2_GetContentColor2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetContentColor2(Int32 nRow, Int32 nCol, Int32 nContent, AcadAcCmColor pColor)
+    public virtual void IAcadTable2_GetDataType2(Int32 nRow, Int32 nCol, Int32 nContent, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public virtual void IAcadTable2_SetDataType2(Int32 nRow, Int32 nCol, Int32 nContent, AcValueDataType dataType, AcValueUnitType unitType)
+    public virtual String IAcadTable2_GetTextStyle2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetTextStyle2(Int32 nRow, Int32 nCol, Int32 nContent, String bstrStyleName)
+    public virtual Double IAcadTable2_GetTextHeight2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetTextHeight2(Int32 nRow, Int32 nCol, Int32 nContent, Double Height)
+    public virtual Double IAcadTable2_GetRotation(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetRotation(Int32 nRow, Int32 nCol, Int32 nContent, Double Value)
+    public virtual Boolean IAcadTable2_GetAutoScale2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetAutoScale2(Int32 nRow, Int32 nCol, Int32 nContent, Boolean bAutoFit)
+    public virtual Double IAcadTable2_GetScale(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void IAcadTable2_SetScale(Int32 nRow, Int32 nCol, Int32 nContent, Double scale)
+    public virtual void IAcadTable2_RemoveAllOverrides(Int32 nRow, Int32 nCol)
+    public virtual ACAD_LWEIGHT IAcadTable2_GetGridLineWeight2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void IAcadTable2_SetGridLineWeight2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, ACAD_LWEIGHT Lineweight)
+    public virtual Int64 IAcadTable2_GetGridLinetype(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void IAcadTable2_SetGridLinetype(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, Int64 idLinetype)
+    public virtual AcadAcCmColor IAcadTable2_GetGridColor2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void IAcadTable2_SetGridColor2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, AcadAcCmColor pColor)
+    public virtual Boolean IAcadTable2_GetGridVisibility2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void IAcadTable2_SetGridVisibility2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, Boolean bVisible)
+    public virtual Double IAcadTable2_GetGridDoubleLineSpacing(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void IAcadTable2_SetGridDoubleLineSpacing(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, Double fSpacing)
+    public virtual void IAcadTable2_set_EnableBreak(Boolean )
+    public virtual Double IAcadTable2_GetBreakHeight(Int32 nIndex)
+    public virtual void IAcadTable2_SetBreakHeight(Int32 nIndex, Double Height)
+    public virtual AcCellType IAcadTable2_GetCellType(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetCellType(Int32 row, Int32 col, AcCellType CellType)
+    public virtual Object IAcadTable2_GetCellExtents(Int32 row, Int32 col, Boolean bOuterCell)
+    public virtual Object IAcadTable2_GetAttachmentPoint(Int32 row, Int32 col)
+    public virtual AcCellAlignment IAcadTable2_GetCellAlignment(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetCellAlignment(Int32 row, Int32 col, AcCellAlignment cellAlignment)
+    public virtual Boolean IAcadTable2_GetCellBackgroundColorNone(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetCellBackgroundColorNone(Int32 row, Int32 col, Boolean bValue)
+    public virtual AcadAcCmColor IAcadTable2_GetCellBackgroundColor(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetCellBackgroundColor(Int32 row, Int32 col, AcadAcCmColor pColor)
+    public virtual AcadAcCmColor IAcadTable2_GetCellContentColor(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetCellContentColor(Int32 row, Int32 col, AcadAcCmColor pColor)
+    public virtual Object IAcadTable2_GetCellStyleOverrides(Int32 row, Int32 col)
+    public virtual void IAcadTable2_DeleteCellContent(Int32 row, Int32 col)
+    public virtual AcRowType IAcadTable2_GetRowType(Int32 row)
+    public virtual String IAcadTable2_GetText(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetText(Int32 row, Int32 col, String pStr)
+    public virtual String IAcadTable2_GetCellTextStyle(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetCellTextStyle(Int32 row, Int32 col, String bstrName)
+    public virtual Double IAcadTable2_GetCellTextHeight(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetCellTextHeight(Int32 row, Int32 col, Double TextHeight)
+    public virtual AcRotationAngle IAcadTable2_GetTextRotation(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetTextRotation(Int32 row, Int32 col, AcRotationAngle TextRotation)
+    public virtual Boolean IAcadTable2_GetAutoScale(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetAutoScale(Int32 row, Int32 col, Boolean bValue)
+    public virtual Int64 IAcadTable2_GetBlockTableRecordId(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetBlockTableRecordId(Int32 row, Int32 col, Int64 blkId, Boolean bAutoFit)
+    public virtual Double IAcadTable2_GetBlockScale(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetBlockScale(Int32 row, Int32 col, Double blkScale)
+    public virtual Double IAcadTable2_GetBlockRotation(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetBlockRotation(Int32 row, Int32 col, Double blkRotation)
+    public virtual String IAcadTable2_GetBlockAttributeValue(Int32 row, Int32 col, Int64 attdefId)
+    public virtual void IAcadTable2_SetBlockAttributeValue(Int32 row, Int32 col, Int64 attdefId, String bstrValue)
+    public virtual ACAD_LWEIGHT IAcadTable2_GetCellGridLineWeight(Int32 row, Int32 col, AcCellEdgeMask edge)
+    public virtual void IAcadTable2_SetCellGridLineWeight(Int32 row, Int32 col, Int32 edges, ACAD_LWEIGHT Lineweight)
+    public virtual AcadAcCmColor IAcadTable2_GetCellGridColor(Int32 row, Int32 col, AcCellEdgeMask edge)
+    public virtual void IAcadTable2_SetCellGridColor(Int32 row, Int32 col, Int32 edges, AcadAcCmColor pColor)
+    public virtual Boolean IAcadTable2_GetCellGridVisibility(Int32 row, Int32 col, AcCellEdgeMask edge)
+    public virtual void IAcadTable2_SetCellGridVisibility(Int32 row, Int32 col, Int32 edges, Boolean bValue)
+    public virtual void IAcadTable2_InsertColumns(Int32 col, Double Width, Int32 cols)
+    public virtual void IAcadTable2_DeleteColumns(Int32 col, Int32 cols)
+    public virtual void IAcadTable2_InsertRows(Int32 row, Double Height, Int32 Rows)
+    public virtual void IAcadTable2_DeleteRows(Int32 row, Int32 Rows)
+    public virtual void IAcadTable2_MergeCells(Int32 minRow, Int32 maxRow, Int32 minCol, Int32 maxCol)
+    public virtual void IAcadTable2_UnmergeCells(Int32 minRow, Int32 maxRow, Int32 minCol, Int32 maxCol)
+    public virtual Boolean IAcadTable2_IsMergedCell(Int32 row, Int32 col, Int32 minRow, Int32 maxRow, Int32 minCol, Int32 maxCol)
+    public virtual Int64 IAcadTable2_GetFieldId(Int32 row, Int32 col)
+    public virtual void IAcadTable2_SetFieldId(Int32 row, Int32 col, Int64 fieldId)
+    public virtual void IAcadTable2_GenerateLayout()
+    public virtual void IAcadTable2_RecomputeTableBlock(Boolean bForceUpdate)
+    public virtual Boolean IAcadTable2_HitTest(Object wpt, Object wviewVec, Int32 resultRowIndex, Int32 resultColumnIndex)
+    public virtual void IAcadTable2_Select(Object wpt, Object wvwVec, Object wvwxVec, Double wxaper, Double wyaper, Boolean allowOutside, Int32 resultRowIndex, Int32 resultColumnIndex)
+    public virtual void IAcadTable2_SelectSubRegion(Object wpt1, Object wpt2, Object wvwVec, Object wvwxVec, AcSelectType seltype, Boolean bIncludeCurrentSelection, Int32 rowMin, Int32 rowMax, Int32 colMin, Int32 colMax)
+    public virtual void IAcadTable2_ReselectSubRegion()
+    public virtual void IAcadTable2_GetSubSelection(Int32 rowMin, Int32 rowMax, Int32 colMin, Int32 colMax)
+    public virtual void IAcadTable2_SetSubSelection(Int32 rowMin, Int32 rowMax, Int32 colMin, Int32 colMax)
+    public virtual void IAcadTable2_ClearSubSelection()
+    public virtual Boolean IAcadTable2_get_HasSubSelection()
+    public virtual Boolean IAcadTable2_get_RegenerateTableSuppressed()
+    public virtual void IAcadTable2_set_RegenerateTableSuppressed(Boolean bValue)
+    public virtual void IAcadTable2_GetDataType(AcRowType rowType, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public virtual void IAcadTable2_SetDataType(Int32 rowTypes, AcValueDataType dataType, AcValueUnitType unitType)
+    public virtual String IAcadTable2_GetFormat(AcRowType rowType)
+    public virtual void IAcadTable2_SetFormat(Int32 rowTypes, String pFormat)
+    public virtual void IAcadTable2_set_PlotStyleName(String plotStyle)
+    public virtual ACAD_LWEIGHT IAcadTable2_get_Lineweight()
+    public virtual void IAcadTable2_set_Lineweight(ACAD_LWEIGHT Lineweight)
+    public virtual AcadHyperlinks IAcadTable2_get_Hyperlinks()
+    public virtual String IAcadTable2_get_Material()
+    public virtual void IAcadTable2_set_Material(String Material)
+    public virtual String IAcadTable2_get_EntityName()
+    public virtual Int32 IAcadTable2_get_EntityType()
+    public virtual ACAD_COLOR IAcadTable2_get_color()
+    public virtual void IAcadTable2_set_color(ACAD_COLOR color)
+    public virtual String IAcadTable2_get_StyleName()
+    public virtual void IAcadTable2_set_StyleName(String bstrName)
+    public virtual Int32 IAcadTable2_get_Rows()
+    public virtual void IAcadTable2_set_Rows(Int32 pRows)
+    public virtual Int32 IAcadTable2_get_Columns()
+    public virtual void IAcadTable2_set_Columns(Int32 pColumns)
+    public virtual AcTableDirection IAcadTable2_get_FlowDirection()
+    public virtual void IAcadTable2_set_FlowDirection(AcTableDirection pFlow)
+    public virtual Double IAcadTable2_get_Width()
+    public virtual void IAcadTable2_set_Width(Double pWidth)
+    public virtual Double IAcadTable2_get_Height()
+    public virtual void IAcadTable2_set_Height(Double pHeight)
+    public virtual Double IAcadTable2_get_VertCellMargin()
+    public virtual void IAcadTable2_set_VertCellMargin(Double pGap)
+    public virtual Double IAcadTable2_get_HorzCellMargin()
+    public virtual void IAcadTable2_set_HorzCellMargin(Double pGap)
+    public virtual Object IAcadTable2_get_InsertionPoint()
+    public virtual void IAcadTable2_set_InsertionPoint(Object insPoint)
+    public virtual Double IAcadTable2_GetColumnWidth(Int32 col)
+    public virtual void IAcadTable2_SetColumnWidth(Int32 col, Double Width)
+    public virtual void IAcadTable2_set_ColumnWidth(Double )
+    public virtual Double IAcadTable2_GetRowHeight(Int32 row)
+    public virtual void IAcadTable2_SetRowHeight(Int32 row, Double Height)
+    public virtual void IAcadTable2_set_RowHeight(Double )
+    public virtual Double IAcadTable2_GetMinimumColumnWidth(Int32 col)
+    public virtual Double IAcadTable2_GetMinimumRowHeight(Int32 row)
+    public virtual Double IAcadTable2_get_MinimumTableWidth()
+    public virtual Double IAcadTable2_get_MinimumTableHeight()
+    public virtual Object IAcadTable2_get_Direction()
+    public virtual void IAcadTable2_set_Direction(Object DirectionVector)
+    public virtual Boolean IAcadTable2_get_TitleSuppressed()
+    public virtual void IAcadTable2_set_TitleSuppressed(Boolean bValue)
+    public virtual Boolean IAcadTable2_get_HeaderSuppressed()
+    public virtual void IAcadTable2_set_HeaderSuppressed(Boolean bValue)
+    public virtual AcCellAlignment IAcadTable2_GetAlignment(AcRowType rowType)
+    public virtual void IAcadTable2_SetAlignment(Int32 rowTypes, AcCellAlignment cellAlignment)
+    public virtual Boolean IAcadTable2_GetBackgroundColorNone(AcRowType rowType)
+    public virtual void IAcadTable2_SetBackgroundColorNone(Int32 rowTypes, Boolean bValue)
+    public virtual AcadAcCmColor IAcadTable2_GetBackgroundColor(AcRowType rowType)
+    public virtual void IAcadTable2_SetBackgroundColor(Int32 rowTypes, AcadAcCmColor pColor)
+    public virtual AcadAcCmColor IAcadTable2_GetContentColor(AcRowType rowType)
+    public virtual void IAcadTable2_SetContentColor(Int32 rowTypes, AcadAcCmColor pColor)
+    public virtual String IAcadTable2_GetTextStyle(AcRowType rowType)
+    public virtual void IAcadTable2_SetTextStyle(Int32 rowTypes, String bstrName)
+    public virtual Double IAcadTable2_GetTextHeight(AcRowType rowType)
+    public virtual void IAcadTable2_SetTextHeight(Int32 rowTypes, Double TextHeight)
+    public virtual ACAD_LWEIGHT IAcadTable2_GetGridLineWeight(AcGridLineType gridLineType, AcRowType rowType)
+    public virtual void IAcadTable2_SetGridLineWeight(Int32 gridLineTypes, Int32 rowTypes, ACAD_LWEIGHT Lineweight)
+    public virtual AcadAcCmColor IAcadTable2_GetGridColor(AcGridLineType gridLineType, AcRowType rowType)
+    public virtual void IAcadTable2_SetGridColor(Int32 gridLineTypes, Int32 rowTypes, AcadAcCmColor pColor)
+    public virtual Boolean IAcadTable2_GetGridVisibility(AcGridLineType gridLineType, AcRowType rowType)
+    public virtual void IAcadTable2_SetGridVisibility(Int32 gridLineTypes, Int32 rowTypes, Boolean bValue)
+    public virtual Object IAcadTable2_get_TableStyleOverrides()
+    public virtual void IAcadTable2_ClearTableStyleOverrides(Int32 flag)
+    public virtual String GetColumnName(Int32 nIndex)
+    public virtual void SetColumnName(Int32 nIndex, String Name)
+    public virtual void SetToolTip(Int32 nRow, Int32 nCol, String tip)
+    public virtual Int32 GetFieldId232(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetFieldId232(Int32 nRow, Int32 nCol, Int32 nContent, Int32 acDbObjectId, AcCellOption nflag)
+    public virtual Int32 GetBlockTableRecordId232(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetBlockTableRecordId232(Int32 nRow, Int32 nCol, Int32 nContent, Int32 blkId, Boolean autoFit)
+    public virtual String GetBlockAttributeValue232(Int32 nRow, Int32 nCol, Int32 nContent, Int32 blkId)
+    public virtual void SetBlockAttributeValue232(Int32 nRow, Int32 nCol, Int32 nContent, Int32 blkId, String Value)
+    public virtual Int32 GetGridLinetype32(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void SetGridLinetype32(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, Int32 idLinetype)
+    public virtual String IAcadTable2_get_Handle()
+    public virtual String IAcadTable2_get_ObjectName()
+    public virtual void IAcadTable2_GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void IAcadTable2_SetXData(Object XDataType, Object XDataValue)
+    public virtual void IAcadTable2_Delete()
+    public virtual Int64 IAcadTable2_get_ObjectID()
+    public virtual Object IAcadTable2_get_Application()
+    public virtual AcadDatabase IAcadTable2_get_Database()
+    public virtual Boolean IAcadTable2_get_HasExtensionDictionary()
+    public virtual AcadDictionary IAcadTable2_GetExtensionDictionary()
+    public virtual Int64 IAcadTable2_get_OwnerID()
+    public virtual Object IAcadTable2_get_Document()
+    public virtual void IAcadTable2_Erase()
+    public virtual Int32 IAcadTable2_get_ObjectID32()
+    public virtual Int32 IAcadTable2_get_OwnerID32()
+    public virtual AcadAcCmColor IAcadTable2_get_TrueColor()
+    public virtual void IAcadTable2_set_TrueColor(AcadAcCmColor pColor)
+    public virtual String IAcadTable2_get_Layer()
+    public virtual void IAcadTable2_set_Layer(String Layer)
+    public virtual String IAcadTable2_get_Linetype()
+    public virtual void IAcadTable2_set_Linetype(String Linetype)
+    public virtual Double IAcadTable2_get_LinetypeScale()
+    public virtual void IAcadTable2_set_LinetypeScale(Double ltScale)
+    public virtual Boolean IAcadTable2_get_Visible()
+    public virtual void IAcadTable2_set_Visible(Boolean bVisible)
+    public virtual Object IAcadTable2_ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object IAcadTable2_ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void IAcadTable2_Highlight(Boolean HighlightFlag)
+    public virtual Object IAcadTable2_Copy()
+    public virtual void IAcadTable2_Move(Object FromPoint, Object ToPoint)
+    public virtual void IAcadTable2_Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void IAcadTable2_Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object IAcadTable2_Mirror(Object Point1, Object Point2)
+    public virtual Object IAcadTable2_Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void IAcadTable2_ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void IAcadTable2_TransformBy(Object TransformationMatrix)
+    public virtual void IAcadTable2_Update()
+    public virtual void IAcadTable2_GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IAcadTable2_IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual String IAcadTable2_get_PlotStyleName()
+    public virtual void SetDataFormat(Int32 nRow, Int32 nCol, Int32 nContent, String szFormat)
+    public virtual String GetTextString(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetTextString(Int32 nRow, Int32 nCol, Int32 nContent, String Text)
+    public virtual Int64 GetFieldId2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetFieldId2(Int32 nRow, Int32 nCol, Int32 nContent, Int64 acDbObjectId, AcCellOption nflag)
+    public virtual Int64 GetBlockTableRecordId2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetBlockTableRecordId2(Int32 nRow, Int32 nCol, Int32 nContent, Int64 blkId, Boolean autoFit)
+    public virtual String GetBlockAttributeValue2(Int32 nRow, Int32 nCol, Int32 nContent, Int64 blkId)
+    public virtual void SetBlockAttributeValue2(Int32 nRow, Int32 nCol, Int32 nContent, Int64 blkId, String Value)
+    public virtual void GetCustomData(Int32 nRow, Int32 nCol, String szKey, Object pData)
+    public virtual void SetCustomData(Int32 nRow, Int32 nCol, String szKey, Object data)
+    public virtual String GetCellStyle(Int32 nRow, Int32 nCol)
+    public virtual void SetCellStyle(Int32 nRow, Int32 nCol, String szCellStyle)
+    public virtual AcadAcCmColor GetContentColor2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetContentColor2(Int32 nRow, Int32 nCol, Int32 nContent, AcadAcCmColor pColor)
+    public virtual void GetDataType2(Int32 nRow, Int32 nCol, Int32 nContent, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public virtual void SetDataType2(Int32 nRow, Int32 nCol, Int32 nContent, AcValueDataType dataType, AcValueUnitType unitType)
+    public virtual String GetTextStyle2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetTextStyle2(Int32 nRow, Int32 nCol, Int32 nContent, String bstrStyleName)
+    public virtual Double GetTextHeight2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetTextHeight2(Int32 nRow, Int32 nCol, Int32 nContent, Double Height)
+    public virtual Double GetRotation(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetRotation(Int32 nRow, Int32 nCol, Int32 nContent, Double Value)
+    public virtual Boolean GetAutoScale2(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetAutoScale2(Int32 nRow, Int32 nCol, Int32 nContent, Boolean bAutoFit)
+    public virtual Double GetScale(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetScale(Int32 nRow, Int32 nCol, Int32 nContent, Double scale)
+    public virtual void RemoveAllOverrides(Int32 nRow, Int32 nCol)
+    public virtual ACAD_LWEIGHT GetGridLineWeight2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void SetGridLineWeight2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, ACAD_LWEIGHT Lineweight)
+    public virtual Int64 GetGridLinetype(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void SetGridLinetype(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, Int64 idLinetype)
+    public virtual AcadAcCmColor GetGridColor2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void SetGridColor2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, AcadAcCmColor pColor)
+    public virtual Boolean GetGridVisibility2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void SetGridVisibility2(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, Boolean bVisible)
+    public virtual Double GetGridDoubleLineSpacing(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void SetGridDoubleLineSpacing(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType, Double fSpacing)
+    public virtual Double GetBreakHeight(Int32 nIndex)
+    public virtual void SetBreakHeight(Int32 nIndex, Double Height)
+    public virtual AcCellContentType GetContentType(Int32 nRow, Int32 nCol)
+    public virtual Double GetMargin(Int32 nRow, Int32 nCol, AcCellMargin nMargin)
+    public virtual void SetMargin(Int32 nRow, Int32 nCol, AcCellMargin nMargins, Double fMargin)
+    public virtual AcCellContentLayout GetContentLayout(Int32 row, Int32 col)
+    public virtual void SetContentLayout(Int32 row, Int32 col, AcCellContentLayout nLayout)
+    public virtual AcCellProperty GetOverride(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetOverride(Int32 nRow, Int32 nCol, Int32 nContent, AcCellProperty nProp)
+    public virtual AcGridLineStyle GetGridLineStyle(Int32 nRow, Int32 nCol, AcGridLineType nGridLineType)
+    public virtual void SetGridLineStyle(Int32 nRow, Int32 nCol, AcGridLineType nGridLineTypes, AcGridLineStyle nLineStyle)
+    public virtual void InsertRowsAndInherit(Int32 nIndex, Int32 nInheritFrom, Int32 nNumRows)
+    public virtual void InsertColumnsAndInherit(Int32 col, Int32 nInheritFrom, Int32 nNumCols)
+    public virtual Boolean GetHasFormula(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual String GetFormula(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetFormula(Int32 nRow, Int32 nCol, Int32 nContent, String pszFormula)
+    public virtual Boolean IsContentEditable(Int32 nRow, Int32 nCol)
+    public virtual Boolean IsFormatEditable(Int32 nRow, Int32 nCol)
+    public virtual AcCellState GetCellState(Int32 nRow, Int32 nCol)
+    public virtual void SetCellState(Int32 nRow, Int32 nCol, AcCellState nLock)
+    public virtual void EnableMergeAll(Int32 nRow, Int32 nCol, Boolean bEnable)
+    public virtual Boolean IsMergeAllEnabled(Int32 nRow, Int32 nCol)
+    public virtual Boolean GetAutoScale(Int32 row, Int32 col)
+    public virtual void SetAutoScale(Int32 row, Int32 col, Boolean bValue)
+    public virtual Int64 GetBlockTableRecordId(Int32 row, Int32 col)
+    public virtual void SetBlockTableRecordId(Int32 row, Int32 col, Int64 blkId, Boolean bAutoFit)
+    public virtual Double GetBlockScale(Int32 row, Int32 col)
+    public virtual void SetBlockScale(Int32 row, Int32 col, Double blkScale)
+    public virtual Double GetBlockRotation(Int32 row, Int32 col)
+    public virtual void SetBlockRotation(Int32 row, Int32 col, Double blkRotation)
+    public virtual String GetBlockAttributeValue(Int32 row, Int32 col, Int64 attdefId)
+    public virtual void SetBlockAttributeValue(Int32 row, Int32 col, Int64 attdefId, String bstrValue)
+    public virtual ACAD_LWEIGHT GetCellGridLineWeight(Int32 row, Int32 col, AcCellEdgeMask edge)
+    public virtual void SetCellGridLineWeight(Int32 row, Int32 col, Int32 edges, ACAD_LWEIGHT Lineweight)
+    public virtual AcadAcCmColor GetCellGridColor(Int32 row, Int32 col, AcCellEdgeMask edge)
+    public virtual void SetCellGridColor(Int32 row, Int32 col, Int32 edges, AcadAcCmColor pColor)
+    public virtual Boolean GetCellGridVisibility(Int32 row, Int32 col, AcCellEdgeMask edge)
+    public virtual void SetCellGridVisibility(Int32 row, Int32 col, Int32 edges, Boolean bValue)
+    public virtual void InsertColumns(Int32 col, Double Width, Int32 cols)
+    public virtual void DeleteColumns(Int32 col, Int32 cols)
+    public virtual void InsertRows(Int32 row, Double Height, Int32 Rows)
+    public virtual void DeleteRows(Int32 row, Int32 Rows)
+    public virtual void MergeCells(Int32 minRow, Int32 maxRow, Int32 minCol, Int32 maxCol)
+    public virtual void UnmergeCells(Int32 minRow, Int32 maxRow, Int32 minCol, Int32 maxCol)
+    public virtual Boolean IsMergedCell(Int32 row, Int32 col, Int32 minRow, Int32 maxRow, Int32 minCol, Int32 maxCol)
+    public virtual Int64 GetFieldId(Int32 row, Int32 col)
+    public virtual void SetFieldId(Int32 row, Int32 col, Int64 fieldId)
+    public virtual void GenerateLayout()
+    public virtual void RecomputeTableBlock(Boolean bForceUpdate)
+    public virtual Boolean HitTest(Object wpt, Object wviewVec, Int32 resultRowIndex, Int32 resultColumnIndex)
+    public virtual void Select(Object wpt, Object wvwVec, Object wvwxVec, Double wxaper, Double wyaper, Boolean allowOutside, Int32 resultRowIndex, Int32 resultColumnIndex)
+    public virtual void SelectSubRegion(Object wpt1, Object wpt2, Object wvwVec, Object wvwxVec, AcSelectType seltype, Boolean bIncludeCurrentSelection, Int32 rowMin, Int32 rowMax, Int32 colMin, Int32 colMax)
+    public virtual void ReselectSubRegion()
+    public virtual void GetSubSelection(Int32 rowMin, Int32 rowMax, Int32 colMin, Int32 colMax)
+    public virtual void SetSubSelection(Int32 rowMin, Int32 rowMax, Int32 colMin, Int32 colMax)
+    public virtual void ClearSubSelection()
+    public virtual void GetDataType(AcRowType rowType, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public virtual void SetDataType(Int32 rowTypes, AcValueDataType dataType, AcValueUnitType unitType)
+    public virtual String GetFormat(AcRowType rowType)
+    public virtual void SetFormat(Int32 rowTypes, String pFormat)
+    public virtual void FormatValue(Int32 row, Int32 col, AcFormatOption nOption, String pVal)
+    public virtual void GetCellDataType(Int32 row, Int32 col, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public virtual void SetCellDataType(Int32 row, Int32 col, AcValueDataType dataType, AcValueUnitType unitType)
+    public virtual String GetCellFormat(Int32 row, Int32 col)
+    public virtual void SetCellFormat(Int32 row, Int32 col, String pFormat)
+    public virtual Object GetCellValue(Int32 row, Int32 col)
+    public virtual void SetCellValue(Int32 row, Int32 col, Object val)
+    public virtual void SetCellValueFromText(Int32 row, Int32 col, String val, AcParseOption nOption)
+    public virtual void ResetCellValue(Int32 row, Int32 col)
+    public virtual Int32 GetBlockTableRecordId32(Int32 row, Int32 col)
+    public virtual void SetBlockTableRecordId32(Int32 row, Int32 col, Int32 blkId, Boolean bAutoFit)
+    public virtual String GetBlockAttributeValue32(Int32 row, Int32 col, Int32 attdefId)
+    public virtual void SetBlockAttributeValue32(Int32 row, Int32 col, Int32 attdefId, String bstrValue)
+    public virtual Int32 GetFieldId32(Int32 row, Int32 col)
+    public virtual void SetFieldId32(Int32 row, Int32 col, Int32 fieldId)
+    public virtual Boolean IsEmpty(Int32 nRow, Int32 nCol)
+    public virtual Int32 CreateContent(Int32 nRow, Int32 nCol, Int32 nIndex)
+    public virtual void MoveContent(Int32 nRow, Int32 nCol, Int32 nFromIndex, Int32 nToIndex)
+    public virtual void DeleteContent(Int32 nRow, Int32 nCol)
+    public virtual Object GetValue(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual void SetValue(Int32 nRow, Int32 nCol, Int32 nContent, Object acValue)
+    public virtual void SetValueFromText(Int32 nRow, Int32 nCol, Int32 nContent, String szText, AcParseOption nOption)
+    public virtual String GetDataFormat(Int32 nRow, Int32 nCol, Int32 nContent)
+    public virtual Double GetColumnWidth(Int32 col)
+    public virtual void SetColumnWidth(Int32 col, Double Width)
+    public virtual Double GetRowHeight(Int32 row)
+    public virtual void SetRowHeight(Int32 row, Double Height)
+    public virtual Double GetMinimumColumnWidth(Int32 col)
+    public virtual Double GetMinimumRowHeight(Int32 row)
+    public virtual AcCellAlignment GetAlignment(AcRowType rowType)
+    public virtual void SetAlignment(Int32 rowTypes, AcCellAlignment cellAlignment)
+    public virtual Boolean GetBackgroundColorNone(AcRowType rowType)
+    public virtual void SetBackgroundColorNone(Int32 rowTypes, Boolean bValue)
+    public virtual AcadAcCmColor GetBackgroundColor(AcRowType rowType)
+    public virtual void SetBackgroundColor(Int32 rowTypes, AcadAcCmColor pColor)
+    public virtual AcadAcCmColor GetContentColor(AcRowType rowType)
+    public virtual void SetContentColor(Int32 rowTypes, AcadAcCmColor pColor)
+    public virtual String GetTextStyle(AcRowType rowType)
+    public virtual void SetTextStyle(Int32 rowTypes, String bstrName)
+    public virtual Double GetTextHeight(AcRowType rowType)
+    public virtual void SetTextHeight(Int32 rowTypes, Double TextHeight)
+    public virtual ACAD_LWEIGHT GetGridLineWeight(AcGridLineType gridLineType, AcRowType rowType)
+    public virtual void SetGridLineWeight(Int32 gridLineTypes, Int32 rowTypes, ACAD_LWEIGHT Lineweight)
+    public virtual AcadAcCmColor GetGridColor(AcGridLineType gridLineType, AcRowType rowType)
+    public virtual void SetGridColor(Int32 gridLineTypes, Int32 rowTypes, AcadAcCmColor pColor)
+    public virtual Boolean GetGridVisibility(AcGridLineType gridLineType, AcRowType rowType)
+    public virtual void SetGridVisibility(Int32 gridLineTypes, Int32 rowTypes, Boolean bValue)
+    public virtual void ClearTableStyleOverrides(Int32 flag)
+    public virtual AcCellType GetCellType(Int32 row, Int32 col)
+    public virtual void SetCellType(Int32 row, Int32 col, AcCellType CellType)
+    public virtual Object GetCellExtents(Int32 row, Int32 col, Boolean bOuterCell)
+    public virtual Object GetAttachmentPoint(Int32 row, Int32 col)
+    public virtual AcCellAlignment GetCellAlignment(Int32 row, Int32 col)
+    public virtual void SetCellAlignment(Int32 row, Int32 col, AcCellAlignment cellAlignment)
+    public virtual Boolean GetCellBackgroundColorNone(Int32 row, Int32 col)
+    public virtual void SetCellBackgroundColorNone(Int32 row, Int32 col, Boolean bValue)
+    public virtual AcadAcCmColor GetCellBackgroundColor(Int32 row, Int32 col)
+    public virtual void SetCellBackgroundColor(Int32 row, Int32 col, AcadAcCmColor pColor)
+    public virtual AcadAcCmColor GetCellContentColor(Int32 row, Int32 col)
+    public virtual void SetCellContentColor(Int32 row, Int32 col, AcadAcCmColor pColor)
+    public virtual Object GetCellStyleOverrides(Int32 row, Int32 col)
+    public virtual void DeleteCellContent(Int32 row, Int32 col)
+    public virtual AcRowType GetRowType(Int32 row)
+    public virtual String GetText(Int32 row, Int32 col)
+    public virtual void SetText(Int32 row, Int32 col, String pStr)
+    public virtual String GetCellTextStyle(Int32 row, Int32 col)
+    public virtual void SetCellTextStyle(Int32 row, Int32 col, String bstrName)
+    public virtual Double GetCellTextHeight(Int32 row, Int32 col)
+    public virtual void SetCellTextHeight(Int32 row, Int32 col, Double TextHeight)
+    public virtual AcRotationAngle GetTextRotation(Int32 row, Int32 col)
+    public virtual void SetTextRotation(Int32 row, Int32 col, AcRotationAngle TextRotation)
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface AcadTableStyle
+
+public class AcadTableStyleClass : __ComObject
+    public AcadTableStyleClass()
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public Int32 BitFlags { get; set; }
+    public AcTableDirection FlowDirection { get; set; }
+    public Double HorzCellMargin { get; set; }
+    public Double VertCellMargin { get; set; }
+    public Boolean TitleSuppressed { get; set; }
+    public Boolean HeaderSuppressed { get; set; }
+    public Int32 NumCellStyles { get; }
+    public Int64 TemplateId { get; set; }
+    public Int32 TemplateId32 { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual Double GetTextHeight2(String bstrCellStyle)
+    public virtual void SetTextHeight2(String bstrCellStyle, Double Height)
+    public virtual AcCellAlignment GetAlignment2(String bstrCellStyle)
+    public virtual void SetAlignment2(String bstrCellStyle, AcCellAlignment cellAlignment)
+    public virtual AcadAcCmColor GetColor2(String bstrCellStyle)
+    public virtual void SetColor2(String bstrCellStyle, AcadAcCmColor color)
+    public virtual AcadAcCmColor GetBackgroundColor2(String bstrCellStyle)
+    public virtual void SetBackgroundColor2(String bstrCellStyle, AcadAcCmColor color)
+    public virtual void GetDataType2(String bstrCellStyle, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public virtual void SetDataType2(String bstrCellStyle, AcValueDataType nDataType, AcValueUnitType nUnitType)
+    public virtual void GetFormat2(String bstrCellStyle, String pbstrFormat)
+    public virtual void SetFormat2(String bstrCellStyle, String bstrFormat)
+    public virtual Int32 GetCellClass(String bstrCellStyle)
+    public virtual void SetCellClass(String bstrCellStyle, Int32 cellClass)
+    public virtual Double GetRotation(String bstrCellStyle)
+    public virtual void SetRotation(String bstrCellStyle, Double Rotation)
+    public virtual Boolean GetIsMergeAllEnabled(String bstrCellStyle)
+    public virtual void EnableMergeAll(String bstrCellStyle, Boolean bEnable)
+    public virtual ACAD_LWEIGHT GetGridLineWeight2(String bstrCellStyle, AcGridLineType gridLineType)
+    public virtual void SetGridLineWeight2(String bstrCellStyle, AcGridLineType gridLineTypes, ACAD_LWEIGHT Lineweight)
+    public virtual AcadAcCmColor GetGridColor2(String bstrCellStyle, AcGridLineType gridLineType)
+    public virtual void SetGridColor2(String bstrCellStyle, AcGridLineType gridLineTypes, AcadAcCmColor pColor)
+    public virtual Boolean GetGridVisibility2(String bstrCellStyle, AcGridLineType gridLineType)
+    public virtual void SetGridVisibility2(String bstrCellStyle, AcGridLineType gridLineTypes, Boolean bValue)
+    public virtual void SetTemplateId(Int64 val, AcMergeCellStyleOption option)
+    public virtual Int32 GetTextStyleId32(String bstrCellStyle)
+    public virtual void SetTextStyleId32(String bstrCellStyle, Int32 val)
+    public virtual void SetTemplateId32(Int32 val, AcMergeCellStyleOption option)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual String GetTextStyle(AcRowType rowType)
+    public virtual void SetTextStyle(Int32 rowTypes, String bstrName)
+    public virtual Double GetTextHeight(AcRowType rowType)
+    public virtual void SetTextHeight(Int32 rowTypes, Double TextHeight)
+    public virtual AcCellAlignment GetAlignment(AcRowType rowType)
+    public virtual void SetAlignment(Int32 rowTypes, AcCellAlignment cellAlignment)
+    public virtual AcadAcCmColor GetColor(AcRowType rowType)
+    public virtual void SetColor(Int32 rowTypes, AcadAcCmColor pColor)
+    public virtual AcadAcCmColor GetBackgroundColor(AcRowType rowType)
+    public virtual void SetBackgroundColor(Int32 rowTypes, AcadAcCmColor pColor)
+    public virtual Boolean GetBackgroundColorNone(AcRowType rowType)
+    public virtual void SetBackgroundColorNone(Int32 rowTypes, Boolean bValue)
+    public virtual ACAD_LWEIGHT GetGridLineWeight(AcGridLineType gridLineType, AcRowType rowType)
+    public virtual void SetGridLineWeight(Int32 gridLineTypes, Int32 rowTypes, ACAD_LWEIGHT Lineweight)
+    public virtual AcadAcCmColor GetGridColor(AcGridLineType gridLineType, AcRowType rowType)
+    public virtual void SetGridColor(Int32 gridLineTypes, Int32 rowTypes, AcadAcCmColor pColor)
+    public virtual Boolean GetGridVisibility(AcGridLineType gridLineType, AcRowType rowType)
+    public virtual void SetGridVisibility(Int32 gridLineTypes, Int32 rowTypes, Boolean bValue)
+    public virtual void GetDataType(AcRowType rowType, AcValueDataType pDataType, AcValueUnitType pUnitType)
+    public virtual void SetDataType(Int32 rowTypes, AcValueDataType nDataType, AcValueUnitType nUnitType)
+    public virtual String GetFormat(AcRowType rowType)
+    public virtual void SetFormat(Int32 rowTypes, String val)
+    public virtual void CreateCellStyle(String bstrCellStyle)
+    public virtual void CreateCellStyleFromStyle(String bstrCellStyle, String bstrSourceCellStyle)
+    public virtual void RenameCellStyle(String bstrOldName, String bstrNewName)
+    public virtual void DeleteCellStyle(String bstrCellStyle)
+    public virtual String GetUniqueCellStyleName(String pszBaseName)
+    public virtual Boolean GetIsCellStyleInUse(String pszCellStyle)
+    public virtual void GetCellStyles(Object cellStylesArray)
+    public virtual Int64 GetTextStyleId(String bstrCellStyle)
+    public virtual void SetTextStyleId(String bstrCellStyle, Int64 val)
+
+public interface AcadText
+
+public class AcadTextClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public String TextString { get; set; }
+    public String StyleName { get; set; }
+    public AcAlignment Alignment { get; set; }
+    public AcHorizontalAlignment HorizontalAlignment { get; set; }
+    public AcVerticalAlignment VerticalAlignment { get; set; }
+    public Double Height { get; set; }
+    public Double Rotation { get; set; }
+    public Double ScaleFactor { get; set; }
+    public Double ObliqueAngle { get; set; }
+    public Object TextAlignmentPoint { get; set; }
+    public Object InsertionPoint { get; set; }
+    public Object Normal { get; set; }
+    public Int32 TextGenerationFlag { get; set; }
+    public Double Thickness { get; set; }
+    public Boolean UpsideDown { get; set; }
+    public Boolean Backward { get; set; }
+    public String IAcadText2_Handle { get; }
+    public String IAcadText2_ObjectName { get; }
+    public Int64 IAcadText2_ObjectID { get; }
+    public Object IAcadText2_Application { get; }
+    public AcadDatabase IAcadText2_Database { get; }
+    public Boolean IAcadText2_HasExtensionDictionary { get; }
+    public Int64 IAcadText2_OwnerID { get; }
+    public Object IAcadText2_Document { get; }
+    public Int32 IAcadText2_ObjectID32 { get; }
+    public Int32 IAcadText2_OwnerID32 { get; }
+    public AcadAcCmColor IAcadText2_TrueColor { get; set; }
+    public String IAcadText2_Layer { get; set; }
+    public String IAcadText2_Linetype { get; set; }
+    public Double IAcadText2_LinetypeScale { get; set; }
+    public Boolean IAcadText2_Visible { get; set; }
+    public String IAcadText2_PlotStyleName { get; set; }
+    public ACAD_LWEIGHT IAcadText2_Lineweight { get; set; }
+    public AcadHyperlinks IAcadText2_Hyperlinks { get; }
+    public String IAcadText2_Material { get; set; }
+    public String IAcadText2_EntityName { get; }
+    public Int32 IAcadText2_EntityType { get; }
+    public ACAD_COLOR IAcadText2_color { get; set; }
+    public String IAcadText2_TextString { get; set; }
+    public String IAcadText2_StyleName { get; set; }
+    public AcAlignment IAcadText2_Alignment { get; set; }
+    public AcHorizontalAlignment IAcadText2_HorizontalAlignment { get; set; }
+    public AcVerticalAlignment IAcadText2_VerticalAlignment { get; set; }
+    public Double IAcadText2_Height { get; set; }
+    public Double IAcadText2_Rotation { get; set; }
+    public Double IAcadText2_ScaleFactor { get; set; }
+    public Double IAcadText2_ObliqueAngle { get; set; }
+    public Object IAcadText2_TextAlignmentPoint { get; set; }
+    public Object IAcadText2_InsertionPoint { get; set; }
+    public Object IAcadText2_Normal { get; set; }
+    public Int32 IAcadText2_TextGenerationFlag { get; set; }
+    public Double IAcadText2_Thickness { get; set; }
+    public Boolean IAcadText2_UpsideDown { get; set; }
+    public Boolean IAcadText2_Backward { get; set; }
+    public String EntityTransparency { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual String IAcadText2_get_Material()
+    public virtual void IAcadText2_set_Material(String Material)
+    public virtual String IAcadText2_get_EntityName()
+    public virtual Int32 IAcadText2_get_EntityType()
+    public virtual ACAD_COLOR IAcadText2_get_color()
+    public virtual void IAcadText2_set_color(ACAD_COLOR color)
+    public virtual String IAcadText2_get_TextString()
+    public virtual void IAcadText2_set_TextString(String bstrText)
+    public virtual String IAcadText2_get_StyleName()
+    public virtual void IAcadText2_set_StyleName(String bstrName)
+    public virtual AcAlignment IAcadText2_get_Alignment()
+    public virtual void IAcadText2_set_Alignment(AcAlignment align)
+    public virtual AcHorizontalAlignment IAcadText2_get_HorizontalAlignment()
+    public virtual void IAcadText2_set_HorizontalAlignment(AcHorizontalAlignment horizAlign)
+    public virtual AcVerticalAlignment IAcadText2_get_VerticalAlignment()
+    public virtual void IAcadText2_set_VerticalAlignment(AcVerticalAlignment vertiAlign)
+    public virtual Double IAcadText2_get_Height()
+    public virtual void IAcadText2_set_Height(Double Height)
+    public virtual Double IAcadText2_get_Rotation()
+    public virtual void IAcadText2_set_Rotation(Double rotAngle)
+    public virtual Double IAcadText2_get_ScaleFactor()
+    public virtual void IAcadText2_set_ScaleFactor(Double scalFactor)
+    public virtual Double IAcadText2_get_ObliqueAngle()
+    public virtual void IAcadText2_set_ObliqueAngle(Double obliAngle)
+    public virtual Object IAcadText2_get_TextAlignmentPoint()
+    public virtual void IAcadText2_set_TextAlignmentPoint(Object alignPoint)
+    public virtual Object IAcadText2_get_InsertionPoint()
+    public virtual void IAcadText2_set_InsertionPoint(Object insPoint)
+    public virtual Object IAcadText2_get_Normal()
+    public virtual void IAcadText2_set_Normal(Object Normal)
+    public virtual Int32 IAcadText2_get_TextGenerationFlag()
+    public virtual void IAcadText2_set_TextGenerationFlag(Int32 textGenFlag)
+    public virtual Double IAcadText2_get_Thickness()
+    public virtual void IAcadText2_set_Thickness(Double Thickness)
+    public virtual Boolean IAcadText2_get_UpsideDown()
+    public virtual void IAcadText2_set_UpsideDown(Boolean UpsideDown)
+    public virtual Boolean IAcadText2_get_Backward()
+    public virtual void IAcadText2_set_Backward(Boolean Backward)
+    public virtual String IAcadText2_FieldCode()
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual String FieldCode()
+    public virtual String IAcadText2_get_Handle()
+    public virtual String IAcadText2_get_ObjectName()
+    public virtual void IAcadText2_GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void IAcadText2_SetXData(Object XDataType, Object XDataValue)
+    public virtual void IAcadText2_Delete()
+    public virtual Int64 IAcadText2_get_ObjectID()
+    public virtual Object IAcadText2_get_Application()
+    public virtual AcadDatabase IAcadText2_get_Database()
+    public virtual Boolean IAcadText2_get_HasExtensionDictionary()
+    public virtual AcadDictionary IAcadText2_GetExtensionDictionary()
+    public virtual Int64 IAcadText2_get_OwnerID()
+    public virtual Object IAcadText2_get_Document()
+    public virtual void IAcadText2_Erase()
+    public virtual Int32 IAcadText2_get_ObjectID32()
+    public virtual Int32 IAcadText2_get_OwnerID32()
+    public virtual AcadAcCmColor IAcadText2_get_TrueColor()
+    public virtual void IAcadText2_set_TrueColor(AcadAcCmColor pColor)
+    public virtual String IAcadText2_get_Layer()
+    public virtual void IAcadText2_set_Layer(String Layer)
+    public virtual String IAcadText2_get_Linetype()
+    public virtual void IAcadText2_set_Linetype(String Linetype)
+    public virtual Double IAcadText2_get_LinetypeScale()
+    public virtual void IAcadText2_set_LinetypeScale(Double ltScale)

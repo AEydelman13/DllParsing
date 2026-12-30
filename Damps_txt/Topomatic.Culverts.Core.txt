@@ -1,0 +1,197 @@
+﻿// Topomatic.Culverts.Core.txt (часть 1)
+// Topomatic.Culverts.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Culverts.Core ===
+
+public sealed class CulvertModelReceiver : ActiveModelReceiver
+    public CulvertModelReceiver(Boolean readOnly)
+    public IProjectModel CulvertProjectModel { get; }
+    public Culvert Culvert { get; }
+    public static Culvert GetActiveCulvert(Boolean readOnly)
+
+public class CulvertsCorePluginHost : PluginHostInitializator
+    public CulvertsCorePluginHost()
+    public virtual void Initialize(PluginFactory factory)
+    protected virtual Type[] GetTypes()
+
+public static class PlanchetUtils
+    public static void GeneratePlanchet(GeneratePlanchetEventArgs e)
+
+=== namespace Topomatic.Culverts.Core.ClvCommunications ===
+
+public sealed class CulvertCommunication
+    public CulvertCommunication(Culvert culvert, Double station, String stationStr, Double elevation, String elevationStr, Double roadElevation, Boolean drawPipeNoteOnRoadElevation)
+    public String Model { get; }
+    public String Album { get; }
+    public String StationStr { get; }
+    public Double Angle { get; }
+    Boolean IsRoundHole { }
+    public Double Diameter { get; }
+    Boolean IsRectHole { }
+    public ValuePerValue Hole { get; }
+    public Int32 HoleCount { get; }
+    public String ElevationString { get; }
+    public Double Station { get; }
+    public Double Elevation { get; }
+    public Boolean IsEditable { get; }
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public void DrawCommunication(CadPen pen, CommunicationStyle style)
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+    public virtual String ToString()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+
+public sealed class CuttingSurfaceCommunication
+    public CuttingSurfaceCommunication(String description, Int32 code)
+    public Double Station { get; }
+    public Double Elevation { get; }
+    public Boolean IsEditable { get; }
+    public IList<Vector2D> Items { get; }
+    public IList<Int32> Codes { get; }
+    public String Description { get; }
+    public Int32 Code { get; }
+    public void Paint(Communications sender, CadPen pen, CommunicationStyle style)
+    public void Layout(Communications sender, Drawing drawing, CommunicationStyle style)
+    public void Layout(Drawing drawing, CommunicationStyle style, Boolean createLayer)
+    public Boolean TryGetHint(Communications sender, BoundingBox2D searchBox, String hint)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public IEnumerable<Double> GetStations(Boolean onlyMarked)
+    public Boolean GetY(Double station, Double value)
+    public Boolean TryGetProperty(String tag, ImProperty value)
+    public HashSet<String> FillTags()
+
+=== namespace Topomatic.Culverts.Core.Design ===
+
+public class SourceVolumePropertyEditor : StandardValueEditor
+    public SourceVolumePropertyEditor(String[] standardValues)
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+
+=== namespace Topomatic.Culverts.Core.GridPanel ===
+
+public class GridPanelCulvertPaintEventArgs : GridPanelPaintEventArgs
+    public GridPanelCulvertPaintEventArgs(Culvert culvert, CadView cadView, Rectangle clientBounds, Graphics graphics, Font font, Boolean isWhiteBackColor)
+    public Culvert Culvert { get; }
+
+=== namespace Topomatic.Culverts.Core.Plt ===
+
+public static class CrsSurfaceTools
+    public static CrsLineNode[] SurfaceBetweenStations(Culvert culvert, CrsLineNode[] surface)
+
+=== namespace Topomatic.Culverts.Core.Plt.Constants ===
+
+public static class CulvertMockupConsts
+    public const String TEMPLATE = LT1
+    public const String SHEET_WIDTH = SheetWidth
+    public const String SHEET_HEIGHT = SheetHeight
+    public const String CULVERT = Culvert
+    public const String ARRANGEMENT_DATA = arrangement_data
+    public const String DWL_MODEL_TYPE = application/culvert-dwl
+    public const String GLG_LEFT_RANGE = glg_left_range
+    public const String GLG_RIGHT_RANGE = glg_right_range
+
+=== namespace Topomatic.Culverts.Core.Plt.Enumerations ===
+
+public enum HeaderType
+    Empty = 0
+    Input = 1
+    Output = 2
+
+public enum HorAlignment
+    Empty = 0
+    Center = 1
+    Left = 2
+    Right = 3
+
+public enum LayoutGridCellMode
+    Empty = 0
+    Overlay = 1
+    Stack = 2
+
+public enum TableOrientation
+    Empty = 0
+    Horizontal = 1
+    Vertical = 2
+
+public enum VertAlignment
+    Empty = 0
+    Center = 1
+    Top = 2
+    Bottom = 3
+
+=== namespace Topomatic.Culverts.Core.Settings ===
+
+public sealed class CulvertGlobalSettings
+    public CulvertGlobalSettings Instance { get; }
+    public Boolean SimplifiedCommunicationSection { get; set; }
+    public UserSettingsPanel CreatePanel(Object moniker)
+    public IEnumerable GetMonikers()
+    public String GetPath(Object moniker)
+    public Int32 GetSortOrder(Object moniker)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class CulvertPrecisionSettings : UserSettingsPanel
+    public CulvertPrecisionSettings(Culvert culvert)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace 
+ ===
+
+public class 
+.
+ : GridLayerUtils.StationFilter<CrsLineNode[]>
+    public 
+.
+()
+    protected virtual Double GetStation(CrsLineNode[] , Int32 )
+    protected virtual Boolean TryGetMinMaxStations(CrsLineNode[] , Double , Double )
+    protected virtual List<Int32> GetFiltredIndexes(CrsLineNode[] , Double , Double )
+
+=== namespace 
+ ===
+
+public class 
+.
+ : Communications
+    public 
+.
+(Culvert , CrsLine , CrsLine , List<Vector2D> polyline, Double )
+    public String Id { get; }
+    public BoundingBox2D Bounds { get; }
+    public Culvert 
+()
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public virtual Double GetElevation(Double )
+    public virtual void GetIntersections(Vector2D , Vector2D , IList<Double> stations)
+    public virtual void GetIntersections(Vector2D , Double , Double , Double , IList<Double> stations)
+    public virtual Vector2D StationToPos(Double )
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public String 
+
+    public TemplateProcessor.SimpleTagDescriptor 
+
+    public virtual String ToString()

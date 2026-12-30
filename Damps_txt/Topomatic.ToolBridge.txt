@@ -1,0 +1,226 @@
+﻿// Topomatic.ToolBridge.txt (часть 1)
+// Topomatic.ToolBridge, версия 0.2.0.0
+
+=== namespace Topomatic.ToolBridge ===
+
+public static class DwgUtils
+    public static CadView RequireCadView(CadView cadView)
+    public static IObjectStorage RequireSessionStorage(IObjectStorage sessionStorage)
+    public static Guid ParseGuid(String value)
+    public static StaticSolidElement RequireSolidElement(DwgModel3DElement entity, String guid)
+    public static ConstructedModel3dElement RequireTlcElement(DwgModel3DElement entity, String guid)
+    public static Drawing GetDrawing(CadView cadView)
+    public static ValueTuple<T, String> FindEntity<...>(Drawing drawing, ObjectStorage sessionStorage, Guid guid)
+    public static ValueTuple<T, String> FindEntity<...>(Drawing drawing, IObjectStorage sessionStorage, Guid guid)
+    public static ValueTuple<String, String> GetEntityType(DwgEntity entity)
+    public static Object CreateEntityObj(DwgEntity entity, String guid, String name)
+    public static Object CreateEntityInfoObj(DwgEntity entity, String guid, String name)
+    public static Object CreatePolylineObj(DwgPolyline polyline, String guid, String name)
+    public static Object CreateTableObj(DwgTable table, String guid, String name)
+    public static Object CreateMTextObj(DwgMText mText, String guid, String name)
+    public static Object CreateTextObj(DwgText text, String guid, String name)
+    public static Object CreateCircleObj(DwgCircle circle, String guid, String name)
+    public static Object CreateLineObj(DwgLine line, String guid, String name)
+    public static Object CreateHatchObj(DwgHatch hatch, String guid, String name)
+    public static Object CreateBlockInsertObj(DwgInsert insert, String guid, String name)
+    public static Object CreatePointPlantObj(DwgSmdxPointLandscaping pointPlant, String libUid, String guid, String name)
+    public static Object CreateSolidObj(DwgModel3DElement solidEntity, String guid, String name)
+    public static Object CreateTlcObj(DwgModel3DElement tlcEntity, String guid, String name)
+    public static Object CreateTlcObj(DwgModel3DElement tlcEntity, String guid, String name, String consoleOutput)
+    public static Object CreateBounds3DObj(BoundingBox3D bounds)
+    public static void ApplyEntityLayer(Drawing drawing, DwgEntity entity, String layerName)
+    public static String GetColorMode(CadColor color)
+    public static void ApplyEntityColor(DwgEntity entity, String colorMode, Nullable<Int32> colorIndex)
+    public static AcPatternType ParsePatternType(String value)
+    public static AcHatchStyle ParseHatchStyle(String value)
+    public static TextAlignment ParseTextAlignment(String value)
+    public static AttachmentPoint ParseAttachmentPoint(String value)
+
+public static class ErrorCodes
+    public const String InternalError = internal_error
+    public const String BadRequest = bad_request
+    public const String ToolNotFound = tool_not_found
+    public const String ToolExecutionFailed = tool_execution_failed
+    public const String PreconditionFailed = precondition_failed
+
+public static class JsonUtils
+    public static Object UnwrapJsonValue(Object value)
+    public static Dictionary<String, Object> GetObject(Dictionary<String, Object> source, String key, Dictionary<String, Object> def)
+    public static Dictionary<String, Object> RequireObject(Dictionary<String, Object> source, String key)
+    public static String GetString(Dictionary<String, Object> source, String key, String def)
+    public static String RequireString(Dictionary<String, Object> source, String key)
+    public static Nullable<Int32> GetInt(Dictionary<String, Object> source, String key, Nullable<Int32> def)
+    public static Int32 RequireInt(Dictionary<String, Object> source, String key)
+    public static Nullable<Double> GetDouble(Dictionary<String, Object> source, String key, Nullable<Double> def)
+    public static Double RequireDouble(Dictionary<String, Object> source, String key)
+    public static Nullable<Vector3D> GetVector3D(Dictionary<String, Object> source, String key, Nullable<Vector3D> def)
+    public static Vector3D RequireVector3D(Dictionary<String, Object> source, String key)
+    public static Nullable<Boolean> GetBool(Dictionary<String, Object> source, String key, Nullable<Boolean> def)
+    public static Boolean RequireBool(Dictionary<String, Object> source, String key)
+    public static Dictionary<String, Object>[] GetArray(Dictionary<String, Object> source, String key, Dictionary<String, Object>[] def)
+    public static Dictionary<String, Object>[] RequireArray(Dictionary<String, Object> source, String key)
+    public static String[] GetStringArray(Dictionary<String, Object> source, String key, String[] def)
+    public static String[] RequireStringArray(Dictionary<String, Object> source, String key)
+    public static Int32[] GetIntArray(Dictionary<String, Object> source, String key, Int32[] def)
+    public static Int32[] RequireIntArray(Dictionary<String, Object> source, String key)
+
+public static class SmdxUtils
+    public static Object CreateImElementObj(ImElement element)
+    public static Object CreatePropsArray(ImProperties props)
+
+public sealed class ToolBridgeLogger
+    public ToolBridgeLogger()
+    public ToolBridgeLogger Instance { get; }
+    public Boolean SystemLoggingEnabled { get; }
+    public void EnableSystemLogging(String systemLogDirectoryPath)
+    public String CreateLogString(String message)
+    public void Log(String message)
+    public void PublicInfo(String message)
+    public void PublicWarning(String message)
+    public void PublicError(String message)
+    public void SystemInfo(String message)
+    public void SystemWarning(String message, Exception exception = )
+    public void SystemError(String message, Exception exception = )
+
+public sealed class ToolDefAttribute : Attribute
+    public ToolDefAttribute()
+    public String Name { get; set; }
+    public String Domain { get; set; }
+    public String Description { get; set; }
+    public String InputSchema { get; set; }
+    public Boolean ReadOnlyHint { get; set; }
+    public Boolean DestructiveHint { get; set; }
+    public Boolean IdempotentHint { get; set; }
+    public Boolean DefaultEnabled { get; set; }
+
+public static class ToolDomains
+    public const String CadView = ВИДОВОЙ ЭКРАН
+    public const String Project = ПРОЕКТ
+    public const String Culverts = ТРУБЫ
+    public const String Alg = ТРАССА
+    public const String Geology = ГЕОЛОГИЯ
+    public const String Drawing = ЧЕРТЕЖ
+    public const String Landscaping = ОЗЕЛЕНЕНИЕ
+    public const String Tlc = TLC
+
+public abstract class ToolProvider
+    protected ToolProvider()
+    public IApplicationHost AppHost { get; set; }
+    public CadView CadView { get; set; }
+    public IContainer Container { get; set; }
+    public ObjectStorage SessionStorage { get; set; }
+    public ToolBridgeLogger Logger { get; set; }
+
+=== namespace Topomatic.ToolBridge.Controls ===
+
+public sealed class ToggleButton : CheckBox
+    public ToggleButton()
+    public String Text { get; set; }
+    protected virtual void OnPaint(PaintEventArgs e)
+
+=== namespace Topomatic.ToolBridge.DependencyInjection ===
+
+public sealed class Container
+    public Container()
+    public T CreateInstance<...>()
+    public T GetSingleton<...>()
+    public void RegisterType<...>()
+    public void RegisterSingleton<...>()
+    public void RegisterType<...>(Func<IContainer, TService> factory)
+    public void RegisterType<...>(Func<TService> factory)
+    public void RegisterSingleton<...>(Func<IContainer, TService> factory)
+    public void RegisterSingleton<...>(Func<TService> factory)
+
+public class ContainerException : Exception
+    public ContainerException()
+    public ContainerException(String message)
+    public ContainerException(String message, Exception innerException)
+
+public interface IContainer
+    public abstract T CreateInstance<...>()
+    public abstract T GetSingleton<...>()
+
+public sealed class SingletonAttribute : Attribute
+    public SingletonAttribute()
+
+=== namespace Topomatic.ToolBridge.Dialogs ===
+
+public sealed class ToolApprovementDlg : Form
+    public static ToolApprovementResult Execute(String toolName, String toolDescription)
+    protected virtual Boolean ProcessCmdKey(Message msg, Keys keyData)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.ToolBridge.Dialogs.Results ===
+
+public enum ToolApprovementResult
+    Deny = 0
+    AllowOnce = 1
+    AllowForSession = 2
+    AllowPermanently = 3
+
+=== namespace Topomatic.ToolBridge.Exceptions ===
+
+public sealed class BadRequestException : ToolBridgeException
+    public BadRequestException(String message, Object details = , Exception innerException = )
+
+public sealed class PreconditionFailedException : ToolBridgeException
+    public PreconditionFailedException(String message, Object details = , Exception innerException = )
+
+public abstract class ToolBridgeException : Exception
+    protected ToolBridgeException(String code, String message, Object details = , Exception innerException = )
+    public String Code { get; }
+    public Object Details { get; }
+
+public sealed class ToolExecutionFailedException : ToolBridgeException
+    public ToolExecutionFailedException(String message, Object details = , Exception innerException = )
+
+public sealed class ToolNotFoundException : ToolBridgeException
+    public ToolNotFoundException(String toolName)
+
+=== namespace Topomatic.ToolBridge.Infrastructure ===
+
+public interface IToolBridgeLogger
+    public Boolean SystemLoggingEnabled { get; }
+    public abstract void PublicInfo(String message)
+    public abstract void PublicWarning(String message)
+    public abstract void PublicError(String message)
+    public abstract void SystemInfo(String message)
+    public abstract void SystemWarning(String message, Exception exception = )
+    public abstract void SystemError(String message, Exception exception = )
+    public abstract void EnableSystemLogging(String systemLogDirectoryPath)
+    public abstract String CreateLogString(String message)
+
+=== namespace Topomatic.ToolBridge.Services ===
+
+public interface IObjectStorage
+    public abstract Guid AddObject(Object obj)
+    public abstract void AddObject(Guid guid, Object obj)
+    public abstract Object GetObject(Guid guid)
+    public abstract Guid GetGuid(Object obj)
+    public abstract Boolean HasObject(Guid guid)
+    public abstract Boolean HasObject(Object obj)
+    public abstract Boolean RemoveObject(Guid guid)
+    public abstract Boolean RemoveObject(Object obj)
+    public abstract void Clear()
+
+public sealed class ObjectStorage
+    public ObjectStorage()
+    public Guid AddObject(Object obj)
+    public void AddObject(Guid guid, Object obj)
+    public Object GetObject(Guid guid)
+    public Guid GetGuid(Object obj)
+    public Boolean HasObject(Guid guid)
+    public Boolean HasObject(Object obj)
+    public Boolean RemoveObject(Guid guid)
+    public Boolean RemoveObject(Object obj)
+    public void Clear()
+
+=== namespace Topomatic.ToolBridge.Utils ===
+
+public static class GeometryUtils
+    public static List<SectionContour> CreateSection(GeometryModel3D geometryModel, Plane plane)
+    public static Object CreateSectionContourObj(SectionContour contour)
+
+public sealed class SectionContour
+    public SectionContour()
+    public List<Vector3D> ContourPoints { get; }

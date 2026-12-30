@@ -1,0 +1,8 @@
+﻿// Topomatic.Arrangements.Sheets.txt (часть 1)
+// Topomatic.Arrangements.Sheets, версия 16.0.67.40
+
+=== namespace Topomatic.Arrangements.Sheets ===
+
+public sealed class ArrangementsSheetsPluginHost : PluginHostInitializator
+    public ArrangementsSheetsPluginHost()
+    protected virtual Type[] GetTypes()

@@ -1,0 +1,1000 @@
+﻿// Topomatic.Cad.View.txt (часть 1)
+// Topomatic.Cad.View, версия 16.0.67.40
+
+=== namespace Topomatic.Cad.View ===
+
+public static class AuxiliaryDrawer
+    public const Single GripArrowOffsetPix = 12.5
+    public const Single GripArrowOffsetPix2 = 10
+    public static void DrawAuxiliaryLine3d(DeviceContext dc, Vector3D a, Vector3D b)
+    public static void DrawAuxiliaryLine3d(DeviceContext dc, Color color, Vector3D a, Vector3D b)
+    public static void DrawAuxiliaryLine3d(DeviceContext dc, Line3D line)
+    public static void DrawAuxiliaryArc3d(DeviceContext dc, Vector3D center, Double radius, Double startAngle, Double endAngle)
+    public static void DrawAuxiliaryPolyline3d(DeviceContext dc, IEnumerable<Vector3D> polyline)
+    public static void DrawGripBox3d(DeviceContext dc, Vector3D position, GripState state)
+    public static void DrawGripArrow3d(DeviceContext dc, Vector3D position, Double angle, GripState state)
+    public static void DrawDoubleArrows3d(DeviceContext dc, Vector3D position, Double angle, GripState state)
+    public static void DrawClickGrip3d(DeviceContext dc, Vector3D position, GripState state)
+    public static void DrawGripDiamond3d(DeviceContext dc, Vector3D position, GripState state)
+    public static void DrawGripRound3d(DeviceContext dc, Vector3D position, GripState state)
+    public static void DrawGripRotationRound3d(DeviceContext dc, Vector3D position, Double angle, GripState state)
+    public static void DrawDiamond3d(DeviceContext dc, Vector3D position)
+    public static void DrawSnap3d(DeviceContext dc, ObjectSnapFlags snap, Vector3D position)
+    public static void DrawString3d(DeviceContext dc, String text, Vector3D position)
+    public static void DrawDimmention3d(DeviceContext dc, Vector3D a, Vector3D b, String text)
+    public static void DrawDimmention3d(DeviceContext dc, Vector3D a, Vector3D b)
+    public static void DrawDimmentionLinear3d(DeviceContext dc, Vector3D startPoint, Vector3D endPoint, String text, Int32 sign)
+    public static void DrawDimmentionLinear3d(DeviceContext dc, Vector3D startPoint, Vector3D endPoint, String text)
+    public static void DrawDimmentionLinear3d(DeviceContext dc, Vector3D startPoint, Vector3D endPoint)
+    public static void DrawDimmentionLinear3d(DeviceContext dc, Vector3D startPoint, Vector3D endPoint, Int32 sign)
+    public static void DrawDimmentionAngular3d(DeviceContext dc, Vector3D startPoint, Vector3D endPoint, String text)
+    public static void DrawDimmentionAngular3d(DeviceContext dc, Vector3D startPoint, Vector3D endPoint)
+    public static void DrawDimmensionArcLinear3d(DeviceContext dc, Vector3D center, Double radius, Double startAngle, Double endAngle)
+    public static void DrawDimmensionArcAngular3d(DeviceContext dc, Vector3D center, Double radius, Double startAngle, Double endAngle)
+    public static void DrawDimmensionArc3d(DeviceContext dc, Vector3D center, Double radius, Double startAngle, Double endAngle, String text)
+    public static Color GetGripForeColor(GripState state)
+    public static void DrawCursorMessageIcon3d(DeviceContext dc, Point point, MessageBoxIcon icon, TextJustify justify)
+    public static void DrawCursorMessageIcon3d(DeviceContext dc, Vector3D position, MessageBoxIcon icon)
+    public static void PaintBugleSegment(DeviceContext dc, Vector2D a, Vector2D b, Single bugle)
+
+public abstract class BaseCadView3d : Panel3d
+    public BaseCadView3d()
+    public Vector3D LastPoint { get; set; }
+    public Plane Plane { get; set; }
+    public event CancelEventHandler Accepting
+    protected virtual void Paint3d(DeviceContext dc)
+    protected abstract void PerformPaint3d(DeviceContext dc)
+    protected virtual void PaintControls3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual void OnMouseDown(MouseEventArgs e)
+    protected virtual void OnMouseClick(MouseEventArgs e)
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected virtual void OnMouseWheel(MouseEventArgs e)
+    protected virtual void OnKeyDown(KeyEventArgs e)
+    protected virtual void HighlightObject3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected abstract void OnHighlightObject3d(DeviceContext dc, Object obj)
+    public abstract IEnumerable<KeyValuePair<Vector3D, Object>> GetObjectsAtFrustum(BoundingFrustum frustum, Predicate<Object> match, Int32 waitTimeOut)
+    public abstract IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public abstract IEnumerable<KeyValuePair<Double, Triangle3D>> GetTrianglesAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public abstract void BeginSelect()
+    public abstract void EndSelect()
+    public abstract void ClearSelection()
+    public abstract Boolean IsSelected(Object obj)
+    public abstract void Select(Object obj, Boolean flag)
+    public abstract IEnumerable GetSelected()
+    public abstract void Erase()
+    public abstract IEnumerable GetSelectable()
+    public virtual void FilterSelected(Predicate<Object> match)
+    public virtual Boolean IsEnable(Object obj)
+    public Object PickOneObjectAtScreen(Predicate<Object> match, String message)
+    public GetPointResult GetPoint(String message, Vector3D pos)
+
+public class Panel3d.BimCamera : Panel3d.TransformationStyleCamera
+    public Panel3d.BimCamera(Panel3d panel)
+    public Vector3D Pivot { get; set; }
+    public Vector3D Eye { get; }
+    public Vector3D Axis { get; }
+    public Vector3D Up { get; }
+    public Vector3D Forward { get; }
+    public void Right()
+    public void Left()
+    public void Front()
+    public void Back()
+    public void Top()
+    public void Bottom()
+    public void RightFront()
+    public void RightBack()
+    public void RightTop()
+    public void RightBottom()
+    public void LeftFront()
+    public void LeftBack()
+    public void LeftTop()
+    public void LeftBottom()
+    public void FrontTop()
+    public void FrontBottom()
+    public void BackTop()
+    public void BackBottom()
+    public void RightFrontTop()
+    public void RightFrontBottom()
+    public void RightBackTop()
+    public void RightBackBottom()
+    public void LeftFrontTop()
+    public void LeftFrontBottom()
+    public void LeftBackTop()
+    public void LeftBackBottom()
+    public void SolveLimits(BoundingBox3D bounds)
+    public void SolveLimitsFromBack(BoundingBox3D bounds)
+    public virtual void OnKeyDown(KeyEventArgs e)
+    public virtual void OnKeyPress(KeyPressEventArgs e)
+    public virtual void OnKeyUp(KeyEventArgs e)
+    public virtual void OnMouseDoubleClick(MouseEventArgs e)
+    public virtual void OnMouseDown(MouseEventArgs e)
+    public virtual void OnMouseMove(MouseEventArgs e)
+    public virtual void OnMouseUp(MouseEventArgs e)
+    public virtual void OnMouseWheel(MouseEventArgs e)
+    public virtual void OnPaint(DeviceContext dc)
+    public virtual void OnUpdate(Single time)
+    public void TranslateGlobal(Vector3D delta)
+    public static void Angles(Vector3D axis, Vector3D up, Double alpha, Double beta)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class BoundDeviceContext : DeviceContext
+    public BoundDeviceContext(CadView cadview)
+    public Vector3D Pivot { get; set; }
+    public Matrix World { get; set; }
+    public Matrix View { get; set; }
+    public Matrix Projection { get; set; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    public virtual void BeginRender()
+    protected virtual RasterBlock CreateRasterBlock(Int32 size, String fullpath, PixelFormat format)
+    public virtual void gString(Font font, String text)
+    protected virtual void OnVertex(Vector3F pt)
+    protected virtual void OnLine(Vector3F a, Vector3F b)
+    protected virtual void OnTriangle(Vector3F a, Vector3F b, Vector3F c)
+    public virtual void BeginClip()
+    public virtual void EndClip()
+    public virtual void AddPolygonClip(Vector2F[] pline, Int32 count)
+
+public class CadColorComboBox : ComboBox
+    public CadColorComboBox()
+    public CadColorComboBox(IContainer container)
+    public Boolean SupportNoneColor { get; set; }
+    public Boolean SupportByLayerByBlockColor { get; set; }
+    public Boolean SupportBackgroundColor { get; set; }
+    public CadColor CurrentColor { get; set; }
+    public Boolean IsBackgroundColor { get; set; }
+    public CadColor LayerColor { get; set; }
+    public ComboBox.ObjectCollection Items { get; }
+    protected virtual void OnDrawItem(DrawItemEventArgs e)
+    protected virtual void OnSelectedIndexChanged(EventArgs e)
+
+public static class CadConsts
+    public static String ObjectSnapToString(ObjectSnapFlags snap)
+
+public abstract class CadControl
+    public CadControl(CadView cadView)
+    public CadView CadView { get; }
+    public Boolean Focused { get; set; }
+    public Boolean CadFocused { get; }
+    public Boolean Modal { get; set; }
+    public Boolean CanModal { get; }
+    public Boolean Visible { get; set; }
+    public Int32 Width { get; set; }
+    public Int32 Height { get; set; }
+    public Point Location { get; set; }
+    public Int32 Left { get; }
+    public Int32 Top { get; }
+    public Int32 Right { get; }
+    public Int32 Bottom { get; }
+    public Rectangle ClientRect { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean Valid { get; }
+    public Boolean Dynamic { get; set; }
+    protected abstract void OnPaint(DeviceContext dc)
+    public virtual void KeyPress(CadKeyPressEventArgs e)
+    public virtual void PreviewKeyDown(CadPreviewKeyDownEventArgs e)
+    public virtual void MouseDown(MouseEventArgs e)
+    public virtual void MouseMove(MouseEventArgs e)
+    public virtual void MouseUp(MouseEventArgs e)
+    protected virtual void OnKeyPress(CadKeyPressEventArgs e)
+    protected virtual void OnPreviewKeyDown(CadPreviewKeyDownEventArgs e)
+    protected virtual void OnMouseDown(MouseEventArgs e)
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected virtual void OnMouseUp(MouseEventArgs e)
+    public void ControlToView()
+    public Boolean DoValidate()
+    protected virtual Boolean OnValidate()
+    public virtual void Dispose()
+
+public class CadFontComboBox : ComboBox
+    public CadFontComboBox()
+    public CadFontComboBox(IContainer container)
+    public String CurrentFont { get; set; }
+    public ComboBox.ObjectCollection Items { get; }
+    protected virtual void OnDrawItem(DrawItemEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class CadKeyPressEventArgs : KeyPressEventArgs
+    public CadKeyPressEventArgs(Char keyChar)
+    public Keys Key { get; }
+    public Boolean IsInputKey { get; }
+    public Boolean IsEnter { get; }
+    public Boolean IsEscape { get; }
+    public Boolean IsTab { get; }
+
+public class CadPreviewKeyDownEventArgs : PreviewKeyDownEventArgs
+    public CadPreviewKeyDownEventArgs(Keys keyData)
+    public Boolean Handled { get; set; }
+
+public class CadView : UserControl
+    public CadView()
+    public Font Font { get; set; }
+    public Cursor Cursor { get; set; }
+    public Boolean IsLocked { get; }
+    public CadViewLayer Item { get; }
+    public TransactionManager TransactionManager { get; set; }
+    public Boolean IsPainting { get; }
+    public Boolean IsModalEdit { get; }
+    public Int32 ActionStackCount { get; }
+    public BoundingBox2D ViewBounds { get; }
+    public BoundingBox2D Limits { get; }
+    public CursorView CursorType { get; set; }
+    public Vector2D LastMousePoint { get; set; }
+    public Vector2D CurrentCursorPoint { get; }
+    public Vector3D CurrentCursorPointF { get; set; }
+    public Vector3D LastPoint { get; set; }
+    public String LastUserCmd { get; }
+    public Boolean CompatabilityGraphics { get; set; }
+    public DriverName ActiveDriver { get; set; }
+    public KeyValuePair<Object, IGrip> ActiveGrip { get; }
+    public Boolean ActionTerminated { get; }
+    public Matrix Projection { get; }
+    public Matrix View { get; }
+    public Matrix ViewProjection { get; }
+    public Matrix InverseViewProjection { get; }
+    public Double CurrentScale { get; set; }
+    public Boolean IsGettingValue { get; }
+    public Nullable<Vector3D> FirstLinePoint { get; set; }
+    public Nullable<Vector3D> PreviousFirstLinePoint { get; set; }
+    public Vector3D Translation { get; set; }
+    public CompoundSelectionSet SelectionSet { get; }
+    public ObjectSnapFlags LastObjectSnap { get; }
+    public Double AnnotationScale { get; set; }
+    public Boolean MultiSelect { get; set; }
+    public CadCursor CurrentCursor { get; }
+    public CadViewDeviceContext DeviceContext { get; }
+    public Cursor WinCursor { get; set; }
+    public DraftingSettings DraftingSettings { get; }
+    public Boolean SupportDynamicConsole { get; set; }
+    public Boolean PopupMenuEnable { get; set; }
+    public Int32 ZoomBoundsAnimationTime { get; set; }
+    public Boolean SupportDrawAxes { get; set; }
+    public Double UCSRotation { get; set; }
+    public Vector3D UCSInsertion { get; set; }
+    public Double UCSScale { get; set; }
+    public Double ScreenRotation { get; set; }
+    public Double ScreenRatio { get; set; }
+    public Boolean ShowUCSSetting { get; set; }
+    public Boolean ShowScreenRotationSetting { get; set; }
+    public Boolean ShowDriverSetting { get; set; }
+    public Boolean ShowScreenScaleRatio { get; set; }
+    public IList DefaultProperty { get; }
+    public event RenderCursorEventHandler RenderCursor
+    public event RenderCursorEventHandler AuxiliaryDraw
+    public event DrawCursorEvent DynamicDraw
+    public event RenderCursorEventHandler DynamicRender
+    public event DrawCursorEvent StaticDraw
+    public event RenderCursorEventHandler StaticRender
+    public event EventHandler UCSChanged
+    public event CreateMenuEventHandler CreateMenu
+    public event EventHandler SelectedChanged
+    public event EventHandler TranslationChanged
+    public event CancelEventHandler ExternalGetValue
+    public event CancelEventHandler Accepting
+    public event ObjectSnapEventHandler CreateSnapObject
+    public event InvokeActionEventHandler InvokeAction
+    public event EventHandler CurrentCursorPointChanged
+    public event EventHandler GetValueStarted
+    public event EventHandler EmptyActionStack
+    public static void TerminateActions(Boolean value)
+    public IEnumerable<SelectorModel> GetSelectable()
+    public IEnumerable<SelectorModel> GetSelected()
+    public void SelectObjects(IEnumerable<SelectorModel> select)
+    public void PushDynamicDraw()
+    public void PopDynamicDraw()
+    public Image GetGraphicBuffer()
+    public Image GetThumbnailImage(Int32 cx, Color backColor)
+    protected virtual void Dispose(Boolean disposing)
+    protected virtual Boolean ProcessTabKey(Boolean forward)
+    protected virtual void OnLostFocus(EventArgs e)
+    protected virtual void OnGotFocus(EventArgs e)
+    protected virtual void OnMouseLeave(EventArgs e)
+    protected virtual void OnMouseEnter(EventArgs e)
+    protected virtual void OnMouseWheel(MouseEventArgs e)
+    protected virtual void OnPreviewKeyDown(PreviewKeyDownEventArgs e)
+    protected virtual void OnKeyPress(KeyPressEventArgs e)
+    protected virtual void OnHandleCreated(EventArgs e)
+    protected virtual void OnMouseDown(MouseEventArgs e)
+    protected virtual void OnMouseUp(MouseEventArgs e)
+    protected virtual void OnMouseMove(MouseEventArgs e)
+    protected virtual void OnMouseDoubleClick(MouseEventArgs e)
+    protected virtual void OnPaintBackground(PaintEventArgs e)
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void OnResize(EventArgs e)
+    public virtual Boolean PreProcessMessage(Message msg)
+    protected void OnCreateSnapObject(ObjectSnapEventArgs e)
+    protected virtual void WndProc(Message m)
+    protected virtual void OnLoad(EventArgs e)
+    protected virtual void OnDragOver(DragEventArgs e)
+    protected virtual void OnDragDrop(DragEventArgs e)
+    public Boolean PerformGetLimits(BoundingBox2D limits)
+    public Boolean PerformGetLimits3d(BoundingBox3D limits)
+    public void PerformEnter()
+    public void Lock()
+    public void Unlock()
+    public void BeginLock()
+    public void EndLock()
+    public void PerformPaint3d(DeviceContext dc)
+    public void PerformPaint(DeviceContext dc)
+    public void PerformDynamicPaint3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    public void PerformHighlightObject3d(DeviceContext dc, Object obj)
+    public Vector2D UnProjectPoint(Vector2D position)
+    public Vector2D UnProjectPoint(Point position)
+    public Vector3D UnProjectPoint(Vector3D position)
+    public BoundingBox2D UnProjectBox(BoundingBox2D box)
+    public Vector2D ProjectPoint(Vector2D position)
+    public Vector3D ProjectPoint(Vector3D position)
+    public BoundingBox2D ProjectBox(BoundingBox2D box)
+    public BoundingBox3D ProjectBox3d(BoundingBox3D box)
+    public Vector3D ProjectToUCS(Vector3D position)
+    public Vector3D ProjectFromUCS(Vector3D position)
+    public void AddLayer(CadViewLayer layer)
+    public void RemoveLayer(CadViewLayer layer)
+    public void ZoomBound(BoundingBox2D bound, Boolean animate)
+    public Boolean SolveLimits(Boolean animate)
+    public Boolean SolveLimits()
+    public RectangleD MakeSearchRectangle(Vector3D position)
+    public BoundingBox2D MakeSearchBox(Vector3D position)
+    public BoundingBox2D MakeSnapSearchBox(Vector3D position)
+    public BoundingBox2D MakeGripSearchBox(Vector3D position)
+    public void UserCommand(String command)
+    public void UserCommand(String command, Boolean silent)
+    public void Accept()
+    public void Cancel()
+    public void RightButtonCancel()
+    public Boolean CanGetValue()
+    public GetPointResult GetValue(CursorView cv)
+    public void PushCursor()
+    public void PopCursor()
+    public void ShowWarning(String message, MessageBoxIcon icon)
+    public void Print(String name)
+    public IEnumerable<CadViewLayer> GetLayers()
+    public void DisplayContextMenu(MenuAction actions)
+    public void DisplayContextMenu(MenuAction actions, Point location, Boolean quickAcess)
+    public void HandleCreateMenu(CreateMenuEventArgs e)
+    public Object Invoke(String uid, Object[] objects)
+    public static Object DoInvokeAction(String uid, Object[] objects)
+    public Boolean MoveUp(CadViewLayer layer)
+    public Boolean MoveDown(CadViewLayer layer)
+
+public abstract class CadViewDeviceContext : DeviceContext
+    public CadViewDeviceContext(Control control)
+    protected Control Control { get; }
+    public Graphics CadViewGraphics { get; set; }
+    public Boolean SupportRenderTexture { get; }
+    public Boolean Terminated { get; }
+    public Boolean Simplify { get; }
+    public virtual void BeginRender()
+    public virtual void RequestRedraw()
+    public abstract void BegingRenderTexture()
+    public abstract void EndRenderTexture()
+    public abstract void RenderTexture(Single xoffset, Single yoffset)
+
+public static class CadViewExtentions
+    public static Boolean CreatePolyline(CadView cadview, DrawCursorEvent draw, Action initialize, List<Vector3D> pline)
+
+public abstract class CadViewLayer
+    public CadViewLayer()
+    public CadViewLayer Owner { get; }
+    public CadView CadView { get; }
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public String Name { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public event EventHandler VisibleChange
+    public event EventHandler EnableChange
+    protected abstract void OnPaint(CadPen pen)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual void OnPrint(CadPen pen, PrintPageEventArgs e)
+    protected abstract Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual Boolean OnGetLimits3d(BoundingBox3D limits)
+    protected virtual Boolean OnPreviewMouseDown(MouseEventArgs e)
+    protected abstract void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual Boolean OnMouseDoubleClick(MouseEventArgs e)
+    protected virtual void OnMenuAction(CreateMenuEventArgs e)
+    protected virtual void OnVisibleChange()
+    protected virtual void OnEnableChange()
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    protected virtual String OnGetAuxiliaryText(Vector3D location)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+    protected internal virtual void OnAnnotationScaleChanged(Object sender, EventArgs e)
+    public Boolean ResolveEnable()
+    public Boolean ResolveVisible()
+    public Boolean ResolveActive()
+    public Boolean EnableColors()
+    public void PerformPaint3d(DeviceContext dc)
+    public void PerformPaint(CadPen pen)
+    public void PerformPrint(CadPen pen, PrintPageEventArgs e)
+    public Boolean PerformGetLimits(BoundingBox2D limits)
+    public Boolean PerformGetLimits3d(BoundingBox3D limits)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    public virtual void Dispose()
+    public void BeginUpdate(String caption)
+    public void BeginUpdate()
+    public void EndUpdate()
+    public virtual String ToString()
+
+public class ClickGrip
+    public ClickGrip()
+    public Vector3D Location { get; set; }
+    public event EventHandler Click
+    public Vector3D GetLocation(CadView cadview)
+    public virtual void OnPaint(PaintGripEventArgs e)
+    public virtual Boolean OnClick(EventArgs e)
+    public virtual void OnHighlight(PaintGripEventArgs e)
+    public virtual void OnCreateMenu(CreateMenuEventArgs e)
+
+public class ColorsBrowserDlg : StoredDlg
+    public List<CadColor> StoredColors { get; }
+    public CadColor SelectedColor { get; set; }
+    public static Boolean Execute(CadColor color)
+    public static Boolean Execute(CadColor color, CadColor layerColor, Boolean refButtons)
+    public static Object Execute(CadColor color, Boolean indexPallet, Boolean rgbPallet, Boolean refButtons)
+    protected virtual void DoInit()
+    protected virtual void OnShown(EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class CompoundLayer : CadViewLayer
+    public CompoundLayer(String name, Guid guid)
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    public Int32 Count { get; }
+    public CadViewLayer Item { get; }
+    public CadViewLayer Item { get; }
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual Boolean OnGetLimits3d(BoundingBox3D limits)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    public IEnumerator<CadViewLayer> GetEnumerator()
+    public Boolean MoveUp(CadViewLayer layer)
+    public Boolean MoveDown(CadViewLayer layer)
+    public void Add(CadViewLayer layer)
+    public void Insert(Int32 index, CadViewLayer layer)
+    public Int32 IndexOf(CadViewLayer layer)
+    public void Remove(CadViewLayer layer)
+    public virtual void Dispose()
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual String OnGetAuxiliaryText(Vector3D location)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+    protected internal virtual void OnAnnotationScaleChanged(Object sender, EventArgs e)
+    protected virtual void OnMenuAction(CreateMenuEventArgs e)
+    protected virtual Boolean OnMouseDoubleClick(MouseEventArgs e)
+    protected virtual Boolean OnPreviewMouseDown(MouseEventArgs e)
+    protected virtual void OnPrint(CadPen pen, PrintPageEventArgs e)
+
+public class CompoundSelectionSet : SelectionSet
+    public static Object EmptyTransformData
+    public CompoundSelectionSet(CompoundLayer layer)
+    public CompoundLayer CompoundLayer { get; }
+    public Int32 Count { get; }
+    public Boolean SupportTransform { get; }
+    public Boolean SupportCopyTransform { get; }
+    public Boolean SupportClipboard { get; }
+    public Boolean SupportDragAndDrop { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable GetSelectable()
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Double, Triangle3D>> GetTrianglesAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Vector3D, Object>> GetObjectsAtFrustum(BoundingFrustum frustum, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsEnable(Object obj)
+    public virtual IEnumerator GetEnumerator()
+    public CadViewLayer FindOwner(Object obj)
+    public CadViewLayer FindOwner(Object obj, Boolean top)
+    public void ClearDisabledObjects()
+    public void SelectAll()
+    public virtual void FilterSelected(Predicate<Object> match)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual Boolean SelectByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Boolean select)
+    public virtual Boolean SelectByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match)
+    public IEnumerable<KeyValuePair<Object, IEnumerable<IGrip>>> GetGrips()
+    public virtual Object GetTransformData()
+    public virtual void PaintTransformData(Object data, CadPen pen)
+    public virtual void Transform(Object data, Matrix transform, Boolean copy)
+    public virtual void Move(Object data, Double x, Double y, Double z, Boolean copy)
+    public virtual void Scale(Object data, Vector2D basePoint, Double scaleFactorX, Double scaleFactorY, Boolean copy)
+    public virtual void Rotate(Object data, Vector2D basePoint, Double rotationAngle, Boolean copy)
+    public virtual void Align(Object data, Vector2D sourceA, Vector2D sourceB, Vector2D destA, Vector2D destB, Boolean scale, Boolean copy)
+    public virtual void Mirror(Object data, Vector2D a, Vector2D b, Boolean copy)
+    public void CopyTransform()
+    public void MoveSelected()
+    public void ScaleSelected()
+    public void RotateSelected()
+    public void AlignSelected()
+    public void MirrorSelected()
+    public Boolean IsValidTransformSelection()
+    protected internal virtual void SaveClipboardData(SerializableDictionary dictionary)
+    protected internal virtual void GetClipboardStructure(Dictionary<Guid, Boolean> dictionary)
+    protected internal virtual IStgSerializable LoadClipboardData(SerializableDictionary dictionary)
+    protected internal virtual IStgSerializable GetClipboardData()
+    protected internal virtual void PaintClipboardData(IStgSerializable data, CadPen pen)
+    protected internal virtual void AddClipboardData(IStgSerializable data, Matrix transform, Vector3D basePoint, Boolean select)
+    public Boolean CanPaste(Guid[] layerGuids)
+    public Boolean CanPaste()
+    public void CopySelected()
+    public void CopySelectedBase()
+    public void CutSelected()
+    public void CutSelectedBase()
+    public void PasteOrigin()
+    public void Paste()
+    public Boolean IsValidClipboardCopySelection()
+    public virtual Boolean DragOver(String path)
+    public virtual Boolean DragDrop(String path)
+    public virtual Boolean SupportCopyProperties(Object obj)
+    public virtual Boolean SupportPasteProperties(Object obj, StgNode data)
+    public virtual void CopyProperties(Object obj, StgNode data)
+    public virtual void PasteProperties(Object obj, StgNode data)
+
+public sealed class ConsoleEventArgs : EventArgs
+    public ConsoleEventArgs(String msg)
+    public String Message { get; }
+
+public sealed class ConsoleListner
+    public ConsoleListner()
+    public ConsoleListner Current { get; }
+    public String RequestString { get; set; }
+    public String ResponseString { get; set; }
+    public Int32 Count { get; }
+    public IConsole Item { get; }
+    public event EventHandler<ConsoleEventArgs> CommitEvent
+    public event EventHandler ResponseChanged
+    public void Commit()
+    public void Write(String s)
+    public void WriteLine(String s)
+    public void Commit(Boolean silent)
+    public IEnumerator<IConsole> GetEnumerator()
+    public void Register(IConsole listner)
+    public void Unregister(IConsole listner)
+
+public enum ContextMenuBehavior
+    Enter = 0
+    ContextMenu = 1
+    ContextMenuIfSupported = 2
+
+public enum CursorView
+    None = 0
+    Default = 1
+    Cross = 2
+    Rectangle = 3
+
+public sealed class DefaultSelectionSet : SelectionSet
+    public DefaultSelectionSet(CadViewLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable GetSelectable()
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsEnable(Object obj)
+    public virtual IEnumerator GetEnumerator()
+
+public sealed class DraftingSettings
+    public DraftingSettings()
+    public Double PolarTrackingAngleStep { get; set; }
+    public Double[] AdditionalAngles { get; set; }
+    public ObjectSnapFlags ObjectSnap { get; set; }
+    public Boolean OSnap { get; set; }
+    public Boolean PolarTracking { get; set; }
+    public Boolean OTracking { get; set; }
+    public Boolean OTrackingOrthoOnly { get; set; }
+    public Boolean PolarTrackingAdditionalAngles { get; set; }
+    public Boolean DisplayHints { get; set; }
+    public Boolean DisplayMessage { get; set; }
+    public Boolean EnablePointerInput { get; set; }
+    public Boolean CopyTransformMuliple { get; set; }
+    public Boolean SelectionCircling { get; set; }
+    public Boolean UseDoubleClick { get; set; }
+    public Boolean UseContextMenu { get; set; }
+    public Boolean UseMenuClickDuration { get; set; }
+    public Boolean UseSearchFrame { get; set; }
+    public Boolean UseDynamicSearchFrame { get; set; }
+    public Boolean FillFrame { get; set; }
+    public Type DefaultLinearCursorType { get; set; }
+    public Type DefaultPointCursorType { get; set; }
+    public UInt16 PointerInputVisibility { get; set; }
+    public Single CursorSize { get; set; }
+    public Single CursorLineSize { get; set; }
+    public Single SnapLookupSize { get; set; }
+    public Int32 DefaultFontSize { get; set; }
+    public Int32 MenuClickDuration { get; set; }
+    public ContextMenuBehavior UnselectMode { get; set; }
+    public ContextMenuBehavior SelectMode { get; set; }
+    public ContextMenuBehavior CommandMode { get; set; }
+    public LayerSelectMode LayerSelectMode { get; set; }
+    public TextRenderingHint DefaultTextRenderingHint { get; set; }
+    public SmoothingMode DefaultSmoothingMode { get; set; }
+    public Int32 HintTransparent { get; set; }
+    public CadColor HintBackColor { get; set; }
+    public Color HintBackColorValue { get; }
+    public CadColor HintForeColor { get; set; }
+    public Color HintForeColorValue { get; }
+    public CadColor HintBorderColor { get; set; }
+    public Color HintBorderColorValue { get; }
+    public Int32 AuxiliaryDelay { get; set; }
+    public Int32 FillTransparent { get; set; }
+    public CadColor IntersectColor { get; set; }
+    public CadColor ContainsColor { get; set; }
+    public Int32 SnapDrawSize { get; set; }
+    public Int32 GripBoxSize { get; set; }
+    public CadColor NormalGripColor { get; set; }
+    public CadColor HighlightedGripColor { get; set; }
+    public CadColor SelectedGripColor { get; set; }
+    public CadColor GripBorderColor { get; set; }
+    public CadColor SnapColor { get; set; }
+    public DynamicBoardAlignment SelectingCirclingBoardAlignment { get; set; }
+    public Int32 SelectingCirclingBoardOffset { get; set; }
+    public Point SelectingCirclingBoardLocation { get; set; }
+    public Boolean SelectingCirclingDisplayHeader { get; set; }
+    public DriverName Driver { get; set; }
+    public Boolean Multisampling { get; set; }
+    public Double GridStepX { get; set; }
+    public Double GridStepY { get; set; }
+    public Int32 GridMajor { get; set; }
+    public Double StepX { get; set; }
+    public Double StepY { get; set; }
+    public Boolean SSnap { get; set; }
+    public Boolean Isometric { get; set; }
+    public Boolean DrawGrid { get; set; }
+    public Boolean ClusteringGrid { get; set; }
+    public Boolean AdaptiveGrid { get; set; }
+    public Boolean Ortho { get; set; }
+    public Boolean DynamicGripsMenu { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public static void StaticLoadFromStg(StgNode node)
+    public static void StaticSaveToStg(StgNode node)
+    public void Assign(DraftingSettings settings)
+
+public delegate DrawCursorEvent
+    public virtual void Invoke(CadPen pen, Vector3D vertex)
+
+public enum DriverName
+    Default = 0
+    OpenGL = 1
+    Gdiplus = 2
+    Compatibility = 3
+
+public enum DynamicBoardAlignment
+    TopRight = 0
+    TopLeft = 1
+    BottomRight = 2
+    BottomLeft = 3
+    Fixed = 255
+
+public class Panel3d.FreeOrbitCamera : Panel3d.TransformationStyleCamera
+    public Panel3d.FreeOrbitCamera(Panel3d panel)
+    public Single Speed { get; set; }
+    public virtual void OnMouseWheel(MouseEventArgs e)
+    public virtual void OnMouseDown(MouseEventArgs e)
+    public virtual void OnMouseUp(MouseEventArgs e)
+    public virtual void OnMouseMove(MouseEventArgs e)
+    public virtual void OnMouseDoubleClick(MouseEventArgs e)
+    public virtual void OnKeyPress(KeyPressEventArgs e)
+    public virtual void OnKeyDown(KeyEventArgs e)
+    public virtual void OnKeyUp(KeyEventArgs e)
+    public virtual void OnUpdate(Single time)
+    public virtual void OnPaint(DeviceContext dc)
+    public void ZoomOut(Double scale)
+    public void ZoomIn(Double scale)
+    public void SolveLimmits()
+
+public class FullDeviceContext : DeviceContext
+    public FullDeviceContext(CadView cadview)
+    public Vector3D Pivot { get; set; }
+    public Matrix World { get; set; }
+    public Matrix View { get; set; }
+    public Matrix Projection { get; set; }
+    public Boolean FullDrawn { get; set; }
+    public Boolean Drawn { get; set; }
+    public virtual void BeginRender()
+    protected virtual RasterBlock CreateRasterBlock(Int32 size, String fullpath, PixelFormat format)
+    public virtual void gString(Font font, String text)
+    protected virtual void OnVertex(Vector3F pt)
+    protected virtual void OnLine(Vector3F a, Vector3F b)
+    protected virtual void OnTriangle(Vector3F a, Vector3F b, Vector3F c)
+    public void SetClipRect(RectangleD value)
+    public virtual void BeginClip()
+    public virtual void EndClip()
+    public virtual void AddPolygonClip(Vector2F[] pline, Int32 count)
+    public virtual void gRaster(IRasterReference rst)
+
+public enum GetPointResult
+    Cancel = 0
+    Accept = 1
+    UserCmd = 2
+
+public class GraphicsDeviceContext : DeviceContext
+    public GraphicsDeviceContext(Graphics graphics)
+    public Boolean Round { get; set; }
+    public Vector3D Pivot { get; set; }
+    public Matrix World { get; set; }
+    public Matrix View { get; set; }
+    public Matrix Projection { get; set; }
+    public BrushStyle BrushStyle { get; set; }
+    public virtual void BeginRender()
+    public static GraphicsDeviceContext CreateOrtho(Graphics graphics, BoundingBox2D bounds, Single width, Single height)
+    protected virtual void Dispose(Boolean disposing)
+    protected virtual RasterBlock CreateRasterBlock(Int32 size, String fullpath, PixelFormat format)
+    public virtual void gString(Font font, String text)
+    protected virtual void OnVertex(Vector3F pt)
+    protected virtual void OnLine(Vector3F a, Vector3F b)
+    protected virtual void OnTriangle(Vector3F a, Vector3F b, Vector3F c)
+    protected virtual void OnDrawUserPrimitives(PrimitiveType primitiveType, Vector2F[] vertexData, Byte[] colorData, Int32 colorSize, Int32 vertexOffset, Int32 primitiveCount)
+    protected virtual void OnDrawUserPrimitives(PrimitiveType primitiveType, Vector3F[] vertexData, Byte[] colorData, Int32 colorSize, Int32 vertexOffset, Int32 primitiveCount)
+    protected virtual IGraphics CreateGraphics()
+    public virtual void BeginClip()
+    public virtual void EndClip()
+    public virtual void AddPolygonClip(Vector2F[] pline, Int32 count)
+    public void AddPolygonClip(Vector2F[] pline, Int32 count, Boolean mult)
+    public void AddPolygonClip(GraphicsPath path)
+
+public class Grip
+    public Grip(CadView cadview)
+    public Grip Owner { get; }
+    protected CadView CadView { get; }
+    public Vector3D Location { get; set; }
+    public GripType GripType { get; set; }
+    public GripAction GripAction { get; set; }
+    public Double Rotation { get; set; }
+    public KeyValuePair<String, String> Caption { get; set; }
+    public event RenderCursorEventHandler DynamicRender
+    public event Action<Vector3D> Move
+    protected IGrip FindEquivalent(Grip grip)
+    public void AddGrip(String caption, String keyword, IGrip grip)
+    public Vector3D GetLocation(CadView cadview)
+    protected virtual Vector3D GetBasePoint(CadView cadview)
+    public virtual void OnPaint(PaintGripEventArgs e)
+    public virtual void OnHighlight(PaintGripEventArgs e)
+    public virtual Boolean OnClick(EventArgs e)
+    public virtual void OnCreateMenu(CreateMenuEventArgs e)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+    public virtual void OnMove(Vector3D vertex)
+
+public enum GripAction
+    Default = 0
+    MoveGrip = 1
+    DragAndDrop = 2
+
+public enum GripState
+    Normal = 0
+    Highlighted = 1
+    Selected = 2
+
+public enum GripType
+    Simple = 0
+    Arrow = 1
+    Round = 2
+    Rectangular = 3
+    RotationRound = 4
+
+public interface ICadViewForm
+    public CadView CadView { get; }
+
+public interface IGrip
+    public abstract Vector3D GetLocation(CadView cadview)
+    public abstract void OnPaint(PaintGripEventArgs e)
+    public abstract Boolean OnClick(EventArgs e)
+    public abstract void OnHighlight(PaintGripEventArgs e)
+    public abstract void OnCreateMenu(CreateMenuEventArgs e)
+
+public interface IModelLayer
+    public Object Model { get; set; }
+
+public sealed class IntegralLayer
+    public IntegralLayer(IEnumerable<ILayer> layers)
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public String Name { get; }
+    public static IEnumerable<ILayer> MergeLayers(IEnumerable<ILayer> collection)
+    public IEnumerable<ILayer> GetSubLayers()
+
+public delegate InvokeActionEventHandler
+    public virtual Object Invoke(String uid, Object[] objects)
+
+public enum LayerSelectMode
+    Single = 0
+    Multi = 1
+
+public abstract class MultiLayer : CadViewLayer
+    public MultiLayer()
+    public Object Model { get; set; }
+    public Int32 Count { get; }
+    public CadViewLayer ActiveLayer { get; set; }
+    public SelectionSet SelectionSet { get; }
+    ILayer Topomatic.FoundationClasses.ILayerActivityController.ActiveLayer { }
+    public event EventHandler ActiveLayerChanged
+    public Boolean MoveUp(CadViewLayer layer)
+    public Boolean MoveDown(CadViewLayer layer)
+    public void Add(CadViewLayer layer)
+    public void SortLayers(Comparison<CadViewLayer> comparison)
+    public void Remove(CadViewLayer layer)
+    public CadViewLayer ResolveActive()
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual Boolean OnGetLimits3d(BoundingBox3D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    protected virtual String OnGetAuxiliaryText(Vector3D location)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+    protected internal virtual void OnAnnotationScaleChanged(Object sender, EventArgs e)
+    protected virtual void OnMenuAction(CreateMenuEventArgs e)
+    protected virtual Boolean OnMouseDoubleClick(MouseEventArgs e)
+    protected virtual Boolean OnPreviewMouseDown(MouseEventArgs e)
+    protected virtual void OnPrint(CadPen pen, PrintPageEventArgs e)
+    public IEnumerable<CadViewLayer> GetReverseEnumerator()
+    public IEnumerable<CadViewLayer> GetReverseEnumerator(Int32 last)
+    public IEnumerator<CadViewLayer> GetEnumerator()
+    protected virtual void OnActiveLayerChanged(EventArgs e)
+    public virtual void Dispose()
+
+public sealed class MultiLayerSelectionSet : SelectionSet
+    public MultiLayerSelectionSet(MultiLayer layer)
+    public Int32 Count { get; }
+    public Boolean SupportTransform { get; }
+    public Boolean SupportCopyTransform { get; }
+    public Boolean SupportClipboard { get; }
+    public Boolean SupportDragAndDrop { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable GetSelectable()
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Double, Triangle3D>> GetTrianglesAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Vector3D, Object>> GetObjectsAtFrustum(BoundingFrustum frustum, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual Boolean SelectByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Boolean select)
+    public virtual Boolean SelectByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsEnable(Object obj)
+    public virtual IEnumerator GetEnumerator()
+    public CadViewLayer FindOwner(Object obj)
+    public CadViewLayer FindOwner(Object obj, Boolean top)
+    public virtual void FilterSelected(Predicate<Object> match)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    protected internal virtual void AddClipboardData(IStgSerializable data, Matrix transform, Vector3D basePoint, Boolean select)
+    protected internal virtual IStgSerializable GetClipboardData()
+    protected internal virtual void SaveClipboardData(SerializableDictionary dictionary)
+    protected internal virtual void GetClipboardStructure(Dictionary<Guid, Boolean> dictionary)
+    protected internal virtual IStgSerializable LoadClipboardData(SerializableDictionary dictionary)
+    protected internal virtual void PaintClipboardData(IStgSerializable data, CadPen pen)
+    public virtual Object GetTransformData()
+    public virtual void Align(Object data, Vector2D sourceA, Vector2D sourceB, Vector2D destA, Vector2D destB, Boolean scale, Boolean copy)
+    public virtual void Mirror(Object data, Vector2D a, Vector2D b, Boolean copy)
+    public virtual void Move(Object data, Double x, Double y, Double z, Boolean copy)
+    public virtual void PaintTransformData(Object data, CadPen pen)
+    public virtual void Rotate(Object data, Vector2D basePoint, Double rotationAngle, Boolean copy)
+    public virtual void Scale(Object data, Vector2D basePoint, Double scaleFactorX, Double scaleFactorY, Boolean copy)
+    public virtual void Transform(Object data, Matrix transform, Boolean copy)
+    public virtual Boolean DragOver(String path)
+    public virtual Boolean DragDrop(String path)
+    public virtual Boolean SupportCopyProperties(Object obj)
+    public virtual Boolean SupportPasteProperties(Object obj, StgNode data)
+    public virtual void CopyProperties(Object obj, StgNode data)
+    public virtual void PasteProperties(Object obj, StgNode data)
+
+public class NullDeviceContext : DeviceContext
+    public NullDeviceContext(CadView cadview, Boolean supportRasterGraphics)
+    public Vector3D Pivot { get; set; }
+    public Matrix World { get; set; }
+    public Matrix View { get; set; }
+    public Matrix Projection { get; set; }
+    public Boolean Found { get; set; }
+    public Double DistanceSquared { get; }
+    public virtual void BeginRender()
+    protected virtual RasterBlock CreateRasterBlock(Int32 size, String fullpath, PixelFormat format)
+    public virtual void gString(Font font, String text)
+    protected virtual void OnVertex(Vector3F pt)
+    protected virtual void OnLine(Vector3F a, Vector3F b)
+    protected virtual void OnTriangle(Vector3F a, Vector3F b, Vector3F c)
+    public void SetClipRect(RectangleD value)
+    protected virtual void Dispose(Boolean disposing)
+    public virtual void BeginClip()
+    public virtual void EndClip()
+    public virtual void AddPolygonClip(Vector2F[] pline, Int32 count)
+    public virtual void gRaster(IRasterReference rst)
+
+public class NullDeviceContext3D : DeviceContext
+    public NullDeviceContext3D(CadView cadView)
+    public Ray3D Ray { get; set; }
+    public Ray3D LocalRay { get; }
+    public Vector3D Pivot { get; set; }
+    public Matrix World { get; set; }
+    public Boolean Found { get; set; }
+    public Double DistanceSquared { get; }
+    public Nullable<Triangle3D> FoundedTriangle { get; }
+    public Double SearchRadius { get; set; }
+    public virtual void AddPolygonClip(Vector2F[] pline, Int32 count)
+    public virtual void BeginClip()
+    public virtual void EndClip()
+    public virtual void gString(Font font, String text)
+    protected virtual RasterBlock CreateRasterBlock(Int32 size, String fullpath, PixelFormat format)
+    protected virtual void OnLine(Vector3F a, Vector3F b)
+    protected virtual void OnTriangle(Vector3F a, Vector3F b, Vector3F c)
+    protected virtual void OnVertex(Vector3F pt)
+    protected virtual void OnDrawUserIndexedPrimitives(PrimitiveType primitiveType, Vector3F[] vertexData, Byte[] colorData, Int32 vertexOffset, Int32 numVertices, Int32[] indexData, Int32 indexOffset, Int32 primitiveCount)
+    protected virtual void OnDrawUserPrimitives(PrimitiveType primitiveType, Vector3F[] vertexData, Byte[] colorData, Int32 colorSize, Int32 vertexOffset, Int32 primitiveCount)
+    public static Ray3D CreateLocalRay(Matrix world, Ray3D ray, Vector3D pivot)
+
+public class ObjectSnapEventArgs : EventArgs
+    public ObjectSnapEventArgs(ObjectSnaps snaps, Vector3D sourcePoint, Nullable<Vector3D> firstLinePoint, BoundingBox2D bounds)
+    public BoundingBox2D Bounds { get; }
+    public ObjectSnaps SourceSnaps { get; }
+    public Vector3D SourcePoint { get; }
+    public Nullable<Vector3D> FirstLinePoint { get; }
+    public List<IObjectDisjoiner> SnapObjects { get; }
+
+public delegate ObjectSnapEventHandler
+    public virtual void Invoke(Object sender, ObjectSnapEventArgs e)
+
+public enum ObjectSnapFlags
+    MarkerSnap = -1
+    None = 0
+    EndPoint = 1
+    MiddlePoint = 2
+    Center = 4
+    Node = 8
+    Quadrant = 16
+    Intersection = 32
+    Extension = 64
+    Insertion = 128
+    Perpendicular = 256
+    Tangent = 512
+    Nearest = 1024
+    Parallel = 2048
+    Ortho = 4096
+    Default = 1253
+
+public class ObjectSnaps
+    public ObjectSnaps(ObjectSnapFlags[] args)
+    public Boolean Item { get; set; }
+    public Boolean Terminated { get; }
+    public ObjectSnapFlags Flags { get; set; }
+
+public class OpenglDeviceContext : CadViewDeviceContext
+    public OpenglDeviceContext(Control cadview)
+    public Boolean CompatabilityGraphics { get; set; }
+    protected Boolean RenderTextureCompatability { get; }
+    public Boolean SupportRenderTexture { get; }
+    public Boolean Terminated { get; }
+    public Vector3D Pivot { get; set; }
+    public Matrix Projection { get; set; }
+    public Matrix View { get; set; }
+    public Matrix World { get; set; }
+    public Matrix Model { get; set; }
+    public Color Color { get; set; }
+    public Color BackColor { get; set; }
+    public Boolean FrontFaceCW { get; set; }

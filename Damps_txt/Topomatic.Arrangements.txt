@@ -1,0 +1,23 @@
+﻿// Topomatic.Arrangements.txt (часть 1)
+// Topomatic.Arrangements, версия 16.0.67.40
+
+=== namespace Topomatic.Arrangements ===
+
+public sealed class ArrangementModel : StateControllerObject
+    public const String MODEL_TYPE = arr
+    public ArrangementModel()
+    public Guid Id { get; set; }
+    public Drawing Drawing { get; }
+    public AlignmentRsf Rsf { get; }
+    public IList<String> ProjectSurfacesRelativePaths { get; }
+    public LayerLinks LayerLinks { get; }
+    public ImElementCollection ImCollection { get; }
+    Double Topomatic.Cad.Foundation.ICurve.Length { }
+    IStationing Topomatic.Cad.Foundation.Stationing.IStationingRepository.Stationing { }
+    IKilometers Topomatic.Cad.Foundation.Stationing.IKilometersRepository.Kilometers { }
+    public Boolean HasBasisCurve { get; set; }
+    public String BasisCurveRelativePath { get; set; }
+    public IStationingCurve BasisCurve { get; }
+    public void Dispose()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)

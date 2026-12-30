@@ -1,0 +1,23 @@
+﻿// Topomatic.Its.Core.txt (часть 1)
+// Topomatic.Its.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Its.Core ===
+
+public class ItsCoreModule : PluginInitializator
+    public ItsCoreModule()
+    public String SerializationKey { get; }
+    public void CreatePlugins(Alignment alignment)
+    public void ChangeAlignment(Alignment alignment)
+    public void RefreshRelativePath(Alignment alignment, URI folderUri)
+    public void GetRelativePaths(Alignment alignment, IList<String> paths)
+    public void ReplaceRelativePath(Alignment alignment, String oldValue, String newValue)
+    public void ClosePlugins(Alignment alignment)
+    public void CreatePlanLayers(Alignment alignment, AlgCompoundLayer compoundLayer)
+    public void CreateProfileLayers(Alignment alignment, AlgCompoundLayer compoundLayer)
+    public void CreateSectionLayers(Alignment alignment, AlgCompoundLayer compoundLayer)
+    public Boolean MergePlugins(Alignment origin, Alignment local, Alignment remote, Alignment result, VcsContext context)
+
+public sealed class ItsCorePluginHost : PluginHostInitializator
+    public ItsCorePluginHost()
+    public virtual void Initialize(PluginFactory factory)
+    protected virtual Type[] GetTypes()

@@ -1,0 +1,13 @@
+﻿// Topomatic.Acax.Export.Pdf.txt (часть 1)
+// Topomatic.Acax.Export.Pdf, версия 16.0.67.40
+
+=== namespace Topomatic.Acax.Export.Pdf ===
+
+public sealed class PdfExportProvider : DrawingExportProvider
+    public PdfExportProvider()
+    public String Alias { get; }
+    public String DisplayName { get; }
+    public String Extention { get; }
+    public Int32 Order { get; }
+    public virtual void SaveToStream(Stream stream, Drawing drawing, StgDocumentOperationEventHandler additionalSettings)
+    public static void SaveLayoutsStream(Stream stream, IEnumerable<DwgLayout> layouts, StgDocumentOperationEventHandler additionalSettings)

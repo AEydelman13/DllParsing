@@ -1,0 +1,158 @@
+﻿// Topomatic.Cartograms.Layers.txt (часть 1)
+// Topomatic.Cartograms.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Cartograms.Layers ===
+
+public class CartogramCompoundLayer : CompoundLayer
+    public static Guid Id
+    public CartogramCompoundLayer(String name)
+    public Cartogram Cartogram { get; set; }
+    public Drawing Drawing { get; }
+    public ILayer ActiveLayer { get; set; }
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    public Boolean RemoveLayer(ILayer layer)
+
+public class CartogramLayer : CadViewLayer
+    public static Guid Id
+    public CartogramLayer(String name)
+    public Cartogram Cartogram { get; set; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public CartogramSubLayer CellsLayer { get; }
+    public CartogramSubLayer NodesLayer { get; }
+    public CartogramSubLayer ContoursLayer { get; }
+    public CartogramSubLayer InfoLayer { get; }
+    public CartogramSubLayer NullLinesLayer { get; }
+    public CartogramSubLayer FillHatchLayer { get; }
+    public CartogramSubLayer CutHatchLayer { get; }
+    public CartogramSubLayer GridLayer { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnPaint(CadPen pen)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+
+public abstract class CartogramSubLayer
+    public CartogramSubLayer(CadViewLayer owner)
+    protected CartogramLayerStyleItem Style { get; }
+    public String Name { get; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public CadViewLayer Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public Cartogram Cartogram { get; }
+    public virtual IEnumerable<ILayer> GetSubLayers()
+
+=== namespace Topomatic.Cartograms.Layers.EditableItems ===
+
+public abstract class CartogramEiBaseController : EditableItemsController
+    public CartogramEiBaseController()
+    public Cartogram Cartogram { get; set; }
+    public CartogramLayerStyleItem Style { get; }
+    public virtual Vector2D GetNodeItemOffset(CartogramEditableItemsKey key)
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    public ILayer GetLayer()
+    protected CadColor OnGetColor()
+    protected EditableItemsWrapper CreateWrapper(EditableItemsKey editableItemsKey)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual IEnumerable<DwgEntity> GetDwgEntities(Drawing drawing, Double scale, BoundingBox2D sheetBounds, CartogramEditableItemsKey key)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected Boolean IsNullLineNode(Int32 index)
+
+public class CartogramEiBaseDrawer : EditableItemsDrawer
+    public Cartogram m_Cartogram
+    public CartogramEiBaseDrawer(CartogramEiBaseController controller, CadView cadView)
+    public static Vector2D GetTextPosition(Cartogram cartogram, Double scale, CartogramEditableItemsKey key)
+    public static String GetTextByKey(Cartogram cartogram, CartogramEditableItemsKey key)
+    public Boolean GetItemLimits(CartogramEditableItemsKey key, Vector2D offset, BoundingBox2D bounds)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public Boolean GetTextSize(CartogramEditableItemsKey key, Double width, Double height)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public void DrawItem(CadPen pen, CartogramEditableItemsKey key, Vector2D textOffset, Double additionalRotation, Boolean drawLeader, Vector2D positionOffset)
+    public static IEnumerable<DwgEntity> GetEntities(Drawing drawing, Cartogram cartogram, Double scale, CartogramEditableItemsKey key, Vector2D textOffset, CartogramEditableItem item)
+    public static DwgMText CreateMText(Drawing drawing, TextStandard textStd, Vector2D position, Double rotation, Double textSize, AttachmentPoint attPoint, String text, BackgroundFillType backFillType, CadColor backColor)
+
+public abstract class CartogramEiBaseWrapper : EditableItemsWrapper
+    public CartogramEiBaseWrapper(CartogramEiBaseController controller, EditableItemsKey key)
+    public Double AdditionalAngle { get; set; }
+    public Boolean DrawLeader { get; set; }
+    public Boolean Hidden { get; set; }
+    protected Boolean IsReadOnly { get; }
+    protected Boolean LeaderIsBrowsable { get; }
+    protected Boolean AngleIsBrowsable { get; }
+    protected Boolean HiddenIsBrowsable { get; }
+    public virtual String ToString()
+
+public class CartogramEiCutController : CartogramEiVolumeController
+    public static Guid c_Guid
+    public CartogramEiCutController()
+    public CartogramLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+
+public class CartogramEiEarthElevationsController : CartogramEiElevationController
+    public static Guid c_Guid
+    public CartogramEiEarthElevationsController(CartogramEiNodeController nodeController)
+    public CartogramLayerStyleItem Style { get; }
+    protected CartogramEditableItemsKey.eKeyType KeyType { get; }
+
+public abstract class CartogramEiElevationController : CartogramEiBaseController
+    public CartogramEiElevationController(CartogramEiNodeController nodeController)
+    protected CartogramEditableItemsKey.eKeyType KeyType { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public virtual Vector2D GetNodeItemOffset(CartogramEditableItemsKey key)
+
+public class CartogramEiFillController : CartogramEiVolumeController
+    public static Guid c_Guid
+    public CartogramEiFillController()
+    public CartogramLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+
+public class CartogramEiGridCellNumberController : CartogramEiBaseController
+    public static Guid c_Guid
+    public CartogramEiGridCellNumberController()
+    public CartogramLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+
+public class CartogramEiHiddenElementController : CartogramEiBaseController
+    public static Guid c_Guid
+    public CartogramEiHiddenElementController(CartogramEiNodeController nodeController)
+    public CartogramLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public virtual Vector2D GetNodeItemOffset(CartogramEditableItemsKey key)
+
+public class CartogramEiNodeController : CartogramEiBaseController
+    public static Guid c_Guid
+    public CartogramEiNodeController()
+    public CartogramLayerStyleItem Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+
+public class CartogramEiNodeWrapper : CartogramEiBaseWrapper
+    public CartogramEiNodeWrapper(CartogramEiBaseController controller, EditableItemsKey key)
+    public virtual String ToString()
+
+public class CartogramEiProjectElevationController : CartogramEiElevationController
+    public static Guid c_Guid
+    public CartogramEiProjectElevationController(CartogramEiNodeController nodeController)
+    public CartogramLayerStyleItem Style { get; }
+    protected CartogramEditableItemsKey.eKeyType KeyType { get; }
+
+public abstract class CartogramEiVolumeController : CartogramEiBaseController
+    protected CartogramEiVolumeController()
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+
+public class CartogramEiWorkElevationController : CartogramEiElevationController
+    public static Guid c_Guid
+    public CartogramEiWorkElevationController(CartogramEiNodeController nodeController)
+    public CartogramLayerStyleItem Style { get; }
+    protected CartogramEditableItemsKey.eKeyType KeyType { get; }
+
+=== namespace Topomatic.Cartograms.Layers.Wrappers ===
+
+public class NodeWrapper
+    public NodeWrapper(Int32 index, Cartogram cartogram)
+    public Vector2D Position { get; set; }
+    public Int32 Index { get; }
+    public Cartogram Cartogram { get; }
+    public virtual String ToString()

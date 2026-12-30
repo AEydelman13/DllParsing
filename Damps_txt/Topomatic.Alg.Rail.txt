@@ -1,0 +1,866 @@
+﻿// Topomatic.Alg.Rail.txt (часть 1)
+// Topomatic.Alg.Rail, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Rail ===
+
+public class BallastDepth : UndoObject
+    public BallastDepth(IAlignmentContainer owner)
+    public Int32 Count { get; }
+    public BallastDepthSection Item { get; set; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void Add(BallastDepthSection section)
+    public Boolean Remove(BallastDepthSection section)
+    public void Clear()
+    public Boolean TryGetSection(Double station, BallastDepthSection section)
+    public Boolean TryGetValue(Double station, Double elevation)
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerator<BallastDepthSection> GetEnumerator()
+
+public class BallastDepthSection : UndoObject
+    public BallastDepthSection(Object owner)
+    public BallastDepthSection(Object owner, Double station, Double ballastDepth)
+    public BallastDepthSection(Object owner, BallastDepthSection value)
+    public Double Station { get; set; }
+    public Double BallastDepth { get; set; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean Equals(BallastDepthSection other)
+
+public class BallastSoiling : UndoObject
+    public BallastSoiling(IAlignmentContainer owner)
+    public Int32 Count { get; }
+    public BallastSoilingSection Item { get; set; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void Add(BallastSoilingSection section)
+    public Boolean Remove(BallastSoilingSection section)
+    public void Clear()
+    public Boolean TryGetValue(Double station, Double elevation)
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerator<BallastSoilingSection> GetEnumerator()
+
+public class BallastSoilingSection : UndoObject
+    public BallastSoilingSection(Object parent)
+    public BallastSoilingSection(Object parent, Double station, Double ballastSoiling)
+    public BallastSoilingSection(Object parent, BallastSoilingSection value)
+    public Double Station { get; set; }
+    public Double BallastSoiling { get; set; }
+    public Alignment Alignment { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean Equals(BallastSoilingSection other)
+
+public enum Category
+    None = 0
+    Speedway = 1
+    Freight = 2
+    I = 3
+    II = 4
+    III = 5
+    IV = 6
+
+public class ExistingCant : UpdatableObject
+    public ExistingCant(Object owner)
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public ExistingCantValue Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerator<ExistingCantValue> GetEnumerator()
+    public Int32 IndexOf(ExistingCantValue item)
+    public void Insert(Int32 index, ExistingCantValue item)
+    public void RemoveAt(Int32 index)
+    public void Add(ExistingCantValue item)
+    public void Clear()
+    public Boolean Contains(ExistingCantValue item)
+    public void CopyTo(ExistingCantValue[] array, Int32 arrayIndex)
+    public Boolean Remove(ExistingCantValue item)
+
+public struct ExistingCantValue
+    public Double Station
+    public Double Value
+    public ExistingCantValue(Double station, Double value)
+    public ExistingCantValue(ExistingCantValue value)
+    public static ExistingCantValue LoadFromStg(StgNode stgNode)
+    public static ExistingCantValue LoadFromStg(StgNode stgNode, ExistingCantValue defaultValue)
+    public static void SaveToStg(ExistingCantValue prfNode, StgNode stgNode)
+    public static void SaveToStg(ExistingCantValue prfNode, StgNode stgNode, ExistingCantValue defaultValue)
+    public void SaveToStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode, ExistingCantValue defaultValue)
+    public Boolean Equals(ExistingCantValue other)
+
+public class FasteningsSection : UndoObject
+    public FasteningsSection(Object owner)
+    public FasteningsSection(Object owner, Double station)
+    public FasteningsSection(Object owner, FasteningsSection value)
+    public Double Station { get; set; }
+    public SectionCondition Condition { get; set; }
+    public FasteningParams Fastening { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public Boolean Equals(FasteningsSection other)
+
+public class FasteningsTable : UndoObject
+    public FasteningsTable(IAlignmentContainer owner)
+    public Int32 Count { get; }
+    public FasteningsSection Item { get; set; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void Add(FasteningsSection section)
+    public Boolean Remove(FasteningsSection section)
+    public void Clear()
+    public Int32 IndexOf(FasteningsSection value)
+    public Boolean TryGetSection(Double station, FasteningsSection section)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public IEnumerator<FasteningsSection> GetEnumerator()
+
+public class PermanentWay : UndoObject
+    public PermanentWay(IAlignmentContainer owner)
+    public RailsTable Rails { get; }
+    public FasteningsTable Fastenings { get; }
+    public SleepersTable Sleepers { get; }
+    public SleepersDistribution SleepersDistribution { get; }
+    public BallastDepth BallastDepth { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public Boolean TryGetValue(Double station, Boolean useDeepening, Double elevation)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public class PermanentWaySection : UndoObject
+    public PermanentWaySection(Object owner)
+    public PermanentWaySection(Object owner, Double station)
+    public PermanentWaySection(Object owner, PermanentWaySection value)
+    public Double Station { get; set; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public RailParams Rail { get; }
+    public SleeperParams Sleeper { get; }
+    public FasteningParams Fastening { get; }
+    public Double Height(Boolean useDeepening)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public Boolean Equals(PermanentWaySection other)
+
+public class RailAlignment : Alignment
+    public RailAlignment(INamedTransactable owner)
+    public BermsCollection Berms { get; }
+    public String Alias { get; }
+    public RailAlignmentType AlignmentType { get; set; }
+    public Category Category { get; set; }
+    public Boolean UseCustomDefaultRadius { get; set; }
+    public Double CustomDefaultRadius { get; set; }
+    public Boolean FakeProfileElevationOnCrossSection { get; set; }
+    public VirageTable VirageTable { get; }
+    public DrainTable DrainTable { get; }
+    public TrayLayoutTable TrayLayoutTable { get; }
+    public TrayTable TrayTable { get; }
+    public ReconstructionData ReconstructionData { get; }
+    public Boolean BallastDepthUnderSleeper { get; set; }
+    public PermanentWay ExistingPermanentWay { get; }
+    public PermanentWay ProjectPermanentWay { get; }
+    public RailsSegmentTable RailsSegmentTable { get; }
+    public RailsSegmentTable RailsSegmentsTableAfterWeld { get; }
+    public ExistingCant ExistingCant { get; }
+    public SurfaceClearence SurfaceClearence { get; }
+    public Boolean DynamicSurface { get; set; }
+    public Double DynamicProjectSurfaceUserFactorValue { get; set; }
+    public Boolean DynamicProjectSurfaceUseFactor { get; set; }
+    public RailDynamicSurfaceFactor DynamicSurfaceFactor { get; set; }
+    public GapsCollection DynamicSurfaceGaps { get; }
+    public TrainSpeeds TrainSpeeds { get; }
+    protected virtual AlgAlignmentKilometres CreateKilometres()
+    protected virtual AlignmentStyle CreateStyle()
+    protected virtual ITransitions CreateTransitions()
+    protected virtual AlgBaseStationing CreateStationing()
+    protected virtual Corridor CreateCorridor()
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+
+public enum RailAlignmentType
+    Project = 0
+    Existing = 1
+
+public static class RailConsts
+    public const String EDGE_PROFILE_NAME = По внутренней бровке водоотвода
+    public const String EDGE_PROFILE_DESCRIPTION = Профиль по внутренней бровке водоотвода
+    public const String LIB_PREFIX_RAILS = rails
+    public const String LIB_PREFIX_SLEEPERS = sleepers
+
+public enum RailDynamicSurfaceFactor
+    Light = 0
+    Medium = 1
+    Hard = 2
+    User = 3
+
+public static class RailExtensions
+    public static void Split(DrainTable table, Double station, DrainTable before, DrainTable after)
+    public static void Join(DrainTable table, AlignmentJoinType joinType, DrainTable first, DrainTable second, Double first_length, Double second_length)
+    public static void Split(TrainSpeeds speeds, Double station, TrainSpeeds before, TrainSpeeds after)
+    public static void Join(TrainSpeeds speeds, AlignmentJoinType joinType, TrainSpeeds first, TrainSpeeds second, Double first_length, Double second_length)
+    public static Double GetDefaultRadius(RailAlignment alignment, Boolean reconstruction)
+    public static Double GetDefaultRadius(RailAlignment alignment)
+
+public class RailsSection : UndoObject
+    public RailsSection(Object owner)
+    public RailsSection(Object owner, Double station)
+    public RailsSection(Object owner, RailsSection value)
+    public Double Station { get; set; }
+    public SectionCondition Condition { get; set; }
+    public RailParams Rail { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public Boolean Equals(RailsSection other)
+
+public class RailsSegment : UndoObject
+    public RailsSegment(Object owner)
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public String Name { get; set; }
+    public RailsSegmentType Type { get; set; }
+    public RailsSegmentStatus Status { get; set; }
+    public Int32 UnitCount { get; set; }
+    public Double Length { get; }
+    public Double LeftLength { get; }
+    public Double RightLength { get; }
+    public Double UnitLength { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public Boolean Equals(RailsSegment other)
+    public static Double GetJointlesswayRailLength(Alignment alignment, Double startSta, Double endSta, Boolean left)
+    public static Double ApproximateLength(Alignment alignment, Double station, Double length)
+
+public enum RailsSegmentStatus
+    Exist = 0
+    Project = 1
+    Rebuild = 2
+
+public class RailsSegmentTable : UndoObject
+    public RailsSegmentTable(Object owner)
+    public RailsSegment Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public void Clear()
+    public void Add(RailsSegment segment)
+    public void Insert(Int32 index, RailsSegment segment)
+    public void RemoveAt(Int32 index)
+    public Int32 FindIndex(Double sta)
+    public Int32 IndexOf(RailsSegment segment)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public IEnumerator<RailsSegment> GetEnumerator()
+
+public enum RailsSegmentType
+    Common = 0
+    JointedRails = 1
+    RailsString = 2
+    RailsUnit = 3
+
+public class RailsTable : UndoObject
+    public RailsTable(IAlignmentContainer owner)
+    public Int32 Count { get; }
+    public RailsSection Item { get; set; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void Add(RailsSection section)
+    public Boolean Remove(RailsSection section)
+    public void Clear()
+    public Int32 IndexOf(RailsSection value)
+    public Boolean TryGetSection(Double station, RailsSection section)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public IEnumerator<RailsSection> GetEnumerator()
+
+public class RailTransition : Transition
+    public RailTransition(RailTransitions transitions)
+    public IEnumerable<TransitionViolation> Violations { get; }
+    public static void CheckGeometry(RailTransitionsRestrictions restrictions, PlanLine plan, ProjectProfile profile, List<TransitionViolation> violations)
+    protected internal void SetUpdateViolations(Boolean value)
+    public virtual void Clear()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void Join(AlignmentJoinType joinType, Transition first, Double firstLength, Transition second, Double secondLength)
+    public virtual void Split(Double station, Transition before, Transition after)
+    public virtual void CopyFrom(Transition transition, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    public virtual Boolean EqualsWith(Transition transition, Double station)
+    public virtual Boolean EqualsWith(Transition transition, Double startStation, Double endStation, Boolean includeStart, Boolean includeEnd)
+    protected virtual AgProfile CreateAgProfile()
+    protected virtual DynamicProfile CreateDynamicEgProfile()
+    protected virtual FixedPoints CreateFixedPoints()
+    protected virtual GapsCollection CreateGaps()
+    protected virtual IOffset CreateOffset()
+    protected virtual ProjectProfile CreateProjectProfile()
+
+public class RailTransitions : UndoObject
+    public const Int32 TrasitionsCount = 17
+    public const Int32 trCL = 0
+    public const Int32 trL1 = 1
+    public const Int32 trR1 = 2
+    public const Int32 trL2 = 3
+    public const Int32 trR2 = 4
+    public const Int32 trL3 = 5
+    public const Int32 trR3 = 6
+    public const Int32 trL4 = 7
+    public const Int32 trR4 = 8
+    public const Int32 trL5 = 9
+    public const Int32 trR5 = 10
+    public const Int32 trL6 = 11
+    public const Int32 trR6 = 12
+    public const Int32 trL7 = 13
+    public const Int32 trR7 = 14
+    public const Int32 trL8 = 15
+    public const Int32 trR8 = 16
+    public RailTransitions(Object owner)
+    public RailTransitionsRestrictions Restrictions { get; }
+    public Int32 Count { get; }
+    public Transition Item { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void Clear()
+    public void RefreshViolations()
+    public Int32 IndexOf(Transition item)
+    public Int32 GetNext(Int32 index)
+    public Int32 GetPrevious(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class ReconstructionData : UndoObject
+    public ReconstructionData(Object owner)
+    public Double MinBallastDepth { get; set; }
+    public BallastSoiling ExistBallastSoiling { get; }
+    public Boolean ShowBallastLine { get; set; }
+    public Boolean ShowRatedRailHeadLine { get; set; }
+    public Object Owner { get; set; }
+    public Boolean GetExistRailHeadLine(List<Vector3D> existRailHeadLine)
+    public Boolean GetExistBallastLine(List<Vector3D> ballastLine)
+    public Double GetRatedRailHeadElevation(Double station)
+    public Boolean GetRatedRailHeadLine(List<Vector3D> ratedRailHeadLine)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public struct SleepersDistribution.RuleItem
+    public Double Radius
+    public Int32 SpeedWay
+    public Int32 Freight
+    public Int32 CategoryI
+    public Int32 CategoryII
+    public Int32 CategoryIII
+    public Int32 CategoryIV
+    public static SleepersDistribution.RuleItem LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum SleepersDistribution.RuleType
+    User = 0
+    CPT_53 = 1
+    SP_119_13330_2017 = 2
+    SP_37_13330_2012 = 3
+
+public enum SectionCondition
+    New = 0
+    Used = 1
+
+public class SleepersDistribution : UndoObject
+    public SleepersDistribution(IAlignmentContainer owner)
+    public IList<SleepersDistribution.RuleItem> UserRule { get; }
+    public SleepersDistribution.RuleType LastRule { get; set; }
+    public Int32 Count { get; }
+    public SleepersDistributionSection Item { get; set; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public static IList<SleepersDistribution.RuleItem> CreateItems(SleepersDistribution.RuleType ruleType)
+    public static IList<KeyValuePair<Double, Int32>> PrepareSleeperCount(Alignment alignment, Category category, SleepersDistribution.RuleType ruleType, IList<SleepersDistribution.RuleItem> userRuleValues)
+    public void Add(SleepersDistributionSection section)
+    public Boolean Remove(SleepersDistributionSection section)
+    public void Clear()
+    public Boolean TryGetSection(Double station, SleepersDistributionSection section)
+    public Boolean TryGetValue(Double station, Int32 sleepersCount)
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerator<SleepersDistributionSection> GetEnumerator()
+    nested: RuleItem
+    nested: RuleType
+
+public class SleepersDistributionSection : UndoObject
+    public SleepersDistributionSection(Object owner)
+    public SleepersDistributionSection(Object owner, Double station)
+    public SleepersDistributionSection(Object owner, Double station, Int32 sleepersCount)
+    public SleepersDistributionSection(Object parent, SleepersDistributionSection value)
+    public Double Station { get; set; }
+    public Int32 SleepersCount { get; set; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean Equals(SleepersDistributionSection other)
+
+public class SleepersSection : UndoObject
+    public SleepersSection(Object owner)
+    public SleepersSection(Object owner, Double station)
+    public SleepersSection(Object owner, SleepersSection value)
+    public Double Station { get; set; }
+    public SectionCondition Condition { get; set; }
+    public SleeperParams Sleeper { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public Boolean Equals(SleepersSection other)
+
+public class SleepersTable : UndoObject
+    public SleepersTable(IAlignmentContainer owner)
+    public Int32 Count { get; }
+    public SleepersSection Item { get; set; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public void Add(SleepersSection section)
+    public Boolean Remove(SleepersSection section)
+    public void Clear()
+    public Int32 IndexOf(SleepersSection value)
+    public Boolean TryGetSection(Double station, SleepersSection section)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public IEnumerator<SleepersSection> GetEnumerator()
+
+public class SurfaceClearence : UpdatableObject
+    public SurfaceClearence(Object owner)
+    public IDictionary<Int32, Double> Distances { get; }
+    public Double LeftSize { get; set; }
+    public Double RightSize { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Rail.Berm ===
+
+public abstract class BaseBerm : CrsLinearObject
+    public BaseBerm(Object owner, String uid)
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public BermSide Side { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual void RegisterParameters(AlignmentParameters prms)
+    protected virtual void RemoveParameters(AlignmentParameters prms)
+    nested: ValueItem
+
+public class BermsCollection : CrsLinearObjects<BaseBerm>
+    public BermsCollection(Alignment owner)
+    public HeatingBerm AddHeatingBerm(String uid)
+    public StrengthenBerm AddStreghteningBerm(String uid)
+    public DrainageBerm AddDrainageBerm(String uid)
+    public ExistingSlopeBerm AddExistingSlopeBerm(String uid)
+    public TwoLayerBerm AddTwoLayerBerm(String uid)
+    protected virtual BaseBerm LoadItem(StgNode node)
+    protected virtual void SaveItem(BaseBerm item, StgNode node)
+
+public enum BermSide
+    Left = 0
+    Right = 1
+
+public class DrainageBerm : LinearBerm
+    public DrainageBerm(Object owner, String uid)
+    public DoubleParameter Elevation { get; }
+    protected virtual void RegisterParameters(AlignmentParameters prms)
+    protected virtual void RemoveParameters(AlignmentParameters prms)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ExistingSlopeBerm : LinearBerm
+    public ExistingSlopeBerm(Object owner, String uid)
+    public DoubleParameter Height { get; }
+    protected virtual void RegisterParameters(AlignmentParameters prms)
+    protected virtual void RemoveParameters(AlignmentParameters prms)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class HeatingBerm : LinearBerm
+    public HeatingBerm(Object owner, String uid)
+    public DoubleParameter Height { get; }
+    protected virtual void RegisterParameters(AlignmentParameters prms)
+    protected virtual void RemoveParameters(AlignmentParameters prms)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class LinearBerm : BaseBerm
+    public LinearBerm(Object owner, String uid)
+    public DoubleParameter Length { get; }
+    public DoubleParameter SecondLayerHeight { get; }
+    public DoubleParameter SlopeInclination { get; }
+    public DoubleParameter LedgeInclination { get; }
+    protected virtual void RegisterParameters(AlignmentParameters prms)
+    protected virtual void RemoveParameters(AlignmentParameters prms)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class StrengthenBerm : LinearBerm
+    public StrengthenBerm(Object owner, String uid)
+    public DoubleParameter Delta { get; }
+    protected virtual void RegisterParameters(AlignmentParameters prms)
+    protected virtual void RemoveParameters(AlignmentParameters prms)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class TwoLayerBerm : LinearBerm
+    public TwoLayerBerm(Object owner, String uid)
+    public DoubleParameter Height { get; }
+    public DoubleParameter FirstLayerHeight { get; }
+    protected virtual void RegisterParameters(AlignmentParameters prms)
+    protected virtual void RemoveParameters(AlignmentParameters prms)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public struct BaseBerm.ValueItem
+    public Double Station
+    public Double Value
+
+=== namespace Topomatic.Alg.Rail.Drain ===
+
+public class Drain : UpdatableObject
+    public Drain(Object owner)
+    public Drain(Object parent, Drain drain)
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public String Construction { get; set; }
+    public String BottomIn { get; set; }
+    public String BottomOut { get; set; }
+    public String EdgeNode { get; set; }
+    public Int32 TransitionIndex { get; set; }
+    public DrainSide Side { get; }
+    public DrainType Type { get; set; }
+    public Boolean Strengthened { get; set; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public Boolean StationInside(Double station)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean Equals(Drain other)
+
+public enum DrainSide
+    Left = 0
+    Right = 1
+
+public class DrainTable : UpdatableObject
+    public DrainTable(Object owner)
+    public Drain Item { get; set; }
+    public Object Owner { get; set; }
+    Boolean System.Collections.IList.IsFixedSize { }
+    Boolean System.Collections.IList.IsReadOnly { }
+    Object System.Collections.IList.Item { }
+    public Int32 Count { get; }
+    Boolean System.Collections.ICollection.IsSynchronized { }
+    Object System.Collections.ICollection.SyncRoot { }
+    public Alignment Alignment { get; }
+    public void Add(Drain drain)
+    public void Remove(Int32 index)
+    public Boolean IsValid()
+    public void Clear()
+    public IEnumerator GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum DrainType
+    Drain = 0
+    Ditch = 1
+    Tray = 2
+
+=== namespace Topomatic.Alg.Rail.LibraryTypes ===
+
+public class FasteningParams : TypedObjectField
+    public static TypedObject Default
+    public FasteningParams(ITransactable owner)
+    public FasteningParams(ITransactable owner, TypedObject obj)
+    public String Caption { get; }
+    public Double TiePlateTop { get; set; }
+    public Double TiePlateMid { get; set; }
+    public Double TiePlateBot { get; set; }
+
+public class RailParams : TypedObjectField
+    public RailParams(ITransactable owner)
+    public RailParams(ITransactable owner, TypedObject obj)
+    public TypedObject DefaultP50 { get; }
+    public TypedObject DefaultP65 { get; }
+    public String Caption { get; }
+    public Double Height { get; set; }
+
+public class SleeperParams : TypedObjectField
+    public static TypedObject Default
+    public SleeperParams(ITransactable owner)
+    public SleeperParams(ITransactable owner, TypedObject obj)
+    public String Caption { get; }
+    public TypedObject Material { get; set; }
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public Double Length { get; set; }
+    public Double Depth { get; set; }
+
+=== namespace Topomatic.Alg.Rail.Restrictions ===
+
+public class RailTransitionsRestrictions : UpdatableObject
+    public RailTransitionsRestrictions(Object owner)
+    public RailTransitionsRestrictions(Object owner, RailTransitionsRestrictions restirctions)
+    public Boolean CheckDeltaGrade { get; set; }
+    public Double DeltaGradeTop { get; set; }
+    public Double DeltaGradeBottom { get; set; }
+    public Boolean CheckMaxGrade { get; set; }
+    public Double MaxGradeForward { get; set; }
+    public Double MaxGradeBackward { get; set; }
+    public Boolean CheckMinLength { get; set; }
+    public Boolean MinLengthUseRadius { get; set; }
+    public Double MinLength { get; set; }
+    public Boolean CheckDsm { get; set; }
+    public Double TrainLength { get; set; }
+    public Boolean CheckPlanProfileCurveCross { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Rail.Style ===
+
+public enum RailProfileStyle.CurveShowMode
+    Default = 0
+    ArcInTop = 1
+    None = 2
+
+public class DrainageStyle : AlignmentLayerStyleItem
+    public DrainageStyle(AlignmentStyle owner)
+    public CadColor LineColor { get; set; }
+    public CadColor CaptionColor { get; set; }
+    public CadColor BreakColor { get; set; }
+    public String TextStandard { get; }
+    public Int32 ElevationDigits { get; set; }
+    public Int32 LengthDigits { get; set; }
+    public Int32 GradeDigits { get; set; }
+    public Boolean RoundGrades { get; set; }
+    public String StandardName { get; }
+    public String ElevationToStr(Double elevation)
+    public String LengthToStr(Double length)
+    public String GradeToStr(Double grade)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class RailAlignmentStyle : AlignmentStyle
+    public RailAlignmentStyle(RailAlignment owner)
+    public RailSurfaceClearenceStyle SurfaceClearenceStyle { get; }
+    public RailProfileStyle RailProfileStyle { get; }
+    public DrainageStyle DrainageStyle { get; }
+    public IEnumerable<AlignmentLayerStyleItem> LayerStyles { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual IEnumerable<AlignmentStyleItem> GetStyles()
+
+public class RailProfileStyle : AlignmentStyleItem
+    public RailProfileStyle(AlignmentStyle owner)
+    public RailProfileStyle.CurveShowMode CurvesShowMode { get; set; }
+    public Boolean ShowRadius { get; set; }
+    public Boolean ShowZone { get; set; }
+    public CadColor TransitionCurveColor { get; set; }
+    public CadColor VerticalCurveColor { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    nested: CurveShowMode
+
+public class RailSurfaceClearenceStyle : AlignmentLayerStyleItem
+    public RailSurfaceClearenceStyle(AlignmentStyle owner)
+    public CadColor TextColor { get; set; }
+    public String TextStandardName { get; }
+    public Boolean DrawLines { get; set; }
+    public Boolean DrawCircle { get; set; }
+    public String StandardName { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Rail.SystemClasses ===
+
+public class DsmCalcer
+    public DsmCalcer(PlanLine planLine, Double trainLength)
+    public Double GetDsm(Double sta1, Double sta2)
+
+=== namespace Topomatic.Alg.Rail.Trains ===
+
+public struct TrainSpeed
+    public Double Station
+    public Double Passenger
+    public Double Cargo
+    public Double Empty
+    public TrainSpeed(Double station, Double passenger, Double cargo, Double empty)
+    public TrainSpeed(TrainSpeed speed)
+    public static TrainSpeed LoadFromStg(StgNode node)
+    public static void SaveToStg(StgNode node, TrainSpeed value)
+    public Boolean Equals(TrainSpeed other)
+
+public class TrainSpeeds : UndoObject
+    public TrainSpeeds(Object owner)
+    public TrainSpeed Item { get; set; }
+    public Alignment Alignment { get; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Object Owner { get; set; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public Nullable<Double> FindCargoSpeed(Double sta1, Double sta2)
+    public void Add(TrainSpeed item)
+    public void Clear()
+    public Boolean Contains(TrainSpeed item)
+    public void CopyTo(TrainSpeed[] array, Int32 arrayIndex)
+    public IEnumerator<TrainSpeed> GetEnumerator()
+    public Int32 IndexOf(TrainSpeed item)
+    public void Insert(Int32 index, TrainSpeed item)
+    public void LoadFromStg(StgNode node)
+    public Boolean Remove(TrainSpeed item)
+    public void RemoveAt(Int32 index)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Rail.Tray ===
+
+public class Tray : UpdatableObject
+    public Tray(Object owner)
+    public Tray(Object owner, Double length, Double height)
+    public Tray(Object owner, Tray value)
+    public Double Length { get; }
+    public Double Height { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean Equals(Tray other)
+
+public class TrayCollection : UpdatableObject
+    public TrayCollection(TrayTable trayTable)
+    public Int32 Item { get; set; }
+    public Int32 Count { get; }
+    public Double Length { get; }
+    public Object Owner { get; set; }
+    public void Add(Int32 value)
+    public void Insert(Int32 index, Int32 value)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public Double GetLengthAt(Int32 index)
+    public Int32 FindIndex(Double sta)
+    public Boolean TryGetTrayHeight(Double sta, Double value)
+    public void GetTrayCount(Int32[] counts)
+    public void GetIntervals(List<TrayCollection.TrayInterval> intervals)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: TrayInterval
+
+public struct TrayCollection.TrayInterval
+    public Double StartSta
+    public Double EndSta
+    public Int32 Type
+    public Int32 Count
+    public TrayCollection.TrayInterval(Double startSta, Double endSta, Int32 type, Int32 count)
+
+public class TrayLayout : UpdatableObject
+    public TrayLayout(Object owner)
+    public TrayLayout(Object owner, Int32 transitionIndex, Double startSta, Double endSta, Boolean fromEdge, TrayCollection trayCollection)
+    public Alignment Alignment { get; }
+    public Int32 TransitionIndex { get; set; }
+    public Double StartSta { get; set; }
+    public Double EndSta { get; set; }
+    public Boolean FromEdge { get; set; }
+    public TrayCollection TrayCollection { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean Equals(TrayLayout other)
+
+public class TrayLayoutTable : UpdatableObject
+    public TrayLayoutTable(Object owner)
+    public TrayLayout Item { get; set; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public void Add(TrayLayout trayLayout)
+    public void Clear()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class TrayTable : UpdatableObject
+    public TrayTable(Object owner)
+    public Tray Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public void Add(Tray tray)
+    public void Clear()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Rail.Vcs ===
+
+public class RailConflictResolver : AlgConflictResolver
+    public RailConflictResolver()
+    protected virtual Boolean ResolveTransition(Transition origin, Transition local, Transition remote, Transition result, VcsContext context)
+    public virtual Boolean ResolveConflict(Alignment origin, Alignment local, Alignment remote, Alignment result, VcsContext context)
+
+=== namespace Topomatic.Alg.Rail.Virage ===
+
+public class Virage : UpdatableObject
+    public Virage(Object owner)
+    public Virage(Object owner, String name, Double startSta, Double endSta, Double l1, Double l2, VirageDirection dir)
+    public Virage(Object owner, Virage virage)
+    public String Name { get; set; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public Double L1 { get; set; }
+    public Double L2 { get; set; }
+    public Double Elevation { get; set; }
+    public Double Offset { get; set; }
+    public Double BallastOffset { get; set; }
+    public VirageDirection Direction { get; set; }
+    public Double Radius { get; set; }
+    public Double Velocity { get; set; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean Equals(Virage other)
+
+public enum VirageDirection
+    Left = 0
+    Right = 1
+
+public class VirageTable : UpdatableObject
+    public VirageTable(Object owner)
+    public Virage Item { get; }
+    public Int32 Count { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    public Boolean IsFixedSize { get; }
+    public Boolean IsReadOnly { get; }
+    Object System.Collections.IList.Item { }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    public void Add(Virage virage)
+    public void Remove(Virage virage)
+    public void Clear()
+    public void Refresh()
+    public IEnumerator GetEnumerator()
+    public Int32 Add(Object value)
+    public Boolean Contains(Object value)
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+    public void CopyTo(Array array, Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)

@@ -1,0 +1,95 @@
+﻿// Topomatic.Ifc.Layer.txt (часть 1)
+// Topomatic.Ifc.Layer, версия 16.0.67.40
+
+=== namespace Topomatic.Ifc.Layer ===
+
+public class AffineAttachment
+    public AffineAttachment()
+    public Vector3D BasePosition { get; set; }
+    public Vector3D Translation { get; set; }
+    public Double Rotation { get; set; }
+    public Double Scale { get; set; }
+    public Matrix Transformation { get; }
+
+public class Attachment
+    public Attachment()
+    public Boolean UseCoordinateTransformation { get; set; }
+    public AffineAttachment Affine { get; }
+    public CoordinateTransformationAttachment CoordinateTransformation { get; }
+    public AffineAttachment GetAffine()
+    public Attachment Clone()
+    public virtual Boolean Equals(Object obj)
+
+public abstract class AttachmentDynamicDrawer
+    protected Attachment m_Attachment
+    protected CadViewLayer m_Layer
+    protected AttachmentDynamicDrawer()
+    public Attachment Attachment { get; }
+    public static AttachmentDynamicDrawer Create(Object model, CadViewLayer layer)
+    public abstract void DrawMove(CadPen pen, Vector3D delta)
+    public abstract void DrawRotate(CadPen pen, Vector2D basePoint, Double angle)
+    public abstract void DrawChangeBasePoint(CadPen pen, Vector2D basePoint)
+    public abstract void DrawScale(CadPen pen, Double scale)
+
+public class CoordinateTransformationAttachment
+    public CoordinateTransformationAttachment()
+    public HorizontalCoordinateSystem Source { get; set; }
+    public HorizontalCoordinateSystem Target { get; set; }
+    public CoordinateTransformation GetCoordinateTransformation()
+
+public class DrawingPlanLayer : DrawingLayer
+    public DrawingPlanLayer(String name)
+    public String Name { get; }
+    public Boolean Enable { get; }
+    public Drawing Drawing { get; set; }
+    public Attachment Attachment { get; set; }
+    public Object Model { get; }
+    public void PaintSpaceDynamic(CadPen pen)
+
+public class DwgDynamicDrawer : AttachmentDynamicDrawer
+    public DwgDynamicDrawer()
+    public virtual void DrawMove(CadPen pen, Vector3D delta)
+    public virtual void DrawRotate(CadPen pen, Vector2D basePoint, Double angle)
+    public virtual void DrawChangeBasePoint(CadPen pen, Vector2D basePoint)
+    public virtual void DrawScale(CadPen pen, Double scale)
+
+public interface IAttachable
+    public Object Model { get; }
+    public Attachment Attachment { get; set; }
+
+public class IfcDynamicDrawer : AttachmentDynamicDrawer
+    public IfcDynamicDrawer(IfcProject ifcProject)
+    public virtual void DrawMove(CadPen pen, Vector3D delta)
+    public virtual void DrawRotate(CadPen pen, Vector2D basePoint, Double angle)
+    public virtual void DrawChangeBasePoint(CadPen pen, Vector2D basePoint)
+    public virtual void DrawScale(CadPen pen, Double scale)
+
+public class IfcLayer : CadViewLayer
+    public static Guid Guid
+    public IfcLayer(String name)
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public IfcProject Project { get; set; }
+    public Attachment Attachment { get; set; }
+    public Object Model { get; }
+    public static IfcLayer GetLayer(CadView cadView)
+    public static IEnumerable<IfcLayer> GetLayers(CadView cadview)
+    public virtual void Dispose()
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual Boolean OnGetLimits3d(BoundingBox3D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+    // <не удалось прочитать члены: Сигнатура тела и объявления в реализации метода не совпадают.  Тип: "Topomatic.Ifc.IfcItem".  Сборка: "Topomatic.Ifc, Version=16.0.67.40, Culture=neutral, PublicKeyToken=e252492115b01327".>

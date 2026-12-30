@@ -1,0 +1,326 @@
+﻿// Topomatic.Dwg.Smt.txt (часть 1)
+// Topomatic.Dwg.Smt, версия 16.0.67.40
+
+=== namespace Topomatic.Dwg.Smt ===
+
+public sealed class AcadLinetype : OffsetedObject
+    public DwgLinetype Linetype { get; }
+    public CadColor Color { get; set; }
+    public Lineweight Lineweight { get; set; }
+    public Double Width { get; set; }
+    public SemanticDependencyProperty Scale { get; }
+    public virtual void Assign(OffsetedObject source)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public sealed class AreaSign
+    public AreaSign()
+    public AreaSign(IDwgDatabase database)
+    public IDwgDatabase Database { get; }
+    public DwgBlock Block { get; set; }
+    public DwgLinetype Linetype { get; set; }
+    public CadColor LinetypeColor { get; set; }
+    public Lineweight LinetypeLineweight { get; set; }
+    public Double LinetypeWidth { get; set; }
+    public SemanticDependencyProperty LinetypeScale { get; }
+    public Vector2D RepeatGrid { get; set; }
+    public CadColor BackgroundColor { get; set; }
+    public HatchPattern HatchPattern { get; set; }
+    public Single HatchScale { get; set; }
+    public Single HatchRotation { get; set; }
+    public CadColor HatchColor { get; set; }
+    public Transparency Transparency { get; set; }
+    public static AreaSign LoadFromStream(BinaryReader reader)
+    public void Assign(AreaSign source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class AreaSignCache
+    public AreaSignCache(AreaSign pattern, BoundaryPathList boundary, Double scale, Double rotation, Int32 density)
+    public AreaSignCache(AreaSign pattern, BoundaryPathList boundary, Double scale, Double rotation, CadColor layerColor, CadColor blockColor, Int32 density, Double elevation)
+    public AreaSignCache(AreaSign pattern, BoundaryPathList boundary, Double scale, Double rotation, CadColor layerColor, CadColor blockColor, Int32 density, Double elevation, SemanticDataSet semantic)
+    public AreaSignCache(AreaSign pattern, BoundaryPathList boundary, Double scale, Double rotation, CadColor layerColor, CadColor blockColor, Transparency layerTransparency, Transparency blockTransparency, Int32 density, Double elevation, SemanticDataSet semantic)
+    public void Paint(CadPen pen, Boolean enable)
+    public void Layout(DwgBlock block)
+    public void Layout(DwgBlock block, Double elevation)
+    public void Dispose()
+
+public class AreaSigns : DwgConventionalSigns<AreaSign>
+    public AreaSigns(IDwgDatabase owner)
+    String ActiveSatelite { }
+    protected internal virtual AreaSign CreateConventionalSign(IDwgDatabase owner)
+    public UInt32 Syncronize(AreaSignxLibraryNode node)
+
+public static class AreaSignUtils
+    public static Boolean GetHatchByName(String hatchName, AreaSign areaSign, Guid areaSignId)
+    public static Boolean GetHatchById(Guid areaSignId, AreaSign areaSign, String areaSignName)
+    public static Boolean GetHatchName(AreaSign areaSign, Guid areaSignId, String areaSignName)
+
+public sealed class AreaSignxLibrary : xLibraryCollection<AreaSignxLibraryNode>
+    public AreaSignxLibrary(String environment)
+    public AreaSignxLibrary Current { get; }
+    public String LibraryName { get; }
+    protected String DefaultContentExtention { get; }
+
+public sealed class AreaSignxLibraryNode : MapSignxNode<AreaSign>
+    public const String AreaSignDefaultTag = AreaSign
+    public AreaSignxLibraryNode()
+
+public sealed class BlockLinetype : OffsetedObject
+    public DwgBlock Block { get; }
+    public Double Rotation { get; set; }
+    public Double Scale { get; set; }
+    public Boolean AbsoluteRotation { get; set; }
+    public Boolean FlipElevations { get; set; }
+    public Boolean AutoRotation { get; set; }
+    public BlockLinetypeItemAttachment Attachment { get; set; }
+    public virtual void Assign(OffsetedObject source)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public enum BlockLinetypeItemAttachment
+    Start = 0
+    End = 1
+    Middle = 2
+    First = 3
+    Last = 4
+
+public class BlockReference : DwgObject
+    public BlockReference(IDwgDatabase database, UInt32 block)
+    public BlockReference(IDwgDatabase database)
+    public IDwgDatabase Database { get; }
+    public String ObjectName { get; }
+    public DwgBlock Block { get; set; }
+    public String OriginalName { get; set; }
+    public CadColor OriginalColor { get; set; }
+    public Lineweight OriginalLineweight { get; set; }
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public virtual Boolean UseReference(DwgObject obj)
+
+public class DesignStandards
+    public static DesignStandards Default
+    public DesignStandards()
+    public DesignStandards Instance { get; set; }
+    public IEnumerable<String> LayerStandardsKeys { get; }
+    public IEnumerable<String> TextStandardsKeys { get; }
+    public void ClearLayers()
+    public void ClearTexts()
+    public LayerStandard AddLayerStandard(String id)
+    public LayerStandard GetLayerStandard(String id)
+    public Boolean ActivateLayer(Drawing drawing, String id)
+    public TextStandard AddTextStandard(String id)
+    public TextStandard GetTextStandard(String id)
+    public TextStandard GetOrCreateTextStandard(String id)
+    public Boolean ActivateTextStyle(Drawing drawing, String id)
+    public DwgLayer GetDwgLayer(Drawing drawing, String id)
+    public DwgLayer GetOrCreateDwgLayer(Drawing drawing, String id, Boolean defaultVisible, Boolean defaultEnable)
+    public DwgStyle GetOrCreateDwgTextStyle(Drawing drawing, TextStandard standard)
+    public DwgStyle GetOrCreateDwgTextStyle(Drawing drawing, TextStandard standard, Double height)
+
+public abstract class DwgConventionalSigns<T> : DwgNamedCollection<DwgConventionalSign<T>>
+    public DwgConventionalSigns(IDwgDatabase owner)
+    String ActiveSatelite { }
+    protected virtual DwgConventionalSign<T> CreateInstance(String name)
+    public DwgConventionalSign<T> Add(String name, String description)
+    protected internal abstract T CreateConventionalSign(IDwgDatabase owner)
+
+public sealed class DwgConventionalSign<T> : DwgNamedObject
+    public DwgConventionalSign(DwgConventionalSigns<T> owner, String name)
+    public String ObjectName { get; }
+    public String Description { get; set; }
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public T SelectConventionalSign(Double scale)
+    public T SelectConventionalSign(Double scale, String satelite)
+    public IEnumerable<String> GetSatelites()
+
+public static class DwgSmtExtentions
+    public static AreaSign GetAreaSign(ImDocument doc)
+    public static LinearSign GetLinearSign(ImDocument doc)
+
+public interface IResolvable
+    public abstract void Copy(Object obj, ReferencesContext context)
+
+public class LayerStandard
+    public LayerStandard()
+    public String Description { get; set; }
+    public String Layer { get; set; }
+    public CadColor Color { get; set; }
+    public Lineweight Lineweight { get; set; }
+    public void Activate(Drawing drawing)
+    public DwgLayer GetDwgLayer(Drawing drawing)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Assign(LayerStandard other)
+
+public abstract class LegendBlockCreator
+    public LegendBlockCreator()
+    public Boolean IsEmpty { get; }
+    public String Description { get; }
+    protected abstract BoundingBox2D LayoutColumn(DwgBlock space, Single width, Int32 column, Int32 row)
+    protected abstract Int32 RowsCount()
+    public abstract void Init(BoundingBox2D frame, Matrix matrix)
+    public void Layout(DwgBlock block, Single[] columns)
+
+public sealed class LinearSign
+    public LinearSign()
+    public LinearSign(IDwgDatabase database)
+    public Int32 Count { get; }
+    public OffsetedObject Item { get; }
+    public AcadLinetype AddAcadLinetype(LinetypePattern linetype, String name, String description)
+    public BlockLinetype AddBlockLinetype(DwgBlock block, String name, String description)
+    public Boolean Remove(OffsetedObject item)
+    public Int32 IndexOf(OffsetedObject item)
+    public void SetIndex(OffsetedObject item, Int32 index)
+    public void Copy(Object obj, ReferencesContext context)
+    public void Assign(LinearSign source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerator<OffsetedObject> GetEnumerator()
+
+public sealed class LinearSignCache
+    public LinearSignCache(LinearSign pattern, IPolyline3D polyline, Double scale, Double rotation, CadColor layer, CadColor block, SemanticDataSet semantic)
+    public LinearSignCache(LinearSign pattern, IPolyline3D polyline, Double scale, Double rotation, CadColor layer, CadColor block, Transparency transparency, SemanticDataSet semantic)
+    public void Paint(CadPen pen)
+    public void Paint(CadPen pen, Boolean displayLineweight, Boolean enable)
+    public void Layout(DwgBlock block)
+
+public sealed class LinearSigns : DwgConventionalSigns<LinearSign>
+    public LinearSigns(IDwgDatabase owner)
+    String ActiveSatelite { }
+    protected internal virtual LinearSign CreateConventionalSign(IDwgDatabase owner)
+    public UInt32 Syncronize(LinearSignxLibraryNode node)
+
+public sealed class LinearSignxLibrary : xLibraryCollection<LinearSignxLibraryNode>
+    public LinearSignxLibrary(String environment)
+    public LinearSignxLibrary Current { get; }
+    public String LibraryName { get; }
+    protected String DefaultContentExtention { get; }
+
+public sealed class LinearSignxLibraryNode : MapSignxNode<LinearSign>
+    public const String LinearSignDefaultTag = LinearSign
+    public LinearSignxLibraryNode()
+
+public sealed class MapSignInfo
+    public MapSignInfo(xLibraryNode node)
+    public String Filename { get; }
+    public Double Scale { get; set; }
+    public ScaleRelation ScaleRelation { get; set; }
+    public void LoadFromStg(StgNode stgNode)
+    public void SaveToStg(StgNode stgNode)
+
+public abstract class MapSignxNode<T> : xLibraryNode
+    public MapSignxNode()
+    public Int32 SignsCount { get; }
+    public void Assign(MapSignxNode<...> node)
+    public T GetDefaultData()
+    public void SetDefaultData(T value)
+    public MapSignInfo AddSign(T data)
+    public void SetSign(Int32 index, T data)
+    public T GetSign(Int32 index)
+    public void RemoveSignAt(Int32 index)
+    public MapSignInfo GetMapSignInfo(Int32 index)
+    public T SelectSign(Double scale)
+    protected virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    protected virtual Boolean GetIsFolder()
+    protected virtual IEnumerable<String> GetResources()
+
+public static class MaterialStylesExtensions
+    public static CadColor GetColor(MaterialsStyles materialStyles, ImTypeDescriptor imTypeDescriptor)
+    public static AreaSign GetAreaSign(MaterialsStyles materialStyles, ImTypeDescriptor imTypeDescriptor)
+
+public abstract class OffsetedObject
+    public OffsetedObject(IDwgDatabase database)
+    public IDwgDatabase Database { get; }
+    public Drawing Drawing { get; }
+    public SemanticDependencyProperty Offset { get; }
+    public virtual void Assign(OffsetedObject source)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public sealed class PointSigns : DwgConventionalSigns<BlockReference>
+    public PointSigns(IDwgDatabase owner)
+    String ActiveSatelite { }
+    protected internal virtual BlockReference CreateConventionalSign(IDwgDatabase owner)
+    public UInt32 Syncronize(PointSignxLibraryNode node)
+
+public sealed class PointSignxLibrary : xLibraryCollection<PointSignxLibraryNode>
+    public PointSignxLibrary(String environment)
+    public PointSignxLibrary Current { get; }
+    public String LibraryName { get; }
+    protected String DefaultContentExtention { get; }
+
+public sealed class PointSignxLibraryNode : MapSignxNode<Drawing>
+    public const String PointSignDefaultTag = PointSign
+    public const String MissingSignGuidBlockName = MissingSign
+    public PointSignxLibraryNode()
+    public static Drawing CreateMissingSign()
+
+public enum ScaleRelation
+    Equal = 0
+    LowerOrEqual = 1
+    HigherOrEqual = 2
+
+public class TextStandard
+    public TextStandard()
+    public String Description { get; set; }
+    public String Filename { get; set; }
+    public Double Height { get; set; }
+    public Double Ratio { get; set; }
+    public Double Oblique { get; set; }
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public void Activate(Drawing drawing)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Assign(TextStandard other)
+
+=== namespace Topomatic.Dwg.Smt.LayerLink ===
+
+public interface ILayerLinksContainer
+    public LayerLinks LayerLinks { get; }
+
+public class LayerLinks
+    public LayerLinks(Drawing drawing)
+    public void RefreshDrawingLayers()
+    public void ClearDrawingLayers()
+    public void ClearDrawingLayer(String name)
+    public void RegisterDrawingLayer(String standardName, Boolean defaultVisible, Boolean defaultEnable)
+    public Boolean LayerInUse(DwgLayer layer)
+    public DwgLayer GetLayer(String standardName)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void Dispose()
+
+=== namespace Topomatic.Dwg.Smt.MaterialsStyles ===
+
+public class MaterialsStyles
+    public const String DefaultDatabaseFileName = materials.materials
+    public MaterialsStyles Instance { get; }
+    public Int32 Count { get; }
+    public MaterialStyle GetMaterialStyle(ImTypeDescriptor imTypeDescriptor)
+    public void SetMaterialStyle(ImTypeDescriptor imTypeDescriptor, MaterialStyle materialStyle)
+    public void SaveToStg(StgNode stgNode)
+    public void LoadFromStg(StgNode stgNode)
+
+public class MaterialStyle
+    public MaterialStyle(CadColor color, SmdxAreaSign areaSign)
+    public CadColor Color { get; }
+    public SmdxAreaSign AreaSign { get; }
+    public void SaveToStg(StgNode stgNode)
+    public void LoadFromStg(StgNode stgNode)
+
+public class SmdxAreaSign : SmdxSign
+    public SmdxAreaSign(Guid id, String caption, AreaSign areaSign)
+    public AreaSign AreaSign { get; }
+    public virtual Boolean Equals(Object obj)
+    public void SaveToStg(StgNode stgNode)
+    public void LoadFromStg(StgNode stgNode)
+
+public abstract class SmdxSign
+    public SmdxSign(Guid signId, String caption)
+    public Guid SignId { get; }
+    public String Caption { get; }
+    public virtual void SaveToStg(StgNode stgNode)
+    public virtual void LoadFromStg(StgNode stgNode)
+    public virtual String ToString()

@@ -1,0 +1,223 @@
+﻿// Topomatic.CrsClearence.Controller.txt (часть 1)
+// Topomatic.CrsClearence.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.CrsClearence.Controller ===
+
+public sealed class CrsPluginHost : PluginHostInitializator
+    public CrsPluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace Topomatic.CrsClearence.Controller.Cache ===
+
+public struct CacheItem
+    public Polyline2DCurve Left
+    public Polyline2DCurve Right
+    public CacheItem(Polyline2DCurve left, Polyline2DCurve right)
+    public static Boolean op_Equality(CacheItem item1, CacheItem item2)
+    public static Boolean op_Inequality(CacheItem item1, CacheItem item2)
+
+=== namespace Topomatic.CrsClearence.Controller.Cache.TableItems ===
+
+public class TableItem
+    public TableItem(Double start, Double end)
+    public TableItem(Double start, Double end, String description)
+    public TableItem(TableItem tableItem)
+    public String GOST { get; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public Double MetroStartSta { get; set; }
+    public Double MetroEndSta { get; set; }
+    public String Description { get; set; }
+    public SettingProperty ContactRail { get; set; }
+    public Boolean HasConcrete { get; set; }
+    public Boolean HasGravel { get; set; }
+    public Boolean IsSnowDevice { get; set; }
+    public Turnout Turnout { get; set; }
+    public virtual List<ImProperty> GetProperties()
+    public virtual Boolean Equals(TableItem other)
+    public virtual Boolean IsEqualType(Object obj)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+=== namespace Topomatic.CrsClearence.Controller.ClearanceSettings ===
+
+public static class ClrSettingFactory
+    public static SettingItem GetSetting(SettingType settingType, Object owner)
+    public static SettingType GetSettingType(SettingItem setting)
+
+public struct ExpansionInfo
+    public Expansion Expansion
+    public Boolean CurveJoin
+    public Double D_In
+    public Double D_Out
+    public Double Br
+
+public abstract class SettingItem : UndoObject
+    protected Object m_Owner
+    protected Boolean m_Refresh
+    public SettingItem()
+    public SettingItem(Object owner)
+    public SettingItem(Object owner, Double start, Double end)
+    public SettingItem(Object owner, Double start, Double end, String description)
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public Double MetroStart { get; }
+    public Double MetroEnd { get; }
+    public String Description { get; set; }
+    public Double Lenght { get; }
+    public String GOST { get; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public virtual List<ImProperty> GetProperties()
+    public abstract Object Clone()
+    public virtual void CopyFrom(SettingItem item)
+    public Int32 CompareTo(SettingItem other)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public struct SettingProperty
+    public Boolean Left
+    public Boolean Right
+    public SettingProperty(Boolean left, Boolean right)
+    public void SaveToStg(StgNode node)
+    public virtual Boolean Equals(Object obj)
+    public Boolean Equals(SettingProperty other)
+    public virtual Int32 GetHashCode()
+    public static Boolean op_Equality(SettingProperty first, SettingProperty second)
+    public static Boolean op_Inequality(SettingProperty first, SettingProperty second)
+    public static SettingProperty LoadFromStg(StgNode node)
+
+=== namespace Topomatic.CrsClearence.Controller.Dialogs ===
+
+public class Model3DSationsDlg : SimpleDlg
+    public Model3DSationsDlg()
+    public static Boolean Execute(Alignment alignment, CadView cadView, Double start, Double end, Boolean isWholeLenght)
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.CrsClearence.Controller.Layers.LayersStyles ===
+
+public class ClearenceStyle
+    public ClearenceStyle(Object owner)
+    public MetroClrLayerStyle MetroClrStyle { get; }
+    public MetroClrLayerStyle MetroClrDeviceStyle { get; }
+    public MetroClrLayerStyle MetroClrContactRailStyle { get; }
+    public MetroClrLayerStyle MetroPillarLayerStyle { get; }
+    public MetroClrLayerStyle MetroRailingLayerStyle { get; }
+    public MetroClrLayerStyle MetroStationLayerStyle { get; }
+    public MetroClrLayerStyle MetroSnowDeviceLayerStyle { get; }
+    public IEnumerable<ClrStyleItem> LayerStyles { get; }
+    public Object Owner { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class ClrStyleExtension
+    public static DwgLayer GetLayer(ClrStyleItem style)
+    public static Boolean GetVisible(ClrStyleItem style)
+    public static void SetVisible(ClrStyleItem style, Boolean value)
+    public static Boolean GetEnable(ClrStyleItem style)
+    public static void SetEnable(ClrStyleItem style, Boolean value)
+    public static CadColor GetColor(ClrStyleItem style)
+    public static Lineweight GetLineWeight(ClrStyleItem style)
+
+public abstract class ClrStyleItem
+    public ClrStyleItem(ClearenceStyle owner)
+    public String StandardName { get; }
+    public Boolean DefaultVisible { get; }
+    public Boolean DefaultEnable { get; }
+    public ClearenceStyle Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class MetroClrLayerStyle : ClrStyleItem
+    public MetroClrLayerStyle(ClearenceStyle owner, String standard)
+    public String StandardName { get; }
+
+=== namespace Topomatic.CrsClearence.Controller.Plt ===
+
+public class PltCrsFieldCrsClearence : CrsField
+    public PltCrsFieldCrsClearence()
+    protected virtual void OnPrepareField()
+    protected virtual void OnDrawField()
+
+=== namespace Topomatic.CrsClearence.Controller.Providers ===
+
+public class ClrPropertyAttribute : PropertyProviderAttribute
+    public ClrPropertyAttribute()
+    public virtual PropertyProvider CreateProvider()
+
+public class ClrPropertyProvider : PropertyProvider
+    public ClrPropertyProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+public class SettingPropsProvider : PropertyProvider
+    public SettingPropsProvider()
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+
+=== namespace Topomatic.CrsClearence.Controller.SettingsEnum ===
+
+public enum AdditionalStandard
+    Default = 0
+    AddSpeed = 1
+    NoStationAndStops = 2
+    Speed120 = 3
+
+public enum ContactRail
+    Left = 0
+    Right = 1
+
+public enum CurveJoin
+    None = 0
+    Double = 1
+
+public enum Expansion
+    None = 0
+    Clothoid = 1
+    Arc = 2
+
+public enum SettingType
+    None = 0
+    ClearenceSettings = 1
+    MetroClrSetting = 2
+    SideSettings = 3
+    StageSettings = 4
+    StationSettings = 5
+    SpecialDeviceSetting = 6
+
+public enum ShapeType
+    Rectangale = 0
+    Circle = 1
+
+public enum SideType
+    None = 0
+    ContactRail = 1
+    Pillar = 2
+    Railing = 3
+
+public enum StandardOnCurveture
+    J1 = 1
+    J2 = 2
+    J3 = 3
+    J4 = 4
+
+public enum VoltageType
+    HightVoltage = 0
+    LowVoltage = 1
+
+public enum WayType
+    StationAndStop = 0
+    AccessRoad = 1
+    IndustrialStationAndStop = 2
+    IndustrialAccessRoad = 3
+
+public enum WayWidth
+    SmallWidth = 0
+    LargeWidth = 1
+
+public enum WorkStationElevation
+    Elevation1100 = 0
+    Elevation1150 = 1

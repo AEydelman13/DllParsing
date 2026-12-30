@@ -1,0 +1,1000 @@
+﻿// Topomatic.Dwg.part003.txt (часть 3)
+    public Double DimensionLineExtend { get; set; }
+    public DwgLinetype ExtensionLinetype1 { get; set; }
+    public DwgLinetype ExtensionLinetype2 { get; set; }
+    public Boolean ExtensionLine1Suppress { get; set; }
+    public Boolean ExtensionLine2Suppress { get; set; }
+    public Boolean ExtensionLineFixed { get; set; }
+    public Double ExtensionLineFixedLenght { get; set; }
+    public CadColor ExtensionLineColor { get; set; }
+    public Double ExtensionLineExtend { get; set; }
+    public Double ExtensionLineOffset { get; set; }
+    public AcDimHorizontalJustification HorizontalTextPosition { get; set; }
+    public Boolean TextInsideForcibly { get; set; }
+    public Boolean DimLineInside { get; set; }
+    public Boolean AngleSuppressStartZeroFeet { get; set; }
+    public Boolean AngleSuppressEndZeroFeet { get; set; }
+    public AcDimPrecision AngleTextPrecision { get; set; }
+    public AcAngleUnits AngleFormat { get; set; }
+    public Double Measurement { get; }
+    public String DimPreffix { get; set; }
+    public String AltTextPreffix { get; set; }
+    public Vector2D Center { get; set; }
+    public Vector2D CenterOverride { get; set; }
+    public Vector2D BreakPoint { get; set; }
+    public Vector2D InsertionPoint { get; set; }
+    public String EntityName { get; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void Recreate()
+    protected virtual void OnTransform(Matrix matrix)
+    public virtual String ToString()
+
+public class DwgDimensionRadius : DwgDimension
+    public DwgDimensionRadius()
+    public ArrowheadInfo Arrowhead1Info { get; set; }
+    public ArrowheadInfo Arrowhead2Info { get; set; }
+    public Double CenterMarkSize { get; set; }
+    public Lineweight ExtensionLineWeight { get; set; }
+    public Boolean DimensionLine1Suppress { get; set; }
+    public Boolean DimensionLine2Suppress { get; set; }
+    public Double DimensionLineExtend { get; set; }
+    public DwgLinetype ExtensionLinetype1 { get; set; }
+    public DwgLinetype ExtensionLinetype2 { get; set; }
+    public Boolean ExtensionLine1Suppress { get; set; }
+    public Boolean ExtensionLine2Suppress { get; set; }
+    public Boolean ExtensionLineFixed { get; set; }
+    public Double ExtensionLineFixedLenght { get; set; }
+    public CadColor ExtensionLineColor { get; set; }
+    public Double ExtensionLineExtend { get; set; }
+    public Double ExtensionLineOffset { get; set; }
+    public AcDimHorizontalJustification HorizontalTextPosition { get; set; }
+    public Boolean TextInsideForcibly { get; set; }
+    public Boolean DimLineInside { get; set; }
+    public Boolean AngleSuppressStartZeroFeet { get; set; }
+    public Boolean AngleSuppressEndZeroFeet { get; set; }
+    public AcDimPrecision AngleTextPrecision { get; set; }
+    public AcAngleUnits AngleFormat { get; set; }
+    public Vector2D FirstPoint { get; set; }
+    public Vector2D TextPosition { get; set; }
+    public String DimPreffix { get; set; }
+    public String AltTextPreffix { get; set; }
+    public Double Measurement { get; }
+    protected String DefaultPreffix { get; }
+    public Vector2D DefaultCenter { get; }
+    public String EntityName { get; }
+    protected virtual void Recreate()
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    public virtual String ToString()
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual Boolean IntersectSnap(BoundingBox2D box, Double scale)
+
+public class DwgDimensionRotated : DwgDimension
+    public DwgDimensionRotated()
+    public Boolean AngleSuppressStartZeroFeet { get; set; }
+    public Boolean AngleSuppressEndZeroFeet { get; set; }
+    public AcDimPrecision AngleTextPrecision { get; set; }
+    public AcAngleUnits AngleFormat { get; set; }
+    public Vector2D TextPosition { get; set; }
+    public Vector2D BasePoint1 { get; set; }
+    public Vector2D BasePoint2 { get; set; }
+    public Vector2D UpperPoint1 { get; set; }
+    public Vector2D UpperPoint2 { get; set; }
+    public Double Measurement { get; }
+    public String EntityName { get; }
+    protected virtual void Recreate()
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual Boolean IntersectSnap(BoundingBox2D box, Double scale)
+    public virtual String ToString()
+
+public abstract class DwgDynamicLeader : DwgComplexEntity
+    protected DwgDynamicLeader()
+    protected Boolean IsAnnotative { get; }
+    public Double AnnotationScale { get; set; }
+    protected abstract DwgDynamicLeader.LeaderParams GetPrms()
+    protected virtual void Recreate()
+    public virtual BoundingBox2D GetAnnotativeBounds(Double scale)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+
+public abstract class DwgDynamicPolyline : DwgEntity
+    protected DwgDynamicPolyline()
+    public Boolean IsBreakable { get; }
+    public Boolean IsValid { get; }
+    Vector2F[] Buffer { }
+    protected abstract Boolean PreparePolyline(Polyline2DCurve curve)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnModify(EventArgs e)
+    public virtual void Invalidate()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnSaveToStg(StgNode node)
+    public Polyline2DCurve GetPolyline()
+    public DwgPolyline ToPolyline()
+    public void GetPolyline(IPolyline3D polyline)
+    public void GetPathList(IList<IPathItem> pathList)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public class DwgEllipse : DwgEntity
+    public DwgEllipse()
+    public Boolean IsOffsetable { get; }
+    public Boolean IsEllipse { get; }
+    public Vector3D StartPoint { get; }
+    public Vector3D Center { get; set; }
+    public Vector3D EndPoint { get; }
+    public Double MajorRadius { get; set; }
+    public Double MinorRadius { get; set; }
+    public Double MinorRatio { get; set; }
+    public Double StartAngle { get; set; }
+    public Double EndAngle { get; set; }
+    public Vector3D MajorAxe { get; set; }
+    public Vector3D MinorAxe { get; }
+    public Double StartParam { get; set; }
+    public Double EndParam { get; set; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    public String EntityName { get; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnOffset(IList<DwgEntity> list, Double offset)
+    protected virtual Boolean OnGetOffsetLenght(Vector2D point, Double offset)
+    public virtual String ToString()
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    public Vector3D GetPointAtParam(Double value)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public DwgPolyline ToPolyline()
+    public void GetPolyline(IPolyline3D polyline)
+
+public abstract class DwgEntity : DwgObject
+    protected DwgEntity()
+    public Boolean IsInvalid { get; set; }
+    public BoundingBox2D Bounds { get; set; }
+    public Boolean IsEnable { get; set; }
+    public Boolean IsSelected { get; set; }
+    public Boolean IsVisible { get; set; }
+    public Boolean IsPurged { get; }
+    public Boolean IsProxyGraphics { get; }
+    public String EntityName { get; }
+    public Int32 Index { get; set; }
+    public CadColor Color { get; set; }
+    public Transparency Transparency { get; set; }
+    public DwgLayer Layer { get; set; }
+    public DwgGroup Group { get; set; }
+    public DwgLinetype Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Lineweight Lineweight { get; set; }
+    public Boolean IsBreakable { get; }
+    public Boolean IsOffsetable { get; }
+    public Boolean IsBackgroud { get; }
+    BoundingBox2D Topomatic.Cad.Foundation.IBoundedObject.Bounds { }
+    Boolean Topomatic.Cad.Foundation.IBoundedObject.BoundsInitialized { }
+    ILayer Topomatic.FoundationClasses.ILayeredObject.Layer { }
+    public Boolean IsUpdating { get; }
+    public IDwgDatabase Database { get; }
+    public Drawing Drawing { get; }
+    public String ObjectName { get; }
+    public Object Owner { get; set; }
+    public Boolean IsExplodable { get; }
+    protected virtual void OnModify(EventArgs e)
+    protected abstract void OnRegen(EventArgs e)
+    public virtual void Invalidate()
+    protected abstract void OnAssign(DwgEntity source)
+    protected virtual Boolean OnIsUseReference(Object item)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual void OnOffset(IList<DwgEntity> list, Double offset)
+    protected virtual Boolean OnGetOffsetLenght(Vector2D point, Double offset)
+    protected abstract void OnTransform(Matrix matrix)
+    protected virtual void OnStretch(Func<Vector3D, Vector3D> func)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnMirror(Vector2D a, Vector2D b)
+    protected virtual void OnRotate(Vector2D basePoint, Double rotationAngle)
+    protected virtual void OnScaleEntity(Vector2D basePoint, Double scaleFactorX, Double scaleFactorY)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected abstract void OnSaveToStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected abstract void OnLoadFromStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    public void Assign(DwgEntity source)
+    public virtual BoundingBox2D GetAnnotativeBounds(Double scale)
+    public void Regen(EventArgs e)
+    public void Transform(Matrix matrix)
+    public void Stretch(Func<Vector3D, Vector3D> func)
+    public void Move(Double deltaX, Double deltaY, Double deltaZ)
+    public void Mirror(Vector2D a, Vector2D b)
+    public void Rotate(Vector2D basePoint, Double rotationAngle)
+    public void ScaleEntity(Vector2D basePoint, Double scaleFactorX, Double scaleFactorY)
+    public void CopyProperties(DwgEntity source)
+    public void Prepare(Drawing drawing)
+    public void Break(IList<DwgEntity> list)
+    public void Offset(IList<DwgEntity> list, Double offset)
+    public Boolean GetOffsetLenght(Vector2D point, Double offset)
+    public virtual Boolean IntersectWith(BoundingBox2D box, Double scale)
+    public virtual Boolean IntersectSnap(BoundingBox2D box, Double scale)
+    public void UpdateReferences(ReferencesContext context)
+    public virtual Boolean UseReference(DwgObject obj)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    protected internal virtual void BeforeDisposing()
+    public virtual void Dispose()
+    public Object Clone()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual String ToString()
+    public virtual DwgEntity Depricate()
+    public DwgBlock FindBlock()
+    public virtual void OnCopy(DwgObject obj, ReferencesContext context)
+    public virtual void BeginUpdate()
+    public virtual void EndUpdate()
+    public Boolean Explode(Boolean erase)
+
+public sealed class DwgFace : DwgEntity
+    public const Int32 VisibleAll = 15
+    public DwgFace()
+    public Boolean IsBreakable { get; }
+    public Vector3D Item { get; set; }
+    public Int32 Visibility { get; }
+    public Vector3D FirstPoint { get; set; }
+    public Vector3D SecondPoint { get; set; }
+    public Vector3D ThirdPoint { get; set; }
+    public Vector3D FourthPoint { get; set; }
+    public Boolean Edge1Visible { get; set; }
+    public Boolean Edge2Visible { get; set; }
+    public Boolean Edge3Visible { get; set; }
+    public Boolean Edge4Visible { get; set; }
+    public String EntityName { get; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnStretch(Func<Vector3D, Vector3D> func)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    public virtual String ToString()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public class DwgHatch : DwgEntity
+    public DwgHatch()
+    public Boolean IsBreakable { get; }
+    public Boolean IsPurged { get; }
+    DwgHatch.HatchLineBuffer LineBuffer { }
+    DwgHatch.HatchSolidBuffer SolidBuffer { }
+    public AcPatternType PatternType { get; set; }
+    public String PatternName { get; set; }
+    public Double PatternAngle { get; set; }
+    public Double PatternScale { get; set; }
+    public Vector2D Origin { get; set; }
+    public Boolean PatternDouble { get; set; }
+    public AcHatchStyle HatchStyle { get; set; }
+    public Double Elevation { get; set; }
+    public Double Area { get; }
+    public BoundaryPathList BoundaryPath { get; }
+    public HatchPattern Pattern { get; set; }
+    public Boolean IsSolid { get; }
+    public Boolean IsExternalOnly { get; }
+    public String EntityName { get; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnStretch(Func<Vector3D, Vector3D> func)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    public virtual String ToString()
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public sealed class DwgImage : DwgEntity
+    public DwgImage()
+    public Boolean IsBreakable { get; }
+    public Boolean IsPurged { get; }
+    public Vector3D Position { get; set; }
+    public Double Rotation { get; set; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public Vector2D Scale { get; set; }
+    public Double ScaleX { get; set; }
+    public Double ScaleY { get; set; }
+    public Double RelativeScaleX { get; set; }
+    public Double RelativeScaleY { get; set; }
+    public DwgImageDefinition ImageDefinitions { get; set; }
+    public String FilePath { get; set; }
+    public Boolean Visible { get; set; }
+    public Boolean UseClip { get; set; }
+    public Double Taper { get; set; }
+    public Double Shear { get; set; }
+    public Double WarpRotation { get; set; }
+    public Vector2F[] Clip { get; set; }
+    public Matrix Matrix { get; }
+    public String EntityName { get; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    protected virtual Boolean OnIsUseReference(Object item)
+    public virtual String ToString()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public class DwgInsert : DwgEntity
+    public DwgInsert()
+    public Boolean IsBreakable { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBackgroud { get; }
+    public Boolean HasAttribs { get; }
+    public Vector3D Position { get; set; }
+    public Vector3D Scale { get; set; }
+    public Double XScaleFactor { get; set; }
+    public Double YScaleFactor { get; set; }
+    public Double ZScaleFactor { get; set; }
+    public Double Rotation { get; set; }
+    public DwgBlock Block { get; set; }
+    public Boolean Annotative { get; set; }
+    public String Description { get; }
+    public IEnumerable<IAttrib> Attribs { get; }
+    public Matrix Matrix { get; }
+    public Matrix InvertMatrix { get; }
+    public String EntityName { get; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    public virtual Boolean UseReference(DwgObject obj)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    protected virtual void OnPrepare(Drawing drawing)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public IAttrib AddAttrib(String tag, Boolean muliString)
+    public void ClearAttribs()
+    public void RemoveAttribAt(Int32 index)
+    public void RemoveAttrib(IAttrib attrib)
+    public virtual Boolean IntersectWith(BoundingBox2D box, Double scale)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    public virtual BoundingBox2D GetAnnotativeBounds(Double scale)
+    public virtual String ToString()
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public sealed class DwgLeader : DwgCoordinateLeader
+    public DwgLeader()
+    Boolean AllowMultiplyArrows { }
+    protected Boolean IsAnnotative { get; }
+    public String EntityName { get; }
+    public String Content { get; set; }
+    public DwgStyle Style { get; set; }
+    public Boolean Annotative { get; set; }
+    public Boolean Mirror { get; set; }
+    public Boolean AutoMirror { get; set; }
+    public Double Height { get; set; }
+    public Double Rotation { get; set; }
+    public Double Ratio { get; set; }
+    public Double Oblique { get; set; }
+    public AcDimArrowheadType ArrowheadType { get; set; }
+    public String ArrowheadName { get; set; }
+    public AcDimArrowbodyType ArrowbodyType { get; set; }
+    public String ArrowbodyName { get; set; }
+    public ArrowheadInfo Arrowhead { get; set; }
+    public Double ArrowheadSize { get; set; }
+    public Double ArrowheadRotation { get; set; }
+    public HorizontalAlignment HorizontalAlignment { get; set; }
+    public VerticalAlignment VerticalAlignment { get; set; }
+    public BackgroundFillType BackgroundFillType { get; set; }
+    public Double TextFillBoxScale { get; set; }
+    public CadColor BackgroundColor { get; set; }
+    public CadFont Font { get; }
+    public ArrowbodyInfo Arrowbody { get; set; }
+    public Double ArrowbodyScale { get; set; }
+    public Boolean ExtensionLineVisible { get; set; }
+    Boolean ArrowbodyBlockNotEmty { }
+    protected virtual DwgDynamicLeader.LeaderParams GetPrms()
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual Boolean OnIsUseReference(Object item)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    protected virtual void OnPrepare(Drawing drawing)
+    public void SetStyleWithoutPrametersAssignment(DwgStyle style)
+    public virtual String ToString()
+
+public sealed class DwgLine : DwgEntity
+    public DwgLine()
+    public Boolean IsOffsetable { get; }
+    public Vector3D StartPoint { get; set; }
+    public Vector3D EndPoint { get; set; }
+    public Vector3D Delta { get; }
+    public Double Length { get; }
+    public Double Rotation { get; }
+    public String EntityName { get; }
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnStretch(Func<Vector3D, Vector3D> func)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual Boolean OnGetOffsetLenght(Vector2D point, Double offset)
+    protected virtual void OnOffset(IList<DwgEntity> list, Double offset)
+    public virtual String ToString()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public DwgPolyline ToPolyline()
+    public void GetPolyline(IPolyline3D polyline)
+    public void GetPathList(IList<IPathItem> pathList)
+
+public sealed class DwgMAttrib : DwgMText
+    public DwgMAttrib()
+    public Boolean IsVisible { get; set; }
+    public String EntityName { get; }
+    public String TagString { get; set; }
+    public String PromtString { get; set; }
+    public AttributeFlags Flags { get; set; }
+    public Boolean Invisible { get; set; }
+    public Boolean Constant { get; set; }
+    public Boolean VerificationRequired { get; set; }
+    public Boolean Present { get; set; }
+    public Boolean Fixed { get; set; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+
+public sealed class DwgMLine : DwgEntity
+    public DwgMLine()
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public Boolean IsOffsetable { get; }
+    public Boolean IsSelected { get; set; }
+    public Vector3D Item { get; set; }
+    List<List<Vector2D>> Buffer { }
+    public DwgMLineStyle Style { get; set; }
+    public MLineJustification Justification { get; set; }
+    public Double Scale { get; set; }
+    public Int32 Count { get; }
+    public Int32 Capacity { get; set; }
+    public Int32 CurrentVertexIndex { get; set; }
+    public Vector3D CurrentVertex { get; set; }
+    Nullable<Vector3D> Topomatic.Dwg.IVertexNumerator3D.CurrentVertex { }
+    public Boolean Closed { get; set; }
+    public String EntityName { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnMirror(Vector2D a, Vector2D b)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected virtual Boolean OnGetOffsetLenght(Vector2D point, Double offset)
+    protected virtual void OnOffset(IList<DwgEntity> list, Double offset)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    protected virtual Boolean OnIsUseReference(Object item)
+    public void Normalize()
+    public void RemoveAt(Int32 index)
+    public virtual String ToString()
+    public void Add(Vector3D item)
+    public void Clear()
+    public Boolean Contains(Vector3D item)
+    public void CopyTo(Vector3D[] array, Int32 arrayIndex)
+    public Boolean Remove(Vector3D item)
+    public IEnumerator<Vector3D> GetEnumerator()
+    public void CopyTo(Array array, Int32 index)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public DwgPolyline ToPolyline()
+    public void GetPolyline(IPolyline3D polyline)
+
+public class DwgMText : DwgEntity
+    public DwgMText()
+    public Boolean IsPurged { get; }
+    public SizeF BufferSize { get; }
+    public Boolean IsBreakable { get; }
+    public CadColor Color { get; set; }
+    MTextBuffer Buffer { }
+    public String Content { get; set; }
+    public DwgStyle Style { get; set; }
+    public Boolean Annotative { get; set; }
+    public AttachmentPoint AttachmentPoint { get; set; }
+    public Double Height { get; set; }
+    public Double Rotation { get; set; }
+    public Double LineSpacingFactor { get; set; }
+    public Double SpacingBetweenLines { get; set; }
+    public BackgroundFillType BackgroundFillType { get; set; }
+    public CadColor BackgroundColor { get; set; }
+    public Double FillBoxScale { get; set; }
+    public Byte TransparencyOfBackgroundFillColor { get; set; }
+    public Double RectangleWidth { get; set; }
+    public Double RectangleHeight { get; set; }
+    public Vector3D Position { get; set; }
+    public String EntityName { get; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual void OnAssign(DwgEntity source)
+    public Vector3D GetCorner(Int32 index)
+    public void MoveCorner(Int32 index, Vector3D value)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    protected virtual Boolean OnIsUseReference(Object item)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnPrepare(Drawing drawing)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    public virtual BoundingBox2D GetAnnotativeBounds(Double scale)
+    public void SetStyleWithoutPrametersAssignment(DwgStyle style)
+    public virtual String ToString()
+    public static String StringToMString(String s, Boolean rtf)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public sealed class DwgOffsetedPolyline : DwgDynamicPolyline
+    public DwgOffsetedPolyline()
+    public String EntityName { get; }
+    public UInt32 DependentHandle { get; set; }
+    public IList<Polyline2DCurveOffset> Values { get; set; }
+    public Boolean LinearOffset { get; set; }
+    public Boolean UsePart { get; set; }
+    public Boolean NotUsePart { get; }
+    public Double PartFrom { get; set; }
+    public Double PartTo { get; set; }
+    public Polyline2DCurveOffset Item { get; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public UInt32[] DependentIds { get; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual Boolean PreparePolyline(Polyline2DCurve curve)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    public Int32 Add(Polyline2DCurveOffset item)
+    public Int32 FindNearest(Double station)
+    public void Clear()
+    public IEnumerator<Polyline2DCurveOffset> GetEnumerator()
+    public void RemoveAt(Int32 index)
+    public virtual String ToString()
+    public List<DwgEntity> BreakEntity(Vector3D a, Vector3D b)
+
+public sealed class DwgPoint : DwgEntity
+    public DwgPoint()
+    public Vector3D Position { get; set; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    public String EntityName { get; }
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual String ToString()
+
+public class DwgPolyfaceMesh : DwgEntity
+    public DwgPolyfaceMesh()
+    public String EntityName { get; }
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public Int32 VertecesCount { get; }
+    public Int32 IndecesCount { get; }
+    Vector3F[] VertexBuffer { }
+    Int32[] IndexBuffer { }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    public Vector3D GetVertex(Int32 index)
+    public void SetVertex(Int32 index, Vector3D value)
+    public void AddVertex(Vector3D value)
+    public void RemoveVertex(Int32 index)
+    public void ClearVertexes()
+    public Int32 GetIndex(Int32 index)
+    public void SetIndex(Int32 index, Int32 value)
+    public void AddIndex(Int32 value)
+    public void RemoveIndex(Int32 index)
+    public void ClearIndeces()
+    public virtual String ToString()
+
+public class DwgPolyline : DwgEntity
+    public DwgPolyline()
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public Boolean IsOffsetable { get; }
+    public Boolean IsSelected { get; set; }
+    public BugleVector2D Item { get; set; }
+    public Int32 Count { get; }
+    public Int32 Capacity { get; set; }
+    public Boolean IsReadOnly { get; }
+    Nullable<Vector3D> Topomatic.Dwg.IVertexNumerator3D.CurrentVertex { }
+    Int32 System.Collections.ICollection.Count { }
+    Boolean System.Collections.ICollection.IsSynchronized { }
+    Object System.Collections.ICollection.SyncRoot { }
+    Vector2F[] Buffer { }
+    public Int32 CurrentVertexIndex { get; set; }
+    public Vector2D CurrentVertex { get; set; }
+    public Double CurrentBugle { get; set; }
+    public Double Elevation { get; set; }
+    public Double Length { get; }
+    public Double Area { get; }
+    public Double Perimetr { get; }
+    public Boolean Closed { get; set; }
+    public Double Width { get; set; }
+    public String EntityName { get; }
+    protected virtual void OnModify(EventArgs e)
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual Boolean OnGetOffsetLenght(Vector2D point, Double offset)
+    protected virtual void OnOffset(IList<DwgEntity> list, Double offset)
+    public void ConvertToPosArray(IList<Vector2D> list)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnStretch(Func<Vector3D, Vector3D> func)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    public void RemoveAt(Int32 index)
+    public BoundingBox2D SegmentBound(Int32 index)
+    public virtual Boolean IntersectWith(BoundingBox2D box, Double scale)
+    public void Add(BugleVector2D item)
+    public void Insert(Int32 index, BugleVector2D item)
+    protected virtual void OnClear()
+    protected virtual void OnInsert(Int32 index, BugleVector2D item)
+    protected virtual void OnAdd(BugleVector2D item)
+    protected virtual void OnRemove(Int32 index)
+    public void Clear()
+    public Boolean Contains(BugleVector2D item)
+    public void CopyTo(BugleVector2D[] array, Int32 arrayIndex)
+    public Boolean Remove(BugleVector2D item)
+    public IEnumerator<BugleVector2D> GetEnumerator()
+    public virtual String ToString()
+    public void Normalize()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public DwgPolyline ToPolyline()
+    public void GetPolyline(IPolyline3D polyline)
+    public void GetPathList(IList<IPathItem> pathList)
+    public virtual void Invalidate()
+    public Polyline2DCurve GetPolyline()
+
+public class DwgPolyline3D : DwgEntity
+    public DwgPolyline3D()
+    public Boolean IsPurged { get; }
+    public Boolean IsBreakable { get; }
+    public Boolean IsOffsetable { get; }
+    public Boolean IsSelected { get; set; }
+    public Vector3D Item { get; set; }
+    public Int32 Count { get; }
+    public Int32 Capacity { get; set; }
+    public Boolean IsReadOnly { get; }
+    Nullable<Vector3D> Topomatic.Dwg.IVertexNumerator3D.CurrentVertex { }
+    Int32 System.Collections.ICollection.Count { }
+    Boolean System.Collections.ICollection.IsSynchronized { }
+    Object System.Collections.ICollection.SyncRoot { }
+    Vector3F[] Buffer { }
+    public Int32 CurrentVertexIndex { get; set; }
+    public Vector3D CurrentVertex { get; set; }
+    public Double Length { get; }
+    public Double Area { get; }
+    public Double Perimetr { get; }
+    public Boolean Closed { get; set; }
+    public String EntityName { get; }
+    protected virtual void OnBreak(IList<DwgEntity> list)
+    protected virtual Boolean OnGetOffsetLenght(Vector2D point, Double offset)
+    protected virtual void OnOffset(IList<DwgEntity> list, Double offset)
+    public void ConvertToPosArray(IList<Vector2D> list)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnStretch(Func<Vector3D, Vector3D> func)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    public void RemoveAt(Int32 index)
+    public BoundingBox2D SegmentBound(Int32 index)
+    public virtual Boolean IntersectWith(BoundingBox2D box, Double scale)
+    public void Add(Vector3D item)
+    public void Insert(Int32 index, Vector3D item)
+    public void Clear()
+    public Boolean Contains(Vector3D item)
+    public void CopyTo(Vector3D[] array, Int32 arrayIndex)
+    public Boolean Remove(Vector3D item)
+    public IEnumerator<Vector3D> GetEnumerator()
+    public virtual String ToString()
+    public void Normalize()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public DwgPolyline ToPolyline()
+    public void GetPolyline(IPolyline3D polyline)
+    public void GetPathList(IList<IPathItem> pathList)
+
+public sealed class DwgRay : DwgXLine
+    public DwgRay()
+    public String EntityName { get; }
+    public virtual Boolean IntersectWith(BoundingBox2D box, Double scale)
+    public virtual String ToString()
+    protected virtual void OnOffset(IList<DwgEntity> list, Double offset)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public sealed class DwgShape : DwgEntity
+    public const String EmptyText = ???
+    public DwgShape()
+    public Boolean IsPurged { get; }
+    public Vector3D Position { get; set; }
+    public String Name { get; set; }
+    public DwgStyle Style { get; set; }
+    public Int32 ShapeIndex { get; set; }
+    public Double Size { get; set; }
+    public Double Rotation { get; set; }
+    public Double Ratio { get; set; }
+    public Double Oblique { get; set; }
+    public String EntityName { get; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    protected virtual Boolean OnIsUseReference(Object item)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    public DwgInsert ConvertToInsert(String blockName)
+    public virtual String ToString()
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public sealed class DwgSolid : DwgEntity
+    public DwgSolid()
+    public Vector3D First { get; set; }
+    public Vector3D Second { get; set; }
+    public Vector3D Third { get; set; }
+    public Vector3D Fourth { get; set; }
+    public Boolean Triangle { get; }
+    public String EntityName { get; }
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    public virtual String ToString()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public class DwgSpline : DwgEntity
+    public DwgSpline()
+    public Boolean IsPurged { get; }
+    public Boolean IsOffsetable { get; }
+    public Boolean IsSelected { get; set; }
+    Vector2F[] Buffer { }
+    public Int32 Count { get; }
+    public Int32 Capacity { get; set; }
+    public Int32 CurrentVertexIndex { get; set; }
+    public Vector3D CurrentVertex { get; set; }
+    public Vector3D StartTangentVector { get; set; }
+    public Vector3D EndTangentVector { get; set; }
+    public Boolean Close { get; }
+    public Int32 Degree { get; }
+    public Double Length { get; }
+    public Int32 Smoothing { get; set; }
+    public Vector3D Item { get; set; }
+    public String EntityName { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    Nullable<Vector3D> Topomatic.Dwg.IVertexNumerator3D.CurrentVertex { }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual Boolean OnGetOffsetLenght(Vector2D point, Double offset)
+    protected virtual void OnOffset(IList<DwgEntity> list, Double offset)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    public void Normalize()
+    public virtual String ToString()
+    public void Add(Vector3D item)
+    public void Clear()
+    public Boolean Contains(Vector3D item)
+    public void CopyTo(Vector3D[] array, Int32 arrayIndex)
+    public Boolean Remove(Vector3D item)
+    public void RemoveAt(Int32 index)
+    public IEnumerator<Vector3D> GetEnumerator()
+    public void CopyTo(Array array, Int32 index)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public DwgPolyline ToPolyline()
+    public void GetPolyline(IPolyline3D polyline)
+
+public class DwgText : DwgEntity
+    public DwgText()
+    public Boolean IsPurged { get; }
+    public String Content { get; set; }
+    public DwgStyle Style { get; set; }
+    public Boolean Annotative { get; set; }
+    public TextAlignment Justify { get; set; }
+    public Double Height { get; set; }
+    public Double Rotation { get; set; }
+    public Double Ratio { get; set; }
+    public Double Oblique { get; set; }
+    public Vector3D TextAlignmentPoint { get; set; }
+    public Vector3D Position { get; set; }
+    public Boolean UpsideDown { get; set; }
+    public Boolean Backward { get; set; }
+    public Double TextLength { get; }
+    public CadFont Font { get; }
+    public String EntityName { get; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    public static TextJustify AcAlignmentToTextJustify(TextAlignment alignment)
+    public static TextAlignment TextJustifyToAcAlignment(TextJustify justify)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual Boolean OnIsUseReference(Object item)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    public virtual BoundingBox2D GetAnnotativeBounds(Double scale)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    protected virtual void OnPrepare(Drawing drawing)
+    public void SetStyleWithoutPrametersAssignment(DwgStyle style)
+    public virtual String ToString()
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public sealed class DwgViewport : DwgEntity
+    public DwgViewport()
+    public String Name { get; set; }
+    public Vector3D PSpaceCenter { get; set; }
+    public Double PSpaceHeight { get; set; }
+    public Double PSpaceWidth { get; set; }
+    public Boolean TurnedOn { get; set; }
+    public Vector2D MSpaceCenter { get; set; }
+    public Double ViewTwistAngle { get; set; }
+    public Double Scale { get; set; }
+    public BugleVector2D[] ClipBoundary { get; set; }
+    public IDictionary<String, DwgViewport.LayerStateInfo> LayerStates { get; }
+    public Matrix Matrix { get; }
+    public IObjectDisjoiner ViewPortDisjoiner { get; }
+    public String EntityName { get; }
+    public void GetTriangulation(Vector2D[] vertices, Int32[] indices)
+    public static Boolean IsClipBoundaryValid(IEnumerable<BugleVector2D> clipBoundary)
+    public Vector2D[] GetBoundary()
+    public DwgViewport.LayerStateInfo GetLayerState(String layerName)
+    public void ResetLayerStates()
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    public virtual String ToString()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    nested: LayerStateInfo
+
+public sealed class DwgWipeout : DwgEntity
+    public DwgWipeout()
+    public Boolean IsPurged { get; }
+    public Boolean IsBackgroud { get; }
+    public Boolean IsSelected { get; set; }
+    public Vector2D Item { get; set; }
+    ManagedBuffer<Vector2F> Buffer { }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsSynchronized { get; }
+    public Object SyncRoot { get; }
+    Nullable<Vector3D> Topomatic.Dwg.IVertexNumerator3D.CurrentVertex { }
+    public Int32 CurrentVertexIndex { get; set; }
+    public Vector2D CurrentVertex { get; set; }
+    public Double Elevation { get; set; }
+    public Double Length { get; }
+    public Double Area { get; }
+    public String EntityName { get; }
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public void Add(Vector2D item)
+    public void Clear()
+    public Boolean Contains(Vector2D item)
+    public void CopyTo(Vector2D[] array, Int32 arrayIndex)
+    public Boolean Remove(Vector2D item)
+    public void RemoveAt(Int32 index)
+    public IEnumerator<Vector2D> GetEnumerator()
+    public void CopyTo(Array array, Int32 index)
+    public virtual String ToString()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public virtual void GetQuickDimensionPoints(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public DwgPolyline ToPolyline()
+    public void GetPolyline(IPolyline3D polyline)
+
+public class DwgXLine : DwgEntity
+    public DwgXLine()
+    public Boolean IsOffsetable { get; }
+    public Vector3D Position { get; set; }
+    public Vector3D SecondPoint { get; set; }
+    public Vector3D Dirrection { get; set; }
+    public String EntityName { get; }
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnRegen(EventArgs e)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual Boolean OnGetOffsetLenght(Vector2D point, Double offset)
+    protected virtual void OnOffset(IList<DwgEntity> list, Double offset)
+    public virtual Boolean IntersectWith(BoundingBox2D box, Double scale)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    public virtual String ToString()
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)

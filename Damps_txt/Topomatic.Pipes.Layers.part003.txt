@@ -1,0 +1,1018 @@
+﻿// Topomatic.Pipes.Layers.part003.txt (часть 3)
+    public TextStandard SegmentTextStandard
+    public TextStandard LineTextStandard
+    public TextStandard LineStationingTextStandard
+    public static Boolean FastCache
+    public static String LayerName
+    public static Guid Guid
+    public const Int32 HigherThanMountEverestElevation = 10000
+    public PlanLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public IEnumerable<PlanSubLayer> PlanSubLayers { get; }
+    public MassiveObjectPlanSubLayer MassiveObjectPlanSubLayer { get; }
+    public RealSizePlanSubLayer RealSizePlanSubLayer { get; }
+    public NetworkSchemePlanSubLayer NetworkSchemePlanSubLayer { get; }
+    public NodePlanSubLayer NodePlanSubLayer { get; }
+    public SegmentPlanSubLayer PipePlanSubLayer { get; }
+    public SegmentPlanVerticesPlanSubLayer VertexPlanSubLayer { get; }
+    public SegmentProfileVerticesPlanSubLayer VertexProfileSubLayer { get; }
+    public LinePlanSubLayer LinePlanSubLayer { get; }
+    public SegmentLongChunkSubLayer SegmentLongChunkSubLayer { get; }
+    public SegmentShellChunkSubLayer SegmentShellChunkSubLayer { get; }
+    public SegmentPointChunkSubLayer SegmentPointChunkSubLayer { get; }
+    public DitchPlanSubLayer DitchPlanSubLayer { get; }
+    public DitchPlanLayersSubLayer DitchPlanLayersSubLayer { get; }
+    public SegmentTLCChunkSubLayer SegmentTLCChunkSubLayer { get; }
+    public NodeConstructionConnectionsPlanSubLayer NodeConstructionConnectionsPlanSubLayer { get; }
+    public CrossSectionsPlanLayer CrossSectionsPlanLayer { get; }
+    public DwgStyle NodeLabelStyle { get; }
+    public DwgStyle SegmentLabelStyle { get; }
+    public DwgStyle LineLabelStyle { get; }
+    public DwgStyle LineStationingLabelStyle { get; }
+    public PipeNetwork PipeNetwork { get; }
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    public void ClearAllCaches(GeometryModelsCacheBuilder cacheBuilder)
+    public void ResetModel3dPivot()
+    protected Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual Boolean OnGetLimits3d(BoundingBox3D limits)
+    protected void OnPaint(CadPen pen)
+    protected virtual void OnPaint3d(DeviceContext dc)
+    protected void OnHilightObject(CadPen pen, Object obj)
+    protected void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnHilightObject3d(DeviceContext dc, Object obj)
+    protected virtual void OnDynamicDraw3d(DeviceContext dc, Ray3D ray, BoundingFrustum frustum)
+    public PlanSubLayer GetSublayer(Object obj)
+    public IEnumerable<PlanWrapper> GetWrappers(BoundingBox2D planBounds)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public class PlanLayerClipboardData
+    public List<Object> m_Selections
+    public StgNode Node
+    public PlanLayerClipboardData()
+    public PlanLayerClipboardData(List<Object> selections)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void AddFromStg(PipeNetwork pipeNetwork, Matrix transform)
+    public void PaintData(CadView cadView, CadPen pen)
+
+public abstract class PlanSubLayer
+    public PlanSubLayer(PlanLayer layer)
+    public PlanLayer PlanLayer { get; }
+    public PlanLayerCacheContainer Caches { get; }
+    public DwgLayer DwgLayer { get; }
+    public IEnumerable<DwgLayer> DwgSubLayers { get; }
+    protected PipesPlanLayerStyleItem Style { get; }
+    IEnumerable<
+> BoneKeys { }
+    CacheDictionary<
+, 
+> BoneCache { }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    Boolean ElementsLayerIsVisible { }
+    Boolean ShowElementsOn3dView { }
+    protected TextStandard NodeTextStandard { get; }
+    protected TextStandard SegmentTextStandard { get; }
+    protected TextStandard LineTextStandard { get; }
+    protected TextStandard LineStationingTextStandard { get; }
+    public PipeNetwork PipeNetwork { get; }
+    public CadView CadView { get; }
+    protected virtual IEnumerable<PipesPlanLayerStyleItem> GetAllStyles()
+    public virtual void InvalidateNode(PnNode node, FieldChangedType changeType)
+    public virtual void InvalidateSegment(PnSegment segment, FieldChangedType changeType)
+    public virtual void InvalidateLine(PnLine line, FieldChangedType changeType)
+    public IEnumerable<PlanWrapper> GetWrappersInPlanBounds(BoundingBox2D planBounds)
+    public PlanWrapper GetWrapper(Object obj)
+    protected abstract PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public abstract Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual Boolean TryGetWrapperBounds3D(PlanWrapper pnWrapper, BoundingBox3D bounds)
+    public void PaintWraperOnPlan(CadView cadView, CadPen pen, PlanWrapper pnWrapper, Boolean draw3dModels)
+    public void Paint3dModelOnPlan(CadView cadView, CadPen pen, PlanWrapper pnWrapper, Boolean draw3dModels)
+    protected virtual Boolean SimplePaintWrappers(CadView cadView, PenStateHolder penHolder, IEnumerable<PlanWrapper> pnWrappers)
+    protected abstract void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    protected CadColor WrapperColor(PlanWrapper wrapper)
+    protected CadColor WrapperColor(PlanWrapper wrapper, PipesPlanLayerStyleItem style)
+    public Boolean GetLimits(BoundingBox2D limits)
+    public Boolean GetLimits3D(BoundingBox3D limits)
+    public void Paint(CadPen pen)
+    public void HilightObject(CadPen pen, Object obj)
+    protected virtual void OnWrapperDynamicDraw(CadView cadView, CadPen pen, PlanWrapper planWrapper)
+    public void DynamicDraw(CadPen pen, Vector3D location)
+    public void GetSnapObjects(ObjectSnapEventArgs e)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public Boolean ResolveVisible()
+    public Boolean ResolveEnable()
+
+public abstract class PlanWrapper
+    protected const String IsReadOnlyName = IsReadOnly
+    public PlanWrapper(PlanSubLayer layer, PipeNetworkItem item, Boolean readOnly)
+    public LayerCategoryPlanExtendWrapper LayerCategoryPlanExtendWrapper { get; }
+    public PipeNetworkItem WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public Boolean ItemExist { get; }
+    protected Boolean ParentSelectedForErase { get; }
+    protected IEnumerable<Object> ParentWrappedObjects { get; }
+    public ILayer Layer { get; set; }
+    public PlanSubLayer PlanSubLayer { get; }
+    public DwgLayer DwgLayer { get; }
+    public CadView CadView { get; }
+    public Boolean ReadOnly { get; set; }
+    protected Boolean IsReadOnly { get; }
+    public PipeNetwork PipeNetwork { get; }
+    public Boolean SupportCopyProperties { get; }
+    public Boolean SupportPasteProperties { get; }
+    public Boolean SupportClipboard { get; }
+    public virtual void OnErase()
+    public void Erase()
+    public void InvalidateCadView()
+    protected abstract Boolean ResolveEquals(PlanWrapper other)
+    public Boolean Equals(Object obj)
+    public abstract Int32 GetHashCode()
+    public virtual void CopyProperties(StgNode data)
+    public virtual void PasteProperties(StgNode data)
+    protected virtual IStgSerializable GetClipboardData()
+    protected virtual void PaintClipboardData(IStgSerializable data, CadPen pen)
+    protected virtual void AddClipboardData(IStgSerializable data, Matrix transform, Vector3D basePoint, Boolean select)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class PnPlanSelectionSet : SelectionSet
+    public PnPlanSelectionSet(PlanLayer layer)
+    public Int32 Count { get; }
+    public Boolean SupportClipboard { get; }
+    public Boolean SupportTransform { get; }
+    public Boolean SupportCopyTransform { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable<KeyValuePair<Double, Triangle3D>> GetTrianglesAtRay(Ray3D ray, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual IEnumerable GetSelectable()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual Boolean SupportCopyProperties(Object obj)
+    public virtual Boolean SupportPasteProperties(Object obj, StgNode data)
+    public virtual void CopyProperties(Object obj, StgNode data)
+    public virtual void PasteProperties(Object obj, StgNode data)
+    protected virtual IStgSerializable GetClipboardData()
+    protected virtual void PaintClipboardData(IStgSerializable data, CadPen pen)
+    protected virtual IStgSerializable LoadClipboardData(SerializableDictionary dictionary)
+    protected virtual void AddClipboardData(IStgSerializable data, Matrix transform, Vector3D basePoint, Boolean select)
+    public virtual Object GetTransformData()
+    public virtual void PaintTransformData(Object data, CadPen pen)
+    public virtual void Transform(Object data, Matrix transform, Boolean copy)
+
+=== namespace Topomatic.Pipes.Layers.Plan.CrossSections ===
+
+public sealed class CrossSectionPlanWrapper : PlanWrapper
+    public CrossSectionPlanWrapper(PlanSubLayer layer, CrossSection crossSection, Boolean readOnly)
+    public CrossSection CrossSection { get; }
+    public Int32 CrossSectionIndex { get; set; }
+    public String LineName { get; }
+    public String ProfileLineStation { get; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public CrossSectionViewDirection ViewDirection { get; set; }
+    public virtual String ToString()
+    public virtual Int32 GetHashCode()
+    public virtual void OnErase()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public Boolean Equals(CrossSectionPlanWrapper other)
+
+public class CrossSectionsPlanLayer : PlanSubLayer
+    public CrossSectionsPlanLayer(PlanLayer layer)
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    protected PipesPlanLayerStyleItem Style { get; }
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+
+=== namespace Topomatic.Pipes.Layers.Plan.Ditches ===
+
+public class DitchLayerExtendWrapper
+    public DitchLayerExtendWrapper(PipeNetwork network, ICreatableDitchLayer layer)
+    public String Name { get; set; }
+    public Double Height { get; set; }
+    public String FillVolume { get; }
+    public CadColor Color { get; set; }
+
+public class DitchLayerPlanWrapper : PlanWrapper
+    protected const String DitchCategory = cDitch
+    public DitchLayerPlanWrapper(PlanSubLayer layer, Boolean readOnly, ICreatableDitchLayer ditchLayer, DitchLayersCacheDict cache)
+    public ICreatableDitchLayer DitchLayer { get; }
+    public String Name { get; }
+    public Double Height { get; }
+    public String FillVolume { get; }
+    public CadColor Color { get; }
+    public IEnumerable<GeometryModelsCache> GeometryModelsCache { get; }
+    public virtual String ToString()
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+
+public class DitchLayersExtendWrapper
+    public DitchLayersExtendWrapper(PipeNetwork network, IList<ICreatableDitchLayer> layers)
+    public IList<DitchLayerExtendWrapper> Layers { get; }
+
+public class DitchPlanLayersSubLayer : PlanSubLayer
+    public DitchPlanLayersSubLayer(PlanLayer layer)
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    protected PipesPlanLayerStyleItem Style { get; }
+    Boolean ElementsLayerIsVisible { }
+    Boolean ShowElementsOn3dView { }
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public IEnumerable<GeometryModelsCache> GetWholeSceneCache()
+    public GeometryModelsCache GetGeometryModelsCache(PlanWrapper pnWrapper)
+    public virtual Boolean TryGetWrapperBounds3D(PlanWrapper pnWrapper, BoundingBox3D bounds)
+
+=== namespace Topomatic.Pipes.Layers.Plan.Ditches.ExtendWrappers ===
+
+public class DitchExtendWrapper : PipeNetworkExtendWrapper
+    public readonly Ditch Ditch
+    protected const String GeneralCategory = cGeneral
+    protected const String DitchCategory = cDitch
+    protected const String GeometryCategory = cGeometry
+    protected const String IsDitchLongName = IsDitchLong
+    protected const String IsDitchPitName = IsDitchPit
+    protected const String IsDitchExcludeUnboundName = IsDitchExcludeUnbound
+    protected const String IsNodeDitchName = IsNodeDitch
+    protected const String IsShaftDitchName = IsShaftDitch
+    protected const String IsDitchExcludeUnconnectedDitchPitName = IsDitchExcludeUnconnectedDitchPit
+    protected const String IsDitchPitExcludeShaftName = IsDitchPitExcludeShaft
+    protected const String IsUnboundedDitchName = IsUnboundedDitch
+    public DitchExtendWrapper(CadView cadView, PipeNetwork network, Ditch ditch)
+    public ICreatableDitch CreatableDitch { get; }
+    protected Boolean IsDitchLong { get; }
+    protected Boolean IsDitchPit { get; }
+    protected Boolean IsDitchExcludeUnbound { get; }
+    protected Boolean IsNodeDitch { get; }
+    protected Boolean IsShaftDitch { get; }
+    protected Boolean IsDitchExcludeUnconnectedDitchPit { get; }
+    protected Boolean IsDitchPitExcludeShaft { get; }
+    protected Boolean IsUnboundedDitch { get; }
+    protected Boolean IsReadOnly { get; }
+
+public class DitchGeneralExtendWrapper : DitchExtendWrapper
+    public DitchGeneralExtendWrapper(CadView cadView, PipeNetwork network, Ditch ditch)
+    public String Name { get; set; }
+    public eDitchType DitchType { get; }
+    public String Length3D { get; }
+
+public class DitchGeometryExtendWrapper : DitchExtendWrapper
+    public DitchGeometryExtendWrapper(CadView cadView, PipeNetwork network, Ditch ditch, LineSurfacesCacheDict surfacesCache)
+    public Int32 Count { get; }
+    public Int32 CurrentVertexIndex { get; set; }
+    public Vector3D CurrentVertex { get; set; }
+    public String Length3D { get; }
+    public Double Length { get; set; }
+    public Double Width { get; set; }
+    public String Elevation { get; set; }
+    public Double Depth { get; set; }
+    public Double LeftSlope { get; set; }
+    public Double RightSlope { get; set; }
+    public Double DitchPitSlope { get; set; }
+    public Double Angle { get; set; }
+    public String CutVolume2D { get; }
+    public String DisplacedGroundVolume2D { get; }
+    public String CutVolume3D { get; }
+    public String DisplacedGroundVolume3D { get; }
+    public DitchLayersExtendWrapper DitchLayersExtendWrapper { get; }
+
+public class DitchParamsExtendWrapper : DitchExtendWrapper
+    public DitchParamsExtendWrapper(CadView cadView, PipeNetwork network, Ditch ditch)
+    public String Name { get; set; }
+    public eDitchType DitchType { get; }
+    public String TemplateName { get; set; }
+    public eDitchLayingMethod LayingMethod { get; set; }
+    public Int32 CutPriority { get; set; }
+    public eDitchCutRule CutRule { get; set; }
+    public String Surfaces { get; set; }
+    public String ShoringType { get; set; }
+    public void ApplyTemplate(DitchTemplate template)
+
+=== namespace Topomatic.Pipes.Layers.Plan.DwgEntityGrips ===
+
+public class TextEntityGripData
+    public CadView CadView
+    public DwgEntity Entity
+    public Vector2D Position
+    public Double Angle
+    public IDictionary<Int32, EditedLabel> Dictionary
+    public Int32 EntityIndex
+    public Func<String, String> ParseString
+    public DwgStyle TextStyle
+    public TextEntityGripData()
+    public Vector2D GetEntityPosition()
+    public Double GetEntityTextLength()
+    public EditedLabel GetEditedLabel()
+    public static AttachmentPoint TextAttachment(TextAlignment tj)
+    public static void FlipDwgText(DwgText text)
+    public static void FlipDwgMText(DwgMText mtext)
+
+=== namespace Topomatic.Pipes.Layers.Plan.Line ===
+
+public struct LinePlanchetData
+    public DwgLayer LineLayer
+    public DwgLayer LabelsLayer
+    public DwgLayer StationingLayer
+    public LinetypeContainer LinetypeContainer
+
+public class LinePlanDrawer
+    public LinePlanDrawer(PnLine line)
+    public PnLine Line { get; }
+    public TextStandard TextStandard { set; }
+    public Double AnnotationScale { set; }
+    protected void Invalidate()
+    protected virtual void OnRefreshCache()
+    public virtual String GetSegmentText(PnSegment segment)
+    public Boolean TryGetLimits(BoundingBox2D bounds)
+    public void DrawLine(CadPen pen)
+    protected virtual void OnDrawLine(CadPen pen)
+    public void DrawLineText(CadPen pen)
+    public void DrawSegmentText(CadPen pen, LinePlanDrawer.SegmentData segData)
+    public void DrawLineStationing(CadPen pen, Boolean enable)
+    public List<DwgEntity> CreatePlanchetDwgEntities(Drawing drawing, LinePlanchetData planchetData)
+    public static void SetLinetypeParams(DwgPolyline polyline, LinetypeContainer container)
+    protected virtual void OnCreatePlanchetDwgEntities(Drawing drawing, LinePlanchetData planchetData, List<DwgEntity> list)
+    nested: SegmentData
+
+public class LinePlanDrawersDict
+    public LinePlanDrawersDict(LinePlanSubLayer lineLayer)
+    public LinePlanDrawer Item { get; }
+    public void InvalidateLine(PnLine line)
+    public void InvalidateAll()
+    public static LinePlanDrawer GetLineDrawer(Func<PipeNetwork, String, Alignment> getAlignmentById, PnLine line)
+
+public class LinePlanSubLayer : PlanSubLayer
+    public LinePlanSubLayer(PlanLayer layer)
+    protected PipesPlanLayerStyleItem Style { get; }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    protected virtual IEnumerable<PipesPlanLayerStyleItem> GetAllStyles()
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual void InvalidateSegment(PnSegment segment, FieldChangedType changeType)
+    public virtual void InvalidateLine(PnLine line, FieldChangedType changeType)
+    public void InvalidateAll()
+    protected virtual Boolean SimplePaintWrappers(CadView cadView, PenStateHolder penHolder, IEnumerable<PlanWrapper> pnWrappers)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public class LinePlanWrapper : PlanWrapper
+    public LinePlanWrapper(PlanSubLayer layer, Boolean readOnly, PnLine line)
+    public PnLine Line { get; }
+    public ImElement LineElement { get; set; }
+    public Boolean ItemExist { get; }
+    public String Name { get; set; }
+    public String PipeNetworkType { get; set; }
+    public Int32 NodesCount { get; }
+    public Int32 PipesCount { get; }
+    public String Length2D { get; }
+    public String Length3D { get; }
+    public String StartStation { get; set; }
+    public String StationPrefix { get; set; }
+    public String StationingLowIndex { get; set; }
+    public String StationingHighIndex { get; set; }
+    public RailContactWireLineExtendWrapper RailCwLine { get; }
+    public ReferenceLineExtendWrapper ReferenceLine { get; }
+    public ReferenceLineContainer ReferenceLineProfile { get; set; }
+    public String GeologySurvey { get; set; }
+    public SmdxTypeExtendedWrapper SmdxTypeExtendedWrapper { get; }
+    public Boolean FlipText { get; set; }
+    Boolean ShowRcnlData { }
+    Boolean ShowReferenceData { }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+    public static Boolean LineExist(PnLine line)
+    public virtual void OnErase()
+    public void GetPolyline(IPolyline3D polyline)
+
+public sealed class RailContactWireLineExtendWrapper : PipeNetworkExtendWrapper
+    public RailContactWireLineExtendWrapper(RailContactNetworkLineData rcnLineData, CadView cadView, Boolean readOnly)
+    public Object Owner { get; set; }
+    public String StationingAlignmentId { get; set; }
+    public String PlanAlignmentId { get; set; }
+    public String ProfileAlignmentId { get; set; }
+    public Boolean AutoUpdateOnNodeChanged { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public sealed class ReferenceLineExtendWrapper : PipeNetworkExtendWrapper
+    public ReferenceLineExtendWrapper(ReferenceLineData referenceLine, CadView cadView, Boolean readOnly)
+    public Object Owner { get; set; }
+    public String BaseLineName { get; set; }
+    public String Offset { get; set; }
+    public String StartSta { get; set; }
+    public String EndSta { get; set; }
+    protected Boolean IsReadOnly { get; }
+
+public struct LinePlanDrawer.SegmentData
+    public CompoundLine CompoundLine
+    public String Text
+    public Vector2D TextPosition
+    public Double TextAngle
+    public LinePlanDrawer.SegmentData(CompoundLine cl, String text, Double textRelativePos, Boolean flipText)
+
+=== namespace Topomatic.Pipes.Layers.Plan.NetworkScheme ===
+
+public class NetworkSchemePlanNodeWrapper : PlanWrapper
+    public NetworkSchemePlanNodeWrapper(PlanSubLayer layer, Boolean readOnly, PnNode node)
+    public PnNode Node { get; }
+    public String NodeSchemePlanSign { get; set; }
+    public Double SchemePlanRotation { get; set; }
+    public Boolean SchemeHideOnPlan { get; set; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+    public virtual void OnErase()
+
+public class NetworkSchemePlanPipeWrapper : PlanWrapper
+    public NetworkSchemePlanPipeWrapper(PlanSubLayer layer, Boolean readOnly, PnSegment segment)
+    public PnSegment Segment { get; }
+    public NetworkSchemePipeDirectionEnum NetworkSchemePipeGradeDirection { get; set; }
+    public String NetworkSchemeTemplate { get; set; }
+    public Double LeaderAngle { get; set; }
+    public Boolean LeaderHide { get; set; }
+    public String SchemePlanSignNameStart { get; set; }
+    public Double LeaderAngleStart { get; set; }
+    public Boolean LeaderHideOnPlanStart { get; set; }
+    public String SchemePlanSignNameEnd { get; set; }
+    public Double LeaderAngleEnd { get; set; }
+    public Boolean LeaderHideOnPlanEnd { get; set; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+
+public class NetworkSchemePlanShellWrapper : PlanWrapper
+    public NetworkSchemePlanShellWrapper(PlanSubLayer layer, Boolean readOnly, ConstructionChunkShell shellChunk)
+    public ConstructionChunkShell ShellChunk { get; }
+    public Double LeaderAngle { get; set; }
+    public Boolean HidePlanLeader { get; set; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+
+=== namespace Topomatic.Pipes.Layers.Plan.Nodes ===
+
+public class NodeConstructionConnectionParams : PipeNetworkItem
+    public readonly PnNode Node
+    public readonly ConstructionConnection Connection
+    public NodeConstructionConnectionParams(PnNode node, ConstructionConnection connection)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+
+public class NodeConstructionConnectionPlanWrapper : PlanWrapper
+    public readonly NodeConstructionConnectionParams ConnectionParams
+    public NodeConstructionConnectionPlanWrapper(PlanSubLayer layer, NodeConstructionConnectionParams connectionParams, Boolean readOnly)
+    public IEnumerable<GeometryModelsCache> GeometryModelsCache { get; }
+    public String Name { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+
+public class NodeConstructionConnectionsPlanSubLayer : PlanSubLayer
+    public NodeConstructionConnectionsPlanSubLayer(PlanLayer layer)
+    protected PipesPlanLayerStyleItem Style { get; }
+    Boolean ElementsLayerIsVisible { }
+    Boolean ShowElementsOn3dView { }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public GeometryModelsCache GetGeometryModelsCache(PlanWrapper pnWrapper)
+    public IEnumerable<GeometryModelsCache> GetWholeSceneCache()
+
+public class NodeConstructionElementPlanWrapper : PlanWrapper
+    public NodeConstructionElementPlanWrapper(PlanSubLayer layer, NodeConstructionChunk chunk, Boolean readOnly)
+    public NodeConstructionChunk NodeConstruction { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public SheetGroupedItemExtendWrapper SheetGroupedItemExtendWrapper { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+
+public class NodePlanSubLayer : PlanSubLayer
+    public NodePlanSubLayer(PlanLayer layer)
+    protected PipesPlanLayerStyleItem Style { get; }
+    CacheDictionary<
+, 
+> BoneCache { }
+    IEnumerable<
+> BoneKeys { }
+    public IEnumerable<DwgLayer> DwgSubLayers { get; }
+    Boolean ElementsLayerIsVisible { }
+    Boolean ShowElementsOn3dView { }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    protected virtual IEnumerable<PipesPlanLayerStyleItem> GetAllStyles()
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    protected virtual Boolean SimplePaintWrappers(CadView cadView, PenStateHolder penHolder, IEnumerable<PlanWrapper> pnWrappers)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public void PaintNode(CadView cadView, PenStateHolder penHolder, PnNode node, Nullable<CadColor> overrideColor)
+    public void PaintNode(CadView cadView, PenStateHolder penHolder, PnNode node, Vector2D position)
+    public void PaintNode(CadView cadView, PenStateHolder penHolder, PnNode node, Double rotation)
+    public static BoundingBox2D GetEntityBounds(DwgEntity entity, Vector2D insertionPoint)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual Boolean TryGetWrapperBounds3D(PlanWrapper pnWrapper, BoundingBox3D bounds)
+    public virtual void InvalidateNode(PnNode node, FieldChangedType changeType)
+    public IEnumerable<GeometryModelsCache> GetWholeSceneCache()
+    public GeometryModelsCache GetGeometryModelsCache(PlanWrapper pnWrapper)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public static IEnumerable<KeyValuePair<DwgEntity, Int32>> GetBlockEntities(PnNode node, String blockName)
+
+public class NodePlanWrapper : PlanWrapper
+    public NodePlanWrapper(PlanSubLayer layer, Boolean readOnly, PnNode node, PlanNodeCacheDict cacheDict)
+    public PnNode Node { get; }
+    public Boolean ItemExist { get; }
+    public NodeGeneralExtendWrapper NodeGeneralExtendWrapper { get; }
+    public NodeExtendWrapper NodeExtendWrapper { get; }
+    public String PlanAngle { get; set; }
+    public String ProfileAngle { get; }
+    public NodeAdditionalExtendWrapper NodeAdditionalExtendWrapper { get; }
+    public NodeLabelExtendWrapper NodeLabelExtendWrapper { get; }
+    public String NodePlanAngle { get; set; }
+    public Double LeaderAngle { get; set; }
+    public Boolean FlipText { get; set; }
+    public Boolean HideLeader { get; set; }
+    public Boolean SupportCopyProperties { get; }
+    public Boolean SupportPasteProperties { get; }
+    public Boolean HasDocuments { get; }
+    public String Documents { get; set; }
+    public BoundingBox2D Bounds { get; }
+    public Nullable<BoundingBox2D> PlanBounds { get; }
+    public Boolean BoundsInitialized { get; }
+    public IEnumerable<ModelComponent> FixedComponents { get; }
+    public String UserComponents { get; set; }
+    public Object LibraryOwner { get; }
+    public Double Length { get; }
+    public IEnumerable<GeometryModelsCache> GeometryModelsCache { get; }
+    public Int32 SectionsCount { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+    public virtual void OnErase()
+    public virtual void CopyProperties(StgNode data)
+    public virtual void PasteProperties(StgNode data)
+
+=== namespace Topomatic.Pipes.Layers.Plan.Nodes.Grips ===
+
+public class NodePositionGrip : Grip
+    public NodePositionGrip(CadView cadView, NodePlanSubLayer nodeLayer, PnNode node)
+    public void OnDynamicRender(DeviceContext dc, Vector3D position)
+    public void OnMove(Vector3D vertex)
+    protected virtual Boolean TryChangeDynamicPosition(Vector2D pos)
+    protected virtual Boolean TryChangeNodePosition(Vector2D pos)
+
+=== namespace Topomatic.Pipes.Layers.Plan.SegmentConstructions ===
+
+public class SegmentShellChunkSubLayer : PlanSubLayer
+    public SegmentShellChunkSubLayer(PlanLayer layer)
+    protected PipesPlanLayerStyleItem Style { get; }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    Boolean ElementsLayerIsVisible { }
+    Boolean ShowElementsOn3dView { }
+    protected virtual IEnumerable<PipesPlanLayerStyleItem> GetAllStyles()
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    protected virtual Boolean SimplePaintWrappers(CadView cadView, PenStateHolder penHolder, IEnumerable<PlanWrapper> pnWrappers)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual Boolean TryGetWrapperBounds3D(PlanWrapper pnWrapper, BoundingBox3D bounds)
+    public IEnumerable<GeometryModelsCache> GetWholeSceneCache()
+    public GeometryModelsCache GetGeometryModelsCache(PlanWrapper pnWrapper)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+=== namespace Topomatic.Pipes.Layers.Plan.SegmentConstructions.Drawers ===
+
+public struct LongChunkPlanDrawer.LongChunkPlanchetDrawerParams
+    public IDwgSheet Sheet
+    public Drawing Drawing
+    public LongChunkPlanDrawingData DrawingData
+    public SegmentPlanchetData PlanchetData
+
+public static class LongChunkPlanDrawer
+    public static IEnumerable<DwgEntity> CreatePlanchetDwgEntities(LongChunkPlanDrawer.LongChunkPlanchetDrawerParams dp)
+    public static IEnumerable<DwgEntity> AddRealSizeOneLine(LongChunkPlanDrawer.LongChunkPlanchetDrawerParams dp)
+    public static IEnumerable<DwgEntity> AddRealSizeTwoLines(LongChunkPlanDrawer.LongChunkPlanchetDrawerParams dp)
+    nested: LongChunkPlanchetDrawerParams
+
+public static class PointChunkPlanDrawer
+
+public struct ShellChunkPlanDrawer.ShellChunkPlanchetDrawerParams
+    public IDwgSheet Sheet
+    public Drawing Drawing
+    public ShellChunkPlanDrawingData DrawingData
+    public SegmentPlanchetData PlanchetData
+
+public static class ShellChunkPlanDrawer
+    public static IEnumerable<DwgEntity> CreatePlanchetDwgEntities(ShellChunkPlanDrawer.ShellChunkPlanchetDrawerParams dp, Boolean realSize)
+    public static IEnumerable<DwgEntity> AddRealSizeOneLine(ShellChunkPlanDrawer.ShellChunkPlanchetDrawerParams dp)
+    public static IEnumerable<DwgEntity> AddRealSizeTwoLines(ShellChunkPlanDrawer.ShellChunkPlanchetDrawerParams dp)
+    nested: ShellChunkPlanchetDrawerParams
+
+=== namespace Topomatic.Pipes.Layers.Plan.SegmentConstructions.DrawingData ===
+
+public class LongChunkPlanDrawingData
+    public ConstructionChunkLong LongChunk
+    public static Vector2D LeaderParamsTextOffset
+    public LongChunkPlanDrawingData(DrawingDataParams drawingDataParams, LongChunkPlanDrawingDataParams chunkParams, LineSurfacesCache lineSurfacesCache)
+    public static StoredLeaderData GetDefaultLeaderParams(LightweightPlan plan, LeaderPositionParams positionParams)
+
+public struct LongChunkPlanDrawingDataParams
+    public ConstructionChunkLong LongChunk
+    public Boolean CalcChunkLeaderParams
+    public LightweightPlan PlanLine
+    public LightweightProfile ProfileLine
+
+public class ShellChunkPlanDrawingData
+    public ConstructionChunkShell ShellChunk
+    public LightweightPlan LeftLine
+    public LightweightPlan RightLine
+    public List<Vector2D> ControlPipes
+    public DwgBlock ControlPipePlanBlock
+    public List<LeaderParams> Leaders
+    public LeaderParams StartStationingLeaderParams
+    public LeaderParams EndStationingLeaderParams
+    public List<LeaderParams> SchemeLeaders
+    public LightweightPlan RealSizeMiddleLine
+    public LightweightPlan RealSizeLeftLine
+    public LightweightPlan RealSizeRightLine
+    public LightweightPlan RealSizeStartEnding
+    public LightweightPlan RealSizeEndEnding
+    public List<LeaderParams> RealSizeLeaders
+    public LeaderParams RealSizeStartStationingLeaderParams
+    public LeaderParams RealSizeEndStationingLeaderParams
+    public List<LeaderParams> RealSizeSchemeLeaders
+    public static Vector2D LeaderParamsTextOffset
+    public static Vector2D StartStationingTextOffset
+    public static Vector2D EndStationingTextOffset
+    public ShellChunkPlanDrawingData(DrawingDataParams ddp, ShellChunkPlanDrawingDataParams chunkParams, LineSurfacesCache lineSurfacesCache)
+    public static StoredLeaderData GetDefaultLeaderParams(LightweightPlan plan, LeaderPositionParams positionParams)
+    public static StoredLeaderData GetDefaultStartStationParams(LightweightPlan plan)
+    public static StoredLeaderData GetDefaultEndStationParams(LightweightPlan plan)
+
+public struct ShellChunkPlanDrawingDataParams
+    public ConstructionChunkShell ShellChunk
+    public Boolean CalcChunkLeaderParams
+    public Boolean CalcStationingLeaderParams
+    public LightweightPlan PlanLine
+    public LightweightProfile ProfileLine
+
+=== namespace Topomatic.Pipes.Layers.Plan.SegmentConstructions.SubLayers ===
+
+public class SegmentLongChunkSubLayer : PlanSubLayer
+    public SegmentLongChunkSubLayer(PlanLayer layer)
+    protected PipesPlanLayerStyleItem Style { get; }
+    CacheDictionary<
+, 
+> BoneCache { }
+    IEnumerable<
+> BoneKeys { }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    Boolean ElementsLayerIsVisible { }
+    Boolean ShowElementsOn3dView { }
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    protected virtual Boolean SimplePaintWrappers(CadView cadView, PenStateHolder penHolder, IEnumerable<PlanWrapper> pnWrappers)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual Boolean TryGetWrapperBounds3D(PlanWrapper pnWrapper, BoundingBox3D bounds)
+    public virtual void InvalidateSegment(PnSegment segment, FieldChangedType changeType)
+    public virtual void InvalidateLine(PnLine line, FieldChangedType changeType)
+    public IEnumerable<GeometryModelsCache> GetWholeSceneCache()
+    public GeometryModelsCache GetGeometryModelsCache(PlanWrapper pnWrapper)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public IEnumerable<IGrip> GetLongChunkGrips(CadView cadView, CadColor color, LongChunkPlanCache cache)
+    public IEnumerable<IGrip> GetLongChunkLeaderGrips(CadView cadView, LongChunkPlanCache cache, LeaderParams leaderParams, CadColor color, Int32 index)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public class SegmentPointChunkSubLayer : PlanSubLayer
+    public SegmentPointChunkSubLayer(PlanLayer layer)
+    protected PipesPlanLayerStyleItem Style { get; }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    Boolean ElementsLayerIsVisible { }
+    Boolean ShowElementsOn3dView { }
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public static void PaintVertexBlock(CadView cadView, CadPen pen, Boolean enabled, List<DwgEntity> entities, PointModelBuilder.PointChunkModelPosRotation pointPos, Double rotation)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual Boolean TryGetWrapperBounds3D(PlanWrapper pnWrapper, BoundingBox3D bounds)
+    public IEnumerable<GeometryModelsCache> GetWholeSceneCache()
+    public GeometryModelsCache GetGeometryModelsCache(PlanWrapper pnWrapper)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public class SegmentTLCChunkSubLayer : PlanSubLayer
+    public SegmentTLCChunkSubLayer(PlanLayer layer)
+    protected PipesPlanLayerStyleItem Style { get; }
+    Boolean ElementsLayerIsVisible { }
+    Boolean ShowElementsOn3dView { }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public GeometryModelsCache GetGeometryModelsCache(PlanWrapper pnWrapper)
+    public IEnumerable<GeometryModelsCache> GetWholeSceneCache()
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+=== namespace Topomatic.Pipes.Layers.Plan.SegmentConstructions.Wrappers ===
+
+public class LongChunkPlanWrapper : PlanWrapper
+    public LongChunkPlanWrapper(PlanSubLayer layer, Boolean readOnly, SegmentPlanCacheDict cacheDict, ConstructionChunkLong longChunk)
+    public StationsExtendWrapper StationsWrapper { get; }
+    public ConstructionChunkLong LongChunk { get; }
+    public ConstructionAxis Axis { get; }
+    public PnSegment Segment { get; }
+    public Boolean ItemExist { get; }
+    protected IEnumerable<Object> ParentWrappedObjects { get; }
+    public ConstructionChunkExtendWrapper ChunkExtendWrapper { get; }
+    public String Length2D { get; set; }
+    public String Length3D { get; }
+    public StationsExtendWrapper StationsExtendWrapper { get; }
+    public ReserveParamsExtendWrapper ReserveParamsWrapper { get; }
+    public ParametersByCatalogueWrapper ParametersByCatalogue { get; }
+    public ProfileUserValuesExtendWrapper ProfileUserValuesWrapper { get; }
+    public DisplaySettingsExtendWrapper DisplaySettingsWrapper { get; }
+    public Nullable<BoundingBox2D> PlanBounds { get; }
+    public IEnumerable<GeometryModelsCache> GeometryModelsCache { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+    public virtual void OnErase()
+
+public class SegmentDitchChunkPlanWrapper : PlanWrapper
+    public SegmentDitchChunkPlanWrapper(PlanSubLayer layer, Boolean readOnly, SegmentPlanCacheDict cacheDict, ConstructionChunkDitch ditchChunk)
+    public StationsExtendWrapper StationsWrapper { get; }
+    public ConstructionChunkDitch DitchChunk { get; }
+    public ICreatableDitch CreatableDitch { get; }
+    public PnSegment Segment { get; }
+    public ConstructionAxis Axis { get; }
+    public Boolean ItemExist { get; }
+    protected IEnumerable<Object> ParentWrappedObjects { get; }
+    public String Name { get; set; }
+    public eDitchType DitchType { get; }
+    public String TemplateName { get; set; }
+    public eDitchLayingMethod LayingMethod { get; set; }
+    public Int32 CutPriority { get; set; }
+    public eDitchCutRule CutRule { get; set; }
+    public String Surfaces { get; set; }
+    public String ShoringType { get; set; }
+    public StationsExtendWrapper StationsExtendWrapper { get; }
+    public String Length2D { get; set; }
+    public Double Width { get; set; }
+    public Double VerticalOffset { get; set; }
+    public Double LeftSlope { get; set; }
+    public Double RightSlope { get; set; }
+    public String CutVolume2D { get; }
+    public String DisplacedGroundVolume2D { get; }
+    public String CutVolume3D { get; }
+    public String DisplacedGroundVolume3D { get; }
+    public DitchLayersExtendWrapper DitchLayersExtendWrapper { get; }
+    public String GeologyModelRelativePath { get; set; }
+    public IList<GroundInfoContainer> GroundInfos { get; }
+    public Nullable<BoundingBox2D> PlanBounds { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+    public virtual void OnErase()
+    public void GetPolyline(IPolyline3D polyline)
+
+public class SegmentPointChunkPlanWrapper : PlanWrapper
+    public SegmentPointChunkPlanWrapper(PlanSubLayer layer, PointChunkPlanCache cache, Boolean readOnly)
+    public StationsExtendWrapper StationsWrapper { get; }
+    public ConstructionChunkPoint PointChunk { get; }
+    public PnSegment Segment { get; }
+    public ConstructionAxis Axis { get; }
+    public Boolean ItemExist { get; }
+    protected IEnumerable<Object> ParentWrappedObjects { get; }
+    public StationsExtendWrapper StationsExtendWrapper { get; }
+    public String OxRotation { get; set; }
+    public String OyRotation { get; set; }
+    public String OzRotation { get; set; }
+    public ImElement Element { get; set; }
+    public SmdxTypeExtendedWrapper SmdxTypeExtendedWrapper { get; }
+    public String NodePlanSign { get; set; }
+    public Double PlanBlockRotationAngle { get; set; }
+    public IEnumerable<GeometryModelsCache> GeometryModelsCache { get; }
+    Boolean SmdxTypeShow { }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+    public virtual void OnErase()
+
+public class SegmentTLCChunkWrapper : PlanWrapper
+    public SegmentTLCChunkWrapper(PlanSubLayer layer, ConstructionChunkTLCElement tlc, TLCChunkPlanCache cache, CadView cadView, Boolean readOnly)
+    public StationsExtendWrapper StationsWrapper { get; }
+    public ConstructionChunkTLCElement TLCElement { get; }
+    public ConstructionAxis Axis { get; }
+    public PnSegment Segment { get; }
+    public String Length2D { get; set; }
+    public String Length3D { get; }
+    public StationsExtendWrapper StationsExtendWrapper { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    Boolean IsPointObject { }
+    Boolean IsLinearObject { }
+    public Double StationStep { get; set; }
+    public IEnumerable<GeometryModelsCache> GeometryModelsCache { get; }
+    public IImPropertyFilter FilterValue { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+
+public class ShellChunkPlanWrapper : PlanWrapper
+    public ShellChunkPlanWrapper(PlanSubLayer layer, Boolean readOnly, SegmentPlanCacheDict cacheDict, ConstructionChunkShell shellChunk)
+    public StationsExtendWrapper StationsWrapper { get; }
+    public ConstructionChunkShell ShellChunk { get; }
+    public ConstructionAxis Axis { get; }
+    public PnSegment Segment { get; }
+    public Boolean ItemExist { get; }
+    protected IEnumerable<Object> ParentWrappedObjects { get; }
+    public Nullable<BoundingBox2D> PlanBounds { get; }
+    public ConstructionChunkExtendWrapper ChunkExtendWrapper { get; }
+    public ShellChunkParametersWrapper ParametersWrapper { get; }
+    public String Length { get; set; }
+    public String Length3D { get; }
+    public StationsExtendWrapper StationsExtendWrapper { get; }
+    public ParametersByCatalogueWrapper ParametersByCatalogue { get; }
+    public ProfileUserValuesExtendWrapper ProfileUserValuesWrapper { get; }
+    public ControlPipesWrapper ElementsWrapper { get; }
+    public ControlPipesSignsWrapper ElementsSignsWrapper { get; }
+    public DisplaySettingsExtendWrapper DisplaySettingsWrapper { get; }
+    public IEnumerable<GeometryModelsCache> GeometryModelsCache { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+    public virtual void OnErase()
+
+=== namespace Topomatic.Pipes.Layers.Plan.Segments ===
+
+public class RealSizePlanSubLayer : PlanSubLayer
+    public RealSizePlanSubLayer(PlanLayer layer)
+    protected PipesPlanLayerStyleItem Style { get; }
+    CacheDictionary<
+, 
+> BoneCache { }
+    IEnumerable<
+> BoneKeys { }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    protected virtual Boolean SimplePaintWrappers(CadView cadView, PenStateHolder penHolder, IEnumerable<PlanWrapper> pnWrappers)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual void InvalidateSegment(PnSegment segment, FieldChangedType changeType)
+    public virtual void InvalidateLine(PnLine line, FieldChangedType changeType)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public struct SegmentPlanchetData
+    public DwgLayer SegmentLayer
+    public DwgLayer LabelsLayer
+    public DwgLayer DeterminationLayer
+    public DwgLayer PlanVertexLayer
+    public DwgLayer ProfileVertexLayer
+    public DwgLayer LongChunkLayer
+    public DwgLayer ShellChunkLayer
+    public DwgLayer ShellLabelsLayer
+    public DwgLayer ShellStationingLayer
+    public DwgLayer PointChunkLayer
+    public DwgLayer RealSizeLayer
+    public DwgLayer TlcLayer
+    public TextStandard SegmentTextStandard
+    public TextStandard LineTextStandard
+
+public class SegmentPlanSubLayer : PlanSubLayer
+    public SegmentPlanSubLayer(PlanLayer layer)
+    protected PipesPlanLayerStyleItem Style { get; }
+    CacheDictionary<
+, 
+> BoneCache { }
+    IEnumerable<
+> BoneKeys { }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    Boolean ShowElementsOn3dView { }
+    protected virtual IEnumerable<PipesPlanLayerStyleItem> GetAllStyles()
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    protected virtual Boolean SimplePaintWrappers(CadView cadView, PenStateHolder penHolder, IEnumerable<PlanWrapper> pnWrappers)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual Boolean TryGetWrapperBounds3D(PlanWrapper pnWrapper, BoundingBox3D bounds)
+    public virtual void InvalidateSegment(PnSegment segment, FieldChangedType changeType)
+    public virtual void InvalidateLine(PnLine line, FieldChangedType changeType)
+    public IEnumerable<GeometryModelsCache> GetWholeSceneCache()
+    public GeometryModelsCache GetGeometryModelsCache(PlanWrapper pnWrapper)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+
+public class SegmentPlanVerticesPlanSubLayer : SegmentVerticesPlanSubLayer
+    public SegmentPlanVerticesPlanSubLayer(PlanLayer layer)
+    CacheDictionary<
+, 
+> BoneCache { }
+    IEnumerable<
+> BoneKeys { }
+    public IEnumerable<PlanWrapper> Wrappers { get; }
+    protected virtual PlanWrapper GetWrapper(Object obj, Nullable<Boolean> readOnly)
+    protected virtual Boolean SimplePaintWrappers(CadView cadView, PenStateHolder penHolder, IEnumerable<PlanWrapper> pnWrappers)
+    protected virtual void PaintWrapper(CadView cadView, PenStateHolder penHolder, PlanWrapper pnWrapper)
+    public virtual Boolean TryGetWrapperBounds(PlanWrapper pnWrapper, BoundingBox2D bounds)
+    public virtual Boolean TryGetWrapperBounds3D(PlanWrapper pnWrapper, BoundingBox3D bounds)
+    public virtual void InvalidateSegment(PnSegment segment, FieldChangedType changeType)
+    public virtual void InvalidateLine(PnLine line, FieldChangedType changeType)
+    protected virtual SegmentVertexModelCacheHolder GetVertexModelCacheHolder(LightweightLineVertex vertex)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public class SegmentPlanWrapper : PlanWrapper
+    public SegmentPlanWrapper(PlanSubLayer layer, Boolean readOnly, SegmentPlanCacheDict cacheDict, PnSegment segment, SegmentExtendWrapper.SegmentCaches caches)
+    public PnSegment Segment { get; }
+    public ConstructionAxis Axis { get; }
+    public Boolean ItemExist { get; }
+    protected IEnumerable<Object> ParentWrappedObjects { get; }
+    public SegmentExtendWrapper PipeExtendWrapper { get; }
+    public String LengthFwd { get; set; }
+    public String LengthBck { get; set; }
+    public String Length3D { get; }
+    public String LabelOnPlan { get; set; }
+    public Boolean HidePlanLeader { get; set; }
+    public Boolean HideNetworkDesignation { get; set; }
+    public Double LeaderAngle { get; set; }
+    public Boolean FlipText { get; set; }
+    public Boolean SupportCopyProperties { get; }
+    public Boolean SupportPasteProperties { get; }
+    public Boolean HasDocuments { get; }
+    public String Documents { get; set; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    public Nullable<BoundingBox2D> PlanBounds { get; }
+    public IEnumerable<ModelComponent> FixedComponents { get; }
+    public String UserComponents { get; set; }
+    public Object LibraryOwner { get; }
+    public Double Length { get; }
+    public IEnumerable<GeometryModelsCache> GeometryModelsCache { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual Boolean ResolveEquals(PlanWrapper other)
+    public virtual String ToString()
+    public static Boolean SegmentExist(PnSegment segment)
+    public virtual void OnErase()
+    public virtual void CopyProperties(StgNode data)
+    public virtual void PasteProperties(StgNode data)
+
+=== namespace Topomatic.Pipes.Layers.Plan.Segments.Drawers ===
+
+public class SegmentPlanDrawer.DrawingData
+    public CompoundLine PlanLine
+    public List<KeyValuePair<PlanVertex, LeaderParams>> PlanVertexesParams
+    public List<KeyValuePair<ProfileVertex, LeaderParams>> ProfileVertexesParams
+    public SegmentPlanDrawer.DrawingData(PnSegment segment)
+
+public static class SegmentDeterminationDrawer
+    public static void AddEntities(PnSegment segment, TextStandard textStandard, Double sheetScale, DwgLayer determinationLayer, List<DwgEntity> list)
+    public static void Draw(CadPen pen, CadView cadView, SegmentDeterminationDrawerData data)
+    public static void AddDeterminationDwgText(PnSegment segment, TextStandard textStandard, Double sheetScale, DwgLayer layer, List<DwgEntity> list)
+
+public class SegmentDeterminationDrawerData
+    public List<Vector2D> Dismantle
+    public LeaderParams DeterminationTypeLeader
+    public const Double DISMANTLE_STEP = 5
+    public const Double DISMANTLE_OFFSET = 0.75
+    public SegmentDeterminationDrawerData()
+    public void Clear()
+    public void FillData(PnSegment segment, DrawingDataParams ddp)
+
+public static class SegmentPlanDrawer
+    public static List<KeyValuePair<PlanVertex, LeaderParams>> GetPlanVertexesParams(PnSegment segment)
+    public static List<KeyValuePair<ProfileVertex, LeaderParams>> GetProfileVertexesParams(PnSegment segment)
+    public static List<LeaderParams> GetLeaderParams(DwgStyle style, PnSegment segment, Double sheetScale, LineSurfacesCache lineSurfacesCache)
+    nested: DrawingData

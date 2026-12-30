@@ -1,0 +1,9 @@
+﻿// Topomatic.Alg.Road.PlanVisibility.Core.txt (часть 1)
+// Topomatic.Alg.Road.PlanVisibility.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Road.PlanVisibility.Core ===
+
+public sealed class PlanVisibilityCorePluginHost : PluginHostInitializator
+    public PlanVisibilityCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)

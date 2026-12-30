@@ -1,0 +1,346 @@
+﻿// Topomatic.RoadSigns.txt (часть 1)
+// Topomatic.RoadSigns, версия 16.0.67.40
+
+=== namespace Topomatic.RoadSigns ===
+
+public sealed class DwgRoadSignStand : DwgEntity
+    public static Double Const_HeightTower
+    public static Double Const_FootLength
+    public static Double Const_SpaceSize
+    public static Double SignThickness
+    public static Double DefaultHeightTower
+    public static Double DefaultAngleTower
+    public static Double DefaultDiameterTower
+    public DwgRoadSignStand()
+    public Boolean IsBreakable { get; }
+    public Boolean IsPurged { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Vector3D Position { get; set; }
+    public String EntityName { get; }
+    Vector3D Topomatic.Cad.Foundation.IPointObject.BasePoint { }
+    public Double HeightTower { get; set; }
+    public Double ConstHeightTower { get; set; }
+    public Double ConstSpaceSize { get; set; }
+    public Double ConstFootLength { get; set; }
+    public Double AngleTower { get; set; }
+    public DwgPolyline Tower { get; set; }
+    public DwgPolyline TowerFoot { get; set; }
+    public DwgPolyline SecondTower { get; set; }
+    public DwgPolyline SecondTowerFoot { get; set; }
+    public DwgPolyline ThirdTower { get; set; }
+    public DwgPolyline ThirdTowerFoot { get; set; }
+    public DwgLine JoinLine { get; set; }
+    public List<DwgEntity> LinesSet { get; }
+    public List<DwgEntity> NumsTextSet { get; }
+    public DwgText StakeText { get; set; }
+    public RsTypeSize TypeSize { get; set; }
+    public String TowerMark { get; set; }
+    public Guid TowerModel { get; set; }
+    public RsFundamentType FundamentType { get; set; }
+    public Guid FoundationModel { get; set; }
+    public Vector2D BaseInsPos { get; set; }
+    public Vector2D FoundationPos { get; set; }
+    public Double TypeSizeScale { get; set; }
+    public Double AllSignsScale { get; set; }
+    public RsTowerCount TowerCountType { get; set; }
+    public Int32 TowerCount { get; set; }
+    public Vector3D RealPoint { get; set; }
+    public Boolean ShowPkt { get; set; }
+    public Boolean ShowOffs { get; set; }
+    public Boolean ShowNums { get; set; }
+    public Double PktdX { get; set; }
+    public Double PktdY { get; set; }
+    public DwgBlock Block { get; set; }
+    public Boolean HasCache3d { get; }
+    Vector3D Pivot { }
+    public GeometryModelsCache Cache { get; }
+    public ImElement Element { get; }
+    protected virtual void OnRegen(EventArgs e)
+    public virtual BoundingBox2D GetAnnotativeBounds(Double scale)
+    public void AddRoadSignOld(RoadSignData rsData)
+    public void AddRoadSign(RoadSignData rsData)
+    public void AdaptSigns()
+    public void AlignSigns()
+    public void MoveSignUp(Int32 index)
+    public void MoveSignDown(Int32 index)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    public TypedObject GetSignTypedObject(DwgInsert insert)
+    protected virtual void OnPrepare(Drawing drawing)
+    public virtual Boolean UseReference(DwgObject obj)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    public virtual void NotifyChange(DwgObject sender, EventArgs e)
+    public static String BlockNameFromGUID(Guid guid, String gostNum)
+    public static String SignUid(DwgInsert insert)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual void OnMove(Double deltaX, Double deltaY, Double deltaZ)
+    protected virtual void OnRotate(Vector2D basePoint, Double rotationAngle)
+    protected virtual void OnScaleEntity(Vector2D basePoint, Double scaleFactorX, Double scaleFactorY)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+    public virtual void Layout(IList<DwgEntity> list, LayoutEntityEventArgs e)
+    public virtual String ToString()
+    public void DeleteSign(Int32 index)
+    public void ChangeSign(Int32 index, RoadSignDescriptor dr)
+    public virtual void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public virtual void Dispose()
+
+public struct MarkAsbestosCementRec
+    public String Mark
+    public Double D
+    public Double S
+    public Double L
+    public Double M
+    public String Fundament
+    public String Document
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class MarkAsbestosCementTable
+    public MarkAsbestosCementTable()
+    public MarkAsbestosCementTable(IEnumerable<MarkAsbestosCementRec> records)
+    public MarkAsbestosCementRec Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Assign(MarkAsbestosCementTable source)
+    public Int32 IndexOf(MarkAsbestosCementRec item)
+    public void Insert(Int32 index, MarkAsbestosCementRec item)
+    public void RemoveAt(Int32 index)
+    public void Add(MarkAsbestosCementRec item)
+    public void Clear()
+    public Boolean Contains(MarkAsbestosCementRec item)
+    public void CopyTo(MarkAsbestosCementRec[] array, Int32 arrayIndex)
+    public Boolean Remove(MarkAsbestosCementRec item)
+    public IEnumerator<MarkAsbestosCementRec> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 Search(String mark)
+    public void SaveToXmlFile(String path)
+    public void LoadFromXmlFile(String path)
+
+public struct MarkConcreteSteelRec
+    public String Mark
+    public String Armature
+    public Double B
+    public Double L
+    public Double L1
+    public Double M
+    public Double ConcreteExpense
+    public Double SteelExpense
+    public String Fundament
+    public String Document
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class MarkConcreteSteelTable
+    public MarkConcreteSteelTable()
+    public MarkConcreteSteelTable(IEnumerable<MarkConcreteSteelRec> records)
+    public MarkConcreteSteelRec Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Assign(MarkConcreteSteelTable source)
+    public Int32 IndexOf(MarkConcreteSteelRec item)
+    public void Insert(Int32 index, MarkConcreteSteelRec item)
+    public void RemoveAt(Int32 index)
+    public void Add(MarkConcreteSteelRec item)
+    public void Clear()
+    public Boolean Contains(MarkConcreteSteelRec item)
+    public void CopyTo(MarkConcreteSteelRec[] array, Int32 arrayIndex)
+    public Boolean Remove(MarkConcreteSteelRec item)
+    public IEnumerator<MarkConcreteSteelRec> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 Search(String mark)
+    public void SaveToXmlFile(String path)
+    public void LoadFromXmlFile(String path)
+
+public struct MarkMetallRec
+    public String Mark
+    public Double D
+    public Double S
+    public Double L
+    public Double M
+    public String Fundament
+    public String Document
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class MarkMetallTable
+    public MarkMetallTable()
+    public MarkMetallTable(IEnumerable<MarkMetallRec> records)
+    public MarkMetallRec Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Assign(MarkMetallTable source)
+    public Int32 IndexOf(MarkMetallRec item)
+    public void Insert(Int32 index, MarkMetallRec item)
+    public void RemoveAt(Int32 index)
+    public void Add(MarkMetallRec item)
+    public void Clear()
+    public Boolean Contains(MarkMetallRec item)
+    public void CopyTo(MarkMetallRec[] array, Int32 arrayIndex)
+    public Boolean Remove(MarkMetallRec item)
+    public IEnumerator<MarkMetallRec> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 Search(String mark)
+    public void SaveToXmlFile(String path)
+    public void LoadFromXmlFile(String path)
+
+public struct MarkRoundWoodRec
+    public String Mark
+    public Double D
+    public Double H
+    public Double L
+    public Double M
+    public Double WoodExpense
+    public String Fundament
+    public String Document
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class MarkRoundWoodTable
+    public MarkRoundWoodTable()
+    public MarkRoundWoodTable(IEnumerable<MarkRoundWoodRec> records)
+    public MarkRoundWoodRec Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Assign(MarkRoundWoodTable source)
+    public Int32 IndexOf(MarkRoundWoodRec item)
+    public void Insert(Int32 index, MarkRoundWoodRec item)
+    public void RemoveAt(Int32 index)
+    public void Add(MarkRoundWoodRec item)
+    public void Clear()
+    public Boolean Contains(MarkRoundWoodRec item)
+    public void CopyTo(MarkRoundWoodRec[] array, Int32 arrayIndex)
+    public Boolean Remove(MarkRoundWoodRec item)
+    public IEnumerator<MarkRoundWoodRec> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 Search(String mark)
+    public void SaveToXmlFile(String path)
+    public void LoadFromXmlFile(String path)
+
+public struct MarkSquareWoodRec
+    public String Mark
+    public Double A
+    public Double B
+    public Double L
+    public Double M
+    public Double WoodExpense
+    public String Fundament
+    public String Document
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class MarkSquareWoodTable
+    public MarkSquareWoodTable()
+    public MarkSquareWoodTable(IEnumerable<MarkSquareWoodRec> records)
+    public MarkSquareWoodRec Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Assign(MarkSquareWoodTable source)
+    public Int32 IndexOf(MarkSquareWoodRec item)
+    public void Insert(Int32 index, MarkSquareWoodRec item)
+    public void RemoveAt(Int32 index)
+    public void Add(MarkSquareWoodRec item)
+    public void Clear()
+    public Boolean Contains(MarkSquareWoodRec item)
+    public void CopyTo(MarkSquareWoodRec[] array, Int32 arrayIndex)
+    public Boolean Remove(MarkSquareWoodRec item)
+    public IEnumerator<MarkSquareWoodRec> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Int32 Search(String mark)
+    public void SaveToXmlFile(String path)
+    public void LoadFromXmlFile(String path)
+
+public static class ModelCreator
+    public static ImElement Create(DwgRoadSignStand roadSign, Boolean geometrySigns)
+
+public class RoadSignData
+    public RoadSignData()
+    public Guid Guid { get; set; }
+    public String Number { get; set; }
+    public String Name { get; set; }
+    public Boolean IsTemp { get; set; }
+    public Double Angle { get; set; }
+    public Double Scale { get; set; }
+    public Vector2D InsPos { get; set; }
+    public void Assign(RoadSignData source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class RoadSignDescriptor
+    public RoadSignDescriptor(Drawing dwg, Guid guid, String gostNumber, String gostName, Boolean isTemp)
+    public Drawing Drawing { get; set; }
+    public Guid Guid { get; set; }
+    public String GostNumber { get; set; }
+    public String GostName { get; set; }
+    public Boolean IsTemp { get; set; }
+
+public static class RsConsts
+    public static String RoadSignsLayerName
+
+public enum RsFundamentType
+    FundamentTypeNone = 0
+    FundamentType1 = 1
+    FundamentType2 = 2
+    FundamentType3 = 3
+
+public sealed class RsFundamentTypeConverter : BaseEnumConverter
+    public RsFundamentTypeConverter()
+
+public enum RsTowerCount
+    Without_Tower = 0
+    One_Tower = 1
+    Two_Tower = 2
+    Three_Tower = 3
+
+public sealed class RsTowerCountConverter : BaseEnumConverter
+    public RsTowerCountConverter()
+
+public enum RsTypeSize
+    TypeSize1 = 0
+    TypeSize2 = 1
+    TypeSize3 = 2
+    TypeSize4 = 3
+
+public sealed class RsTypeSizeConverter : BaseEnumConverter
+    public RsTypeSizeConverter()
+
+=== namespace Topomatic.RoadSigns.Design ===
+
+public class SignsPropertyProvider.PWrapper
+    public SignsPropertyProvider.PWrapper(DwgInsert ins, DwgRoadSignStand stand)
+    public UpdatableTypedObjectWrapper TypedObject { get; }
+    public String GostNumber { get; set; }
+    public String GostName { get; set; }
+    public Boolean IsTemp { get; set; }
+    public Double Angle { get; set; }
+    public Double Scale { get; set; }
+    public Double PositionX { get; set; }
+    public Double PositionY { get; set; }
+    public Vector3D BasePoint { get; }
+    public ITransactionManager TransactionManager { get; }
+    public Boolean IsUpdating { get; }
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public sealed class RsBlockAttributeProperty : SimpleProperty
+    public RsBlockAttributeProperty(PropertyInfo property, Object instance, Object[] attributes, IAttrib attrib, DwgInsert insert, DwgRoadSignStand stand)
+    public PropertyTypeConverter Converter { get; }
+    public PropertyEditor Editor { get; }
+    public String DisplayName { get; }
+    public Boolean IsEditable { get; }
+    public Boolean IsReadOnly { get; }
+    public virtual Boolean IsCompatablePropertysDesctiptor(CustomProperty other)
+    public virtual Object GetValue()
+    public virtual void SetValue(Object value)
+
+public class SignsPropertyProvider : PropertyProvider
+    public SignsPropertyProvider()
+    public Boolean InstanceDependence { get; }
+    public virtual CustomProperty[] GetProperties(Object value, PropertyInfo property, Object[] attributes)
+    nested: PWrapper

@@ -1,0 +1,57 @@
+﻿// Topomatic.RoadSigns.Runtime.txt (часть 1)
+// Topomatic.RoadSigns.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.RoadSigns.Runtime.RoadSignsLibrary ===
+
+public class RoadSignElementLibraryReference : ImViewElement
+    protected RoadSignElementLibraryReference()
+    public RoadSignElementLibraryReference(Guid guid)
+    public Guid Guid { get; }
+    public String Name { get; }
+    public Boolean IsUpdating { get; }
+    Guid Topomatic.FoundationClasses.IHandledObject.Id { }
+    protected virtual String GetTypeAlias()
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public virtual ImTypeDescriptor GetObjectType()
+    public virtual void SetObjectType(ImTypeDescriptor type)
+    public virtual ImProperties GetProperties()
+    public virtual ImDocument GetDocument(String name)
+    public virtual GeometryModel3D GetModel()
+    public virtual IEnumerable<String> GetDocuments()
+    public virtual Boolean GetView(Model3DView view, DwgBlock block, Matrix transform, Double mapscale)
+    public virtual Boolean GetLimits(Model3DView view, Matrix transform, BoundingBox2D limits, Double mapscale)
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public sealed class RoadSignxLibrary : xLibraryCollection<RoadSignxLibraryNode>
+    public RoadSignxLibrary(String environment)
+    public RoadSignxLibrary Current { get; }
+    public String LibraryName { get; }
+    protected String DefaultContentExtention { get; }
+    public String LibraryUid { get; }
+    public IEnumerable<String> FindUids(String parentType, ImPropertyFilter filter)
+    public TypedObject FindObject(String uid)
+    public String FindPath(String uid)
+
+public sealed class RoadSignxLibraryNode : RoadSignxNode
+    public const String RoadSignDefaultTag = RoadSign
+    public const String MissingSignGuidBlockName = MissingSign
+    public RoadSignxLibraryNode()
+    public static Drawing CreateMissingSign()
+
+public abstract class RoadSignxNode : xLibraryNode
+    public RoadSignxNode()
+    public String GostNumber { get; set; }
+    public Guid DrawingHash { get; }
+    public String GostName { get; set; }
+    public Boolean IsTemp { get; set; }
+    public ImTypeDescriptor Type { get; set; }
+    public Drawing GetDefaultData()
+    public void SetDefaultData(Drawing value)
+    protected virtual void LoadFromStg(StgNode stgNode, ISerializationContext context)
+    protected virtual void SaveToStg(StgNode stgNode, ISerializationContext context)
+    protected virtual Boolean GetIsFolder()
+    protected virtual IEnumerable<String> GetResources()

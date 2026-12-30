@@ -1,0 +1,862 @@
+﻿// Topomatic.Turnouts.txt (часть 1)
+// Topomatic.Turnouts, версия 16.0.67.40
+
+=== namespace Topomatic.Turnouts ===
+
+public class AsymmetricTurnout : Turnout
+    public AsymmetricTurnout(Object parent)
+    public AsymmetricTurnout(Object parent, String name, String description, String typeProjectName, TurnoutType turnoutType, TurnoutDirection turnoutDirection, TurnoutSideType side, Boolean customTextPosition, Boolean flipText, Vector2D nameTextOffset, Vector2D typeTextOffset, String firstAlignmentRealtivePath, String secondAlignmentRealtivePath, Boolean oneSide, TypedObject railType, SleeperMaterialType cantMaterial, TurnoutCrossMark crossMark, Double crossAngle, String crossMarkDescription, TurnoutRotation rotationMechSide, Double mainAngle, Double m, Double a0, Double b0, Double q1, Double c)
+    public AsymmetricTurnout(Object parent, AsymmetricTurnout turnout)
+    public Boolean OneSide { get; set; }
+    public Double SecondAngle { get; }
+    public Double MainAngle { get; set; }
+    public Double M { get; set; }
+    public Double A0 { get; set; }
+    public Double A { get; }
+    public Double B0 { get; set; }
+    public Double Q1 { get; set; }
+    public Double C { get; set; }
+    public Double Length { get; }
+    public String FirstAlignmentRealtivePath { get; set; }
+    public String SecondAlignmentRealtivePath { get; set; }
+    public TurnoutRotation RotationMechSide { get; set; }
+    public Int32 ConnectorCount { get; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public Vector2D AdditionalPosition { get; }
+    public Vector2D StartPosition { get; }
+    public Vector2D FirstPosition { get; }
+    public Vector2D SecondPosition { get; }
+    public Vector2D RotationMechDirectionPosition { get; }
+    public Vector2D CommonBeamMainWayPosition { get; }
+    public Vector2D CommonBeamSecondWayPosition { get; }
+    public Vector2D CommonBeamMainWayDistancePosition { get; }
+    public Vector2D CommonBeamSecondWayDistancePosition { get; }
+    public Int32 StartConnectorIndex { get; }
+    public Int32 EndConnectorIndex { get; }
+    public Int32 PointConnectorCount { get; }
+    public Vector2D RampStartPosition { get; }
+    public Turnout.TurnoutWay[] Ways { get; }
+    protected virtual Boolean DoRefresh(Vector2D position, Vector2D direction)
+    public virtual GridironObject Clone(Object parent)
+    public virtual Connector GetConnector(Int32 index)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual KeyValuePair<String, Vector2D> GetPointConnector(Int32 index)
+    public virtual IEnumerable<Vector2D> GetFoulingPoints()
+    public virtual Boolean Equals(GridironObject other)
+
+public class Balancer : SwitchProduct
+    public Balancer(Object parent, String name)
+    public Balancer(Object parent, String name, String description, String typeProjectName, TurnoutDirection turnoutDirection, Boolean customTextPosition, Boolean flipText, Vector2D nameTextOffset, Vector2D typeTextOffset, TypedObject railType, SleeperMaterialType cantStuff)
+    public Balancer(Object parent)
+    public Balancer(Object parent, Balancer joint)
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public Int32 ConnectorCount { get; }
+    public Int32 StartConnectorIndex { get; }
+    public Int32 EndConnectorIndex { get; }
+    public Double BeginRampLength { get; set; }
+    public Double RampEndLength { get; set; }
+    protected virtual Boolean DoRefresh(Vector2D position, Vector2D direction)
+    public virtual Connector GetConnector(Int32 index)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual String ToString()
+    public virtual Boolean Equals(GridironObject other)
+    public virtual GridironObject Clone(Object parent)
+
+public class BlockJoint : Joint
+    public BlockJoint(Object parent)
+    public BlockJoint(Object parent, String name)
+    public BlockJoint(Object parent, Joint joint)
+    public BlockJointType BlockJointType { get; set; }
+    public virtual GridironObject Clone(Object parent)
+    public virtual Boolean Equals(GridironObject other)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public enum BlockJointType
+    Sectional = 0
+    Glue = 1
+
+public class BufferStop : GridironObject
+    public BufferStop(Object parent, String name)
+    public BufferStop(Object parent)
+    public BufferStop(Object parent, BufferStop bufferStop)
+    public Int32 ConnectorCount { get; }
+    public String Name { get; set; }
+    public Guid ModelId { get; set; }
+    public Boolean UseCustomProfileSign { get; set; }
+    public Int32 CustomProfileSign { get; set; }
+    protected virtual Boolean DoRefresh(Vector2D position, Vector2D direction)
+    public virtual GridironObject Clone(Object parent)
+    public virtual Connector GetConnector(Int32 index)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual String ToString()
+    public virtual Boolean Equals(GridironObject other)
+
+public class ConventionalJoint : Joint
+    public ConventionalJoint(Object parent)
+    public ConventionalJoint(Object parent, String name)
+    public ConventionalJoint(Object parent, Joint joint)
+    public virtual GridironObject Clone(Object parent)
+
+public class DeafCrossTurnout : Turnout
+    public DeafCrossTurnout(Object parent)
+    public DeafCrossTurnout(Object parent, String name, String description, String typeProjectName, TurnoutType turnoutType, TurnoutDirection turnoutDirection, TurnoutSideType side, Boolean customTextPosition, Boolean flipText, Vector2D nameTextOffset, Vector2D typeTextOffset, String secondAlignmentRealtivePath, TypedObject railType, SleeperMaterialType cantMaterial, TurnoutCrossMark crossMark, Double crossAngle, String crossMarkDescription, Double c, Double q1, Double k)
+    public DeafCrossTurnout(Object parent, DeafCrossTurnout turnout)
+    public Double C { get; set; }
+    public Double K { get; set; }
+    public Double Q1 { get; set; }
+    public Double Length { get; }
+    public String SecondAlignmentRealtivePath { get; set; }
+    public Turnout.TurnoutWay[] Ways { get; }
+    public Int32 ConnectorCount { get; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public Vector2D StartPosition { get; }
+    public Vector2D EndPosition { get; }
+    public Vector2D SecondStartPosition { get; }
+    public Vector2D SecondEndPosition { get; }
+    public Vector2D CommonBeamMainWayPosition { get; }
+    public Vector2D CommonBeamSecondWayPosition { get; }
+    public Vector2D CommonBeamMainWayDistancePosition { get; }
+    public Vector2D CommonBeamSecondWayDistancePosition { get; }
+    public Int32 StartConnectorIndex { get; }
+    public Int32 EndConnectorIndex { get; }
+    public Int32 PointConnectorCount { get; }
+    protected virtual Boolean DoRefresh(Vector2D position, Vector2D direction)
+    public virtual GridironObject Clone(Object parent)
+    public virtual Connector GetConnector(Int32 index)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual KeyValuePair<String, Vector2D> GetPointConnector(Int32 index)
+    public virtual IEnumerable<Vector2D> GetFoulingPoints()
+    public virtual Boolean Equals(GridironObject other)
+
+public class DoubleCrossTurnout : Turnout
+    public DoubleCrossTurnout(Object parent)
+    public DoubleCrossTurnout(Object parent, String name, String description, String typeProjectName, TurnoutType turnoutType, TurnoutDirection turnoutDirection, TurnoutSideType side, Boolean customTextPosition, Boolean flipText, Vector2D nameTextOffset, Vector2D typeTextOffset, String secondAlignmentRelativePath, TypedObject railType, SleeperMaterialType cantMaterial, TurnoutCrossMark crossMark, Double crossAngle, String crossMarkDescription, Double c, Double q1, Double k)
+    public DoubleCrossTurnout(Object parent, DoubleCrossTurnout turnout)
+    public Double C { get; set; }
+    public Double K { get; set; }
+    public Double Q1 { get; set; }
+    public Double Length { get; }
+    public String SecondAlignmentRelativePath { get; set; }
+    public Turnout.TurnoutWay[] Ways { get; }
+    public Int32 ConnectorCount { get; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public Vector2D StartPosition { get; }
+    public Vector2D EndPosition { get; }
+    public Vector2D SecondStartPosition { get; }
+    public Vector2D SecondEndPosition { get; }
+    public Vector2D CommonBeamMainWayPosition { get; }
+    public Vector2D CommonBeamSecondWayPosition { get; }
+    public Vector2D CommonBeamMainWayDistancePosition { get; }
+    public Vector2D CommonBeamSecondWayDistancePosition { get; }
+    public Int32 StartConnectorIndex { get; }
+    public Int32 EndConnectorIndex { get; }
+    public Int32 PointConnectorCount { get; }
+    protected virtual Boolean DoRefresh(Vector2D position, Vector2D direction)
+    public virtual GridironObject Clone(Object parent)
+    public virtual Connector GetConnector(Int32 index)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual KeyValuePair<String, Vector2D> GetPointConnector(Int32 index)
+    public virtual IEnumerable<Vector2D> GetFoulingPoints()
+    public virtual Boolean Equals(GridironObject other)
+
+public class DropArrow : SwitchProduct
+    public DropArrow(Object parent, String name)
+    public DropArrow(Object parent, String name, String description, String typeProjectName, TurnoutType turnoutType, TurnoutDirection turnoutDirection, TurnoutSideType side, Boolean manual, Boolean customTextPosition, Boolean flipText, Vector2D nameTextOffset, Vector2D typeTextOffset, TypedObject railType, SleeperMaterialType cantStuff)
+    public DropArrow(Object parent)
+    public DropArrow(Object parent, DropArrow joint)
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public Double BeginRampLength { get; set; }
+    public Double RampEndLength { get; set; }
+    public Boolean Manual { get; set; }
+    public TurnoutSideType TurnoutSideType { get; set; }
+    public TurnoutType TurnoutType { get; set; }
+    public Int32 ConnectorCount { get; }
+    public Int32 StartConnectorIndex { get; }
+    public Int32 EndConnectorIndex { get; }
+    protected virtual Boolean DoRefresh(Vector2D position, Vector2D direction)
+    public virtual Connector GetConnector(Int32 index)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual String ToString()
+    public virtual Boolean Equals(GridironObject other)
+    public virtual GridironObject Clone(Object parent)
+
+public class Gridiron : UndoObject
+    public const UInt32 EMPTY_ID = 0
+    public Gridiron(Object owner)
+    public GridironStyle Style { get; }
+    public Int32 Count { get; }
+    public GridironObject Item { get; }
+    public Alignment Alignment { get; }
+    public Object Owner { get; set; }
+    Gridiron Topomatic.Turnouts.IGridironContainer.Gridiron { }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void Clear()
+    public void Add(GridironObject item)
+    public void RemoveAt(Int32 index)
+    public Boolean Remove(GridironObject value)
+    public Boolean TryGetValue(UInt32 key, GridironObject value)
+    public Boolean Contains(UInt32 key)
+    public void Invalidate()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public static class GridironConsts
+    public static String PluginID
+
+public class GridironElement : GridironObject
+    public GridironElement(Object parent, String name, Double offset, Boolean drawBackward)
+    public GridironElement(Object parent)
+    public GridironElement(Object parent, GridironElement signal)
+    public SemanticDataHolder DataHolder { get; }
+    public Boolean IsDataHolderEmpty { get; }
+    public SemanticDataSet Semantic { get; }
+    public String ReferencedAlignment { get; set; }
+    public Int32 SemanticCode { get; set; }
+    public UInt32 PointSign { get; set; }
+    public Boolean DrawBackward { get; set; }
+    public Double Offset { get; set; }
+    public String Name { get; set; }
+    public Int32 ConnectorCount { get; }
+    public Guid ModelId { get; set; }
+    protected virtual Boolean DoRefresh(Vector2D position, Vector2D direction)
+    protected virtual void SetStationFromUserPosition(Double station, Double offset)
+    public virtual GridironObject Clone(Object parent)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual Connector GetConnector(Int32 index)
+    public virtual String ToString()
+    public virtual Boolean Equals(GridironObject other)
+
+public abstract class GridironObject : UndoObject
+    public GridironObject(Object owner)
+    public GridironObject(Object owner, GridironObject obj)
+    public UInt32 Id { get; }
+    public Link Link { get; }
+    public Boolean UserPosition { get; set; }
+    public Boolean IsValid { get; }
+    public Vector2D Position { get; }
+    public Vector2D Direction { get; }
+    public Vector2D PositionValue { get; set; }
+    public Vector2D DirectionValue { get; set; }
+    public Int32 ConnectorCount { get; }
+    public Object Owner { get; set; }
+    public Alignment Alignment { get; }
+    public Gridiron Gridiron { get; }
+    public String Name { get; set; }
+    protected abstract Boolean DoRefresh(Vector2D position, Vector2D direction)
+    protected void Refresh()
+    protected virtual void SetStationFromUserPosition(Double station, Double offset)
+    public abstract GridironObject Clone(Object parent)
+    public abstract Connector GetConnector(Int32 index)
+    public virtual void Invalidate()
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    protected Alignment FindModel(String relativePath)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual Boolean Equals(GridironObject other)
+
+public interface IGridironContainer
+    public Gridiron Gridiron { get; }
+
+public abstract class Joint : GridironObject
+    public Joint(Object parent, String name)
+    public Joint(Object parent)
+    public Joint(Object parent, Joint joint)
+    public Int32 ConnectorCount { get; }
+    public String Name { get; set; }
+    public Boolean UseCustomProfileSign { get; set; }
+    public Int32 CustomProfileSign { get; set; }
+    public Guid ModelId { get; set; }
+    public static Double GetJointlesswayRailLength(Alignment alignment, Double startSta, Double endSta, Boolean left)
+    protected virtual Boolean DoRefresh(Vector2D position, Vector2D direction)
+    public virtual Connector GetConnector(Int32 index)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual String ToString()
+    public virtual Boolean Equals(GridironObject other)
+
+public class JointlessJoint : Joint
+    public JointlessJoint(Object parent)
+    public JointlessJoint(Object parent, String name)
+    public JointlessJoint(Object parent, Joint joint)
+    public JointlessJointType JointlessJointType { get; set; }
+    public virtual GridironObject Clone(Object parent)
+    public virtual Boolean Equals(GridironObject other)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public enum JointlessJointType
+    Aluminothermy = 0
+    ElectricalContact = 1
+
+public class SimpleTurnout : Turnout
+    public SimpleTurnout(Object parent)
+    public SimpleTurnout(Object parent, String name, String description, String typeProjectName, TurnoutType turnoutType, TurnoutDirection turnoutDirection, Boolean customTextPosition, Boolean flipText, Vector2D nameTextOffset, Vector2D typeTextOffset, String secondAlignmentRelativePath, TurnoutSideType turnoutSide, TypedObject railType, SleeperMaterialType cantMaterial, TurnoutCrossMark crossMark, Double crossAngle, String crossMarkDescription, TurnoutRotation rotationMechSide, Double m, Double a0, Double b0, Double q1)
+    public SimpleTurnout(Object parent, SimpleTurnout turnout)
+    public Double M { get; set; }
+    public Double A0 { get; set; }
+    public Double A { get; }
+    public Double B0 { get; set; }
+    public Double Q1 { get; set; }
+    public Double B { get; }
+    public Double Length { get; }
+    public String SecondAlignmentRelativePath { get; set; }
+    public TurnoutRotation RotationMechSide { get; set; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public Vector2D StartPosition { get; }
+    public Vector2D EndPosition { get; }
+    public Vector2D SecondPosition { get; }
+    public Vector2D RotationMechDirectionPosition { get; }
+    public Vector2D CommonBeamMainWayPosition { get; }
+    public Vector2D CommonBeamSecondWayPosition { get; }
+    public Vector2D CommonBeamMainWayDistancePosition { get; }
+    public Vector2D CommonBeamSecondWayDistancePosition { get; }
+    public Int32 ConnectorCount { get; }
+    public Int32 StartConnectorIndex { get; }
+    public Int32 EndConnectorIndex { get; }
+    public Int32 PointConnectorCount { get; }
+    public Vector2D RampStartPosition { get; }
+    public Turnout.TurnoutWay[] Ways { get; }
+    protected virtual Boolean DoRefresh(Vector2D position, Vector2D direction)
+    public virtual GridironObject Clone(Object parent)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual Connector GetConnector(Int32 index)
+    public virtual KeyValuePair<String, Vector2D> GetPointConnector(Int32 index)
+    public virtual IEnumerable<Vector2D> GetFoulingPoints()
+    public virtual Boolean Equals(GridironObject other)
+
+public enum SleeperMaterialType
+    Wood = 0
+    Concrete = 1
+    Other = 2
+
+public abstract class SwitchProduct : GridironObject
+    public SwitchProduct(Object owner, String name)
+    public SwitchProduct(Object owner, SwitchProduct obj)
+    public SwitchProduct(Object parent, String name, String description, String typeProjectName, TurnoutDirection turnoutDirection, Boolean customTextPosition, Boolean flipText, Vector2D nameTextOffset, Vector2D typeTextOffset, TypedObject railType, SleeperMaterialType cantStuff)
+    public String Name { get; set; }
+    public Boolean UseCustomProfileSign { get; set; }
+    public Int32 CustomProfileSign { get; set; }
+    public String Description { get; set; }
+    public String ProjectName { get; set; }
+    public SleeperMaterialType CantStuff { get; set; }
+    public TurnoutDirection TurnoutDirection { get; set; }
+    public String GroupName { get; set; }
+    public String ConventionName { get; set; }
+    public String GroupDescription { get; set; }
+    public Boolean CustomTextPosition { get; set; }
+    public Boolean FlipText { get; set; }
+    public Vector2D NameTextOffset { get; set; }
+    public Vector2D TypeTextOffset { get; set; }
+    public TypedObject RailType { get; set; }
+    public Guid TurnoutModelId { get; set; }
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual Boolean Equals(GridironObject other)
+    protected virtual Boolean DoRefresh(Vector2D position, Vector2D direction)
+
+public class SymmetricTurnout : Turnout
+    public SymmetricTurnout(Object parent)
+    public SymmetricTurnout(Object parent, String name, String description, String typeProjectName, TurnoutType turnoutType, TurnoutDirection turnoutDirection, TurnoutSideType side, Boolean customTextPosition, Boolean flipText, Vector2D nameTextOffset, Vector2D typeTextOffset, String firstAlignmentRealtivePath, String secondAlignmentRealtivePath, TypedObject railType, SleeperMaterialType cantMaterial, TurnoutCrossMark crossMark, Double crossAngle, String crossMarkDescription, TurnoutRotation rotationMechSide, Double m, Double a0, Double b0, Double q1)
+    public SymmetricTurnout(Object parent, SymmetricTurnout turnout)
+    public Double M { get; set; }
+    public Double A0 { get; set; }
+    public Double A { get; }
+    public Double B0 { get; set; }
+    public Double Q1 { get; set; }
+    public Double B { get; }
+    public Double Length { get; }
+    public String FirstAlignmentRealtivePath { get; set; }
+    public String SecondAlignmentRealtivePath { get; set; }
+    public TurnoutRotation RotationMechSide { get; set; }
+    public Int32 ConnectorCount { get; }
+    public Double StartStation { get; }
+    public Double EndStation { get; }
+    public Vector2D StartPosition { get; }
+    public Vector2D FirstPosition { get; }
+    public Vector2D SecondPosition { get; }
+    public Vector2D RotationMechDirectionPosition { get; }
+    public Vector2D CommonBeamMainWayPosition { get; }
+    public Vector2D CommonBeamSecondWayPosition { get; }
+    public Vector2D CommonBeamMainWayDistancePosition { get; }
+    public Vector2D CommonBeamSecondWayDistancePosition { get; }
+    public Int32 StartConnectorIndex { get; }
+    public Int32 EndConnectorIndex { get; }
+    public Int32 PointConnectorCount { get; }
+    public Vector2D RampStartPosition { get; }
+    public Turnout.TurnoutWay[] Ways { get; }
+    protected virtual Boolean DoRefresh(Vector2D position, Vector2D direction)
+    public virtual GridironObject Clone(Object parent)
+    public virtual Connector GetConnector(Int32 index)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual KeyValuePair<String, Vector2D> GetPointConnector(Int32 index)
+    public virtual IEnumerable<Vector2D> GetFoulingPoints()
+    public virtual Boolean Equals(GridironObject other)
+
+public abstract class Turnout : SwitchProduct
+    public Turnout(Object parent, String name, String description, String typeProjectName, TurnoutType turnoutType, TurnoutDirection turnoutDirection, TurnoutSideType side, Boolean customTextPosition, Boolean flipText, Vector2D nameTextOffset, Vector2D typeTextOffset, TurnoutCrossMark crossMark, Double crossAngle, String crossMarkDescription, TypedObject railType, SleeperMaterialType cantStuff, Boolean foulingPointShow, Double foulingPointOffset, Double foulingPointDeltaOffsetCurveMain, Double foulingPointDeltaOffsetCurveSecond, Boolean centralized)
+    public Turnout(Object parent, Turnout turnout)
+    public TurnoutSideType TurnoutSideType { get; set; }
+    public TurnoutType TurnoutType { get; set; }
+    public TurnoutCrossMark CrossMark { get; set; }
+    public Double CrossAngle { get; set; }
+    public String CrossMarkDescription { get; set; }
+    public Double StartStation { get; }
+    public Int32 StartConnectorIndex { get; }
+    public Int32 EndConnectorIndex { get; }
+    public Double EndStation { get; }
+    public Vector2D CommonBeamMainWayPosition { get; }
+    public Vector2D CommonBeamSecondWayPosition { get; }
+    public Turnout.TurnoutWay[] Ways { get; }
+    public IList<TurnoutControlPoint> ControlPoints { get; }
+    public Int32 PointConnectorCount { get; }
+    public Double FoulingPointOffset { get; set; }
+    public Double FoulingPointDeltaOffsetCurveMain { get; set; }
+    public Double FoulingPointDeltaOffsetCurveSecond { get; set; }
+    public Boolean FoulingPointShow { get; set; }
+    public Boolean Centralized { get; set; }
+    public Guid FoulingPointModelId { get; set; }
+    public Boolean ShowCommonBeamDistance { get; set; }
+    public Double CommonBeamDistance { get; set; }
+    public Double AfterCommonBeamDistance { get; set; }
+    public abstract IEnumerable<Vector2D> GetFoulingPoints()
+    public IEnumerable<String> GetSecondWays()
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public virtual String ToString()
+    public abstract KeyValuePair<String, Vector2D> GetPointConnector(Int32 index)
+    public virtual void Invalidate()
+    public virtual Boolean Equals(GridironObject other)
+    nested: TurnoutWay
+
+public static class TurnoutConsts
+    public static String RAILWAYS_MODEL_TYPE
+    public const Double a1_9 = 0.110658722713252
+    public const Double a1_6 = 0.165151780469963
+    public const Double a1_11 = 0.0906601583674832
+    public const Double a1_18 = 0.0553293613566258
+    public const Double a1_22 = 0.0453300791837416
+    public const Double a2_6 = 0.330303560939927
+    public const Double a2_9 = 0.221317445426503
+    public const Double a2_11 = 0.181320316734966
+    public const Double a1_5 = 0.197395559849881
+    public const Double a1_7 = 0.141897054604164
+    public static Double CrossMarkToAngle(TurnoutCrossMark mark)
+
+public enum TurnoutCrossMark
+    m1_9 = 0
+    m1_18 = 1
+    m1_11 = 2
+    m1_22 = 3
+    Other = 4
+    m1_6 = 5
+    m2_6 = 6
+    m2_9 = 7
+    m2_11 = 8
+    m1_5 = 9
+    m1_7 = 10
+
+public enum TurnoutDirection
+    Forward = 0
+    Backward = 1
+
+public static class TurnoutExtensions
+    public static Boolean CalculatePositionAndDirection(Alignment alignment, Double station, Vector2D position, Vector2D direction)
+    public static void CalculateSimpleTurnoutPositions(TurnoutDirection direction, TurnoutSideType side, TurnoutRotation rotationMechSide, Vector2D center_pos, Vector2D forward_pos, Double a, Double b, Double angle, Vector2D start_pos, Vector2D end_pos, Vector2D second_pos, Vector2D rotation_mech_pos)
+    public static void CalculateSymmetricTurnoutPositions(TurnoutDirection direction, TurnoutSideType side, TurnoutRotation rotationMechSide, Vector2D center_pos, Vector2D forward_pos, Double a, Double b, Double angle, Vector2D start_pos, Vector2D first_pos, Vector2D second_pos, Vector2D rotation_mech_pos)
+    public static void CalculateAsymmetricTurnoutPositions(TurnoutDirection direction, Vector2D center_pos, Vector2D forward_pos, TurnoutSideType side, TurnoutRotation rotationMechSide, Boolean oneSide, Double a, Double b0, Double c, Double q1, Double firstAngle, Double secondAngle, Vector2D start_pos, Vector2D add_center_pos, Vector2D first_pos, Vector2D second_pos, Vector2D rotation_mech_pos)
+    public static void CalculateDeafCrossTurnoutPositions(TurnoutDirection direction, TurnoutSideType side, Vector2D center_pos, Vector2D forward_pos, Double cq1, Double k, Double angle, Vector2D start_pos, Vector2D end_pos, Vector2D second_start, Vector2D second_end)
+    public static void CalculateDoubleCrossTurnoutPositions(TurnoutDirection direction, TurnoutSideType side, Vector2D center_pos, Vector2D forward_pos, Double cq1, Double k, Double angle, Vector2D start_pos, Vector2D end_pos, Vector2D second_start, Vector2D second_end)
+    public static Vector2D CalculateTextPosition(Vector2D center_pos, Vector2D forward_pos, Vector2D offset)
+    public static Vector2D CalculateTextOffset(Vector2D center_pos, Vector2D forward_pos, Vector2D position)
+    public static Boolean CalculateFoulingPointPosition(Alignment main, Alignment second, Vector2D position, Vector2D direction, Double foulingOffset, Double deltaMain, Double deltaSecond, Vector2D pos)
+    public static void RefreshPointSign(GridironElement element)
+
+public enum TurnoutRotation
+    Left = 0
+    Right = 1
+
+public enum TurnoutSideType
+    LeftSideTurnout = 0
+    RightSideTurnout = 1
+
+public enum TurnoutType
+    Exist = 0
+    Project = 1
+    Rebuild = 2
+
+public struct Turnout.TurnoutWay
+    public Vector2D Start
+    public Vector2D End
+    public Double AfterCommonBeam
+    public Boolean BothCommonBeam
+    public String RelativePath
+    public Boolean MainWay
+    public Vector2D StartCommon { get; }
+    public Vector2D EndCommon { get; }
+
+=== namespace Topomatic.Turnouts.ControlPoints ===
+
+public class TurnoutControlPoint : UndoObject
+    public TurnoutControlPoint(Turnout turnout)
+    public TurnoutControlPoint(Turnout turnout, Double x, Double y, Boolean connected, Int32 index)
+    public Double X { get; set; }
+    public Double Y { get; set; }
+    public Boolean Connected { get; set; }
+    public Int32 PointConnectorIndex { get; set; }
+    public Double Distance { get; }
+    public Turnout Turnout { get; }
+    public Object Owner { get; set; }
+    public Gridiron Gridiron { get; }
+    public Alignment Alignment { get; }
+    public virtual void Invalidate()
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public Boolean Equals(TurnoutControlPoint other)
+
+=== namespace Topomatic.Turnouts.Links ===
+
+public abstract class Connector
+    protected Connector()
+    public abstract Boolean TryGetStation(Double delta, Double station)
+
+public class Link : UndoObject
+    public Link(Object owner)
+    public Link(Object owner, Link link)
+    public Double Value { get; set; }
+    public LinkType LinkType { get; set; }
+    public UInt32 LinkedId { get; set; }
+    public Int32 ConnectorNumber { get; set; }
+    public Double Station { get; set; }
+    public Boolean IsValid { get; }
+    public Object Owner { get; set; }
+    public Gridiron Gridiron { get; }
+    public Alignment Alignment { get; }
+    public Link Clone(Object parent)
+    public void Invalidate()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public Boolean Equals(Link other)
+
+public enum LinkType
+    Direct = 0
+    Connector = 1
+
+public class SimpleConnector : Connector
+    public SimpleConnector(GridironObject parent)
+    public virtual Boolean TryGetStation(Double delta, Double station)
+    public virtual String ToString()
+
+=== namespace Topomatic.Turnouts.Railways ===
+
+public interface IRailWaysContainer
+    public RailWays RailWays { get; }
+
+public class RailWay : UndoObject
+    public RailWay(Object owner)
+    public UInt32 Id { get; }
+    public IEnumerable<String> UsedRelativePaths { get; }
+    public IList<RailWayLink> Links { get; }
+    public String Number { get; set; }
+    public RailwayType RailwayType { get; set; }
+    public Object Owner { get; set; }
+    public RailWayLink StartLink { get; set; }
+    public RailWayLink EndLink { get; set; }
+    public TypedObject RailType { get; set; }
+    public CadColor Color { get; set; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public struct RailWayLink
+    public String RelativePath
+    public String DirectionPath
+    public UInt32 GridironUid
+    public static RailWayLink Empty
+    public static RailWayLink LoadFromStg(StgNode node)
+    public static void SaveToStg(StgNode node, RailWayLink value)
+
+public class RailWays : UndoObject
+    public const UInt32 EMPTY_ID = 0
+    public RailWays(Object owner)
+    public Int32 Count { get; }
+    public RailWay Item { get; }
+    public Object Owner { get; set; }
+    protected virtual void OnModified()
+    protected virtual void OnUndo()
+    public void Clear()
+    public RailWay Add()
+    public void RemoveAt(Int32 index)
+    public Boolean Remove(RailWay value)
+    public Boolean TryGetValue(UInt32 key, RailWay value)
+    public Boolean Contains(UInt32 key)
+    public void Invalidate()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public enum RailwayType
+    Major = 0
+    SendReceive = 1
+    Other = 2
+
+=== namespace Topomatic.Turnouts.Railways.Master ===
+
+public struct DismantileRecord
+    public String RailwayType
+    public String RailType
+    public String SleeperType
+    public String SleeperDiagram
+    public String Fastening
+    public String Summary
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public struct GridironObjectRecord
+    public String Number
+    public String TypeStr
+    public String Side
+    public String TypeProject
+    public String Way
+    public String RailType
+    public String TimberMaterial
+    public String Description
+    public String PriceGrown
+    public State State
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public struct LayRecord
+    public String RailwayType
+    public String Length
+    public String RailType
+    public String SleeperType
+    public String SleeperDiagram
+    public String Fastening
+    public String Ballast
+    public String Summary
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public struct RailWayDismantileColumn
+    public String Value
+    public String PriceGrown
+    public String[] Prices
+    public Boolean Enabled
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public struct RailWayLayColumn
+    public String Value
+    public String Divider
+    public String PriceGrown
+    public String[] Prices
+    public Boolean Enabled
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class RailWayMasterLayer : UndoObject
+    public RailWayMasterLayer(Object owner)
+    public UInt32 Id { get; }
+    public IList<RailWayRecord> RailwaysRecord { get; }
+    public IList<DismantileRecord> DismatileRecords { get; }
+    public IList<LayRecord> LayRecrords { get; }
+    public IList<GridironObjectRecord> GridironObjects { get; }
+    public IList<VolumeRecord> VolumeRecords { get; }
+    public IList<String> VolumeSections { get; }
+    public String Name { get; set; }
+    public Object Owner { get; set; }
+    public String SummaryLay { get; set; }
+    public String SummaryDismantile { get; set; }
+    public String Move2k { get; set; }
+    public String Straightening { get; set; }
+    public String BuildingLength { get; set; }
+    public String MainLength { get; set; }
+    public String OtherLength { get; set; }
+    public String JointlessLength { get; set; }
+    public String JointLength { get; set; }
+    public String LayTurnouts { get; set; }
+    public String LayJoints { get; set; }
+    public String DismantileWay { get; set; }
+    public String DismantileTurnouts { get; set; }
+    public String FullLength { get; set; }
+    public String Move2kSummary { get; set; }
+    public String StraighteningSummary { get; set; }
+    public void Clear()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class RailWayMasterLayers : UndoObject
+    public const UInt32 EMPTY_ID = 0
+    public RailWayMasterLayers(Object owner)
+    public Int32 Count { get; }
+    public RailWayMasterLayer Item { get; }
+    public String BuildingLength { get; set; }
+    public String MainLength { get; set; }
+    public String OtherLength { get; set; }
+    public String JointlessLength { get; set; }
+    public String JointLength { get; set; }
+    public String LayTurnouts { get; set; }
+    public String LayJoints { get; set; }
+    public String DismantileWay { get; set; }
+    public String DismantileTurnouts { get; set; }
+    public String FullLength { get; set; }
+    public String Move2kSummary { get; set; }
+    public String StraighteningSummary { get; set; }
+    public Object Owner { get; set; }
+    public void Clear()
+    public RailWayMasterLayer Add()
+    public void RemoveAt(Int32 index)
+    public Boolean Remove(RailWayMasterLayer value)
+    public Boolean TryGetValue(UInt32 key, RailWayMasterLayer value)
+    public Boolean Contains(UInt32 key)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct RailWayRecord
+    public String Number
+    public String Type
+    public String LayFrom
+    public String LayTo
+    public String LayThrough
+    public String FullLength
+    public String UsefulLength
+    public String LayLength
+    public String RailType
+    public Boolean IsGeneral
+    public Boolean IsLay
+    public Boolean IsDismantile
+    public String SummaryLay
+    public String SummaryDismantile
+    public String Move2k
+    public String Straightening
+    public String[] RailWayDismantilePriceNames
+    public RailWayDismantileColumn[] RailWayDismantileColumns
+    public String[] RailWayLayRowPriceNames
+    public RailWayLayColumn[] RailWayLayColumn
+    public const Int32 MAXIMUM_COLUMN_COUNT = 100
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public enum State
+    Lay = 0
+    Dismantile = 1
+    Stay = 2
+
+public struct VolumeRecord
+    public String Number
+    public String WorkName
+    public String Measure
+    public String MainWays
+    public String OtherWays
+    public String DrawingLinks
+    public String PriceGrown
+    public String Formula
+    public Int32 Section
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+=== namespace Topomatic.Turnouts.Style ===
+
+public class BufferStopPlanStyle : GridironLayerStyleItem
+    public BufferStopPlanStyle(Object owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public Single TextSize { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class ConventionalJointStyle : GridironLayerStyleItem
+    public ConventionalJointStyle(Object owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public Single TextSize { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public abstract class GridironLayerStyleItem : AlignmentLayerStyleItem
+    public GridironLayerStyleItem(Object owner)
+    public CadColor Color { get; set; }
+
+public class GridironStyle
+    public GridironStyle(Gridiron owner)
+    public TurnoutPlanStyle TurnoutPlanStyle { get; }
+    public SignalPlanStyle SignalPlanStyle { get; }
+    public ConventionalJointStyle ConventionalJointStyle { get; }
+    public JointBlockPlanStyle JointBlockPlanStyle { get; }
+    public JointJointlessPlanStyle JointJointlessPlanStyle { get; }
+    public TurnoutControlPointsStyle TurnoutControlPointsStyle { get; }
+    public BufferStopPlanStyle BufferStopPlanStyle { get; }
+    public IEnumerable<GridironLayerStyleItem> LayerStyles { get; }
+    public Gridiron Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual IEnumerable<AlignmentStyleItem> GetStyles()
+    public IEnumerator<AlignmentStyleItem> GetEnumerator()
+
+public class JointBlockPlanStyle : GridironLayerStyleItem
+    public JointBlockPlanStyle(Object owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public Single TextSize { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class JointJointlessPlanStyle : GridironLayerStyleItem
+    public JointJointlessPlanStyle(Object owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public Single TextSize { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class SignalPlanStyle : GridironLayerStyleItem
+    public SignalPlanStyle(Object owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public Single TextSize { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class TurnoutControlPointsStyle : GridironLayerStyleItem
+    public TurnoutControlPointsStyle(GridironStyle owner)
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public Single PointsSize { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class TurnoutPlanStyle : GridironLayerStyleItem
+    public TurnoutPlanStyle(GridironStyle owner)
+    public String TextStandardName { get; }
+    public String StandardName { get; }
+    public CadColor Color { get; set; }
+    public CadColor DismantileColor { get; set; }
+    public CadColor ExistingColor { get; set; }
+    public Boolean ShowZone { get; set; }
+    public Boolean FullCentralized { get; set; }
+    public CadColor TurnoutColor { get; set; }
+    public CadColor GetCadColor(Turnout turnout)
+    public Color GetColor(Turnout turnout, CadPen pen, Boolean enabled)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)

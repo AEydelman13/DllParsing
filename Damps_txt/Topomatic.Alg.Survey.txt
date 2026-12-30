@@ -1,0 +1,37 @@
+﻿// Topomatic.Alg.Survey.txt (часть 1)
+// Topomatic.Alg.Survey, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Survey ===
+
+public class SurveyAlignment : Alignment
+    public SurveyAlignment(INamedTransactable owner)
+    public String Alias { get; }
+    public void SetAlias(String alias)
+    protected virtual AlgAlignmentKilometres CreateKilometres()
+    protected virtual AlignmentStyle CreateStyle()
+    protected virtual ITransitions CreateTransitions()
+    protected virtual AlgBaseStationing CreateStationing()
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+
+public class SurveyTransitions : UndoObject
+    public const Int32 trCl = 0
+    public const Int32 trRightDitch = 2
+    public const Int32 trLeftDitch = 1
+    public SurveyTransitions(Object owner)
+    public Int32 Count { get; }
+    public Transition Item { get; }
+    public Object Owner { get; set; }
+    Alignment Topomatic.Alg.IAlignmentContainer.Alignment { }
+    public void Clear()
+    public Int32 IndexOf(Transition item)
+    public Int32 GetNext(Int32 index)
+    public Int32 GetPrevious(Int32 index)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Alg.Survey.Vcs ===
+
+public class SurveyConflictResolver : AlgConflictResolver
+    public SurveyConflictResolver()
+    protected virtual Boolean ResolveTransition(Transition origin, Transition local, Transition remote, Transition result, VcsContext context)

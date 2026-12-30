@@ -1,0 +1,101 @@
+﻿// Topomatic.Mockup.txt (часть 1)
+// Topomatic.Mockup, версия 16.0.67.40
+
+=== namespace Topomatic.Mockup ===
+
+public class Mockup : UndoObject
+    public Mockup(Object parent)
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public String Path { get; set; }
+    public Drawing Template { get; set; }
+    public Vector2D Origin { get; set; }
+    public MockupBreakCollection Breaks { get; }
+    public MockupReferenceAlignmentCollection ReferenceAlignments { get; }
+    public Object Owner { get; set; }
+    public Boolean TryGetVariable(String name, Object value)
+    public void SetVariable(String name, Object value)
+    public void ClearVariables()
+    public Boolean TryGetMockupItem(UInt32 sectionId, UInt32 fieldId, EditableItemsKey itemId, MockupItem item)
+    public void SetMockupItem(UInt32 sectionId, UInt32 fieldId, EditableItemsKey itemId, MockupItem item)
+    public void RemoveMockupItem(UInt32 sectionId, UInt32 fieldId, EditableItemsKey itemId)
+    public Drawing GetUnderlay(UInt32 sectionId)
+    public DynamicDictionary VariablesToDictionary()
+    public void VariablesFromDictionary(DynamicDictionary dictionary)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void GetEndPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetSegments(ObjectsDisjointerArgs e, IList<ArcSegment> arcList, IList<LineSegment> lineList)
+    public void GetCenterPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetMiddlePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetNodePoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetQuadrantPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+    public void GetInsertionPoint(ObjectsDisjointerArgs e, IList<Vector3D> list)
+
+public class MockupBreak
+    public MockupBreak()
+    public Double Station { get; set; }
+    public MockupBreakType Type { get; set; }
+
+public class MockupBreakCollection
+    public MockupBreakCollection(ITransactable parent)
+    public MockupBreak Item { get; }
+    public Int32 Count { get; }
+    public void Add(MockupBreak mockupBreak)
+    public void Clear()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public DynamicList ToList()
+    public void FromList(DynamicList list)
+
+public enum MockupBreakType
+    NewSheet = 0
+    NewBreak = 1
+
+public class MockupCollection : UpdatableObject
+    public MockupCollection(Object owner)
+    public Mockup Item { get; }
+    public Int32 Count { get; }
+    public Object Owner { get; set; }
+    public event EventHandler Modify
+    public void Add(Mockup mockup)
+    public void RemoveAt(Int32 index)
+    public void Clear()
+    public Boolean Contains(String description)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class MockupConflictResolver
+    public MockupConflictResolver()
+    public Boolean ResolveConflict(MockupCollection origin, MockupCollection local, MockupCollection remote, MockupCollection result, VcsContext context)
+
+public class MockupItem
+    public MockupItem()
+    public Vector2D Offset { get; set; }
+    public Double Rotation { get; set; }
+    public Double Ratio { get; set; }
+    public Boolean Hidden { get; set; }
+    public Boolean Leader { get; set; }
+    public Boolean Flipped { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void ToDictionary(DwgDictionary dictionary)
+    public void FromDictionary(DwgDictionary dictionary)
+
+public class MockupItemWrapper
+    public MockupItemWrapper()
+    public Vector2D TemplatePos { get; set; }
+    public Vector2D FieldPos { get; set; }
+    public Vector2D ItemPos { get; set; }
+    public MockupItem Item { get; set; }
+
+public class MockupReferenceAlignmentCollection
+    public MockupReferenceAlignmentCollection(ITransactable parent)
+    public String Item { get; }
+    public Int32 Count { get; }
+    public void Add(String item)
+    public void Clear()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public DynamicList ToDynamicList()
+    public void FromList(DynamicList list)

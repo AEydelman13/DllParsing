@@ -1,0 +1,216 @@
+﻿// Topomatic.Alg.Core.txt (часть 1)
+// Topomatic.Alg.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Core ===
+
+public sealed class AlgCorePluginHost : PluginHostInitializator
+    public AlgCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public abstract class AlignmentModelEditor : PlanModelEditor
+    protected AlignmentModelEditor()
+    protected abstract AlignmentModel CreateModel()
+    protected virtual void RemovePlanLayers(AlgPlanCompoundLayer compoundLayer)
+    protected virtual void RemoveProfileLayers(AlgProfileCompoundLayer compoundLayer)
+    protected virtual void RemoveSectionLayers(AlgCrossSectionCompoundLayer compoundLayer)
+    protected abstract void CreatePlanLayers(AlgPlanCompoundLayer compoundLayer, AlignmentModel model)
+    protected abstract void CreateProfileLayers(AlgProfileCompoundLayer compoundLayer, AlignmentModel model)
+    protected abstract void CreateSectionLayers(AlgCrossSectionCompoundLayer compoundLayer, AlignmentModel model)
+    protected abstract void ActivateGridPanelManager(String uid, SimpleGridPanel panel)
+    protected virtual void ActiveModelChanged(CadViewLayer activePlanLayer, PlanModelEditor.EditorResult result)
+    protected virtual void SaveSettings(IProjectModel model, String id)
+    protected void RemovePlanLayer(IProjectModel model, CadViewLayer layer)
+    protected CadViewLayer CreatePlanLayer(IProjectModel model)
+    protected virtual PlanModelEditor.EditorResult CreateResult(IProjectModel model, CadViewLayer planLayer)
+    public virtual IEditorResult Open(IProjectModel model)
+    protected virtual void ReloadModel(IProjectModel model, PlanModelEditor.EditorResult editorResult)
+    public virtual Object LoadFromFile(String fullpath)
+    public virtual void SaveToFile(Object model, String fullpath)
+    public virtual ModelHardReference[] GetHardReferences(IProjectModel model)
+    protected static void Replace(IList<String> refs, URI oldValue, URI newValue)
+    public virtual void ReplaceObjectHardReference(Object model, URI oldValue, URI newValue)
+    protected abstract AlgConflictResolver CreateConflictResolver()
+    public Object ResolveConflict(IProjectModel model, Object origin, Object local, Object remote, LogWriter writer)
+
+=== namespace Topomatic.Alg.Core.ProfileEntities ===
+
+public struct ParabolaEntity.
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+
+=== namespace Topomatic.Alg.Core.Structure ===
+
+public abstract class ProfileCoreItem<T> : SimpleCoreItemResolver<T>
+    protected ProfileCoreItem()
+    protected virtual ExchangeProvider[] GetProviders(Alignment alignment)
+
+=== namespace 
+ ===
+
+public class 
+.
+ : SelectionSet
+    public 
+.
+(CadViewLayer )
+    public Int32 Count { get; }
+    public Boolean SupportTransform { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object )
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D , Predicate<Object> match, Int32 )
+    public virtual void GetObjectsByFrame(FrameSelectType , RectangleD , Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType , List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object )
+    public virtual Boolean IsOwned(Object )
+    public virtual Boolean IsSelected(Object )
+    public virtual void Select(Object , Boolean )
+    public virtual Object GetTransformData()
+    public virtual void PaintTransformData(Object , CadPen )
+    public virtual void Transform(Object , Matrix , Boolean )
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+    public Double 
+()
+
+public struct 
+.
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+()
+    public Int32 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Int32 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Int32 
+ { get; set; }
+    public Int32 
+()
+    public void 
+(Int32 )
+    public Double 
+()
+    public void 
+(Double )
+    public Int32 
+()
+    public void 
+(Int32 )
+    public Double 
+()
+    public void 
+(Double )
+    public Int32 
+()
+    public void 
+(Int32 )
+
+public class 
+.
+
+    public 
+.
+()
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Int32 
+ { get; set; }
+    public Int32 
+ { get; set; }
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Int32 
+()
+    public void 
+(Int32 )
+    public Int32 
+()
+    public void 
+(Int32 )
+
+=== namespace 
+ ===
+
+public sealed class 
+.
+
+    public IAlgStationing Stationing { get; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public virtual String ToString()
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )

@@ -1,0 +1,242 @@
+﻿// Topomatic.Stg.txt (часть 1)
+// Topomatic.Stg, версия 16.0.67.40
+
+=== namespace Topomatic.Stg ===
+
+public interface IStgArray
+    public StgType ArrayDataType { get; }
+    public String ItemsName { get; set; }
+    public Int32 Count { get; }
+    public Object Item { get; }
+    public abstract void AddBoolean(Boolean value)
+    public abstract void AddBoolean(Boolean[] values)
+    public abstract void AddByte(Byte value)
+    public abstract void AddByte(Byte[] values)
+    public abstract void AddByte(Byte[] values, Int32 index, Int32 count)
+    public abstract void AddChar(Char value)
+    public abstract void AddChar(Char[] values)
+    public abstract void AddDouble(Double value)
+    public abstract void AddDouble(Double[] values)
+    public abstract void AddSingle(Single value)
+    public abstract void AddSingle(Single[] values)
+    public abstract void AddInt16(Int16 value)
+    public abstract void AddInt16(Int16[] values)
+    public abstract void AddInt32(Int32 value)
+    public abstract void AddInt32(Int32[] values)
+    public abstract void AddInt64(Int64 value)
+    public abstract void AddInt64(Int64[] values)
+    public abstract void AddString(String value)
+    public abstract void AddString(String[] values)
+    public abstract IStgArray AddArray(StgType dataType)
+    public abstract StgNode AddNode()
+    public abstract Boolean GetBoolean(Int32 index)
+    public abstract Byte GetByte(Int32 index)
+    public abstract Char GetChar(Int32 index)
+    public abstract Double GetDouble(Int32 index)
+    public abstract Single GetSingle(Int32 index)
+    public abstract Int16 GetInt16(Int32 index)
+    public abstract Int32 GetInt32(Int32 index)
+    public abstract Int64 GetInt64(Int32 index)
+    public abstract String GetString(Int32 index)
+    public abstract StgNode GetNode(Int32 index)
+    public abstract IStgArray GetArray(Int32 index, StgType dataType)
+    public abstract void EnsureCapacity(Int32 capacity)
+    public abstract void Copy(IStgArray array)
+    public abstract void Pack(Int32 index)
+    public abstract void RemoveAt(Int32 index)
+    public abstract void RemoveRange(Int32 index, Int32 count)
+
+public interface IStgDocument
+    public StgNode Body { get; }
+    public StgNode Header { get; }
+    public abstract Boolean ContainsClipboardRecord(String alias)
+    public abstract Boolean LoadFromClipboard(String alias, Boolean headerOnly)
+    public abstract Boolean LoadFromClipboard(String alias)
+    public abstract void LoadFromFileAsBinary(String path, Boolean headerOnly)
+    public abstract void LoadFromFileAsBinary(String path, Boolean headerOnly, Char[] password)
+    public abstract void LoadFromFileAsBinary(String path)
+    public abstract void LoadFromFileAsXml(String path)
+    public abstract void LoadFromFileAsXml(String path, Boolean headerOnly)
+    public abstract void LoadFromStreamAsBinary(Stream stream)
+    public abstract void LoadFromStreamAsBinary(Stream stream, Boolean headerOnly)
+    public abstract void LoadFromStreamAsBinary(Stream stream, Boolean headerOnly, Char[] password)
+    public abstract void LoadFromStreamAsXml(Stream stream)
+    public abstract void LoadFromStreamAsXml(Stream stream, Boolean headerOnly)
+    public abstract void SaveToClipboard(String alias)
+    public abstract void SaveToFileAsBinary(String path)
+    public abstract void SaveToFileAsBinary(String path, Boolean compress, Char[] password)
+    public abstract void SaveToFileAsXml(String path)
+    public abstract void SaveToStreamAsBinary(Stream stream, Boolean compress, Char[] password)
+    public abstract void SaveToStreamAsBinary(Stream stream)
+    public abstract void SaveToStreamAsXml(Stream stream)
+
+public interface IStgElement
+    public StgType ElementType { get; }
+    public Boolean Optional { get; }
+
+public interface IStgSerializable
+    public abstract void SaveToStg(StgNode node)
+    public abstract void LoadFromStg(StgNode node)
+
+public sealed class StgArray<T> : StgElement<List<T>>
+    public StgType ArrayDataType { get; }
+    public StgType ElementType { get; }
+    public Int32 Count { get; }
+    public T Item { get; }
+    Object Topomatic.Stg.IStgArray.Item { }
+    public Boolean Optional { get; }
+    public String ItemsName { get; set; }
+    public void EnsureCapacity(Int32 capacity)
+    public void AddBoolean(Boolean value)
+    public void AddBoolean(Boolean[] values)
+    public void AddByte(Byte value)
+    public void AddByte(Byte[] values)
+    public void AddByte(Byte[] values, Int32 index, Int32 count)
+    public void AddChar(Char value)
+    public void AddChar(Char[] values)
+    public void AddDouble(Double value)
+    public void AddDouble(Double[] values)
+    public void AddSingle(Single value)
+    public void AddSingle(Single[] values)
+    public void AddInt16(Int16 value)
+    public void AddInt16(Int16[] values)
+    public void AddInt32(Int32 value)
+    public void AddInt32(Int32[] values)
+    public void AddInt64(Int64 value)
+    public void AddInt64(Int64[] values)
+    public void AddString(String value)
+    public void AddString(String[] values)
+    public IStgArray AddArray(StgType dataType)
+    public StgNode AddNode()
+    public Boolean GetBoolean(Int32 index)
+    public Byte GetByte(Int32 index)
+    public Char GetChar(Int32 index)
+    public Double GetDouble(Int32 index)
+    public Single GetSingle(Int32 index)
+    public Int16 GetInt16(Int32 index)
+    public Int32 GetInt32(Int32 index)
+    public Int64 GetInt64(Int32 index)
+    public String GetString(Int32 index)
+    public StgNode GetNode(Int32 index)
+    public IStgArray GetArray(Int32 index, StgType dataType)
+    public void Copy(IStgArray array)
+    public void Pack(Int32 index)
+    public void RemoveAt(Int32 index)
+    public void RemoveRange(Int32 index, Int32 count)
+
+public abstract class StgCollection : StgElement<Dictionary<Int32, IStgElement>>
+    public String GetName(Int32 id)
+    public Boolean IsExists(String name)
+    public void AddBoolean(String name, Boolean value)
+    public void AddBoolean(String name, Boolean value, Boolean optional)
+    public void AddByte(String name, Byte value)
+    public void AddByte(String name, Byte value, Byte optional)
+    public void AddChar(String name, Char value)
+    public void AddChar(String name, Char value, Char optional)
+    public void AddDouble(String name, Double value)
+    public void AddDouble(String name, Double value, Double optional)
+    public void AddSingle(String name, Single value)
+    public void AddSingle(String name, Single value, Single optional)
+    public void AddInt16(String name, Int16 value)
+    public void AddInt16(String name, Int16 value, Int16 optional)
+    public void AddInt32(String name, Int32 value)
+    public void AddInt32(String name, Int32 value, Int32 optional)
+    public void AddUInt32(String name, UInt32 value)
+    public void AddUInt32(String name, UInt32 value, UInt32 optional)
+    public void AddInt64(String name, Int64 value)
+    public void AddInt64(String name, Int64 value, Int64 optional)
+    public void AddString(String name, String value)
+    public void AddString(String name, String value, String optional)
+    public Boolean GetBoolean(String name, Boolean defaultValue)
+    public Boolean GetBoolean(String name)
+    public Byte GetByte(String name, Byte defaultValue)
+    public Byte GetByte(String name)
+    public Char GetChar(String name, Char defaultValue)
+    public Char GetChar(String name)
+    public Double GetDouble(String name, Double defaultValue)
+    public Double GetDouble(String name)
+    public Single GetSingle(String name, Single defaultValue)
+    public Single GetSingle(String name)
+    public Int16 GetInt16(String name, Int16 defaultValue)
+    public Int16 GetInt16(String name)
+    public Int32 GetInt32(String name, Int32 defaultValue)
+    public Int32 GetInt32(String name)
+    public UInt32 GetUInt32(String name)
+    public UInt32 GetUInt32(String name, UInt32 defaultValue)
+    public Int64 GetInt64(String name, Int64 defaultValue)
+    public Int64 GetInt64(String name)
+    public String GetString(String name, String defaultValue)
+    public String GetString(String name)
+
+public sealed class StgDocument : MarshalByRefObject
+    public StgDocument()
+    public StgNode Body { get; }
+    public StgNode Header { get; }
+    public String HeaderName { get; set; }
+    public String BodyName { get; set; }
+    public void SaveToFileAsXml(String path)
+    public void SaveToStreamAsXml(Stream stream)
+    public void LoadFromFileAsXml(String path)
+    public void LoadFromStreamAsXml(Stream stream)
+    public void LoadFromFileAsXml(String path, Boolean headerOnly)
+    public void LoadFromStreamAsXml(Stream stream, Boolean headerOnly)
+    public void SaveToFileAsBinary(String path, Boolean compress, Char[] password)
+    public void SaveToFileAsBinary(String path)
+    public void SaveToStreamAsBinary(Stream stream, Boolean compress, Char[] password)
+    public void SaveToStreamAsBinary(Stream stream)
+    public void LoadFromFileAsBinary(String path, Boolean headerOnly)
+    public void LoadFromFileAsBinary(String path)
+    public void LoadFromFileAsBinary(String path, Boolean headerOnly, Char[] password)
+    public void LoadFromStreamAsBinary(Stream stream, Boolean headerOnly, Char[] password)
+    public void LoadFromStreamAsBinary(Stream stream, Boolean headerOnly)
+    public void LoadFromStreamAsBinary(Stream stream)
+    public void SaveToClipboard(String alias)
+    public Boolean LoadFromClipboard(String alias, Boolean headerOnly)
+    public Boolean LoadFromClipboard(String alias)
+    public Boolean ContainsClipboardRecord(String alias)
+    public static Boolean IsContainsClipboardRecord(String alias)
+
+public class StgDocumentOperationEventArgs : EventArgs
+    public StgDocumentOperationEventArgs(StgDocument doc, String filename)
+    public StgDocument Document { get; }
+    public String FileName { get; }
+
+public delegate StgDocumentOperationEventHandler
+    public virtual void Invoke(Object sender, StgDocumentOperationEventArgs e)
+
+public class StgElement<T>
+    public StgType ElementType { get; }
+    public T Target { get; }
+    public Boolean Optional { get; }
+    public virtual String ToString()
+
+public static class StgHexWriter
+    public static String BytesToString(Byte[] buffer)
+    public static Byte[] StringToByte(String s)
+
+public sealed class StgNode : StgCollection
+    public StgCollection Attribute { get; }
+    public Boolean IsAttributeExists { get; }
+    public Boolean Optional { get; }
+    public StgType ElementType { get; }
+    public void Copy(StgNode node)
+    public StgNode AddNode(String name)
+    public IStgArray AddArray(String name, StgType dataType)
+    public StgNode GetNode(String name)
+    public IStgArray GetArray(String name, StgType dataType)
+
+public enum StgType
+    Node = 0
+    Array = 1
+    Boolean = 2
+    Byte = 3
+    Char = 4
+    Int16 = 5
+    Int32 = 6
+    Int64 = 7
+    Single = 8
+    Double = 9
+    String = 10
+
+public static class StreamExtentions
+    public static void FlushFile(FileStream stream)

@@ -1,0 +1,8 @@
+﻿// Topomatic.ExportDocumentation.Controller.txt (часть 1)
+// Topomatic.ExportDocumentation.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.ExportDocumentation.Controller ===
+
+public sealed class ExportDocumentationControllerPluginHost : PluginHostInitializator
+    public ExportDocumentationControllerPluginHost()
+    protected virtual Type[] GetTypes()

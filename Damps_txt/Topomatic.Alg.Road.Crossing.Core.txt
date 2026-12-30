@@ -1,0 +1,48 @@
+﻿// Topomatic.Alg.Road.Crossing.Core.txt (часть 1)
+// Topomatic.Alg.Road.Crossing.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Road.Crossing.Core ===
+
+public sealed class AlgRoadCrossingCorePluginHost : PluginHostInitializator
+    public AlgRoadCrossingCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace Topomatic.Alg.Road.Crossing.Core.Layers ===
+
+public static class CropssingsStyleExtensions
+    public static void Draw(Intersection intersection, CadView cadView, CadPen pen, CadFont font, Single textSize, Vector2D pos, Vector2D delta)
+
+=== namespace Topomatic.Alg.Road.Crossing.Core.Wrappers ===
+
+public sealed class IntersectionWrapper
+    public IntersectionWrapper(Intersection intersection, Int32 index)
+    public Int32 Index { get; }
+    public String Name { get; }
+    public Intersection WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public ILayer Layer { get; set; }
+    public virtual String ToString()
+
+=== namespace 
+ ===
+
+public class 
+.
+ : SelectionSet
+    public 
+.
+(CadViewLayer )
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object )
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D , Predicate<Object> match, Int32 )
+    public virtual void GetObjectsByFrame(FrameSelectType , RectangleD , Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType , List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object )
+    public virtual Boolean IsOwned(Object )
+    public virtual Boolean IsSelected(Object )
+    public virtual void Select(Object , Boolean )

@@ -1,0 +1,341 @@
+﻿// Topomatic.Alg.Controller.txt (часть 1)
+// Topomatic.Alg.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Controller ===
+
+public sealed class AlgControllerPluginHost : PluginHostInitializator
+    public AlgControllerPluginHost()
+    public virtual void Initialize(PluginFactory factory)
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.Alg.Controller.Dialogs ===
+
+public struct AlgSegmentDuplicateDialog.
+
+    public String 
+
+    public Double 
+
+    public Double 
+
+    public AlgSegmentDuplicateDialog.
+(Double , Double , String )
+
+public struct AlgCreateSurfaceByCodeDlg.
+
+    public String 
+
+    public Boolean 
+
+    public Int32 
+
+    public Boolean 
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+    public String[] 
+
+
+public enum AlgCrsSectionsListSelectDlg.
+
+
+public enum SimplePlanDialog.
+
+
+public enum CreateCrsListDlg.
+
+
+=== namespace Topomatic.Alg.Controller.Plt ===
+
+public class PltPrfWizardController : PltSimpleWizardController
+    public PltPrfWizardController(TemplateDwgGenerator g, WizardFrame[] frames)
+    public virtual void GoNext()
+    public virtual void GoPrevious()
+
+=== namespace Topomatic.Alg.Controller.Tools ===
+
+public static class GlgDernCorrection
+    public static void ProcessOneCrossSectionRoad(Alignment alg, Int32 index, Int32 correction_type, Double slope_thickness, Double soil_thickness, Int32 foot_code, Int32 slope_code, GroundReference ground)
+    public static void ProcessOneCrossSectionRail(Alignment alg, Int32 index, GroundReference ground)
+    public static void ProcessCrsRangeRoad(Alignment alg, Double startSta, Double endSta, GroundReference ground)
+    public static void ProcessCrsRangeRail(Alignment alg, Double startSta, Double endSta, GroundReference ground)
+
+public struct SimplePlanItem
+    public Double Length
+    public Double RadiusIn
+    public Double RadiusOut
+
+public enum SquaredSurfaceType
+    Sections = 0
+    Step = 1
+
+=== namespace 
+ ===
+
+public class 
+.
+.
+
+    public 
+.
+.
+()
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Polyline2DCurveOffsetConnect 
+()
+    public void 
+(Polyline2DCurveOffsetConnect )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(ConventionalSign )
+    public ConventionalSign 
+()
+    public virtual String ToString()
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public Vector2D 
+
+    public Vector2D 
+
+    public Vector2D 
+
+    public Double 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(
+ )
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Int32 
+ { get; set; }
+    public 
+ 
+ { get; }
+    public Alignment 
+ { get; }
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Int32 
+()
+    public void 
+(Int32 )
+    public 
+ 
+()
+    public Alignment 
+()
+
+=== namespace 
+ ===
+
+public sealed class 
+.
+
+    public Double 
+
+    public Double 
+
+    public IAlgStationing Stationing { get; }
+    public Double 
+ { get; set; }
+    public Double Offset { get; set; }
+    public virtual String ToString()
+    public Double 
+()
+    public void 
+(Double )
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+(Double , Double , Double )
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public virtual String ToString()
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+
+=== namespace 
+ ===
+
+public sealed class 
+.
+
+    public IAlgStationing Stationing { get; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Int32 
+ { get; set; }
+    public Boolean 
+ { get; set; }
+    public virtual String ToString()
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Int32 
+()
+    public void 
+(Int32 )
+    public Boolean 
+()
+    public void 
+(Boolean )
+
+=== namespace 
+ ===
+
+public sealed class 
+.
+
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public virtual String ToString()
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )
+
+=== namespace 
+ ===
+
+public sealed class 
+.
+
+    public Double 
+ { get; set; }
+    public Object 
+ { get; set; }
+    public IAlgStationing Stationing { get; }
+    public 
+ 
+ { get; }
+    public Double 
+()
+    public void 
+(Double )
+    public Object 
+()
+    public void 
+(Object )
+    public 
+ 
+()
+
+=== namespace 
+ ===
+
+public sealed class 
+.
+
+    public IAlgStationing Stationing { get; }
+    public Double 
+ { get; set; }
+    public Double 
+ { get; set; }
+    public virtual String ToString()
+    public Double 
+()
+    public void 
+(Double )
+    public Double 
+()
+    public void 
+(Double )

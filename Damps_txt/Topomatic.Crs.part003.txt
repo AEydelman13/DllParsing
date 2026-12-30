@@ -1,0 +1,675 @@
+﻿// Topomatic.Crs.part003.txt (часть 3)
+    FILL_SLOPE = 4
+    DITCH_SLOPE = 5
+    DITCH_BOTTOM = 6
+    EXISITING_CONSTRUCTION_REPLACE = 7
+    PLANNING_M1 = 8
+    PLANNING_M2 = 9
+    PLANNING_M3 = 10
+    PLANNING_M4 = 11
+    PLANNING_A = 12
+    FILL_LAYER_1 = 13
+    FILL_LAYER_2 = 14
+    FILL_LAYER_3 = 15
+    FILL_LAYER_4 = 16
+    FILL_LAYER_5 = 17
+    FILL_LAYER_6 = 18
+    FILL_LAYER_7 = 19
+    FILL_LAYER_8 = 20
+    FILL_LAYER_9 = 21
+    FILL_LAYER_10 = 22
+    FILL_LAYER_11 = 23
+    FILL_LAYER_12 = 24
+    FILL_LAYER_13 = 25
+    FILL_LAYER_14 = 26
+    FILL_LAYER_15 = 27
+    FILL_LAYER_16 = 28
+    FILL_LAYER_17 = 29
+    FILL_LAYER_18 = 30
+    FILL_LAYER_19 = 31
+    FILL_LAYER_20 = 32
+    FILL_LAYER_21 = 33
+    FILL_LAYER_22 = 34
+    FILL_LAYER_23 = 35
+    FILL_LAYER_24 = 36
+    FILL_LAYER_25 = 37
+    FILL_LAYER_26 = 38
+    FILL_LAYER_27 = 39
+    FILL_LAYER_28 = 40
+    FILL_LAYER_29 = 41
+    FILL_LAYER_30 = 42
+    FILL_LAYER_31 = 43
+    FILL_LAYER_32 = 44
+    FILL_LAYER_33 = 45
+    FILL_LAYER_34 = 46
+    FILL_LAYER_35 = 47
+    FILL_LAYER_36 = 48
+    FILL_LAYER_37 = 49
+    FILL_LAYER_38 = 50
+    FILL_LAYER_39 = 51
+    FILL_LAYER_40 = 52
+
+public class RoadRenewConstruction.BorderItem
+    public Double Offset { get; }
+    public Double RedElevation { get; }
+    public Double BlackElevation { get; }
+    public Double WorkElevation { get; }
+
+public class RoadRenewConstruction.BorderLayer
+    public Int32 Index { get; }
+    public Double Thick { get; }
+
+public interface IRenewLayer
+    public String Name { get; }
+    public Double Thick { get; }
+    public Double MinThick { get; }
+    public RenewLayerType LayerType { get; }
+
+public class RoadRenewConstruction.RenewBorder
+    public RoadRenewConstruction.RenewBorder(Double start, Double end, RoadRenewConstruction.RenewTypes renewType)
+    public Double Start { get; }
+    public Double End { get; }
+    public RoadRenewConstruction.RenewTypes RenewType { get; }
+    public IList<RoadRenewConstruction.BorderItem> BorderLine { get; }
+    public IList<RoadRenewConstruction.BorderLayer> Layers { get; }
+
+public struct RoadRenewConstruction.RenewInfo
+    public Double[] Heights
+    public Boolean HasFrez
+    public Boolean HasReplace
+    public Double FreezingDepth { get; }
+    public Double ReplaceDepth { get; }
+    public Double RenewDepth { get; }
+    public RoadRenewConstruction.RenewTypes Type { get; }
+
+public enum RenewLayerType
+    Renew = 0
+    Main = 1
+    RenewFrez = 2
+    RenewFill = 3
+
+public enum RoadRenewConstruction.RenewTypes
+    None = 0
+    Renew1Layer = 1
+    Renew2Layer = 2
+    Renew3Layer = 3
+    Renew4Layer = 4
+    Renew5Layer = 5
+    Renew6Layer = 6
+    Renew7Layer = 7
+    Renew8Layer = 8
+    Renew9Layer = 9
+    Broadening = 10
+    Frez1Layer = 11
+    Frez2Layer = 12
+    Frez3Layer = 13
+    Frez4Layer = 14
+    Frez5Layer = 15
+    Frez6Layer = 16
+    Frez7Layer = 17
+    Frez8Layer = 18
+    Frez9Layer = 19
+    Replace = 20
+
+public struct TopFoundationBuilder.Result
+    public Vector2D TopStart
+    public Vector2D TopEnd
+    public Vector2D MiddlePos
+    public Vector2D BottomStart
+    public Vector2D BottomEnd
+
+public struct SlopeBuilder.ResultPoints
+    public Boolean HasStart
+    public Vector2D Start
+    public Boolean HasCatch
+    public Vector2D Catch
+    public Boolean HasEnd
+    public Vector2D End
+    public Boolean HasDitchStart
+    public Vector2D DitchStart
+    public CrsNode[] Nodes
+
+public class RoadExistingConstruction : CrsGround
+    public RoadExistingConstruction(Int32 code)
+    protected virtual void OnCreateConstruction()
+    protected virtual void OnCreateVolumes()
+
+public abstract class RoadRenewConstruction : CrsSemanticConstruction
+    public RoadRenewConstruction(IEnumerable<CrsSemanticConstruction.VolumeData> data)
+    public IList<RoadRenewConstruction.RenewBorder> Borders { get; }
+    public static RoadRenewConstruction.RenewInfo FindRenewInfo(IEnumerable<IRenewLayer> layers, Double maxFrez, Double height)
+    public static Boolean CalculateBetweenStations(IEnumerable<IRenewLayer> layers, Double maxFrez, Double sta1, Double height1, Double sta2, Double height2, Double eps, IList<Double> stations)
+    protected Boolean Execute(IEnumerable<RoadRenewConstruction.Segment> segments, IEnumerable<IRenewLayer> layers, CrsContour redLine, CrsContour egLine, Double start, Double end, Double maxFrez)
+    public static Int32 RenewTypeToSemanticCode(RoadRenewConstruction.RenewTypes type)
+    public CrsVolume GetSemanticTypeDataToVolume(RoadRenewConstruction.RenewBorder border, IList<IRenewLayer> layers)
+    public static String RenewTypesToString(RoadRenewConstruction.RenewTypes type)
+    nested: RenewInfo
+    nested: RenewTypes
+    nested: BorderItem
+    nested: BorderLayer
+    nested: RenewBorder
+    nested: Segment
+
+public class RoadRenewConstruction.Segment
+    public RoadRenewConstruction.Segment(Double start, Double end)
+    public Double Start { get; set; }
+    public Double End { get; set; }
+
+public sealed class SlopeBuilder
+    public const Int32 LEFT_SIDE = -1
+    public const Int32 RIGHT_SIDE = 1
+    public const Int32 FILL_CODE = 703
+    public const Int32 CUT_CODE = 707
+    public const Int32 SLOPE_FLAG_USE_DITCH_PROFILE = 2
+    public const Int32 SLOPE_FLAG_USE_LAST_POINT_STANDING = 4
+    public const Int32 DITCH_BOTTOM_CODE = 720
+    public SlopeBuilder(Int32 side, Int32 flags, Int32 sectionCount, Double m1, Double m2, Double m3, Double m4, Double h1, Double h2, Double h3, Double a1, Double a2, Double a3, Double gl, Double g, Double w, Double b, Double hk, Double gk, Double n1, Double n2, Boolean hasOffset, Double offset)
+    public SlopeBuilder(Int32 side, Int32 flags, Int32 sectionCount, Double m1, Double m2, Double m3, Double m4, Double m5, Double m6, Double m7, Double h1, Double h2, Double h3, Double h4, Double h5, Double h6, Double a1, Double a2, Double a3, Double a4, Double a5, Double a6, Double gl, Double g, Double w, Double b, Double hk, Double gk, Double n1, Double n2, Boolean hasOffset, Double offset)
+    public void PrepareOffset(CrsContour contour, CrsContour offset, Double height, Boolean startVertical, Boolean endVertical)
+    public SlopeBuilder.ResultPoints PrepareFillSlope(Vector2D edge, CrsContour earth, Double elevation, CrsContour fillContour, CrsContour ditchFill, CrsContour ditchCut, CrsContour ditchBottom, CrsContour ledge)
+    public SlopeBuilder.ResultPoints PrepareCutSlope(Vector2D edge, CrsContour earth, Double elevation, CrsContour fillContour, CrsContour cutContour, CrsContour ditchFill, CrsContour ditchCut, CrsContour ditchBottom, CrsContour ledge)
+    public SlopeBuilder.ResultPoints PrepareDitchSlope(Vector2D edge, CrsContour earth, CrsContour contour)
+    public void PrepareSlopeBank(Vector2D fromPos, CrsContour contour, CrsContour line1, CrsContour contour1, CrsContour line2, CrsContour contour2, Double depth, Double height1, Double height2, Boolean fromCatchPoint)
+    public void PrepareSlopeBank(Vector2D fromPos, CrsContour contour, CrsContour line1, CrsContour contour1, CrsContour line2, CrsContour contour2, Double depth, Double height1, Double height2, Boolean fromCatchPoint, Boolean startVertical, Boolean endVertical)
+    public IEnumerable<CrsContour> UnionEqualsContours(IEnumerable<CrsContour> contous)
+    nested: ResultPoints
+
+public sealed class TopFoundationBuilder
+    public TopFoundationBuilder(Int32 side, Double elevation, Double height, Double bottomGrade, Double leftGrade, Double rightGrade, Double leftBroadeningGrade, Double leftBroadeningWidth, Double rightBroadeningGrade, Double rightBroadeningWidth, Boolean emptySlope, Boolean hasReconstruction, Double reconstructionOffset)
+    public TopFoundationBuilder.Result Execute(Double slopeOffset, CrsContour topContour, CrsContour foundationContour, CrsContour middleContour)
+    nested: Result
+
+public sealed class VolumesBuilder
+    public VolumesBuilder()
+    public void AddRedLineComponent(CrsComponent component)
+    public void AddReconstructionInterval(Double start, Double end)
+    public void AddSemanticAliase(VolumesBuilder.Aliace aliace, Int32 code)
+    public void AddSemanticAliase(VolumesBuilder.Aliace aliace, Int32 code, Int32 index)
+    public void Clear()
+    public IEnumerable<CrsComponent> CalculateFillLayers(CrsSemanticConstruction construction, CrsContour earthLine, CrsContour agLine, Double step, Double leftGrade, Double rightGrade, Int32 leftSlopeFlags, Int32 rightSlopeFlags)
+    public IEnumerable<CrsVolume> CalculateVolumes(CrsSemanticConstruction construction, CrsContour earthLine, CrsContour agLine, Int32 leftSlopeFlags, Int32 rightSlopeFlags)
+    nested: Aliace
+
+=== namespace Topomatic.Crs.Templates ===
+
+public class CrossSection
+    public CrossSection()
+    public CrsDesignContext Context { get; set; }
+
+public sealed class CrsAgGround : CrsNodesGround
+    public static String AgName
+    public CrsAgGround(IEnumerable<CrsNodesGround.Node> nodes, Double cly, Int32 code)
+    protected virtual CrsContour CreateContour()
+    public virtual String ToString()
+
+public abstract class CrsAgregatorTemplateBuilder : CrsTemplateBuilder
+    public CrsAgregatorTemplateBuilder(CrsTemplateBuilder builder)
+    protected internal virtual void BuildExistentGround(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal virtual void BuildCuttingGround(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal virtual void BuildAgLine(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal virtual void BuildGeology(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal virtual void BuildAlignmentCrossing(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal virtual void BuildRedLine(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal virtual void BuildConstruction(ActConstruction construction, CrsDesignContext context, Double station, Boolean clipContours, Boolean buildVolumes, ICrsBuilderListener listener)
+    protected internal virtual ICrsParams GetParams(Double station, Boolean readOnly)
+
+public class CrsCodeSemanticConstruction : CrsSemanticConstruction
+    public CrsCodeSemanticConstruction()
+    public Int32 semanticCode0 { get; set; }
+
+public abstract class CrsComponent
+    protected CrsComponent()
+    public String Name { get; set; }
+    public CrsContainer Owner { get; set; }
+    public CrsDesignContext DesignContext { get; }
+
+public abstract class CrsConstruction : CrsContainer
+    protected CrsConstruction()
+    public Boolean ConstructionMode { get; }
+    public Boolean Mirror { get; set; }
+    public CrsNode InsertionNode { get; set; }
+    public Double X { get; set; }
+    public Double Y { get; set; }
+    public Matrix ProperMatrix { get; }
+    public Matrix ProjectionMatrix { get; }
+    public Boolean AllowAutoCalculation { get; set; }
+    public Boolean calcVolumes { get; set; }
+    public Boolean Clip { get; }
+    public static String GenerateLinearObjectVariableKey(String uid, String key)
+    protected abstract void OnCreateConstruction()
+    protected virtual void OnCreateVolumes()
+    public IEnumerable<CrsNode> GetNodes()
+    public void CreateVolumes()
+    public virtual IEnumerable<CrsGrip> GetGrips()
+    public virtual void Clear()
+    public CrsNode LinkByIndex(Int32 index)
+    public CrsNode LinkByName(String name)
+    public CrsNode LinkByCode(Int32 code, Int32 index)
+    public CrsNode LinkByCode(Int32 code)
+    protected void Transform(Matrix matrix, CrsContainer container)
+    protected Vector2D ProjectPoint(Vector2D v)
+    protected Vector2D UnprojectPoint(Vector2D v)
+    protected Object GetParameter(String name, Object defaultValue)
+    protected void SetParameter(String name, Object value)
+    public virtual CrsContour[] getClips(String name)
+    public virtual CrsContour[] getExtended(String name)
+
+public abstract class CrsContainer : CrsComponent
+    protected CrsContainer()
+    public CrsComponent Item { get; }
+    public CrsComponent Item { get; }
+    public Int32 Count { get; }
+    public void Add(CrsComponent component)
+    public void AddRange(IEnumerable collection)
+    public void Insert(Int32 index, CrsComponent component)
+    public Boolean Remove(CrsComponent component)
+    public virtual void Clear()
+    public Int32 IndexOf(CrsComponent component)
+    public IEnumerator<CrsComponent> GetEnumerator()
+    public IEnumerable<CrsComponent> FindComponent(String name)
+    public IEnumerable<CrsContour> FindContour(Int32 code)
+    public static void ForEachContour(CrsContainer container, Predicate<CrsContour> match, Action<CrsContour> action)
+    public static void ForEachNode(CrsContainer container, Predicate<CrsNode> match, Action<CrsNode> action)
+    public static void ForEachVolume(CrsContainer container, Predicate<CrsVolume> match, Action<CrsVolume> action)
+    public static CrsComponent Deserialize(CrsContainer container, AstExpression expression)
+    public static CrsComponent Deserialize(CrsContainer container, String expression)
+    public static AstExpression Serialize(CrsContainer container, CrsComponent component)
+
+public sealed class CrsContour : CrsComponent
+    public CrsContour()
+    public CrsContour(CrsContour[] contours)
+    public CrsContour(CrsContour contour, CrsNode beg, CrsNode end)
+    public CrsContour(CrsContour contour, CrsNode beg, CrsNode end, Double eps)
+    public CrsNode Item { get; set; }
+    public Int32 Count { get; }
+    public Int32 Code { get; set; }
+    public Boolean IsRedLinePart { get; set; }
+    public Boolean IsFilling { get; set; }
+    public Boolean IsOutter { get; set; }
+    public Boolean IsClosed { get; }
+    public String Description { get; set; }
+    public static CrsContour Create(CrsContour[] contours)
+    public static CrsContour Create(CrsContour contour, CrsNode beg, CrsNode end)
+    public static Boolean NotNull(IEnumerable nodes)
+    public void Clear()
+    public void Add(CrsNode node)
+    public void Insert(Int32 index, CrsNode node)
+    public void AddRange(IEnumerable collection)
+    public void RemoveAt(Int32 index)
+    public Boolean Remove(CrsNode node)
+    public void Reverse()
+    public List<Vector2D> AsVectorList()
+    public Double Elevation(Double offset)
+    public Boolean TryGetElevation(Double offset, Double elevation)
+    public Vector2D Left()
+    public Vector2D Right()
+    public void AddToVectorList(List<Vector2D> list)
+
+public sealed class CrsCuttingGround : CrsNodesGround
+    public CrsCuttingGround(IEnumerable<CrsNodesGround.Node> nodes, Double cly, Int32 code)
+    protected virtual CrsContour CreateContour()
+    public virtual String ToString()
+
+public sealed class CrsDesignContext : CrsContainer
+    public CrsDesignContext(ICrsParams parameters, ICrsBuilderListener listener)
+    public CrsDesignContext(ICrsParams parameters, ICrsBuilderListener listener, Boolean clipContours)
+    public Boolean ClipContours { get; }
+    public IDictionary<AstExpression, Object> Properties { get; }
+    public IDictionary<CrsComponent, ActBaseComponent> Map { get; }
+    public IDictionary<ActBaseComponent, CrsComponent> InvMap { get; }
+    public IDictionary<ActBaseComponent, ActBuildStatus> BuildStatus { get; }
+    public IDictionary<ActBaseComponent, String> Errors { get; }
+    public ICrsParams Params { get; }
+    public ICrsBuilderListener Listener { get; }
+    public CrsNode LinkByCode(Int32 code)
+    public CrsContour GetEgContour()
+    public CrsContour GetAgContour()
+    public CrsContour GetRedLineContour()
+    public void Elevate(Double elevation)
+
+public class CrsErrorException : Exception
+    public CrsErrorException(String message)
+
+public sealed class CrsExistentGround : CrsNodesGround
+    public const String EgName = Eg
+    public const String EgContour = EgContour
+    public CrsExistentGround(IEnumerable<CrsNodesGround.Node> nodes, Double cly, Int32 code)
+    protected virtual CrsContour CreateContour()
+    public virtual String ToString()
+
+public class CrsGeologyGround : CrsConstruction
+    public CrsGeologyGround(IEnumerable[] contours)
+    protected virtual void OnCreateConstruction()
+
+public class CrsGeosyntheticLayer : CrsSemanticConstruction
+    public CrsGeosyntheticLayer()
+    public Int32 semanticCode0 { get; set; }
+    public GeosyntheticLaying Laying { get; set; }
+    public ActSide Side { get; set; }
+    public Boolean IsLayer { get; }
+    public Boolean IsHalfSleeve { get; }
+    public Boolean IsSleeve { get; }
+    public OffsetType LeftOffsetType { get; set; }
+    public Double LeftOffset { get; set; }
+    public OffsetType RightOffsetType { get; set; }
+    public Double RightOffset { get; set; }
+    public Double LeftLength { get; set; }
+    public GeosyntheticLedgeParameter LeftParameter { get; set; }
+    public Double LeftParameterValue { get; set; }
+    public Double RightLength { get; set; }
+    public GeosyntheticLedgeParameter RightParameter { get; set; }
+    public Double RightParameterValue { get; set; }
+    public OffsetType TopOffsetType { get; set; }
+    public Double TopOffset { get; set; }
+    public OffsetType BottomOffsetType { get; set; }
+    public Double BottomOffset { get; set; }
+    public Double LockWidth { get; set; }
+    public Double LockHeight { get; set; }
+    public Double LockSlope { get; set; }
+    protected virtual void OnCreateVolumes()
+
+public sealed class CrsGrassOrTorfGround : CrsGround
+    public static String ConstructionName
+    public static String ContourName
+    public CrsGrassOrTorfGround(Int32 code)
+    protected virtual void OnCreateConstruction()
+    public virtual String ToString()
+
+public class CrsGrip
+    public CrsGrip()
+    public Vector2D Pos { get; set; }
+    public virtual void OnMove(Vector2D pos)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector2D position)
+
+public abstract class CrsGround : CrsConstruction
+    public CrsGround(Int32 code)
+    public Int32 Code { get; }
+
+public class CrsLayer : CrsSemanticConstruction
+    public CrsLayer()
+    public Object Depth { get; set; }
+    public Object Width1 { get; set; }
+    public Double Grade1 { get; set; }
+    public Double Slope1 { get; set; }
+    public Object Width2 { get; set; }
+    public Double Grade2 { get; set; }
+    public Double Slope2 { get; set; }
+    public Int32 semanticCode0 { get; set; }
+    public Boolean BuildTop { get; set; }
+    public Int32 semanticCode1 { get; set; }
+    public Boolean BuildMiddle { get; set; }
+    public Int32 semanticCode2 { get; set; }
+    public Boolean BuildBottom { get; set; }
+    public Int32 semanticCode3 { get; set; }
+    protected virtual void OnCreateConstruction()
+    protected virtual void OnCreateVolumes()
+    public virtual CrsContour[] getClips(String name)
+    public virtual CrsContour[] getExtended(String name)
+
+public class CrsLayerList : CrsConstruction
+    public CrsLayerList()
+    public CrsContour Contour { get; set; }
+    public CrsNode Node1 { get; set; }
+    public CrsNode Node2 { get; set; }
+    public CrsContour Bottom { get; }
+    protected virtual void OnCreateConstruction()
+
+public class CrsNode : CrsComponent
+    public CrsNode(Double x, Double y)
+    public CrsNode(CrsNode node, Double x, Double y)
+    public CrsNode(CrsRay ray1, CrsRay ray2)
+    public CrsNode(CrsRay ray, CrsContour contour)
+    public CrsNode(CrsRay ray, CrsContour contour, Int32 index)
+    public CrsNode(CrsRay ray, CrsContainer container, Int32 index, Int32 code)
+    public CrsNode(CrsRay ray, CrsContainer container, Int32 index)
+    public CrsNode(CrsRay ray, CrsContainer container)
+    public CrsNode(CrsRay ray, CrsContainer[] containers)
+    public Double X { get; }
+    public Double Y { get; }
+    public Int32 Code { get; set; }
+    public Vector2D Vector { get; }
+    public static CrsNode Create(Double x, Double y)
+    public static CrsNode Create(CrsNode node, Double x, Double y)
+    public static CrsNode Create(CrsRay ray1, CrsRay ray2)
+    public static CrsNode Create(CrsRay ray, CrsContour contour)
+    public static CrsNode Create(CrsRay ray, CrsContour contour, Int32 index)
+    public static CrsNode Create(CrsRay ray, CrsContainer container, Int32 index, Int32 code)
+    public static CrsNode Create(CrsRay ray, CrsContainer container, Int32 index)
+    public static CrsNode Create(CrsRay ray, CrsContainer container)
+    public static CrsNode Create(CrsRay ray, CrsContainer[] containers)
+    public static CrsNode Create(CrsContour contour1, CrsContour contour2, Int32 num)
+
+public abstract class CrsNodesGround : CrsGround
+    public CrsNodesGround(IEnumerable<CrsNodesGround.Node> nodes, Double cly, Int32 code)
+    public CrsNodesGround.Nodes Ground { get; }
+    protected abstract CrsContour CreateContour()
+    protected virtual void OnCreateConstruction()
+    nested: Node
+    nested: Nodes
+
+public sealed class CrsRay : CrsComponent
+    public CrsRay(CrsNode node1, CrsNode node2)
+    public CrsRay(CrsNode node, Double inclination)
+    public CrsRay(CrsNode node, Double x, Double y)
+    public Ray2D Ray { get; }
+    public Line2D Line { get; }
+    public CrsNode Node { get; }
+    public Boolean Bidirectional { get; set; }
+    public Double X { get; }
+    public Double Y { get; }
+    public Double Inclination { get; }
+    public static CrsRay Create(CrsNode node1, CrsNode node2)
+    public static CrsRay Create(CrsNode node, Double inclination)
+    public static CrsRay Create(CrsNode node, Double x, Double y)
+
+public sealed class CrsRedLine : CrsConstruction
+    public const Int32 RedLineCode = 514
+    public const String RedLineName = RedLine
+    public const String RedLineContour = RedLineContour
+    public CrsRedLine(IEnumerable<CrsRedLine.Point> points, Double elevation)
+    public Int32 PointsCount { get; }
+    public Double Elevation { get; set; }
+    public CrsRedLine.Point GetPoint(Int32 index)
+    protected virtual void OnCreateConstruction()
+    public virtual String ToString()
+    nested: Point
+
+public class CrsSegment : CrsConstruction
+    public CrsSegment()
+    public CrsNode Node { get; set; }
+    public CrsContour Contour { get; set; }
+    public SegmentMode Mode { get; set; }
+    public Double Value1 { get; set; }
+    public Double Value2 { get; set; }
+    public Int32 Code { get; set; }
+    public Int32 NodeCode { get; set; }
+    protected virtual void OnCreateConstruction()
+
+public class CrsSegmentList : CrsConstruction
+    public CrsSegmentList()
+    public CrsNode Node { get; set; }
+    public ActSide Side { get; set; }
+    public Boolean IsRedLinePart { get; set; }
+    public CrsNode Prev { get; set; }
+    public CrsContour Contour { get; set; }
+    protected virtual void OnCreateConstruction()
+
+public class CrsSemanticConstruction : CrsConstruction
+    public CrsSemanticConstruction(IEnumerable<CrsSemanticConstruction.VolumeData> data)
+    public CrsSemanticConstruction.VolumeDataList Semantics { get; set; }
+    public List<List<Vector2D>> Intersect(CrsContour contour1, CrsContour contour2, Boolean firstUp)
+    public List<List<Vector2D>> Intersect(List<Vector2D> points1, List<Vector2D> points2)
+    public List<List<Vector2D>> Difference(CrsContour contour1, CrsContour contour2, Boolean firstUp)
+    public List<List<Vector2D>> Difference(List<Vector2D> points1, List<Vector2D> points2)
+    public List<List<Vector2D>> BrepDifference(List<Vector2D> poly1, List<Vector2D> poly2)
+    public List<List<Vector2D>> Union(CrsContour contour1, CrsContour contour2, Boolean firstUp)
+    public List<List<Vector2D>> Union(List<Vector2D> points1, List<Vector2D> points2)
+    public List<List<CrsNode>> VerticalContourCut(CrsContour contour, Double offset, Boolean leaveLeft)
+    public List<List<Vector2D>> ClipLine(CrsContour line, CrsContour polygon, Boolean inside)
+    public List<List<Vector2D>> ClipLine(List<Vector2D> polyline, List<Vector2D> polygon, Boolean inside)
+    public void ClipContourAndAdd(CrsContour contour)
+    public void ClipLineAndAdd(CrsContour contour)
+    public void AssignVolumeData(CrsVolume volume, Int32 index)
+    protected virtual void OnCreateConstruction()
+    nested: VolumeData
+    nested: VolumeDataList
+
+public abstract class CrsTemplateBuilder
+    protected CrsTemplateBuilder()
+    protected internal abstract void BuildExistentGround(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal abstract void BuildCuttingGround(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal abstract void BuildAgLine(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal abstract void BuildGeology(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal abstract void BuildAlignmentCrossing(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal abstract void BeforeBuildConstruction(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal abstract void BuildConstruction(ActConstruction construction, CrsDesignContext context, Double station, Boolean clipContours, Boolean buildVolumes, ICrsBuilderListener listener)
+    protected internal abstract void BuildRedLine(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal abstract void AfterBuildRedLine(CrsDesignContext context, Double station, CrsLine staticEg, CrsLine sectionLine)
+    protected internal abstract ICrsParams GetParams(Double station, Boolean readOnly)
+    public CrsDesignContext BuildTemplate(Double station, CrsLine staticEg, CrsLine sectionLine, ActConstruction construction, BuildMode mode, Boolean clipContours, ICrsBuilderListener listener)
+
+public class CrsTwoCodeSemanticConstruction : CrsSemanticConstruction
+    public CrsTwoCodeSemanticConstruction()
+    public Int32 semanticCode0 { get; set; }
+    public Int32 semanticCode1 { get; set; }
+
+public abstract class CrsUserConstruction : CrsConstruction
+    protected CrsUserConstruction()
+    protected internal virtual void CreateInitializationStatements(ICrsDesignHost host, AstStatementCollection statements)
+    protected internal virtual void CreateFinalizationStatements(ICrsDesignHost host, AstStatementCollection statements)
+
+public class CrsVolume : CrsComponent
+    public CrsVolume()
+    public CrsVolume(CrsContour contour)
+    public CrsVolume(IEnumerable<Vector2D> vectors, CrsVolumeMode mode, Int32 code)
+    public CrsVolume(CrsContour contour1, CrsContour contour2, Boolean firstUp)
+    public CrsVolume(CrsContour contour, CrsNode beg, CrsNode end)
+    public IList<Vector2D> Item { get; }
+    public Int32 Count { get; }
+    public Double Factor { get; set; }
+    public Int32 Code { get; set; }
+    public CrsVolumeMode Mode { get; set; }
+    public SemanticDataSet Semantic { get; }
+    public SemanticDataHolder Holder { get; set; }
+    public Double Volume { get; }
+    public CrsContour Contour1 { get; }
+    public CrsContour Contour2 { get; }
+    public CrsNode Begin { get; }
+    public CrsNode End { get; }
+    public Boolean FirstUp { get; }
+    public static CrsVolume Create(CrsContour contour)
+    public static CrsVolume Create(CrsContour contour, CrsNode beg, CrsNode end)
+    public static CrsVolume Create(CrsContour contour1, CrsContour contour2, Boolean firstUp)
+    public void Clear()
+    public Boolean GetIsOutter(Int32 index)
+    public void AddContour(CrsContour contour)
+    protected static Double ContourLength(IList<Vector2D> contour)
+
+public enum CrsVolumeMode
+    Area = 0
+    Length = 1
+    Count = 2
+
+public enum GeosyntheticLaying
+    Layer = 0
+    HalfSleeve = 1
+    Sleeve = 2
+
+public enum GeosyntheticLedgeParameter
+    Grade = 0
+    Slope = 1
+
+public interface ICrsParams
+    public Boolean RoundValues { get; }
+    public Boolean ReadOnly { get; set; }
+
+public struct CrsNodesGround.Node
+    public Double Offset
+    public Double Elevation
+    public Int32 Code
+    public CrsNodesGround.Node(Double offset, Double elevation, Int32 code)
+
+public sealed class CrsNodesGround.Nodes
+    public CrsNodesGround.Node Item { get; }
+    public Int32 Count { get; }
+    public IEnumerator<CrsNodesGround.Node> GetEnumerator()
+
+public enum OffsetType
+    Relative = 0
+    Absolute = 1
+
+public struct CrsRedLine.Point
+    public Vector2D Position
+    public Int32 Code
+    public Int32 SegmentCode
+    public CrsRedLine.Point(Vector2D position, Int32 code, Int32 segmentCode)
+
+public enum SegmentMode
+    dXdY = 0
+    WidthGrade = 1
+    SlopeHeight = 2
+    SlopeElevation = 3
+
+public class CrsSemanticConstruction.VolumeData
+    public CrsSemanticConstruction.VolumeData(Int32 code, String name)
+    public CrsSemanticConstruction.VolumeData(Int32 code, String name, Boolean canChangeSemanticCode)
+    public Int32 Code { get; set; }
+    public String Name { get; }
+    public SemanticDataHolder Holder { get; }
+    SemanticDataSet DataSet { }
+    public Object Item { get; set; }
+    public IEnumerator<KeyValuePair<String, Object>> GetEnumerator()
+
+public class CrsSemanticConstruction.VolumeDataList
+    public CrsSemanticConstruction.VolumeDataList(IEnumerable<CrsSemanticConstruction.VolumeData> data)
+    public CrsSemanticConstruction.VolumeData Item { get; }
+    public Int32 Count { get; }
+
+=== namespace Topomatic.Crs.Utility ===
+
+public static class DesignContextUtility
+    public static Boolean IsAllowedVolumeSemantic(SemanticRootNode node, Int32[] intervals, String[] applicability, Boolean hasChipher)
+    public static CrsVolume FindVolume(CrsDesignContext context, CrsContour contour)
+
+public class InvertedRedLineBuilder : RedLineSegmentBuilder
+    public InvertedRedLineBuilder()
+    public InvertedRedLineBuilder(RedLineSegmentBuilder builder)
+    protected virtual Boolean CompareElevations(Double projY1, Double projY2, Double y1, Double y2)
+    protected virtual Double InitalizeComparedValue()
+
+public static class PolygonLibrary
+    public static List<IList<Vector2D>> Intersect(List<Vector2D> poly1, List<Vector2D> poly2)
+    public static Int32 PosInBorder(Vector2D pos, List<Vector2D> poly, Double eps)
+    public static Int32 SectSegments(Vector2D b1, Vector2D e1, Vector2D b2, Vector2D e2, Vector2D point1, Vector2D point2)
+
+public struct RedLineSegmentBuilder.RedLineSegment
+    public Vector2D StartPosition
+    public Vector2D EndPosition
+    public Int32 StartCode
+    public Int32 EndCode
+    public Int32 SegmentCode
+    public Boolean Project
+    public Double Length { get; }
+    public Boolean IsEmpty { get; }
+    public Boolean TryGetY(Double x, Double y)
+    public Double GetY(Double x)
+
+public class RedLineSegmentBuilder
+    public RedLineSegmentBuilder()
+    public RedLineSegmentBuilder(RedLineSegmentBuilder builder)
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public RedLineSegmentBuilder.RedLineSegment Item { get; }
+    public void Refresh()
+    protected virtual Boolean CompareElevations(Double projY1, Double projY2, Double y1, Double y2)
+    protected virtual Double InitalizeComparedValue()
+    public static RedLineSegmentBuilder.RedLineSegment CreateSegment(Vector2D start, Vector2D end, Int32 code)
+    public static RedLineSegmentBuilder.RedLineSegment CreateSegment(Vector2D start, Vector2D end, Int32 code, Int32 startCode, Int32 endCode)
+    public void Add(RedLineSegmentBuilder.RedLineSegment segment)
+    public void AddRange(RedLineSegmentBuilder builder)
+    public void Clear()
+    public Boolean Contains(RedLineSegmentBuilder.RedLineSegment item)
+    public void CopyTo(RedLineSegmentBuilder.RedLineSegment[] array, Int32 arrayIndex)
+    public Boolean Remove(RedLineSegmentBuilder.RedLineSegment item)
+    public IEnumerator<RedLineSegmentBuilder.RedLineSegment> GetEnumerator()
+    nested: RedLineSegment

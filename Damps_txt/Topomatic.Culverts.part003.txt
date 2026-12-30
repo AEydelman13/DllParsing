@@ -1,0 +1,1000 @@
+﻿// Topomatic.Culverts.part003.txt (часть 3)
+    public String EndLinkPropsKey { get; set; }
+    public String L1PropsKey { get; set; }
+    public List<DynamicPolyline> Polylines { get; }
+    public List<DynamicSectionComponent> SectionDwgComponents { get; }
+    public Boolean SectionsExist { get; }
+    public Double GetTheoreticalLength()
+    protected internal virtual void RefreshClvElements(ClvElement root)
+    public String GetSectionName(Double sectionLength, Boolean isFirstOrLast)
+    protected internal virtual void Refresh(DataContext context)
+    protected internal virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected internal virtual void PrepareSpecifications(SpecificationType type, IList<ComponentSpecification> values)
+    protected internal virtual void GetDwgEntities(DwgKeys key, EntityCollection<DwgEntity> entities)
+    protected internal virtual void GetDwgComponents(DwgKeys key, IList<DwgComponent> components)
+    protected internal virtual void GetDynamicComponents(DwgKeys key, IList<DynamicComponent> components)
+    protected internal virtual void GetPolylines(IList<NamedPolyline> namedPolylines)
+    protected internal virtual void GetSectionComponents(IList<DynamicSectionComponent> sectionComponents)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    public List<String> GetSectionsKeys()
+    public Double GetSectionOffset(String sectionKey)
+    public List<Double> GetLinksOffsets(String sectionKey)
+
+public class MiddlePartScaled : ConstructionComponent
+    public const String MONIKER = MiddlePartScaled
+    public const String POLYLINES_HOLE_TOP_ = mid_part_hole_top_
+    public const String POLYLINES_HOLE_CENTER_ = mid_part_hole_center_
+    public const String POLYLINES_START_HOLE_LEFT = mid_part_start_hole_left
+    public const String POLYLINES_START_HOLE_TRAY = mid_part_start_hole_tray
+    public const String POLYLINES_START_HOLE_RIGHT = mid_part_start_hole_right
+    public MiddlePartScaled(Construction owner)
+    protected String Moniker { get; }
+    public MiddlePartBuildDirection BuildDirection { get; set; }
+    public Int32 SheetCount { get; set; }
+    public Int32 HeaderSheetCount { get; set; }
+    public Int32 ExtraHeaderSheetCount { get; set; }
+    public Int32 SectionCount { get; set; }
+    public Double DistanceBetweenAxes { get; set; }
+    public Double EffectiveWidth { get; set; }
+    public Double TrayHeight { get; set; }
+    public Double CurvatureRadius { get; set; }
+    public Double SheetWidth { get; set; }
+    public Double ExcessiveArc { get; set; }
+    public Double ExcessiveWidth { get; set; }
+    public Double MetalThickness { get; set; }
+    public Double MinOutlet { get; set; }
+    public Double InputHeaderOffset { get; set; }
+    public Double OutputHeaderOffset { get; set; }
+    public Double SectionBottom { get; set; }
+    public Double SectionInnerRotation { get; set; }
+    public Double SectionAbsoluteRotation { get; set; }
+    public Double HeaderInnerRotation { get; set; }
+    public Double HeaderAbsoluteRotation { get; set; }
+    public Int32 MarkLRStart { get; set; }
+    public Int32 MarkLRLength { get; set; }
+    public Int32 MarkIOStart { get; set; }
+    public Int32 MarkIOLength { get; set; }
+    public Int32 MarkNorthernStart { get; set; }
+    public Boolean Northern { get; set; }
+    public String LeftMark { get; set; }
+    public String RightMark { get; set; }
+    public String InputMark { get; set; }
+    public String OutputMark { get; set; }
+    public String NorthernMark { get; set; }
+    public ImElement Sheet { get; set; }
+    public List<ImElement> SectionSheets { get; set; }
+    public ImElement RectangularHeaderSheet { get; set; }
+    public List<ImElement> RectangularHeaderSheets { get; set; }
+    public ImElement TriangularHeaderSheet { get; set; }
+    public List<ImElement> TriangularHeaderSheets { get; set; }
+    public ImElement BorderingAngle { get; set; }
+    public List<DynamicPolyline> Polylines { get; }
+    public List<DynamicSectionComponent> SectionDwgComponents { get; }
+    protected internal virtual void GetDwgEntities(DwgKeys key, EntityCollection<DwgEntity> entities)
+    protected internal virtual void GetDynamicComponents(DwgKeys key, IList<DynamicComponent> components)
+    protected internal virtual void GetPolylines(IList<NamedPolyline> namedPolylines)
+    protected internal virtual void GetSectionComponents(IList<DynamicSectionComponent> sectionComponents)
+    protected internal virtual void RefreshClvElements(ClvElement root)
+    protected internal virtual void GetDwgComponents(DwgKeys key, IList<DwgComponent> components)
+    protected internal virtual void Refresh(DataContext context)
+    protected internal virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public class SectionPart : ConstructionComponent
+    public const String MONIKER = SectionPart
+    public SectionPart(Construction owner)
+    protected String Moniker { get; }
+    public DynamicComponents Dimensions { get; }
+    public String BlockSectionName { get; set; }
+    protected internal virtual void GetDwgEntities(DwgKeys key, EntityCollection<DwgEntity> entities)
+    protected internal virtual void GetDynamicComponents(DwgKeys key, IList<DynamicComponent> components)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+
+public struct VolumePart.Volume
+    public Boolean IsCalculated
+    public String Value
+
+public class VolumePart : ConstructionComponent
+    public const String MONIKER = VolumePart
+    public VolumePart(Construction owner)
+    protected String Moniker { get; }
+    public ExcavationCalculateType ExcavationCalculateType { get; set; }
+    public void AddStaticVolume(String key, String value)
+    public void AddCalculatedVolume(String key, String value)
+    public void AddSumOfImPropsVolume(String key, String propertyTag, String[] elementTags)
+    public void AddElementsCountVolume(String key, String[] elementTags)
+    public void AddStaticVolume(String key, Double value)
+    protected virtual void OnLoadFromStg(StgNode node, ISerializationContext context)
+    protected virtual void OnSaveToStg(StgNode node, ISerializationContext context)
+    protected internal virtual void Refresh(DataContext context)
+    protected internal virtual void RefreshDynamicData(DynamicDataScope dynamicData)
+    protected internal virtual void PrepareSpecifications(SpecificationType type, IList<ComponentSpecification> values)
+    nested: Volume
+
+=== namespace Topomatic.Culverts.Components.TrayBuilders ===
+
+public struct HeelData
+    public Double Height
+    public Double UpperLength
+    public Double BottomLength
+    public static HeelData LoadFromStg(StgNode node)
+    public Boolean IsDataValid()
+    public void SaveToStg(StgNode node)
+
+public sealed class LayerTrayBuilder : TrayBuilderBase
+    public const String MONIKER = LayerTrayBuilder
+    public LayerTrayBuilder()
+    public Boolean IsInput { get; set; }
+    public Boolean IsLeft { get; set; }
+    public Double AliformLength { get; set; }
+    public Double AliformSpan { get; set; }
+    public Double EntryWidth { get; set; }
+    public Double HeaderLength { get; set; }
+    public Double TopZ { get; set; }
+    public Double BottomZ { get; set; }
+    public Double SlopeWallAngleDeg { get; set; }
+    public IList<TrayLayerData> TrayLayers { get; set; }
+    public Boolean IsFreezingDepthByAlbum { get; set; }
+    public Boolean FillBottomWithLastLayer { get; set; }
+    protected String Moniker { get; }
+    public virtual void Refresh(IDictionary<String, Double> modelData, ClvElement container)
+    public LayerTrayBuilder Clone()
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+
+public abstract class TrayBuilderBase
+    public TrayBuilderBase()
+    protected String Moniker { get; }
+    public static Boolean TryLoadFromStg(StgNode node, TrayBuilderBase builder)
+    protected abstract void OnLoadFromStg(StgNode node)
+    protected abstract void OnSaveToStg(StgNode node)
+    public abstract void Refresh(IDictionary<String, Double> modelData, ClvElement container)
+    public void SaveToStg(StgNode node)
+
+public struct TrayLayerData
+    public String Name
+    public Double Height
+    public Boolean ExistsWithAlbumFreezingDepth
+    public Boolean ExistsWithCustomFreezingDepth
+    public Nullable<HeelData> LayerHeelData
+    public Color ModelColor
+    public AreaSign AreaSign
+    public Boolean AlignBottomOfTheLayerHorizontally
+    public IList<String> ElementTags
+    public static TrayLayerData LoadFromStg(StgNode node)
+    public Boolean IsDataValid()
+    public Boolean BottomCanBeAlignedHorizontaly()
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Culverts.ConstructionData ===
+
+public struct ArrangedSectionsData
+    public Vector2D InsertionPoint
+    public Double SectionLength
+    public Double LeftOffset
+    public Double RightOffset
+    public static ArrangedSectionsData LoadFromStg(StgNode node)
+    public List<Vector2D> CreateSectionPolyline()
+    public void SaveToStg(StgNode node)
+
+public sealed class ArrangedSectionsDataContainer : DataContextItem<IList<ArrangedSectionsData>>
+    public const String MONIKER = ArrangedSectionsDataContainer
+    public ArrangedSectionsDataContainer()
+    public ArrangedSectionsDataContainer(IList<ArrangedSectionsData> value)
+    protected String Moniker { get; }
+    public IList<ArrangedSectionsData> Value { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class CuttingContoursContainer : DataContextItem<List<List<Vector2D>>>
+    public const String MONIKER = CuttingContoursContainer
+    public CuttingContoursContainer()
+    public CuttingContoursContainer(List<List<Vector2D>> value)
+    protected String Moniker { get; }
+    public List<List<Vector2D>> Value { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class DataContext
+    public DataContext()
+    public void Add<...>(String key, DataContextItem<T> value)
+    public Boolean TryGetValue<...>(String key, T value)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public abstract class DataContextItem
+    public DataContextItem()
+    protected String Moniker { get; }
+    public static Boolean TryLoadFromStg(StgNode node, DataContextItem item)
+    protected abstract void OnLoadFromStg(StgNode node)
+    protected abstract void OnSaveToStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public abstract class DataContextItem<T> : DataContextItem
+    public DataContextItem()
+    public T Value { get; set; }
+
+public sealed class DoubleListWrapper : DataContextItem<IList<Double>>
+    public const String MONIKER = DoubleListWrapper
+    public DoubleListWrapper()
+    public DoubleListWrapper(IList<Double> value)
+    protected String Moniker { get; }
+    public IList<Double> Value { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class DynamicModelData : DataContextItem<IDictionary<String, Double>>
+    public const String MONIKER = DynamicModelData
+    public DynamicModelData()
+    public DynamicModelData(IDictionary<String, Double> value)
+    protected String Moniker { get; }
+    public IDictionary<String, Double> Value { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class IntegerListWrapper : DataContextItem<IList<Int32>>
+    public const String MONIKER = IntegerListWrapper
+    public IntegerListWrapper()
+    public IntegerListWrapper(IList<Int32> value)
+    protected String Moniker { get; }
+    public IList<Int32> Value { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class MiddlePartSteps : DataContextItem<IList<Vector2D[]>>
+    public const String MONIKER = MiddlePartSteps
+    public MiddlePartSteps()
+    public MiddlePartSteps(IList<Vector2D[]> value)
+    protected String Moniker { get; }
+    public IList<Vector2D[]> Value { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class ShellListWrapper : DataContextItem<IList<Shell>>
+    public const String MONIKER = ShellListWrapper
+    public ShellListWrapper()
+    public ShellListWrapper(IList<Shell> value)
+    protected String Moniker { get; }
+    public IList<Shell> Value { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class Vector2DListWrapper : DataContextItem<IList<Vector2D>>
+    public const String MONIKER = Vector2DListWrapper
+    public Vector2DListWrapper()
+    public Vector2DListWrapper(IList<Vector2D> value)
+    protected String Moniker { get; }
+    public IList<Vector2D> Value { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class Vector3DListWrapper : DataContextItem<IList<Vector3D>>
+    public const String MONIKER = Vector3DListWrapper
+    public Vector3DListWrapper()
+    public Vector3DListWrapper(IList<Vector3D> value)
+    protected String Moniker { get; }
+    public IList<Vector3D> Value { get; set; }
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+=== namespace Topomatic.Culverts.ConstructionTree ===
+
+public struct ClipOptions
+    public AreaSign AreaSign
+    public String HatchPatternName
+    public Double HatchPatternScale
+    public Double HatchPatternAngle
+    public static ClipOptions LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class ClvElement
+    public const Int32 HOLE_BINDING_NOT_BINDED = -1
+    public const Int32 HOLE_BINDING_EMPTY = 0
+    public ClvElement()
+    public String Name { get; set; }
+    public ClvView VisibilityFlags { get; set; }
+    public ClvView SelectionFlags { get; set; }
+    public Nullable<ClipOptions> SectionClipOptions { get; set; }
+    public Int32 HoleBinding { get; set; }
+    public ClvElement Parent { get; }
+    public HashSet<String> Tags { get; }
+    public void ConfigureCompoundModel(String name, String typeId, ImProperties props)
+    public void ConfigureModel(ImElement model)
+    public ImElement GetModel()
+    public void AddChild(ClvElement child)
+    public List<ClvElement> GetChildren()
+    public void RemoveChild(ClvElement child)
+    public void SetOrigin(Vector3D origin)
+    public void SetLocalPosition(Vector3D localPosition)
+    public Vector3D GetLocalPosition()
+    public void SetLocalOXOY(Vector3D ox, Vector3D oy)
+    public void GetLocalOXOY(Vector3D ox, Vector3D oy)
+    public Vector3D GetGlobalPosition()
+    public void GetGlobalOXOY(Vector3D ox, Vector3D oy)
+    public BoundingBox3D GetGlobalBounds()
+    public void DoTraversal(Action<ClvElement> action)
+    public void DoTraversal(List<ClvElement> result)
+    public void DoTraversal(Predicate<ClvElement> filter, List<ClvElement> result)
+    public List<ClvElement> GetParents()
+    public Boolean IsVisible(ClvView view)
+    public Boolean IsSelectable(ClvView view)
+    public Compound3DElement BuildCompoundModel()
+    public void GetViewEntities(ClvView view, DwgBlock container)
+    public void CreateSection(Double station, List<SectionElement> sectionElements, IList<String> excludedElements)
+    public void GetSelectableElements(ClvView view, List<ClvElement> result)
+    public Int32 GetLevel()
+    public ClvElement Clone()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public abstract class ClvTreeOperation
+    protected ClvTreeOperation()
+    protected String Moniker { get; }
+    public static Boolean TryLoadFromStg(StgNode node, ClvTreeOperation operation)
+    public abstract void Execute(ClvElement rootElement)
+    protected abstract void OnLoadFromStg(StgNode node)
+    protected abstract void OnSaveToStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum ClvView
+    None = 0
+    Profile = 1
+    Plan = 2
+    View3D = 4
+    Section = 8
+    All = 15
+
+public sealed class CopyViewOperation : ClvTreeOperation
+    public const String MONIKER = CopyViewOperation
+    public CopyViewOperation()
+    protected String Moniker { get; }
+    public String SourceElementTag { get; set; }
+    public String TargetElementTag { get; set; }
+    public IList<Model3DView> SourceElementViews { get; set; }
+    public Boolean RemoveSourceElement { get; set; }
+    public virtual void Execute(ClvElement rootElement)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class CreateProfileOperation : ClvTreeOperation
+    public const String MONIKER = CreateProfileOperation
+    public CreateProfileOperation()
+    protected String Moniker { get; }
+    public String TargetElementsTag { get; set; }
+    public AreaSign AreaSign { get; set; }
+    public Model3DView Model3DView { get; set; }
+    public virtual void Execute(ClvElement rootElement)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public struct ProfileBoundsInfo
+    public Double DeltaTop
+    public Double DeltaBottom
+    public Double DeltaLeft
+    public Double DeltaRight
+    public static ProfileBoundsInfo LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum ProfileContourCuttingMode
+    Empty = 0
+    Bounds = 1
+    BottomBorder = 2
+    Height = 3
+
+public sealed class SeparateShellOperation : ClvTreeOperation
+    public const String MONIKER = SeparateShellOperation
+    public SeparateShellOperation()
+    protected String Moniker { get; }
+    public String SourceElementsTag { get; set; }
+    public virtual void Execute(ClvElement rootElement)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class SolidBoolOperation : ClvTreeOperation
+    public const String MONIKER = SolidBoolOperation
+    public SolidBoolOperation()
+    protected String Moniker { get; }
+    public BoolOperationKinds OperationKind { get; set; }
+    public String SourceElementTag { get; set; }
+    public String TargetElementsTag { get; set; }
+    public IList<String> DiscardElementTags { get; set; }
+    public Boolean RemoveSourceElement { get; set; }
+    public Boolean RemoveTargetElements { get; set; }
+    public String ResultContainerTag { get; set; }
+    public Boolean FixHole { get; set; }
+    public String ResultTypeId { get; set; }
+    public String ResultName { get; set; }
+    public IList<String> ResultTags { get; set; }
+    public ImProperties ResultProperties { get; set; }
+    public Color ResultColor { get; set; }
+    public Int32 ResultHoleBinding { get; set; }
+    public ClvView ResultVisibilityFlags { get; set; }
+    public ClvView ResultSelectionFlags { get; set; }
+    public Nullable<ClipOptions> ResultSectionClipOptions { get; set; }
+    public Boolean SimplifyResultEdges { get; set; }
+    public Boolean SimplifyResultFaces { get; set; }
+    public Boolean SeparateResultShell { get; set; }
+    public Boolean CreateProfile { get; set; }
+    public Nullable<Double> ProfileTopZ { get; set; }
+    public Nullable<ProfileBoundsInfo> BoundsInfo { get; set; }
+    public ProfileContourCuttingMode ProfileContourCuttingMode { get; set; }
+    public virtual void Execute(ClvElement rootElement)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class VolumeCalcOperation : ClvTreeOperation
+    public const String MONIKER = VolumeCalcOperation
+    public VolumeCalcOperation()
+    protected String Moniker { get; }
+    public String TargetElementsTag { get; set; }
+    public virtual void Execute(ClvElement rootElement)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+=== namespace Topomatic.Culverts.Dwg ===
+
+public static class DwgTools
+    public static String[] SIDE_SUBSTRINGS
+    public const Double DIMENSION_OFFSET = 0.5
+    public const Double TEXT_HEIGHT = 0.35
+    public static void LoadFromStg(Polyline3D polyline, StgNode node)
+    public static void SaveToStg(Polyline3D polyline, StgNode node)
+    public static Polyline3D CreatePolyline3D(IEnumerable<Vector2D> positions, Boolean closed)
+    public static Polyline3D CreatePolyline3D(DwgPolyline dwgPolyline)
+    public static Int32 GetHashCode(Polyline3D polyline)
+    public static Boolean Equals(Polyline3D a, Polyline3D b)
+    public static DwgPolyline CreateDwgPolyline(IPolyline3D polyline3D, Drawing drawing)
+    public static Boolean TryClipPolylineByLine(IPolyline3D polyline, Vector2D a, Vector2D b, List<IPolyline3D> fragments)
+    public static void Move(IPolyline3D polyline, Vector3D offset)
+    public static DwgLinetype GetDashedLineType(Drawing drawing)
+    public static DwgLinetype GetDashDotLineType(Drawing drawing)
+    public static DwgPolyline CreateOutline(Drawing drawing, Boolean closed, DwgLinetype linetype, Matrix transformation, BugleVector2D[] points)
+    public static void CreateOutline(DwgBlock container, Boolean closed, DwgLinetype linetype, Matrix transformation, BugleVector2D[] points)
+    public static void CreateOutline(DwgBlock container, Boolean closed, DwgLinetype linetype, Matrix transformation, Vector2D[] points)
+    public static void CreateOutline(DwgBlock container, Boolean closed, DwgLinetype linetype, BugleVector2D[] points)
+    public static void CreateOutline(DwgBlock container, Boolean closed, DwgLinetype linetype, Vector2D[] points)
+    public static DwgPolyline CreateOutline(Drawing drawing, Boolean closed, DwgLinetype linetype, Vector2D[] points)
+    public static DwgHatch CreateHatch(IList<BugleVector2D> points, IList<IList<BugleVector2D>> excludedContours, String hatchPatternName, Double hatchScale, Double hatchPatternAngle, Drawing drawing)
+    public static void CreateHatch(DwgBlock container, AreaSign areaSign, BugleVector2D[] points)
+    public static void CreateHatch(DwgBlock container, AreaSign areaSign, IList<BugleVector2D> contour, IList<IList<BugleVector2D>> excludeContours)
+    public static void CreateHatch(IList<DwgEntity> entities, Drawing drawing, AreaSign areaSign, BugleVector2D[] points)
+    public static void CreateHatch(IList<BugleVector2D> points, String hatchPatternName, Double hatchScale, Double hatchPatternAngle, DwgBlock container)
+    public static void CreateHatch(IList<BugleVector2D> points, IList<BugleVector2D> excludedPoints, String hatchPatternName, Double hatchScale, Double hatchPatternAngle, DwgBlock container)
+    public static void CreateHatch(IList<BugleVector2D> points, IList<IList<BugleVector2D>> excludedContours, String hatchPatternName, Double hatchScale, Double hatchPatternAngle, DwgBlock container)
+    public static void CreateHatch(DwgBlock container, String hatchPatternName, Double hatchScale, Double hatchPatternAngle, BugleVector2D[] points)
+    public static void CreateGroundHatch(DwgBlock container, Boolean absoluteAngle, Vector2D[] ground)
+    public static void CreateSlopeHatch(IList<Vector2D> origin, IList<Vector2D> target, Drawing drawing, IList<DwgEntity> result)
+    public static void CreateSlopeHatch(IList<Vector2D> origin, IList<Vector2D> target, DwgBlock block)
+    public static void AddHorizontalDimension(Double x1, Double x2, Double y1, Double y2, DynamicComponentType type, DynamicComponents components)
+    public static void AddVerticalDimension(Double y1, Double y2, Double x1, Double x2, DynamicComponentType type, DynamicComponents components)
+    public static void AddDiameterDimension(Vector2D center, Double diameter, DynamicComponentType type, DynamicComponents components)
+    public static void AddDiameterDimension(Vector2D center, Double diameter, Boolean showRadius, Double wallThickness, Boolean showThickness, Boolean isLeftSide, Double angle, DynamicComponentType type, DynamicComponents components)
+    public static void AddSlopeCaption(Vector2D start, Vector2D end, Boolean isUpperSide, DynamicComponentType type, DynamicComponents components)
+    public static void AddLeader(DynamicComponents components, DynamicComponentType type, String text, Boolean mirror, Vector2D position, Vector2D[] basePoints)
+    public static String RenameElement(String name, Boolean left)
+    public static void CreatePlanLeader(Culvert culvert, List<DwgComponent> components, String leaderText, Int32 index, Boolean mirror, LocationBinding locationBinding, Vector2D position, Vector2D[] basePositions)
+    public static void MoveLeader(Culvert culvert, DwgComponent component, Vector2D displacement)
+    public static Dictionary<String, Object> CreateSettings(DwgText tagEntity, Double textHeightScale)
+    public static void TestPoint(Vector2D point, Double size, DwgBlock container)
+
+public static class PlanUtils
+    public const Double SIMPLIFIED_REPRESENTATION_EDGE_EXTRA_WIDTH = 0.5
+    public static Boolean TryGetAxisPoints(Culvert culvert, Vector2D start, Vector2D center, Vector2D end)
+    public static EntityCollection<DwgEntity> CreatePlanAxisEntities(Culvert culvert, CadColor color)
+    public static Boolean TryGetCulvertPositions(Culvert culvert, Vector2D axisStart, Vector2D axisEnd, Vector2D leftStart, Vector2D leftEnd, Vector2D rightStart, Vector2D rightEnd)
+    public static EntityCollection<DwgEntity> CreateSimplifiedRepresentationEntities(Culvert culvert, CadColor color)
+    public static Boolean TryGetCaptionAxis(Culvert culvert, Vector2D axisStart, Vector2D axisEnd)
+    public static EntityCollection<DwgEntity> CreateCaptionEntities(Culvert culvert, CadColor color, Double annotationScale, Double stationDelta)
+    public static Boolean TryGetElevationLeaderPos(Culvert culvert, Boolean isStartElevation, Vector2D pos, Vector3D elevation)
+    public static EntityCollection<DwgEntity> CreateElevationEntities(Culvert culvert, CadColor color, Boolean isStartElevation, Vector2D offset, Double rotation)
+
+=== namespace Topomatic.Culverts.Dwg.Components ===
+
+public sealed class CachedComponent : DwgComponent
+    public const String MONIKER = CachedComponent
+    public CachedComponent()
+    protected String Moniker { get; }
+    public List<DwgEntity> SourceEntities { get; }
+    protected virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    public virtual void Move(Double deltaX, Double deltaY, Double deltaZ)
+    public virtual List<String> GetMockupPositionTags()
+    public virtual MockupItemInfo GetMockupItem(String tag)
+    public virtual void PrepareMockup(MockupItemInfo mockupItem)
+    public virtual void SetLayer(DwgLayer layer)
+    protected virtual void OnGetEntities(List<DwgEntity> entities)
+    public virtual BoundingBox2D GetBounds()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class DimensionComponent : DwgComponent
+    public const String MONIKER = DimensionComponent
+    public DimensionComponent()
+    protected String Moniker { get; }
+    public Vector2D BasePoint1 { get; set; }
+    public Vector2D BasePoint2 { get; set; }
+    public Vector2D UpperPoint1 { get; set; }
+    public Vector2D UpperPoint2 { get; set; }
+    public String Text { get; set; }
+    public Vector2D TextOffset { get; set; }
+    public TextOffsetMode TextOffsetMode { get; set; }
+    protected virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    public virtual void Move(Double deltaX, Double deltaY, Double deltaZ)
+    public virtual List<String> GetMockupPositionTags()
+    public virtual MockupItemInfo GetMockupItem(String tag)
+    public virtual void PrepareMockup(MockupItemInfo mockupItem)
+    public virtual void SetLayer(DwgLayer layer)
+    protected virtual void OnGetEntities(List<DwgEntity> entities)
+    public virtual BoundingBox2D GetBounds()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public abstract class DwgComponent
+    public DwgComponent()
+    protected String Moniker { get; }
+    public String Id { get; set; }
+    public Boolean IsVisible { get; set; }
+    public HashSet<String> Tags { get; }
+    public List<DwgComponentBehavior> Behaviors { get; }
+    public static Boolean TryLoadFromStg(Culvert culvert, StgNode node, DwgComponent component)
+    protected abstract void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    public void Refresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    public abstract void Move(Double deltaX, Double deltaY, Double deltaZ)
+    public abstract List<String> GetMockupPositionTags()
+    public abstract MockupItemInfo GetMockupItem(String tag)
+    public abstract void PrepareMockup(MockupItemInfo mockupItem)
+    public abstract void SetLayer(DwgLayer layer)
+    protected abstract void OnGetEntities(List<DwgEntity> entities)
+    public EntityCollection<DwgEntity> GetEntities()
+    public abstract BoundingBox2D GetBounds()
+    protected abstract void OnLoadFromStg(StgNode node)
+    protected abstract void OnSaveToStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public DwgComponent Clone(Culvert culvert)
+    public virtual String ToString()
+
+public sealed class DwgComponents : UpdatableObject
+    public DwgComponents(Culvert culvert, Object owner)
+    public Object Owner { get; set; }
+    public void AddComponents(DwgKeys key, DwgComponent[] components)
+    public IList<DwgComponent> GetComponents(DwgKeys key)
+    public void Clear()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class DwgComponentSettings
+    public const String TEXT_STYLE = text_style
+    public const String TEXT_HEIGHT = text_height
+    public const String TEXT_RATIO = text_ratio
+    public const String TEXT_OBLIQUE = text_oblique
+    public const String SCALE_FACTOR = scale_factor
+    public const String SCREEN_ROTATION = screen_rotation
+    public const String ARROWHEAD_TYPE = arrowhead_type
+
+public static class DwgComponentTags
+    public const String DIMENSION = dimension
+    public const String LEADER = leader
+    public const String ELEMENT_LEADER = element_leader
+    public const String TEXT = text
+    public const String ELEVATION = elevation
+    public const String SECTION = section
+
+public sealed class ElevationComponent : DwgComponent
+    public const String MONIKER = ElevationComponent
+    public ElevationComponent()
+    protected String Moniker { get; }
+    public Vector2D Position { get; set; }
+    public Vector2D MarkOffset { get; set; }
+    public String Text { get; set; }
+    public Boolean IsLeftSideLeader { get; set; }
+    public Boolean IsInvertedMarker { get; set; }
+    protected virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    public virtual void Move(Double deltaX, Double deltaY, Double deltaZ)
+    public virtual List<String> GetMockupPositionTags()
+    public virtual MockupItemInfo GetMockupItem(String tag)
+    public virtual void PrepareMockup(MockupItemInfo mockupItem)
+    public virtual void SetLayer(DwgLayer layer)
+    protected virtual void OnGetEntities(List<DwgEntity> entities)
+    public virtual BoundingBox2D GetBounds()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class LeaderComponent : DwgComponent
+    public const String MONIKER = LeaderComponent
+    public LeaderComponent()
+    protected String Moniker { get; }
+    public List<Vector2D> BasePoints { get; }
+    public Vector2D Position { get; set; }
+    public String Text { get; set; }
+    public Boolean Mirror { get; set; }
+    protected virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    public virtual void Move(Double deltaX, Double deltaY, Double deltaZ)
+    public virtual List<String> GetMockupPositionTags()
+    public virtual MockupItemInfo GetMockupItem(String tag)
+    public virtual void PrepareMockup(MockupItemInfo mockupItem)
+    public virtual void SetLayer(DwgLayer layer)
+    protected virtual void OnGetEntities(List<DwgEntity> entities)
+    public virtual BoundingBox2D GetBounds()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public struct MockupItemInfo
+    public String Id
+    public Vector2D InitialPosition
+    public Vector2D Offset
+    public Double Rotation
+    public Double Ratio
+    public Boolean Hidden
+    public Boolean Flipped
+    public Vector2D Position { get; }
+
+public sealed class MultilineLeaderComponent : DwgComponent
+    public const String MONIKER = MultilineLeaderComponent
+    public MultilineLeaderComponent()
+    protected String Moniker { get; }
+    public Vector2D Position { get; set; }
+    public List<Vector2D> BasePoints { get; }
+    public List<MultilineLeaderTextEntry> Text { get; }
+    public Boolean Mirror { get; set; }
+    public Boolean CreateArrow { get; set; }
+    protected virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    public virtual void Move(Double deltaX, Double deltaY, Double deltaZ)
+    public virtual List<String> GetMockupPositionTags()
+    public virtual MockupItemInfo GetMockupItem(String tag)
+    public virtual void PrepareMockup(MockupItemInfo mockupItem)
+    public virtual void SetLayer(DwgLayer layer)
+    protected virtual void OnGetEntities(List<DwgEntity> entities)
+    public virtual BoundingBox2D GetBounds()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public struct MultilineLeaderTextEntry
+    public String FirstText
+    public String LastText
+    public Double LastTextSpacing
+    public static MultilineLeaderTextEntry LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class SectionComponent : DwgComponent
+    public const String MONIKER = SectionComponent
+    public SectionComponent()
+    protected String Moniker { get; }
+    public List<Vector2D> Positions { get; }
+    public String StartCaption { get; set; }
+    public String EndCaption { get; set; }
+    public Boolean Inverted { get; set; }
+    protected virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    public virtual void Move(Double deltaX, Double deltaY, Double deltaZ)
+    public virtual List<String> GetMockupPositionTags()
+    public virtual MockupItemInfo GetMockupItem(String tag)
+    public virtual void PrepareMockup(MockupItemInfo mockupItem)
+    public virtual void SetLayer(DwgLayer layer)
+    protected virtual void OnGetEntities(List<DwgEntity> entities)
+    public virtual BoundingBox2D GetBounds()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class TextComponent : DwgComponent
+    public const String MONIKER = TextComponent
+    public TextComponent()
+    protected String Moniker { get; }
+    public String Text { get; set; }
+    public AttachmentPoint AttachmentPoint { get; set; }
+    public Vector2D Position { get; set; }
+    public Double Rotation { get; set; }
+    protected virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    public virtual void Move(Double deltaX, Double deltaY, Double deltaZ)
+    public virtual List<String> GetMockupPositionTags()
+    public virtual MockupItemInfo GetMockupItem(String tag)
+    public virtual void PrepareMockup(MockupItemInfo mockupItem)
+    public virtual void SetLayer(DwgLayer layer)
+    protected virtual void OnGetEntities(List<DwgEntity> entities)
+    public virtual BoundingBox2D GetBounds()
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public enum TextOffsetMode
+    Empty = 0
+    Clockwise = 1
+    CounterClockwise = 2
+
+=== namespace Topomatic.Culverts.Dwg.Components.Behaviors ===
+
+public sealed class AliformLeaderBehavior : DwgComponentBehavior
+    public const String MONIKER = AliformLeaderBehavior
+    public AliformLeaderBehavior(Culvert culvert, DwgComponent associatedComponent)
+    protected String Moniker { get; }
+    public Double Station { get; set; }
+    public Double Offset { get; set; }
+    public Vector2D LeaderOffset { get; set; }
+    public Boolean IsInputHeader { get; set; }
+    public Boolean Mirror { get; set; }
+    public virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public abstract class DwgComponentBehavior
+    protected readonly Culvert m_Culvert
+    protected readonly DwgComponent m_AssociatedComponent
+    public DwgComponentBehavior(Culvert culvert, DwgComponent associatedComponent)
+    protected String Moniker { get; }
+    public static Boolean TryLoadFromStg(Culvert culvert, DwgComponent owner, StgNode node, DwgComponentBehavior behavior)
+    public abstract void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    protected abstract void OnLoadFromStg(StgNode node)
+    protected abstract void OnSaveToStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class LeaderBehavior : DwgComponentBehavior
+    public const String MONIKER = LeaderBehavior
+    public LeaderBehavior(Culvert culvert, LeaderComponent leaderComponent)
+    protected String Moniker { get; }
+    public Boolean IsProfile { get; set; }
+    public StaOffs Position { get; set; }
+    public Boolean Mirror { get; set; }
+    public Boolean InvertMirrorForLeftSide { get; set; }
+    public List<StaOffs> BasePoints { get; }
+    public virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public enum LocationBinding
+    Empty = 0
+    LeftHeader = 1
+    RightHeader = 2
+    LeftAliform = 3
+    RightAliform = 4
+    LeftBed = 5
+    RightBed = 6
+    InputHeader = 7
+    OutputHeader = 8
+    InputAliform = 9
+    OutputAliform = 10
+
+public sealed class MultilineLeaderBehavior : DwgComponentBehavior
+    public const String MONIKER = MultilineLeaderBehavior
+    public MultilineLeaderBehavior(Culvert culvert, DwgComponent associatedComponent)
+    protected String Moniker { get; }
+    public Boolean IsProfile { get; set; }
+    public StaOffs Position { get; set; }
+    public List<StaOffs> BasePoints { get; }
+    public virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class PlanSectionBehavior : DwgComponentBehavior
+    public const String MONIKER = PlanSectionBehavior
+    public PlanSectionBehavior(Culvert culvert, DwgComponent associatedComponent)
+    protected String Moniker { get; }
+    public List<Vector2D> PositiveSlopePositions { get; }
+    public List<Vector2D> NegativeSlopePositions { get; }
+    public LocationBinding Binding { get; set; }
+    public virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class ProfileDimensionBehavior : DwgComponentBehavior
+    public const String MONIKER = ProfileDimensionBehavior
+    public ProfileDimensionBehavior(Culvert culvert, DimensionComponent dimensionComponent)
+    protected String Moniker { get; }
+    public StaOffs BasePoint1 { get; set; }
+    public StaOffs BasePoint2 { get; set; }
+    public Double DimensionOffset { get; set; }
+    public virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public enum RadialDimensionMode
+    Empty = 0
+    Diameter = 1
+    LeftRadius = 2
+    RightRadius = 3
+    LeftThickness = 4
+    RightThickness = 5
+
+public sealed class SectionAngledDimensionBehavior : SectionComponentBehavior
+    public const String MONIKER = SectionAngledDimensionBehavior
+    public SectionAngledDimensionBehavior(Culvert culvert, DimensionComponent associatedComponent)
+    protected String Moniker { get; }
+    public String BasePolyline1 { get; set; }
+    public String BasePolyline2 { get; set; }
+    public virtual void Configure(Dictionary<String, Vector2D> points, BoundingBox2D bounds)
+    public virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public abstract class SectionComponentBehavior : DwgComponentBehavior
+    public SectionComponentBehavior(Culvert culvert, DwgComponent associatedComponent)
+    public abstract void Configure(Dictionary<String, Vector2D> points, BoundingBox2D bounds)
+
+public sealed class SectionDimensionBehavior : SectionComponentBehavior
+    public const String MONIKER = SectionDimensionBehavior
+    public SectionDimensionBehavior(Culvert culvert, DwgComponent associatedComponent)
+    protected String Moniker { get; }
+    public SectionDimensionMode Mode { get; set; }
+    public String BasePolyline1 { get; set; }
+    public String BasePolyline2 { get; set; }
+    public String AlignmentPolyline { get; set; }
+    public String UpperPolyline1 { get; set; }
+    public String UpperPolyline2 { get; set; }
+    public Double Offset { get; set; }
+    public virtual void Configure(Dictionary<String, Vector2D> points, BoundingBox2D bounds)
+    public virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public enum SectionDimensionMode
+    Empty = 0
+    ByUpperLines = 1
+    BoundsBot = 2
+    BoundsTop = 3
+    BoundsLeft = 4
+    BoundsRight = 5
+    PolylineBot = 6
+    PolylineTop = 7
+    PolylineLeft = 8
+    PolylineRight = 9
+
+public sealed class SectionLeaderBehavior : SectionComponentBehavior
+    public const String MONIKER = SectionLeaderBehavior
+    public SectionLeaderBehavior(Culvert culvert, DwgComponent associatedComponent)
+    protected String Moniker { get; }
+    public String Polyline1 { get; set; }
+    public String Polyline2 { get; set; }
+    public String PosPolyline { get; set; }
+    public Vector2D BaseOffset { get; set; }
+    public Vector2D PosOffset { get; set; }
+    public virtual void Configure(Dictionary<String, Vector2D> points, BoundingBox2D bounds)
+    public virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class SectionRadialDimensionBehavior : SectionComponentBehavior
+    public const String MONIKER = SectionRadialDimensionBehavior
+    public SectionRadialDimensionBehavior(Culvert culvert, DimensionComponent associatedComponent)
+    protected String Moniker { get; }
+    public RadialDimensionMode Mode { get; set; }
+    public String CenterPolyline { get; set; }
+    public Double Angle { get; set; }
+    public Double Diameter { get; set; }
+    public Double Thickness { get; set; }
+    public virtual void Configure(Dictionary<String, Vector2D> points, BoundingBox2D bounds)
+    public virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class SectionSlopeCaptionBehavior : SectionComponentBehavior
+    public const String MONIKER = SectionSlopeCaptionBehavior
+    public SectionSlopeCaptionBehavior(Culvert culvert, TextComponent associatedComponent)
+    protected String Moniker { get; }
+    public String Polyline1 { get; set; }
+    public String Polyline2 { get; set; }
+    public virtual void Configure(Dictionary<String, Vector2D> points, BoundingBox2D bounds)
+    public virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public sealed class SlopeCaptionBehavior : DwgComponentBehavior
+    public const String MONIKER = SlopeCaptionBehavior
+    public SlopeCaptionBehavior(Culvert culvert, TextComponent associatedComponent)
+    protected String Moniker { get; }
+    public Vector2D SlopeStart { get; set; }
+    public Vector2D SlopeEnd { get; set; }
+    public String Text { get; set; }
+    public virtual void OnRefresh(Drawing drawing, DwgLayer layer, Matrix matrix, IDictionary<String, Object> settings)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected virtual void OnSaveToStg(StgNode node)
+
+public struct StaOffs
+    public Double Station
+    public Double Offset
+    public LocationBinding Binding
+    public StaOffs(Double station, Double offset, LocationBinding binding)
+    public static StaOffs LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+=== namespace Topomatic.Culverts.Hydraulic ===
+
+public sealed class BoxHydraulicCalculator : HydraulicCalculator
+    public BoxHydraulicCalculator(HydraulicFlowType flowType, Double width, Double height, Boolean heightened)
+    public Double Width { get; }
+    public Double Height { get; }
+    public Boolean Heightened { get; }
+    public virtual Double Backwater(Double waterConsumption)
+    public virtual Double CompactSectionDepth(Double waterConsumption)
+    public virtual Double CriticalDepth(Double waterConsumption)
+    public virtual Double CriticalGrade(Double waterConsumption)
+    public virtual Double CriticalGradeSpeed(Double waterConsumption)
+    public virtual Double OutSpeed(Double waterConsumption, Double grade)
+
+public sealed class GofrHydraulicCalculator : RoundHydraulicCalculator
+    public GofrHydraulicCalculator(HydraulicFlowType flowType, Double holeDiameter, Boolean isCylindricalHead)
+    public virtual Double Backwater(Double waterConsumption)
+    public virtual Double CriticalDepth(Double waterConsumption)
+    public virtual Double CriticalGrade(Double waterConsumption)
+    public virtual Double CriticalGradeSpeed(Double waterConsumption)
+    public virtual Double OutSpeed(Double waterConsumption, Double grade)
+
+public enum HydraulicCalculationType
+    Box = 0
+    Round = 1
+    Gofr = 2
+
+public abstract class HydraulicCalculator
+    public const Double G = 9.8
+    public HydraulicCalculator(HydraulicFlowType flowType)
+    public HydraulicFlowType FlowType { get; }
+    public abstract Double CompactSectionDepth(Double waterConsumption)
+    public abstract Double CriticalDepth(Double waterConsumption)
+    public abstract Double CriticalGrade(Double waterConsumption)
+    public abstract Double CriticalGradeSpeed(Double waterConsumption)
+    public abstract Double Backwater(Double waterConsumption)
+    public abstract Double OutSpeed(Double waterConsumption, Double grade)
+
+public enum HydraulicFlowType
+    WithoutPressure = 0
+    SemiPressure = 1
+    Pressure = 2
+
+public class RoundHydraulicCalculator : HydraulicCalculator
+    public RoundHydraulicCalculator(HydraulicFlowType flowType, Double holeDiameter, Boolean isСonicalHead)
+    public Double HoleDiameter { get; }
+    public Boolean IsСonicalHead { get; }
+    protected static Double GetCriticalDepth(Double waterConsumption, Double radius, Double a)
+    protected static Double RoundSegmentArea(Double radius, Double height)
+    public virtual Double CompactSectionDepth(Double waterConsumption)
+    public virtual Double CriticalDepth(Double waterConsumption)
+    public virtual Double CriticalGrade(Double waterConsumption)
+    public virtual Double CriticalGradeSpeed(Double waterConsumption)
+    public virtual Double Backwater(Double waterConsumption)
+    public virtual Double OutSpeed(Double waterConsumption, Double grade)
+
+=== namespace Topomatic.Culverts.Sheets ===
+
+public struct ColumnInfo
+    public String Name
+    public String Description
+    public List<String> Values
+    public static ColumnInfo LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public sealed class SheetContext : UndoObject
+    public SheetContext(Culvert culvert)
+    public Object Owner { get; set; }
+    public Boolean UseVolumesTable { get; set; }
+    public Boolean UseCustomSpecs { get; set; }
+    public Int32 VariablesCount { get; }
+    public void AddVariable(VariableInfo variableInfo)
+    public String GetValue(String expression)
+    public TableContext CreateTableContext(String tableId)
+    public void Clear()
+    public VariableInfo GetVariable(Int32 index)
+    public void AddTable(TableInfo tableInfo)
+    public List<RowData> CreateDataset(String tableId)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class SheetTableNames
+    public const String GENERAL = General
+    public const String VOLUMES = Volumes
+    public const String VOLUMES_TABLE = VolumesTable
+    public const String TOTAL_VOLUMES_TABLE = TotalVolumesTable
+    public const String MONOLITHIC_STREN_VOLUMES = MonolithicStrenVolumes
+    public const String ROCK_STREN_VOLUMES = RockStrenVolumes
+    public const String P1_STREN_VOLUMES = P1StrenVolumes
+    public const String GABION_STREN_VOLUMES = GabionStrenVolumes
+    public const String CUSTOM_STREN_DETAILED_VOLUMES = CustomStrenDetailedVolumes
+    public const String CUSTOM_STREN_COMBINED_VOLUMES = CustomStrenCombinedVolumes
+    public const String CUSTOM_STREN_TOTAL_VOLUMES = CustomStrenTotalVolumes
+    public const String SPECIFICATION = Specification
+    public const String LEFT_DISMANTLING_SPEC = LeftDismantlingSpec
+    public const String RIGHT_DISMANTLING_SPEC = RightDismantlingSpec
+    public const String SPECIFICATION_1 = Specification_1
+    public const String SPECIFICATION_2 = Specification_2
+
+public struct SpecificationData
+    public String Nomenclature { get; set; }
+    public String Length { get; set; }
+    public String Width { get; set; }
+    public String Height { get; set; }

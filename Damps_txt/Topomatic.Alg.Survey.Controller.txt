@@ -1,0 +1,421 @@
+﻿// Topomatic.Alg.Survey.Controller.txt (часть 1)
+// Topomatic.Alg.Survey.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Survey.Controller ===
+
+public sealed class AlgSurveyControllerPluginHost : PluginHostInitializator
+    public AlgSurveyControllerPluginHost()
+    protected virtual Type[] GetTypes()
+    public void Dispose()
+    public virtual void Initialize(PluginFactory factory)
+
+=== namespace 
+ ===
+
+public sealed class 
+.
+
+    public static void 
+(String )
+    public static void 
+(String , String , String )
+    public static 
+.
+ 
+(UInt32 , UInt32 , UInt32 )
+    public static 
+.
+ 
+(
+.
+ , 
+.
+ , String )
+    public static 
+.
+ 
+(String , 
+.
+ , String )
+    public static 
+.
+ 
+(Byte[] , Byte[] , Byte[] )
+    public static 
+.
+ 
+(UInt32 )
+    public static 
+.
+ 
+(
+.
+ , UInt32 , UInt32 )
+    public static 
+.
+ 
+(Byte[] )
+    public static 
+.
+ 
+(String , 
+.
+[] , UInt32 , UInt16 , String , Byte[] )
+    public static 
+.
+ 
+(UInt32 , Byte[] )
+    public static 
+.
+ 
+(String , String )
+    nested: 
+
+    nested: 
+
+
+public class 
+.
+.
+
+    public 
+.
+.
+(UInt32 )
+    protected virtual void Finalize()
+    public 
+.
+ 
+(
+.
+ , String )
+    public 
+.
+ 
+()
+    public 
+.
+ 
+(Byte[] )
+    public 
+.
+ 
+(String )
+    public 
+.
+ 
+(Byte[] , 
+.
+ , 
+.
+ )
+    public 
+.
+ 
+(Byte[] , 
+.
+ , 
+.
+ )
+    public 
+.
+ 
+(Byte[] , Byte[] )
+    public 
+.
+ 
+(Int64 )
+    public 
+.
+ 
+(Int64 )
+    public 
+.
+ 
+(UInt32 )
+    public 
+.
+ 
+(UInt32 )
+    public 
+.
+ 
+(UInt32 , Int64 )
+    public 
+.
+ 
+(UInt32 , UInt32 , UInt32 , Byte[] )
+    public 
+.
+ 
+(UInt32 , UInt32 , 
+.
+ , UInt32 , Byte[] )
+
+public class 
+.
+.
+
+    public 
+.
+.
+(String , Int32 )
+    public 
+.
+ 
+(String )
+    public 
+.
+ 
+(String , 
+.
+ , UInt32 )
+    public 
+.
+ 
+(UInt32 )
+    public 
+.
+ 
+(UInt32 )
+    public 
+.
+ 
+(UInt32 )
+    public 
+.
+ 
+(UInt32 )
+    public 
+.
+ 
+(Byte[] )
+    public 
+.
+ 
+(UInt32 , Byte[] )
+    public 
+.
+ 
+(String , 
+.
+ , Byte[] , Byte[] )
+    public 
+.
+ 
+(Byte[] , Byte[] )
+    public 
+.
+ 
+(UInt32 , Byte[] )
+    public 
+.
+ 
+(Byte[] )
+    public 
+.
+ 
+(Byte[] , String , Byte[] )
+
+public enum 
+.
+
+
+public enum 
+.
+
+
+public enum 
+.
+
+
+public enum 
+.
+
+
+public enum 
+.
+
+
+public enum 
+.
+
+
+public enum 
+.
+
+
+public enum 
+.
+
+
+public enum 
+.
+
+
+public enum 
+.
+
+
+public class 
+.
+
+    public UInt32 
+
+    public UInt32 
+
+    public UInt32 
+
+    public 
+.
+(UInt32 )
+    public 
+.
+(UInt32 , UInt32 )
+    public 
+.
+(UInt32 , UInt32 , UInt32 )
+
+public class 
+.
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+(String , String , String , String , String )
+
+public class 
+.
+
+    public Byte[] 
+
+    public Byte[] 
+
+    public 
+.
+()
+
+public class 
+.
+
+    public UInt32 
+
+    public UInt32 
+
+    public 
+.
+(UInt32 , UInt32 )
+
+public struct 
+.
+
+    public 
+.
+.<firstName>e__FixedBuffer0 
+
+    public 
+.
+.<lastName>e__FixedBuffer1 
+
+    public 
+.
+.<email>e__FixedBuffer2 
+
+    public 
+.
+.<companyName>e__FixedBuffer3 
+
+    public 
+.
+.<phone>e__FixedBuffer4 
+
+
+public struct 
+.
+
+    public UInt32 
+
+    public UInt32 
+
+    public UInt32 
+
+    public 
+.
+(UInt32 )
+    public 
+.
+(UInt32 , UInt32 )
+    public 
+.
+(UInt32 , UInt32 , UInt32 )
+
+public struct 
+.
+
+    public 
+.
+.<iv>e__FixedBuffer5 
+
+    public 
+.
+.<inf>e__FixedBuffer6 
+
+
+public struct 
+.
+
+    public UInt32 
+
+    public UInt32 
+
+    public 
+.
+(UInt32 , UInt32 )
+
+public class 
+.
+ : MarshalByRefObject
+    public String 
+
+    protected readonly MethodBuilder 
+
+    public 
+.
+()
+    public 
+.
+(String , String , MethodAttributes , CallingConventions , Type , Type[] , CallingConvention , CharSet , Boolean , Boolean , Boolean , Boolean , Boolean )
+    public 
+.
+(String , String , Type , Type[] , CallingConvention , CharSet )
+    public 
+.
+(String , String , Type , Type[] , CallingConvention , CharSet , Boolean , Boolean , Boolean , Boolean , Boolean )
+    public ParameterInfo[] 
+()
+    public Object 
+(Object[] args)
+    public String 
+()
+    protected RuntimeMethodHandle 
+()
+
+public class 
+.
+<T> : 
+.
+
+    public 
+.
+(String , CallingConvention , CharSet )
+    public T 
+()

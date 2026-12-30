@@ -1,0 +1,34 @@
+﻿// Topomatic.Srv.Layer.txt (часть 1)
+// Topomatic.Srv.Layer, версия 16.0.67.40
+
+=== namespace Topomatic.Srv.Layer ===
+
+public interface ISurveyProviderData
+    public Survey Survey { get; }
+    public Boolean ShowSurvey { get; }
+    public Boolean ShowSurveyMeasurings { get; }
+    public Boolean ShowTacheometry { get; }
+    public Boolean ShowSurveyTraverses { get; }
+    public Int32 SurveyTraverseColor { get; }
+    public Int32 HighlightedSurveyTraverseColor { get; }
+    public Int32 StationColor { get; }
+    public Int32 HighlightedStationColor { get; }
+    public Int32 HighlightedPointColor { get; }
+    public Int32 PointColor { get; }
+
+public sealed class SrvPlanLayer : CadViewLayer
+    public static Guid Guid
+    public SrvPlanLayer()
+    public Surface Surface { get; }
+    public Single PointSize { get; set; }
+    public IEnumerable<SurveyTraverse> HighlightedTraverses { get; set; }
+    public IEnumerable<LevelingLine> HighlightedLevelingLines { get; set; }
+    public IEnumerable<TacheometricStation> HighlightedTacheometricStations { get; set; }
+    public IEnumerable<Station> HighlightedStations { get; set; }
+    public IEnumerable<Point> HighlightedPoints { get; set; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)

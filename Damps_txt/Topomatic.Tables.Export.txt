@@ -1,0 +1,827 @@
+﻿// Topomatic.Tables.Export.txt (часть 1)
+// Topomatic.Tables.Export, версия 16.0.67.40
+
+=== namespace Topomatic.Dwg ===
+
+public enum DwgTableCellBordersStyle.BorderSide
+    Top = 1
+    Bottom = 2
+    Left = 4
+    Right = 8
+
+public enum CellStyleOverrideFlags
+    TopBorder = 1
+    BottomBorder = 2
+    LeftBorder = 4
+    RightBorder = 8
+    TextStyle = 16
+    TextHeight = 32
+    TextAngle = 64
+    TextColor = 128
+    TextJustify = 256
+    FillColor = 512
+    BackgroundColorEnabled = 1024
+    VerticalField = 2048
+    HorizontalField = 4096
+    PreferableDisplayStyle = 8192
+    FloatDisplayStyleDigits = 16384
+    Bold = 32768
+    Italic = 65536
+    HideZeroValues = 131072
+
+public enum DwgTableBreakDirection
+    Right = 0
+    Left = 1
+    Bottom = 2
+
+public class DwgTableBreakDirectionEnumConverter : BaseEnumConverter
+    public DwgTableBreakDirectionEnumConverter()
+
+public class DwgTableCellBordersStyle
+    public DwgTableCellBordersStyle(DwgTableCell parent, DwgTableCellBordersStyle.BorderSide borderSide)
+    public DwgLinetype Linetype { get; set; }
+    public Lineweight Lineweight { get; set; }
+    SheetEditorLineweight Topomatic.Tables.ISheetEditorCellBorderStyle.Lineweight { }
+    public Boolean IsVisible { get; set; }
+    public CadColor Color { get; set; }
+    public void Copy(DwgTableCellBordersStyle borderStyle)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    nested: BorderSide
+
+public class DwgTableCellStyle
+    public DwgTableCellStyle(DwgTableCell cell)
+    public DwgStyle TextStyle { get; }
+    public String TextStyleName { get; set; }
+    public Double TextHeight { get; set; }
+    public Double TextAngle { get; set; }
+    public TextJustify TextJustify { get; set; }
+    public CadColor TextColor { get; set; }
+    public CadColor FillColor { get; set; }
+    public Boolean BackGroundColorEnabled { get; set; }
+    public Double VerticalField { get; set; }
+    public Double HorizontalField { get; set; }
+    public Boolean Bold { get; set; }
+    public Boolean Italic { get; set; }
+    public DwgTableCellBordersStyle BorderStyleTop { get; }
+    public DwgTableCellBordersStyle BorderStyleBottom { get; }
+    public DwgTableCellBordersStyle BorderStyleLeft { get; }
+    public DwgTableCellBordersStyle BorderStyleRight { get; }
+    ISheetEditorCellBorderStyle Topomatic.Tables.ISheetEditorCellStyle.BorderStyleTop { }
+    ISheetEditorCellBorderStyle Topomatic.Tables.ISheetEditorCellStyle.BorderStyleBottom { }
+    ISheetEditorCellBorderStyle Topomatic.Tables.ISheetEditorCellStyle.BorderStyleLeft { }
+    ISheetEditorCellBorderStyle Topomatic.Tables.ISheetEditorCellStyle.BorderStyleRight { }
+    public TableCellPreferableDisplayStyle PreferableDisplayStyle { get; set; }
+    public Int32 FloatDisplayStyleDigits { get; set; }
+    public Boolean HideZeroValues { get; set; }
+    public void Copy(DwgTableCellStyle cellStyle)
+    public void CopyExtended(DwgTableCellStyle cellStyle)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public enum DwgTableRowStyleCellsType
+    Same = 0
+    Different = 1
+    ByRowAndColumn = 2
+
+=== namespace Topomatic.Dwg.Entities ===
+
+public class DwgTable : DwgComplexEntity
+    public const Int32 MinColumnWidth = 5
+    public const Int32 MinRowHeight = 4
+    public DwgTable()
+    public DwgTable(DwgTableStyle dwgTableStyle)
+    public DwgTable(DwgTableStyle dwgTableStyle, Int32 rowsCount, Int32 rowsHeight, Int32 columnsCount, Double columnWidth)
+    public Vector3D Position { get; set; }
+    public Vector3D Scale { get; set; }
+    public Double Rotation { get; set; }
+    public DwgTableStyle Style { get; set; }
+    public Double DefaultColumnWidth { get; set; }
+    public Boolean NotDisplayHighlights { get; set; }
+    public Int32 DefaultRowHeight { get; set; }
+    Double Topomatic.Tables.ISheetEditorLayout.DefaultRowHeight { }
+    public Boolean BreakRows { get; set; }
+    public Boolean BreakRowsCustomMode { get; set; }
+    public Double BreakHeight { get; set; }
+    public DwgTableBreakDirection BreakDirection { get; set; }
+    public Double BreakInterval { get; set; }
+    public Int32 BreakHeaderRowsCount { get; set; }
+    public Int32 BreakHeaderRowsRealCount { get; }
+    public Int32 RowsCount { get; }
+    public Int32 ColumnsCount { get; }
+    public List<DwgTableCellMergedBlock> MergedBlocks { get; }
+    public String EntityName { get; }
+    public Boolean AllowCellsCalculations { get; set; }
+    public Boolean NotRecalcCache { get; set; }
+    public Boolean ReadOnly { get; set; }
+    public DwgTableCell Item { get; }
+    ISheetEditorCell Topomatic.Tables.ISheetEditorModel.Item { }
+    public Double Width { get; }
+    public Double Height { get; }
+    public Double SegmentsHeight { get; }
+    public Double SegmentsWidth { get; }
+    public List<DwgTableCellLinkedDataBlock> LinkedDataBlocks { get; }
+    public Double HeaderHeight { get; }
+    public Int32 SegmentsCount { get; }
+    public EntityCollection<DwgEntity> Entities { get; }
+    public CadColor Color { get; set; }
+    public Int32 GetSegmentLastRow(Int32 segment)
+    public Int32 GetSegmentByRowIndex(Int32 r)
+    public Int32 GetPrevUnhidedRow(Int32 rowIndex)
+    public Int32 GetPrevUnhideColumn(Int32 columnIndex)
+    public Vector3D GetRowTopLeftPosition(Int32 r)
+    public Vector3D GetRowBottomLeftPosition(Int32 r)
+    public Vector3D GetColumnTopLeftPosition(Int32 column, Int32 segment)
+    public Vector3D GetColumnTopRightPosition(Int32 column, Int32 segment)
+    public Vector3D GetSegmentPosition(Int32 s, Boolean transformed)
+    public void AddLinkedDataBlock(DwgTableCellLinkedDataBlock linkedDataBlock)
+    public BoundingBox2D GetSegmentBounds(Int32 s)
+    public Double GetSegmentHeight(Int32 s)
+    protected virtual void Recreate()
+    public Vector3D GetCellTextPosition(Int32 rowIndex, Int32 columnIndex, DwgMText mText)
+    protected virtual void OnTransform(Matrix matrix)
+    protected virtual Boolean OnIsUseReference(Object item)
+    public virtual String ToString()
+    public Lineweight LineweightPrepareForExport(Lineweight lineweight)
+    protected virtual void OnUpdateReference(ReferencesContext context)
+    public void RefreshLinkedData()
+    public static DwgTable FromTable(Drawing drawing, Table table)
+    public void ToTable(Table table)
+    public void ToTable(Table table, Single scale)
+    public void InsertTable(DwgTable dwgTable, Int32 rowIndex, Int32 columnIndex, List<Int32> handledCells, Boolean refreshStyle)
+    public void Drop()
+    public Double GetRowHeight(Int32 rowIndex)
+    public Boolean GetRowAutoHeight(Int32 rowIndex)
+    public void SetRowHeight(Int32 rowIndex, Double value)
+    public void SetRowAutoHeight(Int32 rowIndex, Boolean value)
+    public Int32 LineweightToBorderWidth(Lineweight lineweight)
+    public void ImportCellStyle(TableCellStyle sourceCellStyle, Int32 rowIndex, Int32 columnIndex)
+    public CadColor CadColorPrepareForExport(CadColor cadColor)
+    public void ExportCellStyle(TableCellStyle destinationCellStyle, Int32 rowIndex, Int32 columnIndex)
+    public Double GetColumnWidth(Int32 columnIndex)
+    public Boolean GetColumnAutoWidth(Int32 columnIndex)
+    public void SetColumnWidth(Int32 columnIndex, Double value)
+    public void SetColumnAutoWidth(Int32 columnIndex, Boolean value)
+    public Double GetCellHeight(Int32 r, Int32 c)
+    public Double GetCellWidth(Int32 r, Int32 c)
+    public Double GetRowOffset(Int32 rowIndex)
+    public Double GetRowEndOffset(Int32 rowIndex)
+    public Double GetColumnOffset(Int32 columnIndex)
+    public Double GetColumnEndOffset(Int32 columnIndex)
+    public DwgTableRowStyle GetRowStyle(Int32 rowIndex)
+    public void SetRowStyle(Int32 rowIndex, DwgTableRowStyle rowStyle)
+    public Boolean AddRow(Double pureHeight)
+    public Boolean AddRow(Int32 height, Boolean pureHeight)
+    public Boolean AddRow(Int32 height)
+    public Boolean AddRow()
+    public void InsertRow(Int32 height, Int32 index)
+    public void InsertRow(Int32 index)
+    public void AddColumn(Double width)
+    public void AddColumn()
+    public void InsertColumn(Double width, Int32 index)
+    public void InsertColumn(Int32 index)
+    public void RemoveRowAt(Int32 index)
+    public void RemoveRow()
+    public void RemoveColumnAt(Int32 index)
+    public void RemoveColumn()
+    public void SetColumnHidden(Int32 columnIndex, Boolean hidden)
+    public Boolean IsColumnHidden(Int32 columnIndex)
+    public void SetRowHidden(Int32 rowIndex, Boolean hidden)
+    public Boolean IsRowHidden(Int32 rowIndex)
+    public Boolean MergeCells(Int32 x1, Int32 y1, Int32 x2, Int32 y2)
+    public Boolean UnmergeCells(Int32 x1, Int32 y1, Int32 x2, Int32 y2)
+    public void UnMergeAll(Boolean recalcTextHeight)
+    public Int32 IndexOfCellByPosition(Double x, Double y, Int32 segment)
+    public void GetAreaPoints(Int32 x1, Int32 y1, Int32 x2, Int32 y2, Vector2D topLeftPoint, Vector2D topRightPoint, Vector2D bottomLeftPoint, Vector2D bottomRightPoint)
+    public void GetCellPoints(Int32 r, Int32 c, Vector2D topLeftPoint, Vector2D topRightPoint, Vector2D bottomLeftPoint, Vector2D bottomRightPoint)
+    protected virtual void OnAssign(DwgEntity source)
+    protected virtual void OnSaveToStg(StgNode node)
+    protected virtual void OnLoadFromStg(StgNode node)
+    protected DwgLine AddDwgLine(Vector3D startPoint, Vector3D endPoint, Drawing drawing)
+    public void GetTextJustify(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, TextJustify textJustify, Boolean isDifferent)
+    public void GetTextAngle(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double textAngle, Boolean isDifferent)
+    public void SetTextAngle(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, Double textAngle)
+    public void SetTextJustify(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, TextJustify textJustify)
+    public void GetFillColor(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, CadColor fillColor, Boolean isDifferent)
+    public void SetFillColor(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, CadColor color)
+    public void GetRowStyle(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, DwgTableRowStyle rowStyle, DwgTableRowStyleCellsType type)
+    public void SetRowStyle(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2, DwgTableRowStyle rowStyle)
+    public void ResetRowStyle(Int32 rowIndex1, Int32 rowIndex2, Int32 columnIndex1, Int32 columnIndex2)
+    public void SetBorderStyles(DwgTableRowStyle rowStyle, List<DwgTableBorderStyleGroup> borders, Int32 Y1, Int32 X1, Int32 Y2, Int32 X2)
+    public Boolean CheckOperand(PolandNotationOperand polandNotationOperand, List<DwgTableCell> cells, ExpressionErrors err, CheckExpessionsMode checkMode)
+    public Boolean CheckExpression(Int32 rowIndex, Int32 columnIndex, Boolean isOperand, List<DwgTableCell> cells, ExpressionErrors err, CheckExpessionsMode checkMode)
+    public void CheckExpressions()
+    public void CheckExpressions(CheckExpessionsMode checkMode)
+    public void ResetAllHighlightCells()
+    public void UnsetHighlightColor(Int32 rowIndex, Int32 columnIndex, CadColor color)
+    public void RecalcAllCellsValues()
+    public Boolean ExtractCellCode(String text, Int32 rowIndex, Int32 columnIndex)
+    public void ReCalcTextHeight(Int32 row, Int32 column)
+    public void AutoSizeColumns()
+    public void ReCalcTextHeight(Int32 row, Int32 column, Boolean notRecalcCaches)
+    public void RecalcBordersCacheForRow(Int32 rowIndex)
+    public void RecalcBordersCacheForColumn(Int32 columnIndex)
+    public void RecalcBordersCacheForCellGroup(Int32 x1, Int32 y1, Int32 x2, Int32 y2)
+    public void RecalcBordersCacheAll()
+    public void RecalcBordersCache(Int32 rowIndex, Int32 columnIndex)
+    public Int32 GetMinimumSegmentHeightForRow(Int32 rowIndex)
+    public void RecalcAllCaches()
+    public void RecalcRowsOffsetCache()
+    public void RecalcColumnsOffsetCache()
+    public void SetSegmentEndRow(Int32 segment, Int32 lastRow)
+    public void RecalcSegmentsCache()
+    public void RecalcSegmentsCache(Int32[] breakRowsIndexes)
+    public Int32 GetSegmentFirstRow(Int32 segment)
+
+public class DwgTableCell
+    public Int32 m_CachedRow
+    public Int32 m_CachedColumn
+    public DwgTableCell(DwgTable dwgTable)
+    public DwgTableCell(DwgTable parent, DwgTableCell cell)
+    public Boolean IsHighlighted { get; }
+    public CadColor HighlightColor { get; set; }
+    public DwgTableCellStyle Style { get; set; }
+    ISheetEditorCellStyle Topomatic.Tables.ISheetEditorCell.Style { }
+    public DwgTableRowStyle RowStyle { get; set; }
+    public DwgMText DwgMtext { get; set; }
+    public DwgTableCellMergedBlock MergeBlock { get; set; }
+    public DwgTable Parent { get; }
+    public Boolean Merged { get; set; }
+    public String Text { get; }
+    public String SourceText { get; set; }
+    public DwgTableCell MergedRootCell { get; }
+    public Int32 MergedX1 { get; }
+    public Int32 MergedY1 { get; }
+    public Int32 MergedX2 { get; }
+    public Int32 MergedY2 { get; }
+    public Double Height { get; }
+    public Double Width { get; }
+    public void RefreshStyle()
+    public void RefreshBorders()
+    public void RefreshPreferableDisplayStyle()
+    public void ResetHighlightColor(CadColor highlightColor)
+    public void ResetHighlightColors()
+    public void SetFlag(CellStyleOverrideFlags flag, Boolean value)
+    public Boolean HasOverrideFlags()
+    public Boolean IsStyleOverrided(CellStyleOverrideFlags flag)
+    public void ResetOverrideFlags()
+    public Boolean CalculateSUMM(Double result)
+    public Boolean CalculatePolandNotationExpression(List<DwgTableCell> cells, Double result)
+    public void GetFirstVisibleCellInBlock(Int32 row, Int32 column)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node, Int32 rowIndex, Int32 columnIndex)
+
+public class DwgTableCellLinkedDataBlock : DwgTableCellMergedBlock
+    public DwgTableCellLinkedDataBlock(DwgTable dwgTable)
+    public DwgTableCellLinkedDataBlock(DwgTable dwgTable, DwgTableCellLinkedDataBlock linkedDataBlock)
+    public DwgTableCellLinkedDataBlock(DwgTable dwgTable, DwgTableSourceData sourceData, Int32 x1, Int32 x2, Int32 y1, Int32 y2)
+    public List<Int32> HandledCells { get; }
+    public DwgTableSourceData SourceData { get; set; }
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class DwgTableCellMergedBlock
+    public DwgTableCellMergedBlock()
+    public DwgTableCellMergedBlock(Int32 x1, Int32 x2, Int32 y1, Int32 y2)
+    public DwgTableCellMergedBlock(DwgTableCellMergedBlock mergeBlock)
+    public Int32 X1 { get; set; }
+    public Int32 X2 { get; set; }
+    public Int32 Y1 { get; set; }
+    public Int32 Y2 { get; set; }
+    public Int32 Height { get; }
+    public Int32 Width { get; }
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+=== namespace Topomatic.Tables.Export ===
+
+public class DwgTableUtils
+    public DwgTableUtils()
+    public static String GetTableNameFromTemplate(DwgTable dwgTable)
+    public static void DwgTablesRefreshDataForSheet(IEnumerable<DwgTable> dwgTables)
+    public static void DwgTableRefreshData(DwgTable dwgTable)
+    public static void NormalizeTables(IEnumerable<DwgTable> dwgTables, Double distanceBetweenTables, Vector2D position, Double cadViewRotation)
+    public static void NormalizeTables(IEnumerable<DwgTable> dwgTables, Double distanceBetweenTables, Double cadViewRotation)
+    public static TemplateSheets GetTemplateFromTables(IEnumerable<DwgTable> dwgTables)
+    public static Boolean IsRefreshable(DwgTable dwgTable)
+    public static IProjectModel GetModelById(String modelId)
+    public static void TemplatesSave(IEnumerable<DwgTable> dwgTables)
+
+public class ModelsSelectWizardFrame : UserSheetWizardFrame
+    public ModelsSelectWizardFrame()
+    public ModelsSelectWizardFrame(IContainer container)
+    public virtual void OnInitialize(UserSheet sheet)
+    public virtual Boolean OnFinallize(UserSheet sheet)
+    protected virtual void Dispose(Boolean disposing)
+
+public class TablesCSVExportService : TablesExportService
+    public static Guid Guid
+    public TablesCSVExportService()
+    public String Extension { get; }
+    public String Name { get; }
+    public String Description { get; }
+    protected virtual Boolean OnExport(TablesDocument tables)
+    public virtual String ToString()
+
+public class TablesDrawingExportService : TablesExportService
+    public static Guid Guid
+    public TablesDrawingExportService()
+    public String Extension { get; }
+    public String Name { get; }
+    public String Description { get; }
+    public static Boolean ExportTable(DwgBlock block, Table table, Double text_height, Double text_ratio, Double text_oblique)
+    protected virtual Boolean OnExport(TablesDocument document)
+
+public class TablesDwgTableExportService : TablesExportService
+    public static Guid Guid
+    public TablesDwgTableExportService()
+    public IDictionary<String, Dictionary<String, List<String>>> DataStructure { get; set; }
+    public IDictionary<String, TemplateSheetSymbols> DataSet { set; }
+    public String Extension { get; }
+    public String Name { get; }
+    public String Description { get; }
+    public String ModelType { get; }
+    public static DwgTable CreateTable(Table table, DwgTableStyle style, Drawing drawing, Int32 rowHeight, Double columnWidth)
+    public static Boolean RefreshTable(Table table, DwgTable dwgTable)
+    public static void RefreshDocument(Table table, DwgTable dwgTable, IEnumerable<RowData> dataSet, TemplateSheet sheet, String[] rowIds)
+    protected virtual Boolean OnExport(TablesDocument document)
+    public virtual void PrepareData(String modelId, String cmd, String[] prms, UserSheet sheet)
+
+public class TablesExcelExportService : TablesExportService
+    public static Guid Guid
+    public TablesExcelExportService()
+    public String Description { get; }
+    public String Name { get; }
+    public String Extension { get; }
+    protected virtual Boolean OnExport(TablesDocument tables)
+    public virtual String ToString()
+
+public abstract class TablesExportService
+    public TablesExportService(Guid id)
+    public Guid Id { get; }
+    public URI URI { get; set; }
+    public Boolean AbsoluteFilePath { get; set; }
+    public Boolean Enable { get; }
+    public String Extension { get; }
+    public String Name { get; }
+    public String Description { get; }
+    public String ModelType { get; }
+    public virtual void PrepareData(String modelId, String cmd, String[] args, UserSheet sheet)
+    protected abstract Boolean OnExport(TablesDocument document)
+    public Boolean Export(TablesDocument document)
+
+public class TablesExportServices
+    public TablesExportServices Current { get; }
+    public IEnumerator<TablesExportService> GetEnumerator()
+
+public class TablesOpenOfficeExportService : TablesExportService
+    public static Guid Guid
+    public TablesOpenOfficeExportService()
+    public String Extension { get; }
+    public String Name { get; }
+    public String Description { get; }
+    protected static ZipFile PrepareZipFile(String fileName)
+    protected void SaveEntryXml(ZipFile templateFile, XmlDocument contentXml, String EntryName)
+    protected virtual Boolean OnExport(TablesDocument tables)
+    public virtual String ToString()
+
+public abstract class TemplateModelsSheet : TemplateSheet
+    protected const String HEAD_REPLACEMENT = InnerHead
+    public TemplateModelsSheet(String id, String caption, String fileName)
+    protected abstract Object GetModelTemplate()
+    protected abstract TemplateSheet CreateIndividualSheet(IProjectModel model)
+    public abstract IProjectModel[] FindAllModels()
+    public virtual IProjectModel[] FindSelectedModels()
+    public void SetSelectedModels(IProjectModel[] models)
+    public virtual void SaveToStg(StgNode node)
+    public virtual UserSheet GetSheet(Object moniker)
+    public virtual void LoadFromStg(StgNode node)
+    protected virtual Boolean ExcludeMoniker(UserSheetWizardFrame frame)
+    public virtual IEnumerable<Object> GetMonikers()
+    public virtual UserSheetWizardFrame GetFrame(Object moniker)
+    protected virtual IDictionary<String, TemplateSheetSymbols> GetSheetSymbols()
+
+public abstract class TemplateSheet : UserSheet
+    public TemplateSheet(String id, String caption, String fileName)
+    public String TemplatesPath { get; }
+    public String UserTemplatePath { get; }
+    public String TemplateRelativePath { get; set; }
+    public String TemplateFileName { get; set; }
+    public IDictionary<String, TemplateSheetSymbols> DataSet { get; }
+    public IDictionary<String, Dictionary<String, List<String>>> DataStructure { get; }
+    protected Boolean HasSharedContext { get; }
+    public IEnumerable<KeyValuePair<String, String>> TemplateSheetsList { get; }
+    public String[] SelectedSheetIDs { get; }
+    public TemplateSheets TemplatesSheets { get; }
+    protected virtual Boolean OnExecuteEx(TablesExportService service, IList<URI> attachments, TablesDocument document)
+    protected virtual Boolean OnExecute(TablesDocument document)
+    protected virtual Boolean OnGenerateSheet(TemplateProcessor templateProcessor, TemplateSheets templateSheets, TablesDocument sheetDoc)
+    protected abstract IDictionary<String, TemplateSheetSymbols> GetSheetSymbols()
+    public void ClearIDsToCreate()
+    public void AddTemplateIdToCreate(String sheetID)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class TemplateSheetSymbols
+    public const String DEFAULT_ID = symbols
+    public TemplateSheetSymbols(IEnumerable<RowData> data)
+    public IEnumerable<RowData> Data { get; }
+    public virtual String GenerateTableName(String templateName)
+
+public abstract class UserSheet
+    public UserSheet(String id, String caption, String defaultName)
+    public String Caption { get; }
+    public String DefaultName { get; set; }
+    public StampData StampData { get; set; }
+    public String DwgTemplateSheetNameFirst { get; set; }
+    public String DwgTemplateSheetNameOther { get; set; }
+    public Int32 DwgTemplateSheetHeightFirst { get; set; }
+    public Int32 DwgTemplateSheetHeightOther { get; set; }
+    public Int32 DwgTemplateSheetWidthFirst { get; set; }
+    public Int32 DwgTemplateSheetWidthOther { get; set; }
+    public Double OffsetX { get; set; }
+    public Double OffsetY { get; set; }
+    public Boolean InCenter { get; set; }
+    public Boolean OffsetFromWorkingArea { get; set; }
+    public String Id { get; }
+    protected abstract Boolean OnExecute(TablesDocument document)
+    protected virtual Boolean OnExecuteEx(TablesExportService service, IList<URI> attachments, TablesDocument document)
+    protected virtual void PrepareAttachments(URI pathUri, String sheetName, IList<URI> attachments)
+    public Boolean Execute(TablesExportService service, IList<URI> attachments)
+    public Boolean Execute(TablesExportService service, IList<URI> attachments, TablesDocument document)
+    public void Execute(TablesDocument document)
+    public virtual UserSheetWizardFrame GetFrame(Object moniker)
+    public virtual UserSheet GetSheet(Object moniker)
+    public virtual IEnumerable<Object> GetMonikers()
+    public virtual Boolean CanExecute()
+    protected IDocumentWindow ActivateWindow(Predicate<IDocumentWindow> match)
+    public virtual Boolean PrepareData(Boolean refresh)
+    public virtual Boolean CheckData()
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class UserSheetWizardFrame : UserControl
+    public UserSheetWizardFrame()
+    public String Title { get; }
+    public virtual void OnInitialize(UserSheet sheet)
+    public virtual void OnRefresh()
+    public virtual Boolean OnFinallize(UserSheet sheet)
+    protected virtual void Dispose(Boolean disposing)
+
+public enum TablesOpenOfficeExportService.
+.
+
+
+=== namespace Topomatic.Tables.Export.Design ===
+
+public abstract class TextJustifyConverter
+    protected TextJustifyConverter()
+    public static TextJustify GetTextJustify(TableCellAlignment alignment)
+    public static TableCellAlignment GetAlignment(TextJustify textJustify)
+
+=== namespace Topomatic.Tables.Export.Expressions ===
+
+public enum CheckExpessionsMode
+    None = 0
+    AllowDieselExpressions = 1
+    AllowOnlyCorrectColumnCode = 2
+
+public class ExpresionErrorsConverter : BaseEnumConverter
+    public ExpresionErrorsConverter()
+
+public enum ExpressionErrors
+    None = 0
+    IncorrectExpression = 1
+    IncorrectArgument = 2
+    Cycle = 3
+
+=== namespace Topomatic.Tables.Export.Import ===
+
+public class DwgTableImport
+    public DwgTableImport()
+    public static IProjectModel GetModel(String modelId)
+    public static DwgTable CreateTable(DwgTableSourceData dwgTableSourceData, DwgTableStyle dwgTableStyle)
+    public static void DwgTableRefreshDataFromSource(DwgTable dwgTable, Boolean refreshStyle)
+    public static void DwgTableRefreshDataFromSource(DwgTable dwgTable, DwgTableCellLinkedDataBlock[] linkedDataBlocks, Boolean refreshStyle)
+    public static DwgTableStyle ImportTableStyle(DwgTableStyle sourceStyle, Drawing drawing)
+
+public abstract class DwgTableSourceData
+    protected String m_ModelId
+    public UInt32 m_RowFrom
+    public UInt32 m_RowTo
+    public UInt32 m_ColumnFrom
+    public UInt32 m_ColumnTo
+    public Boolean m_ImportAll
+    public DwgTableSourceData(String modelId)
+    protected String Type { get; }
+    public String ModelId { get; }
+    public Boolean OverrideStyles { get; set; }
+    public Boolean DrawBorder { get; }
+    public abstract DwgTable CreateDwgTable(DwgTableStyle style)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual void LoadFromStg(StgNode node)
+    public static DwgTableSourceData CreateFromStg(StgNode node)
+
+public class DwgTableSourceDataCSV : DwgTableSourceData
+    public Char m_Delimeter
+    public Char m_Commentary
+    public DwgTableSourceDataCSV(String modelId)
+    protected String Type { get; }
+    public virtual DwgTable CreateDwgTable(DwgTableStyle style)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual void LoadFromStg(StgNode node)
+
+public class DwgTableSourceDataDWP : DwgTableSourceDataMultiSheet
+    public DwgTableSourceDataDWP(String modelId)
+    protected String Type { get; }
+    public Boolean OverrideStyles { get; }
+    public Boolean DrawBorder { get; }
+    public virtual DwgTable CreateDwgTable(DwgTableStyle style)
+    public DwgTable GetDwgTable()
+
+public class DwgTableSourceDataExcel : DwgTableSourceDataMultiSheet
+    public DwgTableSourceDataExcel(String modelId)
+    protected String Type { get; }
+    public virtual DwgTable CreateDwgTable(DwgTableStyle style)
+
+public abstract class DwgTableSourceDataMultiSheet : DwgTableSourceData
+    public String m_SheetName
+    public DwgTableSourceDataMultiSheet(String modelId)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual void LoadFromStg(StgNode node)
+
+public class DwgTableSourceDataWrapper
+    public DwgTableSourceData m_SourceData
+    public Drawing m_Drawing
+    public DwgTableStyle m_Style
+    public DwgTableSourceDataWrapper()
+
+=== namespace Topomatic.Tables.Export.ManagedExcel ===
+
+public interface Application
+    public Boolean Visible { get; set; }
+    public String Version { get; }
+    public Int32 SheetsInNewWorkbook { get; set; }
+    public Window ActiveWindow { get; }
+    public Workbooks Workbooks { get; }
+    public Worksheet ActiveSheet { get; }
+    public abstract Workbook ActiveWorkbook()
+    public abstract Object get_International(Object Index)
+    public abstract void Quit()
+
+public interface Border
+    public XlLineStyle LineStyle { get; set; }
+    public XlBorderWeight Weight { get; set; }
+    public Object Color { get; set; }
+
+public interface Borders
+    public Border Item { get; }
+
+public interface Collection
+    public Int32 Count { get; }
+    public abstract void RemoveAt(Int32 index)
+
+public interface Common
+    public Application Application { get; }
+    public Object Parent { get; }
+
+public class ExcelApplication
+    public ExcelApplication()
+    public static Application Create()
+
+public interface Font
+    public Object Color { get; set; }
+    public Double Size { get; set; }
+
+public interface Interior
+    public Object Color { get; set; }
+
+public interface Range
+    public Range Item { get; set; }
+    public Int32 Row { get; }
+    public Int32 Column { get; }
+    public Range Columns { get; }
+    public Range Rows { get; }
+    public String NumberFormat { get; set; }
+    public String Text { get; }
+    public Range MergeArea { get; }
+    public Int32 Count { get; }
+    public XlHAlign HorizontalAlignment { get; set; }
+    public XlVAlign VerticalAlignment { get; set; }
+    public Borders Borders { get; }
+    public Object Value2 { get; set; }
+    public Int32 RowHeight { get; set; }
+    public Boolean WrapText { get; set; }
+    public Single ColumnWidth { get; set; }
+    public Object Orientation { get; set; }
+    public Interior Interior { get; set; }
+    public Font Font { get; set; }
+    public abstract void Merge(Boolean Across)
+    public abstract Object AutoFit()
+    public abstract Object Select()
+    public abstract Range SpecialCells(XlCellType Type)
+
+public interface Window
+    public Int32 ScrollColumn { get; set; }
+    public Int32 ScrollRow { get; set; }
+
+public interface Workbook
+    public Worksheets Sheets { get; }
+    public Object ActiveSheet { get; }
+    public String Title { get; set; }
+    public Boolean Saved { get; set; }
+    public abstract void Save()
+    public abstract void SaveAs(String Filename, XlFileFormat FileFormat, Object Password, Object WriteResPassword, Object ReadOnlyRecommended, Object CreateBackup, XlSaveAsAccessMode AccessMode, XlSaveConflictResolution ConflictResolution, Object AddToMru, Object TextCodepage, Object TextVisualLayout, Object lcid)
+    public abstract void SaveAs(String Filename)
+    public abstract void Close()
+    public abstract void Close(Boolean SaveChanges, String Filename, Object RouteWorkbook)
+
+public interface Workbooks
+    public Workbook Item { get; }
+    public abstract Workbook Add(Object Template)
+    public abstract Workbook Open(String Filename, Object UpdateLinks, Object ReadOnly, Object Format, Object Password, Object WriteResPassword, Object IgnoreReadOnlyRecommended, Object Origin, Object Delimiter, Object Editable, Object Notify, Object Converter, Object AddToMru, Object Local, Object CorruptLoad)
+    public abstract Workbook OpenXML(String Filename, Object Stylesheets, Object LoadOptions)
+    public abstract Workbook Open(String Filename)
+    public abstract void Close()
+
+public interface Worksheet
+    public Range Cells { get; }
+    public Range Columns { get; }
+    public Range Rows { get; }
+    public Range UsedRange { get; }
+    public String Name { get; set; }
+    public Int32 Index { get; }
+    public abstract void Close()
+    public abstract void Delete()
+    public abstract void Activate()
+    public abstract Range get_Range(Object Cell1, Object Cell2)
+
+public interface Worksheets
+    public Worksheet Item { get; }
+    public Worksheet Item { get; }
+    public abstract Worksheet Add(Object Template)
+
+public enum XlBordersIndex
+    xlDiagonalDown = 5
+    xlDiagonalUp = 6
+    xlEdgeLeft = 7
+    xlEdgeTop = 8
+    xlEdgeBottom = 9
+    xlEdgeRight = 10
+    xlInsideVertical = 11
+    xlInsideHorizontal = 12
+
+public enum XlBorderWeight
+    xlMedium = -4138
+    xlHairline = 1
+    xlThin = 2
+    xlThick = 4
+
+public enum XlCellType
+    xlCellTypeAllFormatConditions = -4142
+    xlCellTypeAllValidation = -4174
+    xlCellTypeBlanks = 4
+    xlCellTypeComments = -4144
+    xlCellTypeConstants = 2
+    xlCellTypeFormulas = -4123
+    xlCellTypeLastCell = 11
+    xlCellTypeSameFormatConditions = -4173
+    xlCellTypeSameValidation = -4175
+    xlCellTypeVisible = 12
+
+public enum XlFileFormat
+    xlCurrentPlatformText = -4158
+    xlWorkbookNormal = -4143
+    xlSYLK = 2
+    xlWKS = 4
+    xlWK1 = 5
+    xlCSV = 6
+    xlDBF2 = 7
+    xlDBF3 = 8
+    xlDIF = 9
+    xlDBF4 = 11
+    xlWJ2WD1 = 14
+    xlWK3 = 15
+    xlExcel2 = 16
+    xlTemplate = 17
+    xlAddIn = 18
+    xlTextMac = 19
+    xlTextWindows = 20
+    xlTextMSDOS = 21
+    xlCSVMac = 22
+    xlCSVWindows = 23
+    xlCSVMSDOS = 24
+    xlIntlMacro = 25
+    xlIntlAddIn = 26
+    xlExcel2FarEast = 27
+    xlWorks2FarEast = 28
+    xlExcel3 = 29
+    xlWK1FMT = 30
+    xlWK1ALL = 31
+    xlWK3FM3 = 32
+    xlExcel4 = 33
+    xlWQ1 = 34
+    xlExcel4Workbook = 35
+    xlTextPrinter = 36
+    xlWK4 = 38
+    xlExcel7 = 39
+    xlExcel5 = 39
+    xlWJ3 = 40
+    xlWJ3FJ3 = 41
+    xlUnicodeText = 42
+    xlExcel9795 = 43
+    xlHtml = 44
+    xlWebArchive = 45
+    xlXMLSpreadsheet = 46
+
+public enum XlHAlign
+    xlHAlignRight = -4152
+    xlHAlignLeft = -4131
+    xlHAlignJustify = -4130
+    xlHAlignDistributed = -4117
+    xlHAlignCenter = -4108
+    xlHAlignGeneral = 1
+    xlHAlignFill = 5
+    xlHAlignCenterAcrossSelection = 7
+
+public enum XlLineStyle
+    xlLineStyleNone = -4142
+    xlDouble = -4119
+    xlDot = -4118
+    xlDash = -4115
+    xlContinuous = 1
+    xlDashDot = 4
+    xlDashDotDot = 5
+    xlSlantDashDot = 13
+
+public enum XlSaveAsAccessMode
+    xlNoChange = 1
+    xlShared = 2
+    xlExclusive = 3
+
+public enum XlSaveConflictResolution
+    xlUserResolution = 1
+    xlLocalSessionChanges = 2
+    xlOtherSessionChanges = 3
+
+public enum XlVAlign
+    xlVAlignTop = -4160
+    xlVAlignJustify = -4130
+    xlVAlignDistributed = -4117
+    xlVAlignCenter = -4108
+    xlVAlignBottom = -4107
+
+=== namespace Topomatic.Tables.Export.ServiceClasses ===
+
+public class TablesModelsSelector.ModelItem
+    public String Name { get; }
+    public IProjectModel Model { get; }
+    public Boolean Selected { get; set; }
+    public virtual String ToString()
+
+public sealed class TablesModelsSelector
+    public TablesModelsSelector()
+    public IEnumerable<TablesModelsSelector.ModelItem> Init(String[] modelTypes, Boolean defaultSelect)
+    public IEnumerable<TablesModelsSelector.ModelItem> Init(String[] modelTypes, Boolean defaultSelect, Boolean fullNames)
+    public IEnumerable<TablesModelsSelector.ModelItem> Init(String[] modelTypes, Boolean defaultSelect, Boolean fullNames, Boolean keepOrder)
+    public void Commit(IEnumerable<TablesModelsSelector.ModelItem> items)
+    public IEnumerable<IProjectModel> GetModels(Boolean selected)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: ModelItem
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+()
+    public Int32 
+()
+    public void 
+(Int32 )
+    public Int32 
+()
+    public void 
+(Int32 )
+    public Int32 
+()
+    public void 
+(Int32 )
+    public Int32 
+()
+    public void 
+(Int32 )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public TableCellStyle 
+()
+    public void 
+(TableCellStyle )
+    public void 
+(Int32 , Int32 )

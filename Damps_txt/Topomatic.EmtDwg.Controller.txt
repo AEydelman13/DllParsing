@@ -1,0 +1,119 @@
+﻿// Topomatic.EmtDwg.Controller.txt (часть 1)
+// Topomatic.EmtDwg.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.EmtDwg.Controller ===
+
+public sealed class EmtDwgController : DwgEntityController
+    public EmtDwgController()
+    protected virtual void OnPaintEntity(DwgEntity entity, PaintEntityEventArgs args)
+    public virtual IEnumerable GetGrips(DwgEntity entity, Object cadview)
+
+public class EmtDwgPluginHost : PluginHostInitializator
+    public EmtDwgPluginHost()
+    protected virtual Type[] GetTypes()
+
+public class TrajectorySettings
+    public TrajectorySettings()
+    public TrajectorySettings Instance { get; }
+    public CadColor CorridorColor { get; set; }
+    public CadColor DwgLineColor { get; set; }
+    public CadColor CarLineColor { get; set; }
+    public CadColor CarColor { get; set; }
+    public Int32 AlphaCorridorHatch { get; set; }
+    public Int32 AlphaCarHatch { get; set; }
+    public Int32 AlphaCorridorHatchValue { get; }
+    public Int32 AlphaCarHatchValue { get; }
+    public Boolean DrawHatch { get; set; }
+    public Boolean DrawCarHatch { get; set; }
+    public Boolean CheckFolding { get; set; }
+    public static void Init()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public UserSettingsPanel CreatePanel(Object moniker)
+    public IEnumerable GetMonikers()
+    public String GetPath(Object moniker)
+    public Int32 GetSortOrder(Object moniker)
+
+public enum TypeAxis
+    ForwardAxis = 0
+    NormalAxis = 1
+    TurnAxis = 2
+
+=== namespace Topomatic.EmtDwg.Controller.CorridorCalculator ===
+
+public class CorridorCalculator : OverlayOperation
+    public CorridorCalculator()
+    public void Clear()
+    public List<List<Vector2D>> CalcCorridor(List<List<Vector2D>> prevCor, List<List<Vector2D>> moveCor)
+    public List<List<Vector2D>> CalcCorridor(Vector2D basis, List<List<Vector2D>> prevCor, List<List<Vector2D>> moveCor)
+    public List<Vector2F[]> GetTriangles(Vector2D basis, List<List<Vector2D>> corridors)
+
+=== namespace Topomatic.EmtDwg.Controller.Design ===
+
+public sealed class TypeAxisEnumConerter : BaseEnumConverter
+    public TypeAxisEnumConerter()
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public Vector2D 
+
+    public Vector2D 
+
+    public Vector2D 
+
+    public BoundingBox2D 
+()
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public 
+.
+()
+    public 
+.
+(
+ )
+    public CadColor 
+()
+    public void 
+(CadColor )
+    public CadColor 
+()
+    public void 
+(CadColor )
+    public CadColor 
+()
+    public void 
+(CadColor )
+    public CadColor 
+()
+    public void 
+(CadColor )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Boolean 
+()
+    public void 
+(Boolean )
+    public Int32 
+()
+    public void 
+(Int32 )
+    public Int32 
+()
+    public void 
+(Int32 )

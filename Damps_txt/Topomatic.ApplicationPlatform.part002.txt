@@ -1,0 +1,110 @@
+﻿// Topomatic.ApplicationPlatform.part002.txt (часть 2)
+    public CadColor Color { get; set; }
+    public Int32 Lineweight { get; set; }
+    public String LinetypeName { get; set; }
+    public Boolean Visible { get; set; }
+    public Boolean Enable { get; set; }
+    public Boolean Plottable { get; set; }
+    public ProjectConfigurationSettings.ProjectConfigurationInfo.LayerStates Owner { get; }
+    public void SaveToStg(StgNode stgNode)
+    public void LoadFromStg(StgNode stgNode)
+
+public class ProjectConfigurationSettings.ProjectConfigurationInfo.LayerStates
+    public ProjectConfigurationSettings.ProjectConfigurationInfo.LayerStates(String modelId)
+    public String ModelId { get; }
+    public String ActiveLayer { get; set; }
+    public IList States { get; }
+    public static ProjectConfigurationSettings.ProjectConfigurationInfo.LayerStates CreateFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerator<ProjectConfigurationSettings.ProjectConfigurationInfo.LayerStates.LayerState> GetEnumerator()
+    nested: LayerState
+
+public class ProjectConfigurationSettings.ProjectConfigurationInfo
+    public ProjectConfigurationSettings.ProjectConfigurationInfo(ProjectConfigurationSettings owner)
+    public ProjectConfigurationSettings Owner { get; }
+    public String Name { get; set; }
+    public String Description { get; set; }
+    public IDictionary<String, Boolean> ModelsVisibility { get; }
+    public String ActiveWindowUID { get; }
+    public String ActiveModel { get; }
+    public IDictionary<String, ProjectConfigurationSettings.ProjectConfigurationInfo.LayerStates> LayersStates { get; }
+    public void Assign(ProjectConfigurationSettings.ProjectConfigurationInfo other)
+    public virtual String ToString()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    nested: LayerStates
+
+public class ProjectConfigurationSettings
+    public ProjectConfigurationSettings(ModelProject project)
+    public IList<ProjectConfigurationSettings.ProjectConfigurationInfo> Configurations { get; }
+    public ModelProject Project { get; }
+    public ProjectConfigurationSettings.RestoreFlags Flags { get; set; }
+    public ProjectConfigurationSettings Current { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Assign(ProjectConfigurationSettings other)
+    nested: RestoreFlags
+    nested: ProjectConfigurationInfo
+
+public enum ProjectConfigurationSettings.RestoreFlags
+    ModelsVisibility = 1
+    ActiveWindow = 2
+    ActiveModel = 4
+    Layouts = 8
+    All = 15
+
+public sealed class Settings
+    public Settings(String text)
+    public Settings()
+    public String Text { get; }
+    public ICollection<String> Keys { get; }
+    public ICollection<Object> Values { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void SaveToFileAsBinary(String path)
+    public void LoadFromFileAsBinary(String path)
+    public void SaveToFileAsXml(String path)
+    public void LoadFromFileAsXml(String path)
+    public void Add(String key, Object value)
+    public Boolean ContainsKey(String key)
+    public Boolean Remove(String key)
+    public Boolean TryGetValue(String key, Object value)
+    public Boolean ContainsMissedSettings(String key)
+    public void Add(KeyValuePair<String, Object> item)
+    public void Clear()
+    public Boolean Contains(KeyValuePair<String, Object> item)
+    public void CopyTo(KeyValuePair<String, Object>[] array, Int32 arrayIndex)
+    public Boolean Remove(KeyValuePair<String, Object> item)
+    public IEnumerator<KeyValuePair<String, Object>> GetEnumerator()
+
+public abstract class SimpleUserSettings
+    protected SimpleUserSettings()
+    protected String Path { get; }
+    public IEnumerable GetMonikers()
+    public String GetPath(Object moniker)
+    public virtual Int32 GetSortOrder(Object moniker)
+    public UserSettingsPanel CreatePanel(Object moniker)
+    protected abstract UserSettingsPanel CreatePanel()
+
+public class StringSettings
+    public StringSettings()
+    public String Value { get; set; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class UserSettingsPanel : UserControl
+    public UserSettingsPanel()
+    public Size MinimumSize { get; set; }
+    public Size MaximumSize { get; set; }
+    protected virtual void Dispose(Boolean disposing)
+    protected internal virtual void OnInit(EventArgs e)
+    protected internal virtual Boolean OnCommit(CommitEventArgs e)
+    protected internal virtual void OnRallback(EventArgs e)
+
+=== namespace Topomatic.ApplicationPlatform.Vcs ===
+
+public interface IConflictResolver
+    public abstract Object ResolveConflict(IProjectModel model, Object origin, Object local, Object remote, LogWriter writer)

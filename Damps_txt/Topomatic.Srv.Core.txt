@@ -1,0 +1,70 @@
+﻿// Topomatic.Srv.Core.txt (часть 1)
+// Topomatic.Srv.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Srv.Core ===
+
+public sealed class SrvCorePluginHost : PluginHostInitializator
+    public SrvCorePluginHost()
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.Srv.Core.Dialogs ===
+
+public class NewSurveyDlg : SimpleDlg
+    public NewSurveyDlg(Surface surface)
+    public String SurveyName { get; set; }
+    protected virtual Boolean DoCommit()
+    protected virtual Boolean DoHandleCommitException(Exception e)
+    protected virtual void DoInit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class SelectSurveyDlg : SimpleDlg
+    public SelectSurveyDlg()
+    Surface Surface { }
+    SurveyProxyProvider SelectedSurvey { }
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static SurveyProxyProvider Execute(Surface surface)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Srv.Core.Proxy ===
+
+public class SurveyProxyProvider : GuidProxySourceProvider
+    public SurveyProxyProvider()
+    public Survey Survey { get; set; }
+    public Boolean ShowSurveyMeasurings { get; set; }
+    public Boolean ShowTacheometry { get; set; }
+    public Boolean ShowSurveyTraverses { get; set; }
+    public Boolean ShowSurvey { get; set; }
+    public Int32 SurveyTraverseColor { get; set; }
+    public Int32 HighlightedSurveyTraverseColor { get; set; }
+    public Int32 StationColor { get; set; }
+    public Int32 HighlightedStationColor { get; set; }
+    public Int32 HighlightedPointColor { get; set; }
+    public Int32 PointColor { get; set; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsConnected { get; }
+    public String Name { get; set; }
+    public Bitmap Icon { get; }
+    public Survey WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public virtual IEnumerable<ProxyMoniker> GetSupportedMonikers()
+    protected virtual void OnPointModifed(ProxyMoniker moniker, SurfacePoint point)
+    public virtual Boolean TryUpdateValue(Int32 id, SurfacePoint point, SurfacePointExtensiveInformation information)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+    public void Dispose()
+    protected virtual Boolean CanRemove(Int32 id)
+    public UserSettingsPanel CreatePanel(Object moniker)
+    public IEnumerable GetMonikers()
+    public String GetPath(Object moniker)
+    public Int32 GetSortOrder(Object moniker)
+    public void BeginInit()
+    public void EndInit()
+
+=== namespace Topomatic.Srv.Core.Settings ===
+
+public class SurveyProxyProviderSettingsFrame : UserSettingsPanel
+    public SurveyProxyProviderSettingsFrame(SurveyProxyProvider provider)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)

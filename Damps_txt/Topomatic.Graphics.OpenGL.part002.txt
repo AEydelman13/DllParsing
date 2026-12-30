@@ -1,0 +1,624 @@
+﻿// Topomatic.Graphics.OpenGL.part002.txt (часть 2)
+    public static void glLightiv(UInt32 light, UInt32 pname, Int32[] someParams)
+    public static void glColor3bv(SByte[] v)
+    public static void glColor3dv(Double[] v)
+    public static void glColor3fv(Single[] v)
+    public static void glColor3iv(Int32[] v)
+    public static void glColor3sv(Int16[] v)
+    public static void glColor3ubv(Byte[] v)
+    public static void glColor3uiv(UInt32[] v)
+    public static void glColor3usv(UInt16[] v)
+    public static void glColor4bv(SByte[] v)
+    public static void glColor4dv(Double[] v)
+    public static void glColor4fv(Single[] v)
+    public static void glColor4iv(Int32[] v)
+    public static void glColor4sv(Int16[] v)
+    public static void glColor4ubv(Byte[] v)
+    public static void glColor4uiv(UInt32[] v)
+    public static void glColor4usv(UInt16[] v)
+    public static void glGetBooleanv(UInt32 pname, Byte[] someParams)
+    public static void glGetDoublev(UInt32 pname, Double[] someParams)
+    public static void glGetFloatv(UInt32 pname, Single[] someParams)
+    public static void glGetIntegerv(UInt32 pname, Int32[] someParams)
+    public static void glGetIntegerv(UInt32 pname, UInt32[] someParams)
+    public static void glGetBooleanv(UInt32 pname, Byte someParam)
+    public static void glRasterPos4fv(Single[] v)
+    public static void glRasterPos4iv(Int32[] v)
+    public static void glRasterPos4sv(Int16[] v)
+    public static void glReadPixels(Int32 x, Int32 y, Int32 width, Int32 height, UInt32 format, UInt32 type, IntPtr pixels)
+    public static void glReadPixels(Int32 x, Int32 y, Int32 width, Int32 height, UInt32 format, UInt32 type, Byte[] pixels)
+    public static void glReadPixels(Int32 x, Int32 y, Int32 width, Int32 height, UInt32 format, UInt32 type, UInt16[] pixels)
+    public static void glReadPixels(Int32 x, Int32 y, Int32 width, Int32 height, UInt32 format, UInt32 type, Int32[] pixels)
+    public static void glDrawPixels(Int32 width, Int32 height, UInt32 format, UInt32 type, IntPtr pixels)
+    public static void glDrawPixels(Int32 width, Int32 height, UInt32 format, UInt32 type, Byte[] pixels)
+    public static void glDrawPixels(Int32 width, Int32 height, UInt32 format, UInt32 type, UInt16[] pixels)
+    public static void glDrawPixels(Int32 width, Int32 height, UInt32 format, UInt32 type, UInt32[] pixels)
+    public static void glGenTextures(Int32 n, UInt32[] textures)
+    public static void glDeleteTextures(Int32 n, UInt32[] textures)
+    public static void glNormal3bv(SByte[] v)
+    public static void glNormal3dv(Double[] v)
+    public static void glNormal3fv(Single[] v)
+    public static void glNormal3iv(Int32[] v)
+    public static void glNormal3sv(Int16[] v)
+    public static void glVertex2dv(Double[] v)
+    public static void glVertex2fv(Single[] v)
+    public static void glVertex2iv(Int32[] v)
+    public static void glVertex2sv(Int16[] v)
+    public static void glVertex3dv(Double[] v)
+    public static void glVertex3fv(Single[] v)
+    public static void glVertex3iv(Int32[] v)
+    public static void glVertex3sv(Int16[] v)
+    public static void glVertex4dv(Double[] v)
+    public static void glVertex4fv(Single[] v)
+    public static void glBitmap(Int32 width, Int32 height, Single xorig, Single yorig, Single xmove, Single ymove, IntPtr bitmap)
+    public static void glTexParameteri(UInt32 target, UInt32 pname, UInt32 param)
+    public static void glGetTexLevelParameterfv(UInt32 target, Int32 level, UInt32 pname, Single[] someParams)
+    public static void glGetTexLevelParameteriv(UInt32 target, Int32 level, UInt32 pname, Int32[] someParams)
+    public static void glGetTexParameterfv(UInt32 target, UInt32 pname, Single[] someParams)
+    public static void glGetTexParameteriv(UInt32 target, UInt32 pname, Int32[] someParams)
+    public static void glGetTexLevelParameterfv(UInt32 target, Int32 level, UInt32 pname, Single someParams)
+    public static void glGetTexLevelParameteriv(UInt32 target, Int32 level, UInt32 pname, Int32 someParams)
+    public static void glGetTexParameterfv(UInt32 target, UInt32 pname, Single someParams)
+    public static void glGetTexParameteriv(UInt32 target, UInt32 pname, Int32 someParams)
+    public static void glCallLists(Int32 n, UInt32 type, Byte[] lists)
+    public static void glCallLists(Int32 n, UInt32 type, SByte[] lists)
+    public static void glCallLists(Int32 n, UInt32 type, Int16[] lists)
+    public static void glCallLists(Int32 n, UInt32 type, UInt16[] lists)
+    public static void glCallLists(Int32 n, UInt32 type, Int32[] lists)
+    public static void glCallLists(Int32 n, UInt32 type, UInt32[] lists)
+    public static void glCallLists(Int32 n, UInt32 type, Single[] lists)
+    public static void glCallLists(Int32 n, UInt32 type, Char[] lists)
+    public static void glCallLists(Int32 n, UInt32 type, String lists)
+    public static void glRasterPos2dv(Double[] v)
+    public static void glRasterPos2fv(Single[] v)
+    public static void glRasterPos2iv(Int32[] v)
+    public static void glRasterPos2sv(Int16[] v)
+    public static void glRasterPos3dv(Double[] v)
+    public static void glRasterPos3fv(Single[] v)
+    public static void glRasterPos3iv(Int32[] v)
+    public static void glRasterPos3sv(Int16[] v)
+    public static void glRasterPos4dv(Double[] v)
+    public static void glVertexPointer(Int32 size, UInt32 type, Int32 stride, void* pointer)
+    public static void glViewport(Int32 x, Int32 y, Int32 width, Int32 height)
+    public static void glIndexubv(Byte* c)
+    public static void glInitNames()
+    public static void glInterleavedArrays(UInt32 format, Int32 stride, void* pointer)
+    public static Byte glIsEnabled(UInt32 cap)
+    public static Byte glIsList(UInt32 list)
+    public static Byte glIsTexture(UInt32 texture)
+    public static void glTexImage1D(UInt32 target, Int32 level, Int32 components, Int32 width, Int32 border, UInt32 format, UInt32 type, IntPtr pixels)
+    public static void glTexImage1D(UInt32 target, Int32 level, Int32 components, Int32 width, Int32 border, UInt32 format, UInt32 type, Single[] pixels)
+    public static void glTexImage1D(UInt32 target, Int32 level, Int32 components, Int32 width, Int32 border, UInt32 format, UInt32 type, Int32[] pixels)
+    public static void glTexImage1D(UInt32 target, Int32 level, Int32 components, Int32 width, Int32 border, UInt32 format, UInt32 type, Byte[] pixels)
+    public static void glTexImage1D(UInt32 target, Int32 level, Int32 components, Int32 width, Int32 border, UInt32 format, UInt32 type, UInt32[] pixels)
+    public static void glTexImage1D(UInt32 target, Int32 level, Int32 components, Int32 width, Int32 border, UInt32 format, UInt32 type, Single[,] pixels)
+    public static void glTexImage2D(UInt32 target, Int32 level, Int32 components, Int32 width, Int32 height, Int32 border, UInt32 format, UInt32 type, IntPtr pixels)
+    public static void glGetTexImage(UInt32 target, Int32 level, UInt32 format, UInt32 type, IntPtr pixels)
+    public static void glTexSubImage1D(UInt32 target, Int32 level, Int32 xoffset, Int32 width, UInt32 format, UInt32 type, IntPtr pixels)
+    public static void glTexSubImage2D(UInt32 target, Int32 level, Int32 xoffset, Int32 yoffset, Int32 width, Int32 height, UInt32 format, UInt32 type, IntPtr pixels)
+    public static void glTexImage2D(UInt32 target, Int32 level, Int32 components, Int32 width, Int32 height, Int32 border, UInt32 format, UInt32 type, Byte[] pixels)
+    public static void glGetTexImage(UInt32 target, Int32 level, UInt32 format, UInt32 type, Byte[] pixels)
+    public static void glTexSubImage1D(UInt32 target, Int32 level, Int32 xoffset, Int32 width, UInt32 format, UInt32 type, Byte[] pixels)
+    public static void glTexSubImage2D(UInt32 target, Int32 level, Int32 xoffset, Int32 yoffset, Int32 width, Int32 height, UInt32 format, UInt32 type, Byte[] pixels)
+    public static void glTexSubImage2D(UInt32 target, Int32 level, Int32 xoffset, Int32 yoffset, Int32 width, Int32 height, UInt32 format, UInt32 type, UInt32[] pixels)
+    public static void glTexSubImage2D(UInt32 target, Int32 level, Int32 xoffset, Int32 yoffset, Int32 width, Int32 height, UInt32 format, UInt32 type, Byte[,,] pixels)
+    public static void glTexImage2D(UInt32 target, Int32 level, Int32 components, Int32 width, Int32 height, Int32 border, UInt32 format, UInt32 type, UInt32[] pixels)
+    public static void glGetTexImage(UInt32 target, Int32 level, UInt32 format, UInt32 type, UInt32[] pixels)
+    public static void glTexSubImage1D(UInt32 target, Int32 level, Int32 xoffset, Int32 width, UInt32 format, UInt32 type, UInt32[] pixels)
+    public static void glBitmap(Int32 width, Int32 height, Single xorig, Single yorig, Single xmove, Single ymove, Byte[] bitmap)
+    public static void glTexSubImage1D(UInt32 target, Int32 level, Int32 xoffset, Int32 width, UInt32 format, UInt32 type, void* pixels)
+    public static void glTexSubImage2D(UInt32 target, Int32 level, Int32 xoffset, Int32 yoffset, Int32 width, Int32 height, UInt32 format, UInt32 type, void* pixels)
+    public static void glTranslated(Double x, Double y, Double z)
+    public static void glTranslatef(Single x, Single y, Single z)
+    public static void glVertex2d(Double x, Double y)
+    public static void glVertex2dv(Double* v)
+    public static void glVertex2f(Single x, Single y)
+    public static void glVertex2fv(Single* v)
+    public static void glVertex2i(Int32 x, Int32 y)
+    public static void glVertex2iv(Int32* v)
+    public static void glVertex2s(Int16 x, Int16 y)
+    public static void glVertex2sv(Int16* v)
+    public static void glVertex3d(Double x, Double y, Double z)
+    public static void glVertex3dv(Double* v)
+    public static void glVertex3f(Single x, Single y, Single z)
+    public static void glVertex3fv(Single* v)
+    public static void glVertex3i(Int32 x, Int32 y, Int32 z)
+    public static void glVertex3iv(Int32* v)
+    public static void glVertex3s(Int16 x, Int16 y, Int16 z)
+    public static void glVertex3sv(Int16* v)
+    public static void glVertex4d(Double x, Double y, Double z, Double w)
+    public static void glVertex4dv(Double* v)
+    public static void glVertex4f(Single x, Single y, Single z, Single w)
+    public static void glVertex4fv(Single* v)
+    public static void glVertex4i(Int32 x, Int32 y, Int32 z, Int32 w)
+    public static void glVertex4iv(Int32* v)
+    public static void glVertex4s(Int16 x, Int16 y, Int16 z, Int16 w)
+    public static void glVertex4sv(Int16* v)
+    public static void glTexCoord3iv(Int32* v)
+    public static void glTexCoord3s(Int16 s, Int16 t, Int16 r)
+    public static void glTexCoord3sv(Int16* v)
+    public static void glTexCoord4d(Double s, Double t, Double r, Double q)
+    public static void glTexCoord4dv(Double* v)
+    public static void glTexCoord4f(Single s, Single t, Single r, Single q)
+    public static void glTexCoord4fv(Single* v)
+    public static void glTexCoord4i(Int32 s, Int32 t, Int32 r, Int32 q)
+    public static void glTexCoord4iv(Int32* v)
+    public static void glTexCoord4s(Int16 s, Int16 t, Int16 r, Int16 q)
+    public static void glTexCoord4sv(Int16* v)
+    public static void glTexCoordPointer(Int32 size, UInt32 type, Int32 stride, void* pointer)
+    public static void glTexEnvf(UInt32 target, UInt32 pname, Single param)
+    public static void glTexEnvfv(UInt32 target, UInt32 pname, Single* someParams)
+    public static void glTexEnvi(UInt32 target, UInt32 pname, Int32 param)
+    public static void glTexEnviv(UInt32 target, UInt32 pname, Int32* someParams)
+    public static void glTexGend(UInt32 coord, UInt32 pname, Double param)
+    public static void glTexGendv(UInt32 coord, UInt32 pname, Double* someParams)
+    public static void glTexGenf(UInt32 coord, UInt32 pname, Single param)
+    public static void glTexGenfv(UInt32 coord, UInt32 pname, Single* someParams)
+    public static void glTexGeni(UInt32 coord, UInt32 pname, Int32 param)
+    public static void glTexGeniv(UInt32 coord, UInt32 pname, Int32* someParams)
+    public static void glTexImage1D(UInt32 target, Int32 level, Int32 components, Int32 width, Int32 border, UInt32 format, UInt32 type, void* pixels)
+    public static void glTexImage2D(UInt32 target, Int32 level, Int32 components, Int32 width, Int32 height, Int32 border, UInt32 format, UInt32 type, void* pixels)
+    public static void glTexParameterf(UInt32 target, UInt32 pname, Single param)
+    public static void glTexParameterfv(UInt32 target, UInt32 pname, Single* someParams)
+    public static void glTexParameteri(UInt32 target, UInt32 pname, Int32 param)
+    public static void glTexParameteriv(UInt32 target, UInt32 pname, Int32* someParams)
+    public static void glScalef(Single x, Single y, Single z)
+    public static void glScissor(Int32 x, Int32 y, Int32 width, Int32 height)
+    public static void glSelectBuffer(Int32 size, UInt32* buffer)
+    public static void glShadeModel(UInt32 mode)
+    public static void glStencilFunc(UInt32 func, Int32 aRef, UInt32 mask)
+    public static void glStencilMask(UInt32 mask)
+    public static void glStencilOp(UInt32 fail, UInt32 zfail, UInt32 zpass)
+    public static void glTexCoord1d(Double s)
+    public static void glTexCoord1dv(Double* v)
+    public static void glTexCoord1f(Single s)
+    public static void glTexCoord1fv(Single* v)
+    public static void glTexCoord1i(Int32 s)
+    public static void glTexCoord1iv(Int32* v)
+    public static void glTexCoord1s(Int16 s)
+    public static void glTexCoord1sv(Int16* v)
+    public static void glTexCoord2d(Double s, Double t)
+    public static void glTexCoord2dv(Double* v)
+    public static void glTexCoord2f(Single s, Single t)
+    public static void glTexCoord2fv(Single* v)
+    public static void glTexCoord2i(Int32 s, Int32 t)
+    public static void glTexCoord2iv(Int32* v)
+    public static void glTexCoord2s(Int16 s, Int16 t)
+    public static void glTexCoord2sv(Int16* v)
+    public static void glTexCoord3d(Double s, Double t, Double r)
+    public static void glTexCoord3dv(Double* v)
+    public static void glTexCoord3f(Single s, Single t, Single r)
+    public static void glTexCoord3fv(Single* v)
+    public static void glTexCoord3i(Int32 s, Int32 t, Int32 r)
+    public static void glRasterPos3f(Single x, Single y, Single z)
+    public static void glRasterPos3fv(Single* v)
+    public static void glRasterPos3i(Int32 x, Int32 y, Int32 z)
+    public static void glRasterPos3iv(Int32* v)
+    public static void glRasterPos3s(Int16 x, Int16 y, Int16 z)
+    public static void glRasterPos3sv(Int16* v)
+    public static void glRasterPos4d(Double x, Double y, Double z, Double w)
+    public static void glRasterPos4dv(Double* v)
+    public static void glRasterPos4f(Single x, Single y, Single z, Single w)
+    public static void glRasterPos4fv(Single* v)
+    public static void glRasterPos4i(Int32 x, Int32 y, Int32 z, Int32 w)
+    public static void glRasterPos4iv(Int32* v)
+    public static void glRasterPos4s(Int16 x, Int16 y, Int16 z, Int16 w)
+    public static void glRasterPos4sv(Int16* v)
+    public static void glReadBuffer(UInt32 mode)
+    public static void glReadPixels(Int32 x, Int32 y, Int32 width, Int32 height, UInt32 format, UInt32 type, void* pixels)
+    public static void glRectd(Double x1, Double y1, Double x2, Double y2)
+    public static void glRectdv(Double* v1, Double* v2)
+    public static void glRectf(Single x1, Single y1, Single x2, Single y2)
+    public static void glRectfv(Single* v1, Single* v2)
+    public static void glRecti(Int32 x1, Int32 y1, Int32 x2, Int32 y2)
+    public static void glRectiv(Int32* v1, Int32* v2)
+    public static void glRects(Int16 x1, Int16 y1, Int16 x2, Int16 y2)
+    public static void glRectsv(Int16* v1, Int16* v2)
+    public static Int32 glRenderMode(UInt32 mode)
+    public static void glRotated(Double angle, Double x, Double y, Double z)
+    public static void glRotatef(Single angle, Single x, Single y, Single z)
+    public static void glScaled(Double x, Double y, Double z)
+    public static void glPixelStoref(UInt32 pname, Single param)
+    public static void glPixelStorei(UInt32 pname, Int32 param)
+    public static void glPixelTransferf(UInt32 pname, Single param)
+    public static void glPixelTransferi(UInt32 pname, Int32 param)
+    public static void glPixelZoom(Single xfactor, Single yfactor)
+    public static void glPointSize(Single size)
+    public static void glPolygonMode(UInt32 face, UInt32 mode)
+    public static void glPolygonOffset(Single factor, Single units)
+    public static void glPolygonStipple(Byte* mask)
+    public static void glPopAttrib()
+    public static void glPopClientAttrib()
+    public static void glPopMatrix()
+    public static void glPopName()
+    public static void glPrioritizeTextures(Int32 n, UInt32* textures, Single* priorities)
+    public static void glPushAttrib(UInt32 mask)
+    public static void glPushClientAttrib(UInt32 mask)
+    public static void glPushMatrix()
+    public static void glPushName(UInt32 name)
+    public static void glRasterPos2d(Double x, Double y)
+    public static void glRasterPos2dv(Double* v)
+    public static void glRasterPos2f(Single x, Single y)
+    public static void glRasterPos2fv(Single* v)
+    public static void glRasterPos2i(Int32 x, Int32 y)
+    public static void glRasterPos2iv(Int32* v)
+    public static void glRasterPos2s(Int16 x, Int16 y)
+    public static void glRasterPos2sv(Int16* v)
+    public static void glRasterPos3d(Double x, Double y, Double z)
+    public static void glRasterPos3dv(Double* v)
+    public static void glMapGrid1d(Int32 un, Double u1, Double u2)
+    public static void glMapGrid1f(Int32 un, Single u1, Single u2)
+    public static void glMapGrid2d(Int32 un, Double u1, Double u2, Int32 vn, Double v1, Double v2)
+    public static void glMapGrid2f(Int32 un, Single u1, Single u2, Int32 vn, Single v1, Single v2)
+    public static void glMaterialf(UInt32 face, UInt32 pname, Single param)
+    public static void glMaterialfv(UInt32 face, UInt32 pname, Single* someParams)
+    public static void glMateriali(UInt32 face, UInt32 pname, Int32 param)
+    public static void glMaterialiv(UInt32 face, UInt32 pname, Int32* someParams)
+    public static void glMatrixMode(UInt32 mode)
+    public static void glMultMatrixd(Double* m)
+    public static void glMultMatrixf(Single* m)
+    public static void glNewList(UInt32 list, UInt32 mode)
+    public static void glNormal3b(SByte nx, SByte ny, SByte nz)
+    public static void glNormal3bv(SByte* v)
+    public static void glNormal3d(Double nx, Double ny, Double nz)
+    public static void glNormal3dv(Double* v)
+    public static void glNormal3f(Single nx, Single ny, Single nz)
+    public static void glNormal3fv(Single* v)
+    public static void glNormal3i(Int32 nx, Int32 ny, Int32 nz)
+    public static void glNormal3iv(Int32* v)
+    public static void glNormal3s(Int16 nx, Int16 ny, Int16 nz)
+    public static void glNormal3sv(Int16* v)
+    public static void glNormalPointer(UInt32 type, Int32 stride, void* pointer)
+    public static void glOrtho(Double left, Double right, Double bottom, Double top, Double zNear, Double zFar)
+    public static void glPassThrough(Single token)
+    public static void glPixelMapfv(UInt32 map, Int32 mapsize, Single* values)
+    public static void glPixelMapuiv(UInt32 map, Int32 mapsize, UInt32* values)
+    public static void glPixelMapusv(UInt32 map, Int32 mapsize, UInt16* values)
+    public static void glIndexdv(Double* c)
+    public static void glIndexf(Single c)
+    public static void glIndexfv(Single* c)
+    public static void glIndexi(Int32 c)
+    public static void glIndexiv(Int32* c)
+    public static void glIndexs(Int16 c)
+    public static void glIndexsv(Int16* c)
+    public static void glIndexub(Byte c)
+    public static void glLightModelf(UInt32 pname, Single param)
+    public static void glLightModelfv(UInt32 pname, Single* someParams)
+    public static void glLightModeli(UInt32 pname, Int32 param)
+    public static void glLightModeliv(UInt32 pname, Int32* someParams)
+    public static void glLightf(UInt32 light, UInt32 pname, Single param)
+    public static void glLightfv(UInt32 light, UInt32 pname, Single* someParams)
+    public static void glLighti(UInt32 light, UInt32 pname, Int32 param)
+    public static void glLightiv(UInt32 light, UInt32 pname, Int32* someParams)
+    public static void glLineStipple(Int32 factor, UInt16 pattern)
+    public static void glLineWidth(Single width)
+    public static void glListBase(UInt32 aBase)
+    public static void glLoadIdentity()
+    public static void glLoadMatrixd(Double* m)
+    public static void glLoadMatrixf(Single* m)
+    public static void glLoadName(UInt32 name)
+    public static void glLogicOp(UInt32 opcode)
+    public static void glMap1d(UInt32 target, Double u1, Double u2, Int32 stride, Int32 order, Double* points)
+    public static void glMap1f(UInt32 target, Single u1, Single u2, Int32 stride, Int32 order, Single* points)
+    public static void glMap2d(UInt32 target, Double u1, Double u2, Int32 ustride, Int32 uorder, Double v1, Double v2, Int32 vstride, Int32 vorder, Double* points)
+    public static void glMap2f(UInt32 target, Single u1, Single u2, Int32 ustride, Int32 uorder, Single v1, Single v2, Int32 vstride, Int32 vorder, Single* points)
+    public static void glGetIntegerv(UInt32 pname, Int32* someParams)
+    public static void glGetLightfv(UInt32 light, UInt32 pname, Single* someParams)
+    public static void glGetLightiv(UInt32 light, UInt32 pname, Int32* someParams)
+    public static void glGetMapdv(UInt32 target, UInt32 query, Double* v)
+    public static void glGetMapfv(UInt32 target, UInt32 query, Single* v)
+    public static void glGetMapiv(UInt32 target, UInt32 query, Int32* v)
+    public static void glGetMaterialfv(UInt32 face, UInt32 pname, Single* someParams)
+    public static void glGetMaterialiv(UInt32 face, UInt32 pname, Int32* someParams)
+    public static void glGetPixelMapfv(UInt32 map, Single* values)
+    public static void glGetPixelMapuiv(UInt32 map, UInt32* values)
+    public static void glGetPixelMapusv(UInt32 map, UInt16* values)
+    public static void glGetPointerv(UInt32 pname, void** someParams)
+    public static void glGetPolygonStipple(Byte* mask)
+    public static Byte* glGetString(UInt32 name)
+    public static void glGetTexEnvfv(UInt32 target, UInt32 pname, Single* someParams)
+    public static void glGetTexEnviv(UInt32 target, UInt32 pname, Int32* someParams)
+    public static void glGetTexGendv(UInt32 coord, UInt32 pname, Double* someParams)
+    public static void glGetTexGenfv(UInt32 coord, UInt32 pname, Single* someParams)
+    public static void glGetTexGeniv(UInt32 coord, UInt32 pname, Int32* someParams)
+    public static void glGetTexImage(UInt32 target, Int32 level, UInt32 format, UInt32 type, void* pixels)
+    public static void glGetTexLevelParameterfv(UInt32 target, Int32 level, UInt32 pname, Single* someParams)
+    public static void glGetTexLevelParameteriv(UInt32 target, Int32 level, UInt32 pname, Int32* someParams)
+    public static void glGetTexParameterfv(UInt32 target, UInt32 pname, Single* someParams)
+    public static void glGetTexParameteriv(UInt32 target, UInt32 pname, Int32* someParams)
+    public static void glHint(UInt32 target, UInt32 mode)
+    public static void glIndexMask(UInt32 mask)
+    public static void glIndexPointer(UInt32 type, Int32 stride, void* pointer)
+    public static void glIndexd(Double c)
+    public static void glEvalCoord1d(Double u)
+    public static void glEvalCoord1dv(Double* u)
+    public static void glEvalCoord1f(Single u)
+    public static void glEvalCoord1fv(Single* u)
+    public static void glEvalCoord2d(Double u, Double v)
+    public static void glEvalCoord2dv(Double* u)
+    public static void glEvalCoord2f(Single u, Single v)
+    public static void glEvalCoord2fv(Single* u)
+    public static void glEvalMesh1(UInt32 mode, Int32 i1, Int32 i2)
+    public static void glEvalMesh2(UInt32 mode, Int32 i1, Int32 i2, Int32 j1, Int32 j2)
+    public static void glEvalPoint1(Int32 i)
+    public static void glEvalPoint2(Int32 i, Int32 j)
+    public static void glFeedbackBuffer(Int32 size, UInt32 type, Single* buffer)
+    public static void glFinish()
+    public static void glFlush()
+    public static void glFogf(UInt32 pname, Single param)
+    public static void glFogfv(UInt32 pname, Single* someParams)
+    public static void glFogi(UInt32 pname, Int32 param)
+    public static void glFogiv(UInt32 pname, Int32* someParams)
+    public static void glFrontFace(UInt32 mode)
+    public static void glFrustum(Double left, Double right, Double bottom, Double top, Double zNear, Double zFar)
+    public static UInt32 glGenLists(Int32 range)
+    public static void glGenTextures(Int32 n, UInt32* textures)
+    public static void glGetBooleanv(UInt32 pname, Byte* someParams)
+    public static void glGetClipPlane(UInt32 plane, Double* equation)
+    public static void glGetDoublev(UInt32 pname, Double* someParams)
+    public static UInt32 glGetError()
+    public static void glGetFloatv(UInt32 pname, Single* someParams)
+    public static void glColor4usv(UInt16* v)
+    public static void glColorMask(Byte red, Byte green, Byte blue, Byte alpha)
+    public static void glColorMaterial(UInt32 face, UInt32 mode)
+    public static void glColorPointer(Int32 size, UInt32 type, Int32 stride, void* pointer)
+    public static void glCopyPixels(Int32 x, Int32 y, Int32 width, Int32 height, UInt32 type)
+    public static void glCopyTexImage1D(UInt32 target, Int32 level, UInt32 internalformat, Int32 x, Int32 y, Int32 width, Int32 border)
+    public static void glCopyTexImage2D(UInt32 target, Int32 level, UInt32 internalformat, Int32 x, Int32 y, Int32 width, Int32 height, Int32 border)
+    public static void glCopyTexSubImage1D(UInt32 target, Int32 level, Int32 xoffset, Int32 x, Int32 y, Int32 width)
+    public static void glCopyTexSubImage2D(UInt32 target, Int32 level, Int32 xoffset, Int32 yoffset, Int32 x, Int32 y, Int32 width, Int32 height)
+    public static void glCullFace(UInt32 mode)
+    public static void glDeleteLists(UInt32 list, Int32 range)
+    public static void glDeleteTextures(Int32 n, UInt32* textures)
+    public static void glDepthFunc(UInt32 func)
+    public static void glDepthMask(Byte flag)
+    public static void glDepthRange(Double zNear, Double zFar)
+    public static void glDisable(UInt32 cap)
+    public static void glDisableClientState(UInt32 array)
+    public static void glDrawArrays(UInt32 mode, Int32 first, Int32 count)
+    public static void glDrawBuffer(UInt32 mode)
+    public static void glDrawElements(UInt32 mode, Int32 count, UInt32 type, void* indices)
+    public static void glDrawPixels(Int32 width, Int32 height, UInt32 format, UInt32 type, void* pixels)
+    public static void glEdgeFlag(Byte flag)
+    public static void glEdgeFlagPointer(Int32 stride, Byte* pointer)
+    public static void glEdgeFlagv(Byte* flag)
+    public static void glEnable(UInt32 cap)
+    public static void glEnableClientState(UInt32 array)
+    public static void glEnd()
+    public static void glEndList()
+    public static void glColor3dv(Double* v)
+    public static void glColor3f(Single red, Single green, Single blue)
+    public static void glColor3fv(Single* v)
+    public static void glColor3i(Int32 red, Int32 green, Int32 blue)
+    public static void glColor3iv(Int32* v)
+    public static void glColor3s(Int16 red, Int16 green, Int16 blue)
+    public static void glColor3sv(Int16* v)
+    public static void glColor3ub(Byte red, Byte green, Byte blue)
+    public static void glColor3ubv(Byte* v)
+    public static void glColor3ui(UInt32 red, UInt32 green, UInt32 blue)
+    public static void glColor3uiv(UInt32* v)
+    public static void glColor3us(UInt16 red, UInt16 green, UInt16 blue)
+    public static void glColor3usv(UInt16* v)
+    public static void glColor4b(SByte red, SByte green, SByte blue, SByte alpha)
+    public static void glColor4bv(SByte* v)
+    public static void glColor4d(Double red, Double green, Double blue, Double alpha)
+    public static void glColor4dv(Double* v)
+    public static void glColor4f(Single red, Single green, Single blue, Single alpha)
+    public static void glColor4fv(Single* v)
+    public static void glColor4i(Int32 red, Int32 green, Int32 blue, Int32 alpha)
+    public static void glColor4iv(Int32* v)
+    public static void glColor4s(Int16 red, Int16 green, Int16 blue, Int16 alpha)
+    public static void glColor4sv(Int16* v)
+    public static void glColor4ub(Byte red, Byte green, Byte blue, Byte alpha)
+    public static void glColor4ubv(Byte* v)
+    public static void glColor4ui(UInt32 red, UInt32 green, UInt32 blue, UInt32 alpha)
+    public static void glColor4uiv(UInt32* v)
+    public static void glColor4us(UInt16 red, UInt16 green, UInt16 blue, UInt16 alpha)
+    public static void glError()
+    public static IntPtr wglGetCurrentContext()
+    public static IntPtr wglGetCurrentDC()
+    public static IntPtr wglCreateContext(HandleRef hdc)
+    public static Int32 wglMakeCurrent(HandleRef hdc, HandleRef hglrc)
+    public static Int32 wglDeleteContext(HandleRef hglrc)
+    public static IntPtr wglGetProcAddress(Byte* name)
+    public static void glAccum(UInt32 op, Single value)
+    public static void glAlphaFunc(UInt32 func, Single aRef)
+    public static Byte glAreTexturesResident(Int32 n, UInt32* textures, Byte* residences)
+    public static void glArrayElement(Int32 i)
+    public static void glBegin(UInt32 mode)
+    public static void glBindTexture(UInt32 target, UInt32 texture)
+    public static void glBitmap(Int32 width, Int32 height, Single xorig, Single yorig, Single xmove, Single ymove, Byte* bitmap)
+    public static void glBlendFunc(UInt32 sfactor, UInt32 dfactor)
+    public static void glCallList(UInt32 list)
+    public static void glCallLists(Int32 n, UInt32 type, void* lists)
+    public static void glClear(UInt32 mask)
+    public static void glClearAccum(Single red, Single green, Single blue, Single alpha)
+    public static void glClearColor(Single red, Single green, Single blue, Single alpha)
+    public static void glClearDepth(Double depth)
+    public static void glClearIndex(Single c)
+    public static void glClearStencil(Int32 s)
+    public static void glClipPlane(UInt32 plane, Double* equation)
+    public static void glColor3b(SByte red, SByte green, SByte blue)
+    public static void glColor3bv(SByte* v)
+    public static void glColor3d(Double red, Double green, Double blue)
+    nested: PIXELFORMATDESCRIPTOR
+    nested: RGBQUAD
+    nested: BITMAPINFOHEADER
+    nested: BITMAPINFO
+    nested: GetPixelFormatAttribivARB
+    nested: GetPixelFormatAttribfvARB
+    nested: ChoosePixelFormatARB
+    nested: GenBuffersARB
+    nested: DeleteBuffersARB
+    nested: BindBufferARB
+    nested: BufferDataARB
+    nested: IsBufferARB
+    nested: CreateProgramObjectARB
+    nested: CreateShaderObjectARB
+    nested: DeleteObjectARB
+    nested: ShaderSourceARB
+    nested: CompileShaderARB
+    nested: AttachObjectARB
+    nested: DetachObjectARB
+    nested: LinkProgramARB
+    nested: UseProgramObjectARB
+    nested: ValidateProgramARB
+    nested: Uniform1fARB
+    nested: Uniform2fARB
+    nested: Uniform3fARB
+    nested: Uniform4fARB
+    nested: Uniform1iARB
+    nested: Uniform2iARB
+    nested: Uniform3iARB
+    nested: Uniform4iARB
+    nested: Uniform1fvARB
+    nested: Uniform2fvARB
+    nested: Uniform3fvARB
+    nested: Uniform4fvARB
+    nested: Uniform1ivARB
+    nested: Uniform2ivARB
+    nested: Uniform3ivARB
+    nested: Uniform4ivARB
+    nested: UniformMatrix2fvARB
+    nested: UniformMatrix3fvARB
+    nested: UniformMatrix4fvARB
+    nested: GetObjectParameterfvARB
+    nested: GetObjectParameterivARB
+    nested: GetInfoLogARB
+    nested: GetUniformLocationARB
+    nested: GetUniformfvARB
+    nested: GetUniformivARB
+    nested: VertexAttribPointerARB
+    nested: EnableVertexAttribArrayARB
+    nested: DisableVertexAttribArrayARB
+    nested: VertexAttrib1fARB
+    nested: VertexAttrib2fARB
+    nested: VertexAttrib3fARB
+    nested: VertexAttrib4fARB
+    nested: DrawArraysInstancedARB
+    nested: DrawElementsInstancedARB
+    nested: VertexAttribDivisorARB
+    nested: DeleteVertexArrays
+    nested: GenVertexArrays
+    nested: BindVertexArray
+    nested: IsVertexArray
+    nested: GenerateMipmap
+
+public struct OpenGLGraphics.PIXELFORMATDESCRIPTOR
+    public UInt16 nSize
+    public UInt16 nVersion
+    public UInt32 dwFlags
+    public Byte iPixelType
+    public Byte cColorBits
+    public Byte cRedBits
+    public Byte cRedShift
+    public Byte cGreenBits
+    public Byte cGreenShift
+    public Byte cBlueBits
+    public Byte cBlueShift
+    public Byte cAlphaBits
+    public Byte cAlphaShift
+    public Byte cAccumBits
+    public Byte cAccumRedBits
+    public Byte cAccumGreenBits
+    public Byte cAccumBlueBits
+    public Byte cAccumAlphaBits
+    public Byte cDepthBits
+    public Byte cStencilBits
+    public Byte cAuxBuffers
+    public Byte iLayerType
+    public Byte bReserved
+    public UInt32 dwLayerMask
+    public UInt32 dwVisibleMask
+    public UInt32 dwDamageMask
+    public void Initialize()
+
+public sealed class PushVertexArrayState
+    public PushVertexArrayState()
+    public void Dispose()
+
+public struct OpenGLGraphics.RGBQUAD
+
+public delegate OpenGLGraphics.ShaderSourceARB
+    public virtual void Invoke(UInt32 shaderObj, UInt32 count, String[] strings, Int32[] length)
+
+public delegate OpenGLGraphics.Uniform1fARB
+    public virtual void Invoke(Int32 location, Single v0)
+
+public delegate OpenGLGraphics.Uniform1fvARB
+    public virtual void Invoke(Int32 location, UInt32 count, Single[] value)
+
+public delegate OpenGLGraphics.Uniform1iARB
+    public virtual void Invoke(Int32 location, Int32 v0)
+
+public delegate OpenGLGraphics.Uniform1ivARB
+    public virtual void Invoke(Int32 location, UInt32 count, Int32[] value)
+
+public delegate OpenGLGraphics.Uniform2fARB
+    public virtual void Invoke(Int32 location, Single v0, Single v1)
+
+public delegate OpenGLGraphics.Uniform2fvARB
+    public virtual void Invoke(Int32 location, UInt32 count, Single[] value)
+
+public delegate OpenGLGraphics.Uniform2iARB
+    public virtual void Invoke(Int32 location, Int32 v0, Int32 v1)
+
+public delegate OpenGLGraphics.Uniform2ivARB
+    public virtual void Invoke(Int32 location, UInt32 count, Int32[] value)
+
+public delegate OpenGLGraphics.Uniform3fARB
+    public virtual void Invoke(Int32 location, Single v0, Single v1, Single v2)
+
+public delegate OpenGLGraphics.Uniform3fvARB
+    public virtual void Invoke(Int32 location, UInt32 count, Single[] value)
+
+public delegate OpenGLGraphics.Uniform3iARB
+    public virtual void Invoke(Int32 location, Int32 v0, Int32 v1, Int32 v2)
+
+public delegate OpenGLGraphics.Uniform3ivARB
+    public virtual void Invoke(Int32 location, UInt32 count, Int32[] value)
+
+public delegate OpenGLGraphics.Uniform4fARB
+    public virtual void Invoke(Int32 location, Single v0, Single v1, Single v2, Single v3)
+
+public delegate OpenGLGraphics.Uniform4fvARB
+    public virtual void Invoke(Int32 location, UInt32 count, Single[] value)
+
+public delegate OpenGLGraphics.Uniform4iARB
+    public virtual void Invoke(Int32 location, Int32 v0, Int32 v1, Int32 v2, Int32 v3)
+
+public delegate OpenGLGraphics.Uniform4ivARB
+    public virtual void Invoke(Int32 location, UInt32 count, Int32[] value)
+
+public delegate OpenGLGraphics.UniformMatrix2fvARB
+    public virtual void Invoke(Int32 location, UInt32 count, Boolean transpose, Single[] value)
+
+public delegate OpenGLGraphics.UniformMatrix3fvARB
+    public virtual void Invoke(Int32 location, UInt32 count, Boolean transpose, Single[] value)
+
+public delegate OpenGLGraphics.UniformMatrix4fvARB
+    public virtual void Invoke(Int32 location, UInt32 count, Boolean transpose, Single[] value)
+
+public delegate OpenGLGraphics.UseProgramObjectARB
+    public virtual void Invoke(UInt32 programObj)
+
+public delegate OpenGLGraphics.ValidateProgramARB
+    public virtual void Invoke(UInt32 programObj)
+
+public delegate OpenGLGraphics.VertexAttrib1fARB
+    public virtual void Invoke(UInt32 index, Single v0)
+
+public delegate OpenGLGraphics.VertexAttrib2fARB
+    public virtual void Invoke(UInt32 index, Single v0, Single v1)
+
+public delegate OpenGLGraphics.VertexAttrib3fARB
+    public virtual void Invoke(UInt32 index, Single v0, Single v1, Single v2)
+
+public delegate OpenGLGraphics.VertexAttrib4fARB
+    public virtual void Invoke(UInt32 index, Single v0, Single v1, Single v2, Single v3)
+
+public delegate OpenGLGraphics.VertexAttribDivisorARB
+    public virtual void Invoke(UInt32 index, UInt32 divisor)
+
+public delegate OpenGLGraphics.VertexAttribPointerARB
+    public virtual void Invoke(UInt32 index, Int32 size, UInt32 type, Boolean normalized, UInt32 stride, void* pointer)

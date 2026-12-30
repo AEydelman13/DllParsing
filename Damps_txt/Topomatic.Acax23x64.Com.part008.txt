@@ -1,0 +1,1000 @@
+﻿// Topomatic.Acax23x64.Com.part008.txt (часть 8)
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object Coordinates { get; set; }
+    public Object Normal { get; set; }
+    public Double Thickness { get; set; }
+    public Object Coordinate { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public interface AcadUCS
+
+public class AcadUCSClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public String Name { get; set; }
+    public Object Origin { get; set; }
+    public Object XVector { get; set; }
+    public Object YVector { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object GetUCSMatrix()
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public interface AcadUCSs
+
+public class AcadUCSsClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual AcadUCS Item(Object Index)
+    public virtual IEnumerator GetEnumerator()
+    public virtual AcadUCS Add(Object Origin, Object XAxisPoint, Object YAxisPoint, String Name)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public interface AcadUtility
+
+public class AcadUtilityClass : __ComObject
+    public virtual Double AngleToReal(String Angle, AcAngleUnits Unit)
+    public virtual String AngleToString(Double Angle, AcAngleUnits Unit, Int32 precision)
+    public virtual Double DistanceToReal(String Distance, AcUnits Unit)
+    public virtual String RealToString(Double Value, AcUnits Unit, Int32 precision)
+    public virtual Object TranslateCoordinates(Object Point, AcCoordinateSystem FromCoordSystem, AcCoordinateSystem ToCoordSystem, Int32 Displacement, Object OCSNormal = ...)
+    public virtual void InitializeUserInput(Int32 Bits, Object KeyWordList = ...)
+    public virtual Int32 GetInteger(Object Prompt = ...)
+    public virtual Double GetReal(Object Prompt = ...)
+    public virtual String GetInput()
+    public virtual String GetKeyword(Object Prompt = ...)
+    public virtual String GetString(Int32 HasSpaces, Object Prompt = ...)
+    public virtual Double GetAngle(Object Point = ..., Object Prompt = ...)
+    public virtual Double AngleFromXAxis(Object StartPoint, Object EndPoint)
+    public virtual Object GetCorner(Object Point, Object Prompt = ...)
+    public virtual Double GetDistance(Object Point = ..., Object Prompt = ...)
+    public virtual Double GetOrientation(Object Point = ..., Object Prompt = ...)
+    public virtual Object GetPoint(Object Point = ..., Object Prompt = ...)
+    public virtual Object PolarPoint(Object Point, Double Angle, Double Distance)
+    public virtual void CreateTypedArray(Object varArr, Int32 Type, Object[] inArgs)
+    public virtual void GetEntity(Object Object, Object PickedPoint, Object Prompt = ...)
+    public virtual void Prompt(String Message)
+    public virtual void GetSubEntity(Object Object, Object PickedPoint, Object transMatrix, Object ContextData, Object Prompt = ...)
+    public virtual Boolean IsURL(String URL)
+    public virtual void GetRemoteFile(String URL, String LocalFile, Boolean IgnoreCache)
+    public virtual void PutRemoteFile(String URL, String LocalFile)
+    public virtual Boolean IsRemoteFile(String LocalFile, String URL)
+    public virtual Boolean LaunchBrowserDialog(String SelectedURL, String DialogTitle, String OpenButtonCaption, String StartPageURL, String RegistryRootKey, Boolean OpenButtonAlwaysEnabled)
+    public virtual void SendModelessOperationStart(String Context)
+    public virtual void SendModelessOperationEnded(String Context)
+    public virtual String GetObjectIdString(Object Object, Boolean bHex)
+
+public interface AcadView
+
+public class AcadViewClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Object Center { get; set; }
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public Object Target { get; set; }
+    public Object Direction { get; set; }
+    public String Name { get; set; }
+    public String CategoryName { get; set; }
+    public Int64 LayoutId { get; set; }
+    public String LayerState { get; set; }
+    public Boolean HasVpAssociation { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public interface AcadViewport
+
+public class AcadViewportClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Object Center { get; set; }
+    public Double Height { get; set; }
+    public Double Width { get; set; }
+    public Object Target { get; set; }
+    public Object Direction { get; set; }
+    public String Name { get; set; }
+    public Boolean GridOn { get; set; }
+    public Boolean OrthoOn { get; set; }
+    public Object SnapBasePoint { get; set; }
+    public Boolean SnapOn { get; set; }
+    public Double SnapRotationAngle { get; set; }
+    public Boolean UCSIconOn { get; set; }
+    public Boolean UCSIconAtOrigin { get; set; }
+    public Object LowerLeftCorner { get; }
+    public Object UpperRightCorner { get; }
+    public Int32 ArcSmoothness { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual void Split(AcViewportSplitType NumWins)
+    public virtual void GetGridSpacing(Double XSpacing, Double YSpacing)
+    public virtual void SetGridSpacing(Double XSpacing, Double YSpacing)
+    public virtual void GetSnapSpacing(Double XSpacing, Double YSpacing)
+    public virtual void SetSnapSpacing(Double XSpacing, Double YSpacing)
+    public virtual void SetView(AcadView View)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public interface AcadViewports
+
+public class AcadViewportsClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual AcadViewport Item(Object Index)
+    public virtual IEnumerator GetEnumerator()
+    public virtual AcadViewport Add(String Name)
+    public virtual void DeleteConfiguration(String Name)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public interface AcadViews
+
+public class AcadViewsClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 Count { get; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual AcadView Item(Object Index)
+    public virtual IEnumerator GetEnumerator()
+    public virtual AcadView Add(String Name)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public interface AcadWipeout
+
+public class AcadWipeoutClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Int32 Brightness { get; set; }
+    public Int32 Contrast { get; set; }
+    public Int32 Fade { get; set; }
+    public Object Origin { get; set; }
+    public Double Rotation { get; set; }
+    public Double ImageWidth { get; set; }
+    public Double ImageHeight { get; set; }
+    public String Name { get; set; }
+    public String ImageFile { get; set; }
+    public Boolean ImageVisibility { get; set; }
+    public Boolean ClippingEnabled { get; set; }
+    public Boolean transparency { get; set; }
+    public Double Height { get; }
+    public Double Width { get; }
+    public Boolean ShowRotation { get; set; }
+    public Double ScaleFactor { get; set; }
+    public virtual void ClipBoundary(Object boundry)
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface AcadXline
+
+public class AcadXlineClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public String EntityTransparency { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object BasePoint { get; set; }
+    public Object SecondPoint { get; set; }
+    public Object DirectionVector { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual Object Offset(Double Distance)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public interface AcadXRecord
+
+public class AcadXRecordClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public String Name { get; set; }
+    public Boolean TranslateIDs { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual void GetXRecordData(Object XRecordDataType, Object XRecordDataValue)
+    public virtual void SetXRecordData(Object XRecordDataType, Object XRecordDataValue)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public enum ACAD_COLOR
+    acByBlock = 0
+    acRed = 1
+    acYellow = 2
+    acGreen = 3
+    acCyan = 4
+    acBlue = 5
+    acMagenta = 6
+    acWhite = 7
+    acByLayer = 256
+
+public enum ACAD_LWEIGHT
+    acLnWt000 = 0
+    acLnWt005 = 5
+    acLnWt009 = 9
+    acLnWt013 = 13
+    acLnWt015 = 15
+    acLnWt018 = 18
+    acLnWt020 = 20
+    acLnWt025 = 25
+    acLnWt030 = 30
+    acLnWt035 = 35
+    acLnWt040 = 40
+    acLnWt050 = 50
+    acLnWt053 = 53
+    acLnWt060 = 60
+    acLnWt070 = 70
+    acLnWt080 = 80
+    acLnWt090 = 90
+    acLnWt100 = 100
+    acLnWt106 = 106
+    acLnWt120 = 120
+    acLnWt140 = 140
+    acLnWt158 = 158
+    acLnWt200 = 200
+    acLnWt211 = 211
+    acLnWtByLayer = -1
+    acLnWtByBlock = -2
+    acLnWtByLwDefault = -3
+
+public enum AcAlignment
+    acAlignmentLeft = 0
+    acAlignmentCenter = 1
+    acAlignmentRight = 2
+    acAlignmentAligned = 3
+    acAlignmentMiddle = 4
+    acAlignmentFit = 5
+    acAlignmentTopLeft = 6
+    acAlignmentTopCenter = 7
+    acAlignmentTopRight = 8
+    acAlignmentMiddleLeft = 9
+    acAlignmentMiddleCenter = 10
+    acAlignmentMiddleRight = 11
+    acAlignmentBottomLeft = 12
+    acAlignmentBottomCenter = 13
+    acAlignmentBottomRight = 14
+
+public enum AcAlignmentPointAcquisition
+    acAlignPntAcquisitionAutomatic = 0
+    acAlignPntAcquisitionShiftToAcquire = 1
+
+public enum AcAngleUnits
+    acDegrees = 0
+    acDegreeMinuteSeconds = 1
+    acGrads = 2
+    acRadians = 3
+
+public enum AcARXDemandLoad
+    acDemanLoadDisable = 0
+    acDemandLoadOnObjectDetect = 1
+    acDemandLoadCmdInvoke = 2
+
+public enum AcAttachmentPoint
+    acAttachmentPointTopLeft = 1
+    acAttachmentPointTopCenter = 2
+    acAttachmentPointTopRight = 3
+    acAttachmentPointMiddleLeft = 4
+    acAttachmentPointMiddleCenter = 5
+    acAttachmentPointMiddleRight = 6
+    acAttachmentPointBottomLeft = 7
+    acAttachmentPointBottomCenter = 8
+    acAttachmentPointBottomRight = 9
+
+public enum AcAttributeMode
+    acAttributeModeNormal = 0
+    acAttributeModeInvisible = 1
+    acAttributeModeConstant = 2
+    acAttributeModeVerify = 4
+    acAttributeModePreset = 8
+    acAttributeModeLockPosition = 16
+    acAttributeModeMultipleLine = 32
+
+public enum AcBlockConnectionType
+    acConnectExtents = 0
+    acConnectBase = 1
+
+public enum AcBlockScaling
+    acAny = 0
+    acUniform = 1
+
+public enum AcBoolean
+    acFalse = 0
+    acTrue = 1
+
+public enum AcBooleanType
+    acUnion = 0
+    acIntersection = 1
+    acSubtraction = 2
+
+public enum AcCellAlignment
+    acTopLeft = 1
+    acTopCenter = 2
+    acTopRight = 3
+    acMiddleLeft = 4
+    acMiddleCenter = 5
+    acMiddleRight = 6
+    acBottomLeft = 7
+    acBottomCenter = 8
+    acBottomRight = 9
+
+public enum AcCellContentLayout
+    acCellContentLayoutFlow = 1
+    acCellContentLayoutStackedHorizontal = 2
+    acCellContentLayoutStackedVertical = 4
+
+public enum AcCellContentType
+    acCellContentTypeUnknown = 0
+    acCellContentTypeValue = 1
+    acCellContentTypeField = 2
+    acCellContentTypeBlock = 4
+
+public enum AcCellEdgeMask
+    acTopMask = 1
+    acRightMask = 2
+    acBottomMask = 4
+    acLeftMask = 8
+
+public enum AcCellMargin
+    acCellMarginTop = 1
+    acCellMarginLeft = 2
+    acCellMarginBottom = 4
+    acCellMarginRight = 8
+    acCellMarginHorzSpacing = 16
+    acCellMarginVertSpacing = 32
+
+public enum AcCellOption
+    kCellOptionNone = 0
+    kInheritCellFormat = 1
+
+public enum AcCellProperty
+    acInvalidCellProperty = 0
+    acLock = 1
+    acDataType = 2
+    acDataFormat = 4
+    acRotation = 8
+    acScale = 16
+    acAlignmentProperty = 32
+    acContentColor = 64
+    acBackgroundColor = 128
+    acTextStyle = 256
+    acTextHeight = 512
+    acMarginLeft = 1024
+    acMarginTop = 2048
+    acMarginRight = 4096
+    acMarginBottom = 8192
+    acEnableBackgroundColor = 16384
+    acAutoScale = 32768
+    acMergeAll = 65536
+    acFlowDirBtoT = 131072
+    acContentLayout = 262144
+    acDataTypeAndFormat = 6
+    acContentProperties = 33662
+    acBitProperties = 245760
+    acAllCellProperties = 524287
+
+public enum AcCellState
+    acCellStateNone = 0
+    acCellStateContentLocked = 1
+    acCellStateContentReadOnly = 2
+    acCellStateFormatLocked = 4
+    acCellStateFormatReadOnly = 8
+    acCellStateLinked = 16
+    acCellStateContentModified = 32
+    acCellStateFormatModified = 64
+
+public enum AcCellType
+    acUnknownCell = 0
+    acTextCell = 1
+    acBlockCell = 2
+
+public enum AcColor
+    acByBlock = 0
+    acRed = 1
+    acYellow = 2
+    acGreen = 3
+    acCyan = 4
+    acBlue = 5
+    acMagenta = 6
+    acWhite = 7
+    acByLayer = 256
+
+public enum AcColorMethod
+    acColorMethodByLayer = 192
+    acColorMethodByBlock = 193
+    acColorMethodByRGB = 194
+    acColorMethodByACI = 195
+    acColorMethodForeground = 197
+
+public enum AcCoordinateSystem
+    acWorld = 0
+    acUCS = 1
+    acDisplayDCS = 2
+    acPaperSpaceDCS = 3
+    acOCS = 4
+
+public enum AcDataLinkUpdateDirection
+    acUpdateDataFromSource = 1
+    acUpdateSourceFromData = 2
+
+public enum AcDataLinkUpdateOption
+    acUpdateOptionNone = 0
+    acUpdateOptionOverwriteContentModifiedAfterUpdate = 131072
+    acUpdateOptionOverwriteFormatModifiedAfterUpdate = 262144
+    acUpdateOptionUpdateFullSourceRange = 524288
+    acUpdateOptionIncludeXrefs = 1048576
+
+public enum AcDimArcLengthSymbol
+    acSymInFront = 0
+    acSymAbove = 1
+    acSymNone = 2
+
+public enum AcDimArrowheadType
+    acArrowDefault = 0
+    acArrowClosedBlank = 1
+    acArrowClosed = 2
+    acArrowDot = 3
+    acArrowArchTick = 4
+    acArrowOblique = 5
+    acArrowOpen = 6
+    acArrowOrigin = 7
+    acArrowOrigin2 = 8
+    acArrowOpen90 = 9
+    acArrowOpen30 = 10
+    acArrowDotSmall = 11
+    acArrowDotBlank = 12
+    acArrowSmall = 13
+    acArrowBoxBlank = 14
+    acArrowBoxFilled = 15
+    acArrowDatumBlank = 16
+    acArrowDatumFilled = 17
+    acArrowIntegral = 18
+    acArrowNone = 19
+    acArrowUserDefined = 20
+
+public enum AcDimCenterType
+    acCenterMark = 0
+    acCenterLine = 1
+    acCenterNone = 2
+
+public enum AcDimFit
+    acTextAndArrows = 0
+    acArrowsOnly = 1
+    acTextOnly = 2
+    acBestFit = 3
+
+public enum AcDimFractionType
+    acHorizontal = 0
+    acDiagonal = 1
+    acNotStacked = 2
+
+public enum AcDimHorizontalJustification
+    acHorzCentered = 0
+    acFirstExtensionLine = 1
+    acSecondExtensionLine = 2
+    acOverFirstExtension = 3
+    acOverSecondExtension = 4
+
+public enum AcDimLUnits
+    acDimLScientific = 1
+    acDimLDecimal = 2
+    acDimLEngineering = 3
+    acDimLArchitectural = 4
+    acDimLFractional = 5
+    acDimLWindowsDesktop = 6
+
+public enum AcDimPrecision
+    acDimPrecisionZero = 0
+    acDimPrecisionOne = 1
+    acDimPrecisionTwo = 2
+    acDimPrecisionThree = 3
+    acDimPrecisionFour = 4
+    acDimPrecisionFive = 5
+    acDimPrecisionSix = 6
+    acDimPrecisionSeven = 7
+    acDimPrecisionEight = 8
+
+public enum AcDimTextMovement
+    acDimLineWithText = 0
+    acMoveTextAddLeader = 1
+    acMoveTextNoLeader = 2
+
+public enum AcDimToleranceJustify
+    acTolBottom = 0
+    acTolMiddle = 1
+    acTolTop = 2
+
+public enum AcDimToleranceMethod
+    acTolNone = 0
+    acTolSymmetrical = 1
+    acTolDeviation = 2
+    acTolLimits = 3
+    acTolBasic = 4
+
+public enum AcDimUnits
+    acDimScientific = 1
+    acDimDecimal = 2
+    acDimEngineering = 3
+    acDimArchitecturalStacked = 4
+    acDimFractionalStacked = 5
+    acDimArchitectural = 6
+    acDimFractional = 7
+    acDimWindowsDesktop = 8
+
+public enum AcDimVerticalJustification
+    acVertCentered = 0
+    acAbove = 1
+    acOutside = 2
+    acJIS = 3
+    acUnder = 4
+
+public enum AcDragDisplayMode
+    acDragDoNotDisplay = 0
+    acDragDisplayOnRequest = 1
+    acDragDisplayAutomatically = 2
+
+public enum AcDrawingAreaSCMCommand
+    acEnter = 0
+    acEnableSCMOptions = 1
+    acEnableSCM = 2
+
+public enum AcDrawingAreaSCMDefault
+    acRepeatLastCommand = 0
+    acSCM = 1
+
+public enum AcDrawingAreaSCMEdit
+    acEdRepeatLastCommand = 0
+    acEdSCM = 1
+
+public enum AcDrawingAreaShortCutMenu
+    acNoDrawingAreaShortCutMenu = 0
+    acUseDefaultDrawingAreaShortCutMenu = 1
+
+public enum AcDrawingDirection
+    acLeftToRight = 1
+    acRightToLeft = 2
+    acTopToBottom = 3
+    acBottomToTop = 4
+    acByStyle = 5
+
+public enum AcDrawLeaderOrderType
+    acDrawLeaderHeadFirst = 0
+    acDrawLeaderTailFirst = 1
+
+public enum AcDrawMLeaderOrderType
+    acDrawContentFirst = 0
+    acDrawLeaderFirst = 1
+
+public enum AcDynamicBlockReferencePropertyUnitsType
+    acNoUnits = 0
+    acAngular = 1
+    acDistance = 2
+    acArea = 3
+
+public enum AcEntityName
+    ac3dFace = 1
+    ac3dPolyline = 2
+    ac3dSolid = 3
+    acArc = 4
+    acAttribute = 5
+    acAttributeReference = 6
+    acBlockReference = 7
+    acCircle = 8
+    acDimAligned = 9
+    acDimAngular = 10
+    acDimDiametric = 12
+    acDimOrdinate = 13
+    acDimRadial = 14
+    acDimRotated = 15
+    acEllipse = 16
+    acHatch = 17
+    acLeader = 18
+    acLine = 19
+    acMtext = 21
+    acPoint = 22
+    acPolyline = 23
+    acPolylineLight = 24
+    acPolymesh = 25
+    acRaster = 26
+    acRay = 27
+    acRegion = 28
+    acShape = 29
+    acSolid = 30
+    acSpline = 31
+    acText = 32
+    acTolerance = 33
+    acTrace = 34
+    acPViewport = 35
+    acXline = 36
+    acGroup = 37
+    acMInsertBlock = 38
+    acPolyfaceMesh = 39
+    acMLine = 40
+    acDim3PointAngular = 41
+    acExternalReference = 42
+    acTable = 43
+    acDimArcLength = 44
+    acDimRadialLarge = 45
+    acDwfUnderlay = 46
+    acDgnUnderlay = 47
+    acMLeader = 48
+    acSubDMesh = 49
+    acPdfUnderlay = 50
+    acNurbSurface = 51
+
+public enum AcExtendOption
+    acExtendNone = 0
+    acExtendThisEntity = 1
+    acExtendOtherEntity = 2
+    acExtendBoth = 3
+
+public enum AcFormatOption
+    kFormatOptionNone = 0
+    acForEditing = 1
+    acForExpression = 2
+    acUseMaximumPrecision = 4
+    acIgnoreMtextFormat = 8
+
+public enum AcGradientPatternType
+    acPreDefinedGradient = 0
+    acUserDefinedGradient = 1
+
+public enum AcGridLineStyle
+    acGridLineStyleSingle = 1
+    acGridLineStyleDouble = 2
+
+public enum AcGridLineType
+    acInvalidGridLine = 0
+    acHorzTop = 1
+    acHorzInside = 2
+    acHorzBottom = 4
+    acVertLeft = 8
+    acVertInside = 16
+    acVertRight = 32
+
+public enum AcHatchObjectType
+    acHatchObject = 0
+    acGradientObject = 1
+
+public enum AcHatchStyle
+    acHatchStyleNormal = 0
+    acHatchStyleOuter = 1
+    acHatchStyleIgnore = 2
+
+public enum AcHelixConstrainType
+    acTurnHeight = 0
+    acTurns = 1
+    acHeight = 2
+
+public enum AcHelixTwistType
+    acCCW = 0
+    acCW = 1
+
+public enum AcHorizontalAlignment
+    acHorizontalAlignmentLeft = 0
+    acHorizontalAlignmentCenter = 1
+    acHorizontalAlignmentRight = 2
+    acHorizontalAlignmentAligned = 3
+    acHorizontalAlignmentMiddle = 4
+    acHorizontalAlignmentFit = 5
+
+public enum AcInsertUnits
+    acInsertUnitsUnitless = 0
+    acInsertUnitsInches = 1
+    acInsertUnitsFeet = 2
+    acInsertUnitsMiles = 3
+    acInsertUnitsMillimeters = 4
+    acInsertUnitsCentimeters = 5
+    acInsertUnitsMeters = 6
+    acInsertUnitsKilometers = 7
+    acInsertUnitsMicroinches = 8
+    acInsertUnitsMils = 9
+    acInsertUnitsYards = 10
+    acInsertUnitsAngstroms = 11
+    acInsertUnitsNanometers = 12
+    acInsertUnitsMicrons = 13
+    acInsertUnitsDecimeters = 14
+    acInsertUnitsDecameters = 15
+    acInsertUnitsHectometers = 16
+    acInsertUnitsGigameters = 17
+    acInsertUnitsAstronomicalUnits = 18
+    acInsertUnitsLightYears = 19
+    acInsertUnitsParsecs = 20
+    acInsertUnitsUSSurveyFeet = 21
+    acInsertUnitsUSSurveyInch = 22
+    acInsertUnitsUSSurveyYard = 23
+    acInsertUnitsUSSurveyMile = 24
+
+public enum AcInsertUnitsAction
+    acInsertUnitsPrompt = 0
+    acInsertUnitsAutoAssign = 1
+
+public enum AcISOPenWidth
+    acPenWidth013 = 13
+    acPenWidth018 = 18
+    acPenWidth025 = 25
+    acPenWidth035 = 35
+    acPenWidth050 = 50
+    acPenWidth070 = 70
+    acPenWidth100 = 100
+    acPenWidth140 = 140
+    acPenWidth200 = 200
+    acPenWidthUnk = -1
+
+public enum AcKeyboardAccelerator
+    acPreferenceClassic = 0
+    acPreferenceCustom = 1
+
+public enum AcKeyboardPriority
+    acKeyboardRunningObjSnap = 0
+    acKeyboardEntry = 1
+    acKeyboardEntryExceptScripts = 2
+
+public enum AcLayerStateMask
+    acLsNone = 0
+    acLsOn = 1
+    acLsFrozen = 2
+    acLsLocked = 4
+    acLsPlot = 8
+    acLsNewViewport = 16
+    acLsColor = 32
+    acLsLineType = 64
+    acLsLineWeight = 128
+    acLsPlotStyle = 256
+    acLsAll = 65535
+
+public enum AcLeaderType
+    acLineNoArrow = 0
+    acSplineNoArrow = 1
+    acLineWithArrow = 2
+    acSplineWithArrow = 3
+
+public enum AcLineSpacingStyle
+    acLineSpacingStyleAtLeast = 1
+    acLineSpacingStyleExactly = 2
+
+public enum AcLineWeight
+    acLnWt000 = 0
+    acLnWt005 = 5
+    acLnWt009 = 9
+    acLnWt013 = 13
+    acLnWt015 = 15
+    acLnWt018 = 18
+    acLnWt020 = 20
+    acLnWt025 = 25
+    acLnWt030 = 30
+    acLnWt035 = 35
+    acLnWt040 = 40
+    acLnWt050 = 50
+    acLnWt053 = 53
+    acLnWt060 = 60
+    acLnWt070 = 70
+    acLnWt080 = 80
+    acLnWt090 = 90
+    acLnWt100 = 100
+    acLnWt106 = 106
+    acLnWt120 = 120
+    acLnWt140 = 140
+    acLnWt158 = 158
+    acLnWt200 = 200
+    acLnWt211 = 211
+    acLnWtByLayer = -1
+    acLnWtByBlock = -2
+    acLnWtByLwDefault = -3
+
+public enum AcLoadPalette
+    acPaletteByDrawing = 0
+    acPaletteBySession = 1
+
+public enum AcLoftedSurfaceNormalType
+    acRuled = 0
+    acSmooth = 1
+    acFirstNormal = 2
+    acLastNormal = 3
+    acEndsNormal = 4
+    acAllNormal = 5
+    acUseDraftAngles = 6
+
+public enum AcLoopType
+    acHatchLoopTypeDefault = 0
+    acHatchLoopTypeExternal = 1
+    acHatchLoopTypePolyline = 2
+    acHatchLoopTypeDerived = 4
+    acHatchLoopTypeTextbox = 8
+
+public enum AcMeasurementUnits
+    acEnglish = 0
+    acMetric = 1
+
+public enum AcMenuFileType
+    acMenuFileCompiled = 0
+    acMenuFileSource = 1
+

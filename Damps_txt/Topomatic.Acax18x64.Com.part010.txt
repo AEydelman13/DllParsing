@@ -1,0 +1,1000 @@
+﻿// Topomatic.Acax18x64.Com.part010.txt (часть 10)
+    public virtual AcadExternalReference AttachExternalReference(String PathName, String Name, Object InsertionPoint, Double Xscale, Double Yscale, Double Zscale, Double Rotation, Boolean bOverlay, Object Password = ...)
+    public virtual void Unload()
+    public virtual void Reload()
+    public virtual void Bind(Boolean bPrefixName)
+    public virtual void Detach()
+    public virtual AcadTable AddTable(Object InsertionPoint, Int32 NumRows, Int32 NumColumns, Double RowHeight, Double ColWidth)
+    public virtual AcadDimArcLength AddDimArc(Object ArcCenter, Object FirstEndPoint, Object SecondEndPoint, Object ArcPoint)
+    public virtual AcadDimRadialLarge AddDimRadialLarge(Object Center, Object ChordPoint, Object OverrideCenter, Object JogPoint, Double JogAngle)
+    public virtual AcadSection AddSection(Object FromPoint, Object ToPoint, Object planeVector)
+    public virtual AcadMLeader AddMLeader(Object PointsArray, Int32 leaderLineIndex)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual AcadEntity Item(Object Index)
+    public virtual IEnumerator GetEnumerator()
+    public virtual Object AddCustomObject(String ClassName)
+    public virtual Acad3DFace Add3DFace(Object Point1, Object Point2, Object point3, Object Point4)
+    public virtual AcadPolygonMesh Add3DMesh(Int32 M, Int32 N, Object PointsMatrix)
+    public virtual Acad3DPolyline Add3DPoly(Object PointsArray)
+    public virtual AcadArc AddArc(Object Center, Double Radius, Double StartAngle, Double EndAngle)
+    public virtual AcadAttribute AddAttribute(Double Height, AcAttributeMode Mode, String Prompt, Object InsertionPoint, String Tag, String Value)
+    public virtual Acad3DSolid AddBox(Object Origin, Double Length, Double Width, Double Height)
+    public virtual AcadCircle AddCircle(Object Center, Double Radius)
+    public virtual Acad3DSolid AddCone(Object Center, Double BaseRadius, Double Height)
+    public virtual Acad3DSolid AddCylinder(Object Center, Double Radius, Double Height)
+    public virtual AcadDimAligned AddDimAligned(Object ExtLine1Point, Object ExtLine2Point, Object TextPosition)
+    public virtual AcadDimAngular AddDimAngular(Object AngleVertex, Object FirstEndPoint, Object SecondEndPoint, Object TextPoint)
+    public virtual AcadDimDiametric AddDimDiametric(Object ChordPoint, Object FarChordPoint, Double LeaderLength)
+    public virtual AcadDimRotated AddDimRotated(Object ExtLine1Point, Object ExtLine2Point, Object DimLineLocation, Double RotationAngle)
+    public virtual AcadDimOrdinate AddDimOrdinate(Object DefinitionPoint, Object LeaderEndPoint, Int32 UseXAxis)
+    public virtual AcadDimRadial AddDimRadial(Object Center, Object ChordPoint, Double LeaderLength)
+    public virtual AcadEllipse AddEllipse(Object Center, Object MajorAxis, Double RadiusRatio)
+    public virtual Acad3DSolid AddEllipticalCone(Object Center, Double MajorRadius, Double MinorRadius, Double Height)
+    public virtual Acad3DSolid AddEllipticalCylinder(Object Center, Double MajorRadius, Double MinorRadius, Double Height)
+    public virtual Acad3DSolid AddExtrudedSolid(AcadRegion Profile, Double Height, Double TaperAngle)
+    public virtual Acad3DSolid AddExtrudedSolidAlongPath(AcadRegion Profile, Object Path)
+    public virtual AcadLeader AddLeader(Object PointsArray, AcadEntity Annotation, AcLeaderType Type)
+    public virtual AcadMText AddMText(Object InsertionPoint, Double Width, String Text)
+    public virtual AcadPoint AddPoint(Object Point)
+    public virtual AcadLWPolyline AddLightWeightPolyline(Object VerticesList)
+    public virtual AcadPolyline AddPolyline(Object VerticesList)
+    public virtual AcadRay AddRay(Object Point1, Object Point2)
+    public virtual Object AddRegion(Object ObjectList)
+    public virtual Acad3DSolid AddRevolvedSolid(AcadRegion Profile, Object AxisPoint, Object AxisDir, Double Angle)
+    public virtual AcadShape AddShape(String Name, Object InsertionPoint, Double ScaleFactor, Double RotationAngle)
+    public virtual AcadSolid AddSolid(Object Point1, Object Point2, Object point3, Object Point4)
+    public virtual Acad3DSolid AddSphere(Object Center, Double Radius)
+    public virtual AcadSpline AddSpline(Object PointsArray, Object StartTangent, Object EndTangent)
+    public virtual AcadText AddText(String TextString, Object InsertionPoint, Double Height)
+    public virtual AcadTolerance AddTolerance(String Text, Object InsertionPoint, Object Direction)
+    public virtual Acad3DSolid AddTorus(Object Center, Double TorusRadius, Double TubeRadius)
+    public virtual AcadTrace AddTrace(Object PointsArray)
+    public virtual Acad3DSolid AddWedge(Object Center, Double Length, Double Width, Double Height)
+    public virtual AcadXline AddXline(Object Point1, Object Point2)
+    public virtual AcadBlockReference InsertBlock(Object InsertionPoint, String Name, Double Xscale, Double Yscale, Double Zscale, Double Rotation, Object Password = ...)
+    public virtual AcadHatch AddHatch(Int32 PatternType, String PatternName, Boolean Associativity, Object HatchObjectType = ...)
+
+public interface AcadMText
+
+public class AcadMTextClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public String TextString { get; set; }
+    public String StyleName { get; set; }
+    public AcAttachmentPoint AttachmentPoint { get; set; }
+    public AcDrawingDirection DrawingDirection { get; set; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public Double Rotation { get; set; }
+    public Object InsertionPoint { get; set; }
+    public Object Normal { get; set; }
+    public Double LineSpacingFactor { get; set; }
+    public AcLineSpacingStyle LineSpacingStyle { get; set; }
+    public Double LineSpacingDistance { get; set; }
+    public Boolean BackgroundFill { get; set; }
+    public String IAcadMText2_Handle { get; }
+    public String IAcadMText2_ObjectName { get; }
+    public Int64 IAcadMText2_ObjectID { get; }
+    public Object IAcadMText2_Application { get; }
+    public AcadDatabase IAcadMText2_Database { get; }
+    public Boolean IAcadMText2_HasExtensionDictionary { get; }
+    public Int64 IAcadMText2_OwnerID { get; }
+    public Object IAcadMText2_Document { get; }
+    public Int32 IAcadMText2_ObjectID32 { get; }
+    public Int32 IAcadMText2_OwnerID32 { get; }
+    public AcadAcCmColor IAcadMText2_TrueColor { get; set; }
+    public String IAcadMText2_Layer { get; set; }
+    public String IAcadMText2_Linetype { get; set; }
+    public Double IAcadMText2_LinetypeScale { get; set; }
+    public Boolean IAcadMText2_Visible { get; set; }
+    public String IAcadMText2_PlotStyleName { get; set; }
+    public ACAD_LWEIGHT IAcadMText2_Lineweight { get; set; }
+    public AcadHyperlinks IAcadMText2_Hyperlinks { get; }
+    public String IAcadMText2_Material { get; set; }
+    public String IAcadMText2_EntityName { get; }
+    public Int32 IAcadMText2_EntityType { get; }
+    public ACAD_COLOR IAcadMText2_color { get; set; }
+    public String IAcadMText2_TextString { get; set; }
+    public String IAcadMText2_StyleName { get; set; }
+    public AcAttachmentPoint IAcadMText2_AttachmentPoint { get; set; }
+    public AcDrawingDirection IAcadMText2_DrawingDirection { get; set; }
+    public Double IAcadMText2_Width { get; set; }
+    public Double IAcadMText2_Height { get; set; }
+    public Double IAcadMText2_Rotation { get; set; }
+    public Object IAcadMText2_InsertionPoint { get; set; }
+    public Object IAcadMText2_Normal { get; set; }
+    public Double IAcadMText2_LineSpacingFactor { get; set; }
+    public AcLineSpacingStyle IAcadMText2_LineSpacingStyle { get; set; }
+    public Double IAcadMText2_LineSpacingDistance { get; set; }
+    public Boolean IAcadMText2_BackgroundFill { get; set; }
+    public String EntityTransparency { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual String IAcadMText2_get_TextString()
+    public virtual void IAcadMText2_set_TextString(String bstrText)
+    public virtual String IAcadMText2_get_StyleName()
+    public virtual void IAcadMText2_set_StyleName(String bstrName)
+    public virtual AcAttachmentPoint IAcadMText2_get_AttachmentPoint()
+    public virtual void IAcadMText2_set_AttachmentPoint(AcAttachmentPoint attPoint)
+    public virtual AcDrawingDirection IAcadMText2_get_DrawingDirection()
+    public virtual void IAcadMText2_set_DrawingDirection(AcDrawingDirection drawDir)
+    public virtual Double IAcadMText2_get_Width()
+    public virtual void IAcadMText2_set_Width(Double Width)
+    public virtual Double IAcadMText2_get_Height()
+    public virtual void IAcadMText2_set_Height(Double Height)
+    public virtual Double IAcadMText2_get_Rotation()
+    public virtual void IAcadMText2_set_Rotation(Double rotAngle)
+    public virtual Object IAcadMText2_get_InsertionPoint()
+    public virtual void IAcadMText2_set_InsertionPoint(Object insPoint)
+    public virtual Object IAcadMText2_get_Normal()
+    public virtual void IAcadMText2_set_Normal(Object Normal)
+    public virtual Double IAcadMText2_get_LineSpacingFactor()
+    public virtual void IAcadMText2_set_LineSpacingFactor(Double factor)
+    public virtual AcLineSpacingStyle IAcadMText2_get_LineSpacingStyle()
+    public virtual void IAcadMText2_set_LineSpacingStyle(AcLineSpacingStyle style)
+    public virtual Double IAcadMText2_get_LineSpacingDistance()
+    public virtual void IAcadMText2_set_LineSpacingDistance(Double Value)
+    public virtual Boolean IAcadMText2_get_BackgroundFill()
+    public virtual void IAcadMText2_set_BackgroundFill(Boolean bUseBackgroundFill)
+    public virtual String IAcadMText2_FieldCode()
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual String FieldCode()
+    public virtual String IAcadMText2_get_Handle()
+    public virtual String IAcadMText2_get_ObjectName()
+    public virtual void IAcadMText2_GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void IAcadMText2_SetXData(Object XDataType, Object XDataValue)
+    public virtual void IAcadMText2_Delete()
+    public virtual Int64 IAcadMText2_get_ObjectID()
+    public virtual Object IAcadMText2_get_Application()
+    public virtual AcadDatabase IAcadMText2_get_Database()
+    public virtual Boolean IAcadMText2_get_HasExtensionDictionary()
+    public virtual AcadDictionary IAcadMText2_GetExtensionDictionary()
+    public virtual Int64 IAcadMText2_get_OwnerID()
+    public virtual Object IAcadMText2_get_Document()
+    public virtual void IAcadMText2_Erase()
+    public virtual Int32 IAcadMText2_get_ObjectID32()
+    public virtual Int32 IAcadMText2_get_OwnerID32()
+    public virtual AcadAcCmColor IAcadMText2_get_TrueColor()
+    public virtual void IAcadMText2_set_TrueColor(AcadAcCmColor pColor)
+    public virtual String IAcadMText2_get_Layer()
+    public virtual void IAcadMText2_set_Layer(String Layer)
+    public virtual String IAcadMText2_get_Linetype()
+    public virtual void IAcadMText2_set_Linetype(String Linetype)
+    public virtual Double IAcadMText2_get_LinetypeScale()
+    public virtual void IAcadMText2_set_LinetypeScale(Double ltScale)
+    public virtual Boolean IAcadMText2_get_Visible()
+    public virtual void IAcadMText2_set_Visible(Boolean bVisible)
+    public virtual Object IAcadMText2_ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object IAcadMText2_ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void IAcadMText2_Highlight(Boolean HighlightFlag)
+    public virtual Object IAcadMText2_Copy()
+    public virtual void IAcadMText2_Move(Object FromPoint, Object ToPoint)
+    public virtual void IAcadMText2_Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void IAcadMText2_Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object IAcadMText2_Mirror(Object Point1, Object Point2)
+    public virtual Object IAcadMText2_Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void IAcadMText2_ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void IAcadMText2_TransformBy(Object TransformationMatrix)
+    public virtual void IAcadMText2_Update()
+    public virtual void IAcadMText2_GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IAcadMText2_IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual String IAcadMText2_get_PlotStyleName()
+    public virtual void IAcadMText2_set_PlotStyleName(String plotStyle)
+    public virtual ACAD_LWEIGHT IAcadMText2_get_Lineweight()
+    public virtual void IAcadMText2_set_Lineweight(ACAD_LWEIGHT Lineweight)
+    public virtual AcadHyperlinks IAcadMText2_get_Hyperlinks()
+    public virtual String IAcadMText2_get_Material()
+    public virtual void IAcadMText2_set_Material(String Material)
+    public virtual String IAcadMText2_get_EntityName()
+    public virtual Int32 IAcadMText2_get_EntityType()
+    public virtual ACAD_COLOR IAcadMText2_get_color()
+    public virtual void IAcadMText2_set_color(ACAD_COLOR color)
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface AcadNurbSurface
+
+public class AcadNurbSurfaceClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public String SurfaceType { get; }
+    public Int32 UIsolineDensity { get; set; }
+    public Int32 VIsolineDensity { get; set; }
+    public Boolean CvHullDisplay { get; set; }
+    public AcWireframeType WireframeType { get; set; }
+    public Int32 MaintainAssociativity { get; set; }
+    public Boolean ShowAssociativity { get; set; }
+    public Object EdgeExtensionDistances { get; set; }
+    public String EntityTransparency { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface AcadObject
+
+public class AcadObjectClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public interface AcadOle
+
+public class AcadOleClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object InsertionPoint { get; set; }
+    public Double Rotation { get; set; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public Double ScaleWidth { get; set; }
+    public Double ScaleHeight { get; set; }
+    public Boolean LockAspectRatio { get; set; }
+    public AcOleType OleItemType { get; set; }
+    public AcOlePlotQuality OlePlotQuality { get; set; }
+    public String OleSourceApp { get; set; }
+    public String IAcadOle2_Handle { get; }
+    public String IAcadOle2_ObjectName { get; }
+    public Int64 IAcadOle2_ObjectID { get; }
+    public Object IAcadOle2_Application { get; }
+    public AcadDatabase IAcadOle2_Database { get; }
+    public Boolean IAcadOle2_HasExtensionDictionary { get; }
+    public Int64 IAcadOle2_OwnerID { get; }
+    public Object IAcadOle2_Document { get; }
+    public Int32 IAcadOle2_ObjectID32 { get; }
+    public Int32 IAcadOle2_OwnerID32 { get; }
+    public AcadAcCmColor IAcadOle2_TrueColor { get; set; }
+    public String IAcadOle2_Layer { get; set; }
+    public String IAcadOle2_Linetype { get; set; }
+    public Double IAcadOle2_LinetypeScale { get; set; }
+    public Boolean IAcadOle2_Visible { get; set; }
+    public String IAcadOle2_PlotStyleName { get; set; }
+    public ACAD_LWEIGHT IAcadOle2_Lineweight { get; set; }
+    public AcadHyperlinks IAcadOle2_Hyperlinks { get; }
+    public String IAcadOle2_Material { get; set; }
+    public String IAcadOle2_EntityName { get; }
+    public Int32 IAcadOle2_EntityType { get; }
+    public ACAD_COLOR IAcadOle2_color { get; set; }
+    public Object IAcadOle2_InsertionPoint { get; set; }
+    public Double IAcadOle2_Rotation { get; set; }
+    public Double IAcadOle2_Width { get; set; }
+    public Double IAcadOle2_Height { get; set; }
+    public Double IAcadOle2_ScaleWidth { get; set; }
+    public Double IAcadOle2_ScaleHeight { get; set; }
+    public Boolean IAcadOle2_LockAspectRatio { get; set; }
+    public AcOleType IAcadOle2_OleItemType { get; set; }
+    public AcOlePlotQuality IAcadOle2_OlePlotQuality { get; set; }
+    public String IAcadOle2_OleSourceApp { get; set; }
+    public String EntityTransparency { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void IAcadOle2_set_Height(Double Height)
+    public virtual Double IAcadOle2_get_ScaleWidth()
+    public virtual void IAcadOle2_set_ScaleWidth(Double swidth)
+    public virtual Double IAcadOle2_get_ScaleHeight()
+    public virtual void IAcadOle2_set_ScaleHeight(Double sheight)
+    public virtual Boolean IAcadOle2_get_LockAspectRatio()
+    public virtual void IAcadOle2_set_LockAspectRatio(Boolean aspect)
+    public virtual AcOleType IAcadOle2_get_OleItemType()
+    public virtual void IAcadOle2_set_OleItemType(AcOleType pType)
+    public virtual AcOlePlotQuality IAcadOle2_get_OlePlotQuality()
+    public virtual void IAcadOle2_set_OlePlotQuality(AcOlePlotQuality pPQuality)
+    public virtual String IAcadOle2_get_OleSourceApp()
+    public virtual void IAcadOle2_set_OleSourceApp(String srcApp)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual String IAcadOle2_get_Handle()
+    public virtual String IAcadOle2_get_ObjectName()
+    public virtual void IAcadOle2_GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void IAcadOle2_SetXData(Object XDataType, Object XDataValue)
+    public virtual void IAcadOle2_Delete()
+    public virtual Int64 IAcadOle2_get_ObjectID()
+    public virtual Object IAcadOle2_get_Application()
+    public virtual AcadDatabase IAcadOle2_get_Database()
+    public virtual Boolean IAcadOle2_get_HasExtensionDictionary()
+    public virtual AcadDictionary IAcadOle2_GetExtensionDictionary()
+    public virtual Int64 IAcadOle2_get_OwnerID()
+    public virtual Object IAcadOle2_get_Document()
+    public virtual void IAcadOle2_Erase()
+    public virtual Int32 IAcadOle2_get_ObjectID32()
+    public virtual Int32 IAcadOle2_get_OwnerID32()
+    public virtual AcadAcCmColor IAcadOle2_get_TrueColor()
+    public virtual void IAcadOle2_set_TrueColor(AcadAcCmColor pColor)
+    public virtual String IAcadOle2_get_Layer()
+    public virtual void IAcadOle2_set_Layer(String Layer)
+    public virtual String IAcadOle2_get_Linetype()
+    public virtual void IAcadOle2_set_Linetype(String Linetype)
+    public virtual Double IAcadOle2_get_LinetypeScale()
+    public virtual void IAcadOle2_set_LinetypeScale(Double ltScale)
+    public virtual Boolean IAcadOle2_get_Visible()
+    public virtual void IAcadOle2_set_Visible(Boolean bVisible)
+    public virtual Object IAcadOle2_ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object IAcadOle2_ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void IAcadOle2_Highlight(Boolean HighlightFlag)
+    public virtual Object IAcadOle2_Copy()
+    public virtual void IAcadOle2_Move(Object FromPoint, Object ToPoint)
+    public virtual void IAcadOle2_Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void IAcadOle2_Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object IAcadOle2_Mirror(Object Point1, Object Point2)
+    public virtual Object IAcadOle2_Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void IAcadOle2_ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void IAcadOle2_TransformBy(Object TransformationMatrix)
+    public virtual void IAcadOle2_Update()
+    public virtual void IAcadOle2_GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IAcadOle2_IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual String IAcadOle2_get_PlotStyleName()
+    public virtual void IAcadOle2_set_PlotStyleName(String plotStyle)
+    public virtual ACAD_LWEIGHT IAcadOle2_get_Lineweight()
+    public virtual void IAcadOle2_set_Lineweight(ACAD_LWEIGHT Lineweight)
+    public virtual AcadHyperlinks IAcadOle2_get_Hyperlinks()
+    public virtual String IAcadOle2_get_Material()
+    public virtual void IAcadOle2_set_Material(String Material)
+    public virtual String IAcadOle2_get_EntityName()
+    public virtual Int32 IAcadOle2_get_EntityType()
+    public virtual ACAD_COLOR IAcadOle2_get_color()
+    public virtual void IAcadOle2_set_color(ACAD_COLOR color)
+    public virtual Object IAcadOle2_get_InsertionPoint()
+    public virtual void IAcadOle2_set_InsertionPoint(Object insPoint)
+    public virtual Double IAcadOle2_get_Rotation()
+    public virtual void IAcadOle2_set_Rotation(Double rot)
+    public virtual Double IAcadOle2_get_Width()
+    public virtual void IAcadOle2_set_Width(Double Width)
+    public virtual Double IAcadOle2_get_Height()
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface AcadPaperSpace
+
+public class AcadPaperSpaceClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public Int32 Count { get; }
+    public String Name { get; set; }
+    public Object Origin { get; set; }
+    public Boolean IsLayout { get; }
+    public AcadLayout Layout { get; }
+    public Boolean IsXRef { get; }
+    public AcadDatabase XRefDatabase { get; }
+    public String Path { get; set; }
+    public String Comments { get; set; }
+    public AcInsertUnits Units { get; set; }
+    public Boolean Explodable { get; set; }
+    public AcBlockScaling BlockScaling { get; set; }
+    public Boolean IsDynamicBlock { get; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual AcadRasterImage AddRaster(String imageFileName, Object InsertionPoint, Double ScaleFactor, Double RotationAngle)
+    public virtual AcadLine AddLine(Object StartPoint, Object EndPoint)
+    public virtual AcadMInsertBlock AddMInsertBlock(Object InsertionPoint, String Name, Double Xscale, Double Yscale, Double Zscale, Double Rotation, Int32 NumRows, Int32 NumColumns, Int32 RowSpacing, Int32 ColumnSpacing, Object Password = ...)
+    public virtual AcadPolyfaceMesh AddPolyfaceMesh(Object VertexList, Object FaceList)
+    public virtual AcadMLine AddMLine(Object VertexList)
+    public virtual AcadDim3PointAngular AddDim3PointAngular(Object AngleVertex, Object FirstEndPoint, Object SecondEndPoint, Object TextPoint)
+    public virtual AcadExternalReference AttachExternalReference(String PathName, String Name, Object InsertionPoint, Double Xscale, Double Yscale, Double Zscale, Double Rotation, Boolean bOverlay, Object Password = ...)
+    public virtual void Unload()
+    public virtual void Reload()
+    public virtual void Bind(Boolean bPrefixName)
+    public virtual void Detach()
+    public virtual AcadTable AddTable(Object InsertionPoint, Int32 NumRows, Int32 NumColumns, Double RowHeight, Double ColWidth)
+    public virtual AcadDimArcLength AddDimArc(Object ArcCenter, Object FirstEndPoint, Object SecondEndPoint, Object ArcPoint)
+    public virtual AcadDimRadialLarge AddDimRadialLarge(Object Center, Object ChordPoint, Object OverrideCenter, Object JogPoint, Double JogAngle)
+    public virtual AcadSection AddSection(Object FromPoint, Object ToPoint, Object planeVector)
+    public virtual AcadMLeader AddMLeader(Object PointsArray, Int32 leaderLineIndex)
+    public virtual AcadPViewport AddPViewport(Object Center, Double Width, Double Height)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual AcadEntity Item(Object Index)
+    public virtual IEnumerator GetEnumerator()
+    public virtual Object AddCustomObject(String ClassName)
+    public virtual Acad3DFace Add3DFace(Object Point1, Object Point2, Object point3, Object Point4)
+    public virtual AcadPolygonMesh Add3DMesh(Int32 M, Int32 N, Object PointsMatrix)
+    public virtual Acad3DPolyline Add3DPoly(Object PointsArray)
+    public virtual AcadArc AddArc(Object Center, Double Radius, Double StartAngle, Double EndAngle)
+    public virtual AcadAttribute AddAttribute(Double Height, AcAttributeMode Mode, String Prompt, Object InsertionPoint, String Tag, String Value)
+    public virtual Acad3DSolid AddBox(Object Origin, Double Length, Double Width, Double Height)
+    public virtual AcadCircle AddCircle(Object Center, Double Radius)
+    public virtual Acad3DSolid AddCone(Object Center, Double BaseRadius, Double Height)
+    public virtual Acad3DSolid AddCylinder(Object Center, Double Radius, Double Height)
+    public virtual AcadDimAligned AddDimAligned(Object ExtLine1Point, Object ExtLine2Point, Object TextPosition)
+    public virtual AcadDimAngular AddDimAngular(Object AngleVertex, Object FirstEndPoint, Object SecondEndPoint, Object TextPoint)
+    public virtual AcadDimDiametric AddDimDiametric(Object ChordPoint, Object FarChordPoint, Double LeaderLength)
+    public virtual AcadDimRotated AddDimRotated(Object ExtLine1Point, Object ExtLine2Point, Object DimLineLocation, Double RotationAngle)
+    public virtual AcadDimOrdinate AddDimOrdinate(Object DefinitionPoint, Object LeaderEndPoint, Int32 UseXAxis)
+    public virtual AcadDimRadial AddDimRadial(Object Center, Object ChordPoint, Double LeaderLength)
+    public virtual AcadEllipse AddEllipse(Object Center, Object MajorAxis, Double RadiusRatio)
+    public virtual Acad3DSolid AddEllipticalCone(Object Center, Double MajorRadius, Double MinorRadius, Double Height)
+    public virtual Acad3DSolid AddEllipticalCylinder(Object Center, Double MajorRadius, Double MinorRadius, Double Height)
+    public virtual Acad3DSolid AddExtrudedSolid(AcadRegion Profile, Double Height, Double TaperAngle)
+    public virtual Acad3DSolid AddExtrudedSolidAlongPath(AcadRegion Profile, Object Path)
+    public virtual AcadLeader AddLeader(Object PointsArray, AcadEntity Annotation, AcLeaderType Type)
+    public virtual AcadMText AddMText(Object InsertionPoint, Double Width, String Text)
+    public virtual AcadPoint AddPoint(Object Point)
+    public virtual AcadLWPolyline AddLightWeightPolyline(Object VerticesList)
+    public virtual AcadPolyline AddPolyline(Object VerticesList)
+    public virtual AcadRay AddRay(Object Point1, Object Point2)
+    public virtual Object AddRegion(Object ObjectList)
+    public virtual Acad3DSolid AddRevolvedSolid(AcadRegion Profile, Object AxisPoint, Object AxisDir, Double Angle)
+    public virtual AcadShape AddShape(String Name, Object InsertionPoint, Double ScaleFactor, Double RotationAngle)
+    public virtual AcadSolid AddSolid(Object Point1, Object Point2, Object point3, Object Point4)
+    public virtual Acad3DSolid AddSphere(Object Center, Double Radius)
+    public virtual AcadSpline AddSpline(Object PointsArray, Object StartTangent, Object EndTangent)
+    public virtual AcadText AddText(String TextString, Object InsertionPoint, Double Height)
+    public virtual AcadTolerance AddTolerance(String Text, Object InsertionPoint, Object Direction)
+    public virtual Acad3DSolid AddTorus(Object Center, Double TorusRadius, Double TubeRadius)
+    public virtual AcadTrace AddTrace(Object PointsArray)
+    public virtual Acad3DSolid AddWedge(Object Center, Double Length, Double Width, Double Height)
+    public virtual AcadXline AddXline(Object Point1, Object Point2)
+    public virtual AcadBlockReference InsertBlock(Object InsertionPoint, String Name, Double Xscale, Double Yscale, Double Zscale, Double Rotation, Object Password = ...)
+    public virtual AcadHatch AddHatch(Int32 PatternType, String PatternName, Boolean Associativity, Object HatchObjectType = ...)
+
+public interface AcadPdfUnderlay
+
+public class AcadPdfUnderlayClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Int32 Contrast { get; set; }
+    public Int32 Fade { get; set; }
+    public Object Position { get; set; }
+    public Double Rotation { get; set; }
+    public Double Width { get; set; }
+    public Double Height { get; set; }
+    public String UnderlayName { get; set; }
+    public String ItemName { get; set; }
+    public Boolean Monochrome { get; set; }
+    public Boolean AdjustForBackground { get; set; }
+    public Double ScaleFactor { get; set; }
+    public String File { get; set; }
+    public Boolean UnderlayVisibility { get; set; }
+    public Boolean ClippingEnabled { get; set; }
+    public AcUnderlayLayerOverrideType UnderlayLayerOverrideApplied { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void ClipBoundary(Object boundry)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+
+public interface AcadPlaneSurface
+
+public class AcadPlaneSurfaceClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public String SurfaceType { get; }
+    public Int32 UIsolineDensity { get; set; }
+    public Int32 VIsolineDensity { get; set; }
+    public String IAcadPlaneSurface2_Handle { get; }
+    public String IAcadPlaneSurface2_ObjectName { get; }
+    public Int64 IAcadPlaneSurface2_ObjectID { get; }
+    public Object IAcadPlaneSurface2_Application { get; }
+    public AcadDatabase IAcadPlaneSurface2_Database { get; }
+    public Boolean IAcadPlaneSurface2_HasExtensionDictionary { get; }
+    public Int64 IAcadPlaneSurface2_OwnerID { get; }
+    public Object IAcadPlaneSurface2_Document { get; }
+    public Int32 IAcadPlaneSurface2_ObjectID32 { get; }
+    public Int32 IAcadPlaneSurface2_OwnerID32 { get; }
+    public AcadAcCmColor IAcadPlaneSurface2_TrueColor { get; set; }
+    public String IAcadPlaneSurface2_Layer { get; set; }
+    public String IAcadPlaneSurface2_Linetype { get; set; }
+    public Double IAcadPlaneSurface2_LinetypeScale { get; set; }
+    public Boolean IAcadPlaneSurface2_Visible { get; set; }
+    public String IAcadPlaneSurface2_PlotStyleName { get; set; }
+    public ACAD_LWEIGHT IAcadPlaneSurface2_Lineweight { get; set; }
+    public AcadHyperlinks IAcadPlaneSurface2_Hyperlinks { get; }
+    public String IAcadPlaneSurface2_Material { get; set; }
+    public String IAcadPlaneSurface2_EntityName { get; }
+    public Int32 IAcadPlaneSurface2_EntityType { get; }
+    public ACAD_COLOR IAcadPlaneSurface2_color { get; set; }
+    public String IAcadPlaneSurface2_SurfaceType { get; }
+    public Int32 IAcadPlaneSurface2_UIsolineDensity { get; set; }
+    public Int32 IAcadPlaneSurface2_VIsolineDensity { get; set; }
+    public AcWireframeType WireframeType { get; set; }
+    public Int32 MaintainAssociativity { get; set; }
+    public Boolean ShowAssociativity { get; set; }
+    public Object EdgeExtensionDistances { get; set; }
+    public String EntityTransparency { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual Boolean IAcadPlaneSurface2_get_HasExtensionDictionary()
+    public virtual AcadDictionary IAcadPlaneSurface2_GetExtensionDictionary()
+    public virtual Int64 IAcadPlaneSurface2_get_OwnerID()
+    public virtual Object IAcadPlaneSurface2_get_Document()
+    public virtual void IAcadPlaneSurface2_Erase()
+    public virtual Int32 IAcadPlaneSurface2_get_ObjectID32()
+    public virtual Int32 IAcadPlaneSurface2_get_OwnerID32()
+    public virtual AcadAcCmColor IAcadPlaneSurface2_get_TrueColor()
+    public virtual void IAcadPlaneSurface2_set_TrueColor(AcadAcCmColor pColor)
+    public virtual String IAcadPlaneSurface2_get_Layer()
+    public virtual void IAcadPlaneSurface2_set_Layer(String Layer)
+    public virtual String IAcadPlaneSurface2_get_Linetype()
+    public virtual void IAcadPlaneSurface2_set_Linetype(String Linetype)
+    public virtual Double IAcadPlaneSurface2_get_LinetypeScale()
+    public virtual void IAcadPlaneSurface2_set_LinetypeScale(Double ltScale)
+    public virtual Boolean IAcadPlaneSurface2_get_Visible()
+    public virtual void IAcadPlaneSurface2_set_Visible(Boolean bVisible)
+    public virtual Object IAcadPlaneSurface2_ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object IAcadPlaneSurface2_ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void IAcadPlaneSurface2_Highlight(Boolean HighlightFlag)
+    public virtual Object IAcadPlaneSurface2_Copy()
+    public virtual void IAcadPlaneSurface2_Move(Object FromPoint, Object ToPoint)
+    public virtual void IAcadPlaneSurface2_Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void IAcadPlaneSurface2_Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object IAcadPlaneSurface2_Mirror(Object Point1, Object Point2)
+    public virtual Object IAcadPlaneSurface2_Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void IAcadPlaneSurface2_ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void IAcadPlaneSurface2_TransformBy(Object TransformationMatrix)
+    public virtual void IAcadPlaneSurface2_Update()
+    public virtual void IAcadPlaneSurface2_GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IAcadPlaneSurface2_IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual String IAcadPlaneSurface2_get_PlotStyleName()
+    public virtual void IAcadPlaneSurface2_set_PlotStyleName(String plotStyle)
+    public virtual ACAD_LWEIGHT IAcadPlaneSurface2_get_Lineweight()
+    public virtual void IAcadPlaneSurface2_set_Lineweight(ACAD_LWEIGHT Lineweight)
+    public virtual AcadHyperlinks IAcadPlaneSurface2_get_Hyperlinks()
+    public virtual String IAcadPlaneSurface2_get_Material()
+    public virtual void IAcadPlaneSurface2_set_Material(String Material)
+    public virtual String IAcadPlaneSurface2_get_EntityName()
+    public virtual Int32 IAcadPlaneSurface2_get_EntityType()
+    public virtual ACAD_COLOR IAcadPlaneSurface2_get_color()
+    public virtual void IAcadPlaneSurface2_set_color(ACAD_COLOR color)
+    public virtual String IAcadPlaneSurface2_get_SurfaceType()
+    public virtual Int32 IAcadPlaneSurface2_get_UIsolineDensity()
+    public virtual void IAcadPlaneSurface2_set_UIsolineDensity(Int32 density)
+    public virtual Int32 IAcadPlaneSurface2_get_VIsolineDensity()
+    public virtual void IAcadPlaneSurface2_set_VIsolineDensity(Int32 density)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual String IAcadPlaneSurface2_get_Handle()
+    public virtual String IAcadPlaneSurface2_get_ObjectName()
+    public virtual void IAcadPlaneSurface2_GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void IAcadPlaneSurface2_SetXData(Object XDataType, Object XDataValue)
+    public virtual void IAcadPlaneSurface2_Delete()
+    public virtual Int64 IAcadPlaneSurface2_get_ObjectID()
+    public virtual Object IAcadPlaneSurface2_get_Application()
+    public virtual AcadDatabase IAcadPlaneSurface2_get_Database()
+
+public interface AcadPlot
+
+public class AcadPlotClass : __ComObject
+    public IAcadApplication Application { get; }
+    public Boolean QuietErrorMode { get; set; }
+    public Int32 NumberOfCopies { get; set; }
+    public Boolean BatchPlotProgress { get; set; }
+    public virtual void DisplayPlotPreview(AcPreviewMode Preview)
+    public virtual Boolean PlotToFile(String plotFile, Object plotConfig = ...)
+    public virtual Boolean PlotToDevice(Object plotConfig = ...)
+    public virtual void SetLayoutsToPlot(Object layoutList)
+    public virtual void StartBatchMode(Int32 entryCount)
+
+public interface AcadPlotConfiguration
+
+public class AcadPlotConfigurationClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public String Name { get; set; }
+    public String ConfigName { get; set; }
+    public String CanonicalMediaName { get; set; }
+    public AcPlotPaperUnits PaperUnits { get; set; }
+    public Boolean PlotViewportBorders { get; set; }
+    public Boolean ShowPlotStyles { get; set; }
+    public AcPlotRotation PlotRotation { get; set; }
+    public Boolean CenterPlot { get; set; }
+    public Boolean PlotHidden { get; set; }
+    public AcPlotType PlotType { get; set; }
+    public String ViewToPlot { get; set; }
+    public Boolean UseStandardScale { get; set; }
+    public AcPlotScale StandardScale { get; set; }
+    public Boolean ScaleLineweights { get; set; }
+    public Boolean PlotWithLineweights { get; set; }
+    public Boolean PlotViewportsFirst { get; set; }
+    public String StyleSheet { get; set; }
+    public Object PlotOrigin { get; set; }
+    public Boolean PlotWithPlotStyles { get; set; }
+    public Boolean ModelType { get; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual Object GetPlotStyleTableNames()
+    public virtual void RefreshPlotDeviceInfo()
+    public virtual String GetLocaleMediaName(String Name)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual void GetCustomScale(Double Numerator, Double Denominator)
+    public virtual void SetCustomScale(Double Numerator, Double Denominator)
+    public virtual void GetPaperMargins(Object LowerLeft, Object UpperRight)
+    public virtual void GetPaperSize(Double Width, Double Height)
+    public virtual void GetWindowToPlot(Object LowerLeft, Object UpperRight)
+    public virtual void SetWindowToPlot(Object LowerLeft, Object UpperRight)
+    public virtual void CopyFrom(AcadPlotConfiguration pPlotConfig)
+    public virtual Object GetCanonicalMediaNames()
+    public virtual Object GetPlotDeviceNames()
+
+public interface AcadPlotConfigurations
+
+public class AcadPlotConfigurationsClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public Int32 Count { get; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual AcadPlotConfiguration Item(Object Index)
+    public virtual IEnumerator GetEnumerator()
+    public virtual AcadPlotConfiguration Add(String Name, Object ModelType = ...)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+
+public interface AcadPoint
+
+public class AcadPointClass : __ComObject
+    public String Handle { get; }
+    public String ObjectName { get; }
+    public Int64 ObjectID { get; }
+    public Object Application { get; }
+    public AcadDatabase Database { get; }
+    public Boolean HasExtensionDictionary { get; }
+    public Int64 OwnerID { get; }
+    public Object Document { get; }
+    public Int32 ObjectID32 { get; }
+    public Int32 OwnerID32 { get; }
+    public AcadAcCmColor TrueColor { get; set; }
+    public String Layer { get; set; }
+    public String Linetype { get; set; }
+    public Double LinetypeScale { get; set; }
+    public Boolean Visible { get; set; }
+    public String PlotStyleName { get; set; }
+    public ACAD_LWEIGHT Lineweight { get; set; }
+    public AcadHyperlinks Hyperlinks { get; }
+    public String Material { get; set; }
+    public String EntityName { get; }
+    public Int32 EntityType { get; }
+    public ACAD_COLOR color { get; set; }
+    public Object Coordinates { get; set; }
+    public Object Normal { get; set; }
+    public Double Thickness { get; set; }
+    public String IAcadPoint2_Handle { get; }
+    public String IAcadPoint2_ObjectName { get; }
+    public Int64 IAcadPoint2_ObjectID { get; }
+    public Object IAcadPoint2_Application { get; }
+    public AcadDatabase IAcadPoint2_Database { get; }
+    public Boolean IAcadPoint2_HasExtensionDictionary { get; }
+    public Int64 IAcadPoint2_OwnerID { get; }
+    public Object IAcadPoint2_Document { get; }
+    public Int32 IAcadPoint2_ObjectID32 { get; }
+    public Int32 IAcadPoint2_OwnerID32 { get; }
+    public AcadAcCmColor IAcadPoint2_TrueColor { get; set; }
+    public String IAcadPoint2_Layer { get; set; }
+    public String IAcadPoint2_Linetype { get; set; }
+    public Double IAcadPoint2_LinetypeScale { get; set; }
+    public Boolean IAcadPoint2_Visible { get; set; }
+    public String IAcadPoint2_PlotStyleName { get; set; }
+    public ACAD_LWEIGHT IAcadPoint2_Lineweight { get; set; }
+    public AcadHyperlinks IAcadPoint2_Hyperlinks { get; }
+    public String IAcadPoint2_Material { get; set; }
+    public String IAcadPoint2_EntityName { get; }
+    public Int32 IAcadPoint2_EntityType { get; }
+    public ACAD_COLOR IAcadPoint2_color { get; set; }
+    public Object IAcadPoint2_Coordinates { get; set; }
+    public Object IAcadPoint2_Normal { get; set; }
+    public Double IAcadPoint2_Thickness { get; set; }
+    public String EntityTransparency { get; set; }
+    public event IAcadObjectEvents_ModifiedEventHandler Modified
+    public virtual AcadDatabase IAcadPoint2_get_Database()
+    public virtual Boolean IAcadPoint2_get_HasExtensionDictionary()
+    public virtual AcadDictionary IAcadPoint2_GetExtensionDictionary()
+    public virtual Int64 IAcadPoint2_get_OwnerID()
+    public virtual Object IAcadPoint2_get_Document()
+    public virtual void IAcadPoint2_Erase()
+    public virtual Int32 IAcadPoint2_get_ObjectID32()
+    public virtual Int32 IAcadPoint2_get_OwnerID32()
+    public virtual AcadAcCmColor IAcadPoint2_get_TrueColor()
+    public virtual void IAcadPoint2_set_TrueColor(AcadAcCmColor pColor)
+    public virtual String IAcadPoint2_get_Layer()
+    public virtual void IAcadPoint2_set_Layer(String Layer)
+    public virtual String IAcadPoint2_get_Linetype()
+    public virtual void IAcadPoint2_set_Linetype(String Linetype)
+    public virtual Double IAcadPoint2_get_LinetypeScale()
+    public virtual void IAcadPoint2_set_LinetypeScale(Double ltScale)
+    public virtual Boolean IAcadPoint2_get_Visible()
+    public virtual void IAcadPoint2_set_Visible(Boolean bVisible)
+    public virtual Object IAcadPoint2_ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object IAcadPoint2_ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void IAcadPoint2_Highlight(Boolean HighlightFlag)
+    public virtual Object IAcadPoint2_Copy()
+    public virtual void IAcadPoint2_Move(Object FromPoint, Object ToPoint)
+    public virtual void IAcadPoint2_Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void IAcadPoint2_Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object IAcadPoint2_Mirror(Object Point1, Object Point2)
+    public virtual Object IAcadPoint2_Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void IAcadPoint2_ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void IAcadPoint2_TransformBy(Object TransformationMatrix)
+    public virtual void IAcadPoint2_Update()
+    public virtual void IAcadPoint2_GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IAcadPoint2_IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual String IAcadPoint2_get_PlotStyleName()
+    public virtual void IAcadPoint2_set_PlotStyleName(String plotStyle)
+    public virtual ACAD_LWEIGHT IAcadPoint2_get_Lineweight()
+    public virtual void IAcadPoint2_set_Lineweight(ACAD_LWEIGHT Lineweight)
+    public virtual AcadHyperlinks IAcadPoint2_get_Hyperlinks()
+    public virtual String IAcadPoint2_get_Material()
+    public virtual void IAcadPoint2_set_Material(String Material)
+    public virtual String IAcadPoint2_get_EntityName()
+    public virtual Int32 IAcadPoint2_get_EntityType()
+    public virtual ACAD_COLOR IAcadPoint2_get_color()
+    public virtual void IAcadPoint2_set_color(ACAD_COLOR color)
+    public virtual Object IAcadPoint2_get_Coordinates()
+    public virtual void IAcadPoint2_set_Coordinates(Object Coordinates)
+    public virtual Object IAcadPoint2_get_Normal()
+    public virtual void IAcadPoint2_set_Normal(Object Normal)
+    public virtual Double IAcadPoint2_get_Thickness()
+    public virtual void IAcadPoint2_set_Thickness(Double Thickness)
+    public virtual void add_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void remove_Modified(IAcadObjectEvents_ModifiedEventHandler )
+    public virtual void GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void SetXData(Object XDataType, Object XDataValue)
+    public virtual void Delete()
+    public virtual AcadDictionary GetExtensionDictionary()
+    public virtual void Erase()
+    public virtual Object ArrayPolar(Int32 NumberOfObjects, Double AngleToFill, Object CenterPoint)
+    public virtual Object ArrayRectangular(Int32 NumberOfRows, Int32 NumberOfColumns, Int32 NumberOfLevels, Double DistBetweenRows, Double DistBetweenCols, Double DistBetweenLevels)
+    public virtual void Highlight(Boolean HighlightFlag)
+    public virtual Object Copy()
+    public virtual void Move(Object FromPoint, Object ToPoint)
+    public virtual void Rotate(Object BasePoint, Double RotationAngle)
+    public virtual void Rotate3D(Object Point1, Object Point2, Double RotationAngle)
+    public virtual Object Mirror(Object Point1, Object Point2)
+    public virtual Object Mirror3D(Object Point1, Object Point2, Object point3)
+    public virtual void ScaleEntity(Object BasePoint, Double ScaleFactor)
+    public virtual void TransformBy(Object TransformationMatrix)
+    public virtual void Update()
+    public virtual void GetBoundingBox(Object MinPoint, Object MaxPoint)
+    public virtual Object IntersectWith(Object IntersectObject, AcExtendOption option)
+    public virtual String IAcadPoint2_get_Handle()
+    public virtual String IAcadPoint2_get_ObjectName()
+    public virtual void IAcadPoint2_GetXData(String AppName, Object XDataType, Object XDataValue)
+    public virtual void IAcadPoint2_SetXData(Object XDataType, Object XDataValue)
+    public virtual void IAcadPoint2_Delete()
+    public virtual Int64 IAcadPoint2_get_ObjectID()
+    public virtual Object IAcadPoint2_get_Application()
+
+public interface AcadPointCloud
+

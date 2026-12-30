@@ -1,0 +1,1770 @@
+﻿// Topomatic.Glg.Core.txt (часть 1)
+// Topomatic.Glg.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Glg.Core ===
+
+public static class ExpImpExtensions
+    public static void AddAttribute(XmlNode node, String name, Boolean value)
+    public static void AddAttribute(XmlNode node, String name, Int32 value)
+    public static void AddAttribute(XmlNode node, String name, Double value)
+    public static void AddAttribute(XmlNode node, String name, String value)
+    public static String GetAttribute(XmlNode node, String name, String defaultValue)
+    public static Int32 GetAttribute(XmlNode node, String name, Int32 defaultValue)
+    public static UInt32 GetAttribute(XmlNode node, String name, UInt32 defaultValue)
+    public static Double GetAttribute(XmlNode node, String name, Double defaultValue)
+    public static Boolean GetAttribute(XmlNode node, String name, Boolean defaultValue)
+    public static void SaveToXml(TypedObject typedObject, XmlNode node)
+    public static void LoadFromXml(TypedObject typedObject, XmlNode node)
+    public static Boolean FindSta(Alignment alg, UInt32 p, Int32 index)
+    public static String GenerateValidNumber(String number, HashSet<String> existingNumbers)
+
+public class GlgBoreholeAlgDwlEditor : MockupDwlEditor
+    public GlgBoreholeAlgDwlEditor()
+    protected virtual MockupLayer CreateMockupLayer(IProjectModel model)
+    protected virtual void OnOpenWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual void OnCloseWindow(IFramableDocumentWindow window, IProjectModel model)
+
+public class GlgBoreholeGlobalDwlEditor : MockupDwlEditor
+    public GlgBoreholeGlobalDwlEditor()
+    protected virtual MockupLayer CreateMockupLayer(IProjectModel model)
+    protected virtual void OnOpenWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual void OnCloseWindow(IFramableDocumentWindow window, IProjectModel model)
+
+public class GlgConePenetrationTestAlgDwlEditor : MockupDwlEditor
+    public GlgConePenetrationTestAlgDwlEditor()
+    protected virtual MockupLayer CreateMockupLayer(IProjectModel model)
+    protected virtual void OnOpenWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual void OnCloseWindow(IFramableDocumentWindow window, IProjectModel model)
+
+public class GlgCoreModule : PluginInitializator
+    public GlgCoreModule()
+    public String SerializationKey { get; }
+    public virtual void Initialize(PluginFactory factory)
+    public GlgBoreholeAlgDwlEditor GlgCreateDwlEditor()
+    public GlgConePenetrationTestAlgDwlEditor GlgCreateCptDwlEditor()
+    public GlgBoreholeGlobalDwlEditor GlgCreateGlobalBoreholeDwlEditor()
+    public GlgSectionDwlEditor GlgCreateSectionDwlEditor()
+    public static String GenerateLabItems(String pathid)
+
+public sealed class GlgCorePluginHost : PluginHostInitializator
+    public GlgCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public class GlgSectionDwlEditor : MockupDwlEditor
+    public GlgSectionDwlEditor()
+    protected virtual MockupLayer CreateMockupLayer(IProjectModel model)
+    protected virtual void OnOpenWindow(IFramableDocumentWindow window, IProjectModel model)
+    protected virtual void OnCloseWindow(IFramableDocumentWindow window, IProjectModel model)
+
+=== namespace Topomatic.Glg.Core.Design ===
+
+public class DigitsAfterPointEditor : StandardValueEditor
+    public DigitsAfterPointEditor()
+    protected virtual IEnumerable OnGetStandardValues(IPropertyTypeDescriptorContext context)
+
+=== namespace Topomatic.Glg.Core.Dialogs ===
+
+public enum QuestionBoxResult
+    Yes = 0
+    YesToAll = 1
+    No = 2
+    NoToAll = 3
+
+public class SelectOrCreateRelativeReferenceDlg : SimpleDlg
+    public SelectOrCreateRelativeReferenceDlg()
+    protected virtual void DoInit()
+    protected virtual Boolean DoCommit()
+    public static Boolean SelectReference(GeologyRelativeReferences references, GeologyRelativeReference selected)
+    protected virtual void Dispose(Boolean disposing)
+
+public class GetLabTableTemplateDlg.
+
+    public GetLabTableTemplateDlg.
+()
+    public String 
+()
+    public void 
+(String )
+    public LabTable 
+()
+    public void 
+(LabTable )
+
+=== namespace Topomatic.Glg.Core.ExpImp.CredoImpExp ===
+
+public static class DocumentExtensions
+    public static XmlDocument ToXmlDocument(XDocument xDocument)
+    public static XDocument ToXDocument(XmlDocument xmlDocument)
+
+=== namespace Topomatic.Glg.Core.Plt ===
+
+public enum AbsElevsLocation
+    None = 0
+    Left = 1
+    Right = 2
+
+public enum AssaysLocation
+    Left = 1
+    Right = 2
+
+public enum BoreholeGroundDepthsAlign
+    Bottom = -1
+    Middle = 0
+    Top = 1
+
+public enum BoreholesNumbersLocation
+    TopHorizontal = 0
+    BottomVertical = 1
+    AboveHeader = 2
+    None = 3
+
+public enum CipherEdgingType
+    Ellipses = 0
+    Circles = 1
+
+public enum CrsGroundNoteLocation
+    Adapting = 0
+    Centroid = 1
+    LeftPartCentroid = 2
+    RightPartCentroid = 3
+
+public enum GroundHatchColor
+    Color = 0
+    ByLayer = 1
+
+public enum GroundNotes
+    Cipher = 0
+    Cipher_Category = 1
+    Genesis_Cipher_Category = 2
+    Description_Category = 3
+    IndexNumberCircle = 4
+
+public enum GroundNumberType
+    Increment = 0
+    FromTable = 1
+
+public enum LegendGroundNameType
+    Description = 0
+    Name = 1
+
+public enum LegendType
+    Table = 0
+    AltTable = 1
+    Circles = 2
+
+public enum PrfLegendType
+    Full = 0
+    Simple = 1
+    Alternative = 2
+
+public enum WaterPlaneSignAlign
+    Left = 0
+    Right = 1
+    InHole = 2
+
+=== namespace Topomatic.Glg.Core.Plt.GlgSection ===
+
+public class SectionScaleHField : TemplateField
+    public SectionScaleHField()
+    protected virtual void OnDrawField()
+
+public class SectionScaleVField : TemplateField
+    public SectionScaleVField()
+    protected virtual void OnDrawField()
+
+=== namespace Topomatic.Glg.Core.Settings.AlignmentGeology ===
+
+public class CommonSettingsFrame : UserSettingsPanel
+    public CommonSettingsFrame(Alignment alignment, URI folderUri)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Glg.Core.Settings.GlobalGeology ===
+
+public class Borehole3DSettingsFrame : UserSettingsPanel
+    public Borehole3DSettingsFrame(Geology3DStyle style)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class CommonSettingsFrame : UserSettingsPanel
+    public CommonSettingsFrame(GeologyModel geologyModel)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class ConePenetrationTestCommonSettingsFrame : UserSettingsPanel
+    public ConePenetrationTestCommonSettingsFrame(GeologyTestCommonStyle style)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class Ground3DSettingsFrame : UserSettingsPanel
+    public Ground3DSettingsFrame(Geology3DStyle style)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class ImpellerTestCommonSettingsFrame : UserSettingsPanel
+    public ImpellerTestCommonSettingsFrame(GeologyTestCommonStyle style)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class Water3DSettingsFrame : UserSettingsPanel
+    public Water3DSettingsFrame(Geology3DStyle style)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace 
+ ===
+
+public class 
+.
+
+    public const String 
+ = УГВ
+    public const String 
+ = Вид в окне плана
+    public 
+.
+()
+    public static 
+.
+.
+ 
+(XmlDocument , String )
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+    nested: 
+
+
+public struct 
+.
+.
+
+    public String 
+
+    public String 
+
+    public String 
+
+
+public interface 
+.
+.
+
+    public 
+.
+.
+ ParentGeology { get; }
+
+public class 
+.
+.
+
+    public 
+.
+.
+.
+ 
+
+    public 
+.
+.
+.
+ 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode )
+    public void 
+(XmlNode )
+    nested: 
+
+
+public class 
+.
+.
+.
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+    public 
+.
+.
+.
+()
+
+public class 
+.
+.
+
+    public 
+.
+.
+.
+ 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode )
+    public void 
+(XmlNode )
+    nested: 
+
+
+public class 
+.
+.
+.
+
+    public String 
+
+    public Int32 
+
+    public Double 
+
+    public Int32 
+
+    public Double 
+
+    public Double 
+
+    public Double 
+
+    public 
+.
+.
+.
+()
+
+public class 
+.
+.
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(String , String , Dictionary<
+.
+.
+, String> dic)
+    public void 
+(XmlNode )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(String , String )
+    public virtual Int32 GetHashCode()
+    public Boolean Equals(
+.
+.
+ )
+    public virtual Boolean Equals(Object )
+
+public class 
+.
+.
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+()
+    public void 
+(XmlNode )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public Double 
+
+    public Nullable<Double> 
+
+    public 
+.
+.
+(Double , Nullable<Double> y)
+    public virtual Int32 GetHashCode()
+    public Boolean Equals(
+.
+.
+ )
+    public virtual Boolean Equals(Object )
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(Double , Nullable<Double> yDepth, Dictionary<
+.
+.
+, String> dic)
+
+public static class 
+.
+.
+
+    public static void 
+(XmlNode , 
+.
+.
+ )
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(Double , Nullable<Double> yDepth, Dictionary<
+.
+.
+, String> dic)
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(Double , Nullable<Double> yDepth, Dictionary<
+.
+.
+, String> dic)
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(Double , Nullable<Double> yDepth, Dictionary<
+.
+.
+, String> dic)
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(Double , Nullable<Double> yDepth, Dictionary<
+.
+.
+, String> dic)
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(Double , Nullable<Double> yDepth, Dictionary<
+.
+.
+, String> dic)
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(Double , Nullable<Double> yDepth, Dictionary<
+.
+.
+, String> dic)
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(Double , Nullable<Double> yDepth, Dictionary<
+.
+.
+, String> dic)
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(Double , Nullable<Double> yDepth, Dictionary<
+.
+.
+, String> dic)
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+
+public struct 
+.
+.
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(String , String )
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public Boolean 
+
+    public String 
+
+    public Nullable<
+.
+.
+> 
+
+    public Nullable<
+.
+.
+> 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(Double , Nullable<Double> yDepth, Dictionary<
+.
+.
+, String> dic)
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+    public 
+.
+.
+ 
+()
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ , 
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(Double , Nullable<Double> yDepth, Dictionary<
+.
+.
+, String> dic)
+    public String 
+()
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ , 
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public String 
+
+    public Boolean 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ , 
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public 
+.
+.
+ 
+()
+    public void 
+(Double , Nullable<Double> yDepth, Dictionary<
+.
+.
+, String> dic)
+    public String 
+()
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ , 
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public Int32 
+()
+    public 
+.
+.
+ 
+(Int32 )
+    public void 
+()
+
+public class 
+.
+.
+
+    public 
+.
+.
+ 
+
+    public 
+.
+.
+ 
+
+    public Dictionary<String, 
+.
+.
+> 
+
+    public Dictionary<String, 
+.
+.
+> 
+
+    public 
+.
+.
+()
+    public Boolean 
+(String )
+    public Boolean 
+(String )
+    public void 
+(String )
+    public void 
+(String )
+    public void 
+(XmlNode )
+    public void 
+(XmlNode )
+    public void 
+(XmlDocument )
+    public void 
+(XmlDocument )
+    public void 
+(String )
+    public void 
+(String )
+
+public class 
+.
+.
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public String 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public void 
+(XmlNode , Int32 )
+    public void 
+(XmlNode )
+
+public class 
+.
+.
+
+    public List<
+.
+.
+> 
+
+    public Dictionary<Ground, String> 
+
+    public Dictionary<String, Ground> 
+
+    public 
+.
+.
+(
+.
+.
+ )
+    public 
+.
+.
+ ParentGeology { get; }
+    public Int32 
+()
+    public 
+.
+.
+ 
+(Int32 )
+    public void 
+()
+    public void 
+(XmlNode )
+    public void 
+(XmlNode )
+
+public struct 
+.
+
+    public String 
+
+    public Double 
+
+    public Double 
+
+    public Int32 
+
+    public String 
+
+    public String 
+
+
+public class 
+.
+
+    public String 
+
+    public String 
+
+    public GroundState 
+
+    public GroundDensity 
+
+    public GroundSubsidence 
+
+    public 
+.
+()
+
+public struct 
+.
+
+    public 
+.
+.
+.
+ 
+
+    public 
+.
+.
+.
+ 
+
+    public Borehole 
+
+    public static 
+.
+ 
+(Borehole )
+    public static 
+.
+ 
+(IStationingCurve , String , Vector3D , Borehole )
+
+=== namespace 
+ ===
+
+public enum 
+.
+
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public UInt32 
+
+    public UInt32 
+
+    public 
+.
+(ReferenceValue )
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object )
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public Double 
+
+    public Boolean 
+

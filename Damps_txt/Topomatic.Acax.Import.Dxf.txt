@@ -1,0 +1,67 @@
+﻿// Topomatic.Acax.Import.Dxf.txt (часть 1)
+// Topomatic.Acax.Import.Dxf, версия 16.0.67.40
+
+=== namespace Topomatic.Acax.Import.Dxf ===
+
+public static class AcaxImporter
+    public Boolean SupportDwg { get; }
+    public static void ImportDwg(Drawing drawing, Stream stream)
+    public static void ImportDwg(Drawing drawing, Stream stream, Boolean logging)
+    public static void ImportDxf(Drawing drawing, Stream stream)
+    public static void ImportDxf(Drawing drawing, Stream stream, Boolean logging)
+    public static void Import(Drawing drawing, String path, ProgressChangedEventHandler progress)
+    public static void Import(Drawing drawing, String path, Boolean logging, ProgressChangedEventHandler progress)
+    public static void Import(Drawing drawing, String path)
+    public static void Import(Drawing drawing, String path, Boolean logging)
+    public static void LoadUnfoundShapes(Drawing drawing)
+    public static void LoadXrefs(Drawing drawing, String path)
+    public static void LoadXref(Drawing drawing, DwgBlock block, String path, String prefix, Boolean recursive)
+    public static Boolean ImportWithDialog(Drawing drawing, String path)
+    public static Boolean ImportWithDialogMultiple(Drawing drawing)
+
+public sealed class DwrReader
+    public DwrReader()
+    public void LoadFromFile(String path, Drawing drawing)
+    public void LoadFromStream(Stream stream, Drawing drawing)
+
+public sealed class DxfReader
+    public DxfReader(Stream stream)
+    public Int32 LastCode { get; }
+    public String LastString { get; }
+    public Double LastDouble { get; }
+    public Int32 LastInt { get; }
+    public void Dispose()
+    public Int32 Read()
+    public String SkeepSection()
+    public Boolean SkeepEntity()
+
+public class InvalidDrawingException : InvalidOperationException
+    public InvalidDrawingException()
+    public InvalidDrawingException(String message)
+    public InvalidDrawingException(String message, Exception inner)
+    protected InvalidDrawingException(SerializationInfo info, StreamingContext context)
+
+public class InvalidSignatureException : InvalidDrawingException
+    public InvalidSignatureException()
+    public InvalidSignatureException(String message)
+    public InvalidSignatureException(String message, Exception inner)
+    protected InvalidSignatureException(SerializationInfo info, StreamingContext context)
+
+public class InvalidVersionException : InvalidDrawingException
+    public InvalidVersionException()
+    public InvalidVersionException(String message)
+    public InvalidVersionException(String message, Exception inner)
+    protected InvalidVersionException(SerializationInfo info, StreamingContext context)
+
+public class SimpleArray<T> : List<T>
+    public SimpleArray()
+    public void LoadFromFile(String path)
+    public virtual void LoadFromStream(Stream stream)
+    public void SaveToFile(String path)
+    public virtual void SaveToStream(Stream stream)
+
+public class UnsupportedArrayVersionException : InvalidOperationException
+    public UnsupportedArrayVersionException()
+    public UnsupportedArrayVersionException(String message)
+    public UnsupportedArrayVersionException(String message, Exception inner)
+    protected UnsupportedArrayVersionException(SerializationInfo info, StreamingContext context)

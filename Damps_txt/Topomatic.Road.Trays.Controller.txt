@@ -1,0 +1,134 @@
+﻿// Topomatic.Road.Trays.Controller.txt (часть 1)
+// Topomatic.Road.Trays.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Road.Trays.Controller ===
+
+public class DwgLinearConstructionComponentProvider : ListComponentProvider
+    public DwgLinearConstructionComponentProvider()
+    public virtual ViewButton[] GetButtons(IEnumerable items, ListComponentProvider.ComponentKey key, Boolean readOnly)
+    public virtual ListComponentProvider.ComponentKey[] GetKeys(Object instance)
+    public virtual IEnumerable GetItems(Object instance, ListComponentProvider.ComponentKey key, Boolean readOnly)
+    public virtual void OnClickButton(IEnumerable items, PropertyGrid propertyGrid, ViewButton button)
+    public virtual void OnComboboxChangeActive(IEnumerable items, PropertyGrid propertyGrid, ViewButton button, String value)
+
+public class ModulePluginHost : PluginHostInitializator
+    public ModulePluginHost()
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.Road.Trays.Controller.Sheets.DrainageTrays ===
+
+public class DrainageTrayElementRow
+    public DrainageTrayElementRow(DrainageTrayElementRowData data)
+    public String Position { get; set; }
+    public String Description { get; set; }
+    public String Document { get; set; }
+    public String Code { get; set; }
+    public String Vendor { get; set; }
+    public String Units { get; set; }
+    public String Quantity { get; set; }
+    public String Weight { get; set; }
+    public String Note { get; set; }
+
+public struct DrainageTrayElementRowData
+    public String Description { get; set; }
+    public String Document { get; set; }
+    public String Code { get; set; }
+    public String Vendor { get; set; }
+    public String Units { get; set; }
+    public Int32 Quantity { get; set; }
+    public Double Weight { get; set; }
+    public String Note { get; set; }
+
+public class DrainageTrayRow
+    public DrainageTrayRow(String name)
+    public String Name { get; set; }
+
+public class DrainageTraysSheet : TemplateSheet
+    public DrainageTraysSheet(String modelName, Drawing drawing, String[] entitiesId)
+    public String[] EntitiesId { get; }
+    public Drawing Drawing { get; }
+    protected virtual IDictionary<String, TemplateSheetSymbols> GetSheetSymbols()
+
+=== namespace Topomatic.Road.Trays.Controller.View.Dialogs ===
+
+public class EdgeTrayElementsDlg : Form
+    public EdgeTrayElementsDlg(ImElement edgeTrayElement, ImElement downThrowTrayElement)
+    public ImElement EdgeTrayElement { get; set; }
+    public ImElement DownThrowTrayElement { get; set; }
+    protected virtual void OnLoad(EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class EditElementDlg : Form
+    public EditElementDlg(ImElement element)
+    public ImElement Element { get; }
+    protected virtual void OnLoad(EventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Road.Trays.Controller.Wrappers ===
+
+public class DrainageTrayArrangementsWrapperItem : LinearConstructionArrangementsWrapperItem
+    public DrainageTrayArrangementsWrapperItem(LinearConstructionArrangementsWrapper wrapper, DrainageTrayArrangement value)
+    public ImElement ElementType { get; set; }
+    public Boolean HeightChange { get; set; }
+    public Boolean Mirrored { get; set; }
+
+public class LinearConstructionArrangementsWrapper
+    public LinearConstructionArrangementsWrapper(DwgLinearConstruction wrappedObject)
+    DwgLinearConstruction Topomatic.FoundationClasses.IWrapped<Topomatic.Road.Trays.Entities.DwgLinearConstructionEntity.DwgLinearConstruction>.WrappedObject { }
+    public Object WrappedObject { get; }
+    public Boolean IsReadOnly { get; }
+    public Boolean IsFixedSize { get; }
+    public Boolean CanCreateInstance { get; }
+    public Int32 Count { get; }
+    public Object SyncRoot { get; }
+    public Boolean IsSynchronized { get; }
+    public Boolean CanCopy { get; }
+    public Boolean CanPaste { get; }
+    public String AliasName { get; }
+    public Object Item { get; set; }
+    public void Update()
+    public Object CreateInstance()
+    public IEnumerator GetEnumerator()
+    public void CopyTo(Array array, Int32 index)
+    public Int32 Add(Object value)
+    public Boolean Contains(Object value)
+    public void Clear()
+    public Int32 IndexOf(Object value)
+    public void Insert(Int32 index, Object value)
+    public void Remove(Object value)
+    public void RemoveAt(Int32 index)
+    public void Save(Object obj, StgNode node)
+    public void Load(Object obj, StgNode node)
+    public void Dispose()
+
+public class LinearConstructionArrangementsWrapperItem
+    public LinearConstructionArrangementsWrapperItem(LinearConstructionArrangementsWrapper wrapper, LinearConstructionArrangement value)
+    public Double Station { get; set; }
+    public LinearConstructionArrangementType Type { get; set; }
+    public ArrangementLayer Layer { get; set; }
+    public ImElement Element { get; set; }
+    public String Description { get; }
+    public Double InclineAngle { get; set; }
+    public Double Offset { get; set; }
+    public Double VOffset { get; set; }
+    public Boolean Horizontal { get; set; }
+    public LinearConstructionArrangement Arrangement { get; }
+    public Int32 CompareTo(Object obj)
+    public Int32 CompareTo(LinearConstructionArrangementsWrapperItem other)
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+=== namespace 
+ ===
+
+public struct 
+.
+
+    public Vector2D 
+
+    public Double 
+
+    public Double 
+
+    public Boolean 
+

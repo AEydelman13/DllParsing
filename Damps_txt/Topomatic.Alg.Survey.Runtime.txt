@@ -1,0 +1,9 @@
+﻿// Topomatic.Alg.Survey.Runtime.txt (часть 1)
+// Topomatic.Alg.Survey.Runtime, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Survey.Runtime ===
+
+public sealed class SurveyOldBinarySerializer : AlgOldBinarySerializer
+    public SurveyOldBinarySerializer()
+    public virtual void LoadFromStream(Stream stream, Alignment alg)
+    public virtual void SaveToStream(Stream stream, Alignment alg, AlgOldBinarySerializer.ProgramType type, Int32 version)

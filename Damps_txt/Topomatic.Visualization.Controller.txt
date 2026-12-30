@@ -1,0 +1,154 @@
+﻿// Topomatic.Visualization.Controller.txt (часть 1)
+// Topomatic.Visualization.Controller, версия 16.0.67.40
+// частично: не загрузились 2 типов
+
+=== namespace Topomatic.Visualization.Controller ===
+
+public class SmdxIncludeHandler : IncludeHandler
+    public SmdxIncludeHandler(VisualizationMap map)
+    public virtual Stream Open(IncludeHandlerType includeType, String filename)
+
+public class RailwaySettings.Stoppage
+    public Double Station
+    public Double Time
+    public RailwaySettings.Stoppage()
+
+public class SurfaceCreator.SurfaceCreatorImp
+    public SurfaceCreator.SurfaceCreatorImp(BoundingBox2D bounds, VisualizationMode mode, Boolean merge)
+    public SurfaceCreator.SurfaceModel MainSurface { get; }
+    public List<SurfaceCreator.SurfaceModel> SecondarySurfaces { get; }
+    public void CreateSurfaces()
+    public void CreatePatch(BoundaryPathList boundary, Shader shader, Double smoothing, Double bump, Int32 patch, Boolean mainOnly, SemanticDataSet semantic, String layer)
+    public void Add(Object surface)
+
+public class SurfaceCreator.SurfaceEffectGroup
+    public SurfaceCreator.SurfaceEffectGroup()
+    public BoundaryPathList Boundary { get; set; }
+    public Shader Shader { get; set; }
+    public Double Smoothing { get; set; }
+    public Double Bump { get; set; }
+    public Int32 Patch { get; set; }
+    public Boolean MainOnly { get; set; }
+    public SemanticDataSet Semantic { get; set; }
+    public String Layer { get; set; }
+
+public class SurfaceCreator.SurfaceModel
+    public SurfaceCreator.SurfaceModel(Surface surface)
+    public Surface Surface { get; set; }
+    public List<SurfaceCreator.SurfaceEffectGroup> Groups { get; }
+    public Dictionary<Int32, SurfaceCreator.SurfaceEffectGroup> HardGroups { get; }
+
+public class VizualizationControllerPluginHost : PluginHostInitializator
+    public VizualizationControllerPluginHost()
+    protected virtual Type[] GetTypes()
+
+=== namespace Topomatic.Visualization.Controller.Design ===
+
+public sealed class ImElementDataStyleProvider : SemanticDataStyleProvider
+    public ImElementDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+public sealed class LinearVisualizationSemanticDataStyleProvider : SemanticDataStyleProvider
+    public LinearVisualizationSemanticDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+public sealed class PointVisualizationSemanticDataStyleProvider : SemanticDataStyleProvider
+    public PointVisualizationSemanticDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+public sealed class SmdxSemanticDataStyleProvider : SemanticDataStyleProvider
+    public SmdxSemanticDataStyleProvider()
+    public virtual SemanticNode CreateNode(SemanticRootNode root, Int32 handle)
+
+=== namespace Topomatic.Visualization.Controller.Filters ===
+
+public class ImPropertyFiltersTree.FilterItem
+    public String Filter { get; }
+    public String Path { get; }
+    public Boolean IsSystem { get; }
+
+=== namespace Topomatic.Visualization.Controller.ImpExp3D ===
+
+public class Wrapper
+    public Wrapper(GeometryModel3D model, String name, Vector3D translation, Vector3D oX, Vector3D oY, Vector3D scale)
+    public GeometryModel3D Model { get; }
+    public String Name { get; }
+    public Vector3D Translation { get; }
+    public Vector3D OX { get; }
+    public Vector3D OY { get; }
+    public Vector3D Scale { get; }
+
+public static class XmlNodeExtensions
+    public static void AddAttribute(XmlNode node, String name, Int32 value)
+    public static void AddAttribute(XmlNode node, String name, Double value)
+    public static void AddAttribute(XmlNode node, String name, String value)
+
+=== namespace Topomatic.Visualization.Controller.ImpExp3D.Fbx ===
+
+public class FBXSaver
+    protected Stream m_Stream
+    public Vector3D BasePoint
+    public Double Scale
+    public Boolean SwitchYZAxises
+    public FBXSaver()
+    public String DestinationFolder { get; }
+    public void Save(Stream stream, VisualizationMap visualizationMap)
+    public void Save(Stream stream, GeometryModel3D[] geometryModel3DList)
+    nested: Mode
+
+public enum FBXSaver.Mode
+    Text = 0
+    Binary = 1
+
+=== namespace Topomatic.Visualization.Controller.LTrees ===
+
+public struct TreeVertex.BoneIndex
+    public Int16 Bone1
+    public Int16 Bone2
+
+=== namespace Topomatic.Visualization.Controller.Road ===
+
+public enum CoreFactory.TaskId
+    Terminate = 0
+    StepTrackState = 1
+    StepCarWithoutAnimation = 2
+    StepCarWithAnimation = 3
+    SortTrack = 4
+
+=== namespace Topomatic.Visualization.Controller.Templates ===
+
+public class LinearVisualizationTemplate.CompoundDictionary
+    public LinearVisualizationTemplate.CompoundDictionary(IDictionary<String, Object> parameters)
+    public IDictionary<String, Object> Parameters { get; }
+    public ICollection<String> Keys { get; }
+    public ICollection<Object> Values { get; }
+    public Object Item { get; set; }
+    public Int32 Count { get; }
+    public Boolean IsReadOnly { get; }
+    public void Add(String key, Object value)
+    public Boolean ContainsKey(String key)
+    public Boolean Remove(String key)
+    public Boolean TryGetValue(String key, Object value)
+    public void Add(KeyValuePair<String, Object> item)
+    public void Clear()
+    public Boolean Contains(KeyValuePair<String, Object> item)
+    public void CopyTo(KeyValuePair<String, Object>[] array, Int32 arrayIndex)
+    public Boolean Remove(KeyValuePair<String, Object> item)
+    public IEnumerator<KeyValuePair<String, Object>> GetEnumerator()
+
+public class LinearSection.SectionAsset
+    public String Name
+    public String Description
+    public Vector2D[] Section
+    public LinearSection.SectionAsset()
+
+public class Vegetation.VegetationType
+    public Vegetation.VegetationType(Vegetation owner)
+    public String Texture { get; set; }
+    public SemanticDependencyProperty Height { get; }
+    public SemanticDependencyProperty Width { get; }
+    public SemanticDependencyProperty Density { get; }
+    public SemanticDependencyProperty Gravity { get; }
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public Boolean IsEmpty()

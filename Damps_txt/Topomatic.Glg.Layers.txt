@@ -1,0 +1,1000 @@
+﻿// Topomatic.Glg.Layers.txt (часть 1)
+// Topomatic.Glg.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Glg.Layers ===
+
+public static class AlignmentGeologyExtension
+    public static DynamicGeology GetDynamicGeology(Alignment alignment)
+    public static AlignmentGeology GetGeology(Alignment alignment)
+    public static AlignmentGeology FindDynamicGeology(Alignment alignment)
+    public static Section FindOtherSection(Alignment current, Alignment other, Double station)
+    public static Section FindOtherSection(Alignment current, Alignment other, Section section)
+    public static Section FindOtherSection(Alignment current, AlignmentGeology other, Double station)
+    public static Section FindOtherSection(Alignment current, AlignmentGeology other, Section section)
+    public static GeologySection FindGeologyCrossSection(AlignmentGeology geology, Section section)
+    public static ConePenetrationTest[] FindTest(BoreholeReference reference)
+
+public static class GeologyStyleExtension
+    public static DwgLayer GetLayer(GeologyLayerStyleItem style)
+    public static Boolean GetVisible(GeologyLayerStyleItem style)
+    public static void SetVisible(GeologyLayerStyleItem style, Boolean value)
+    public static Boolean GetEnable(GeologyLayerStyleItem style)
+    public static void SetEnable(GeologyLayerStyleItem style, Boolean value)
+    public static CadColor GetColor(GeologyLayerStyleItem style)
+    public static Lineweight GetLineWeight(GeologyLayerStyleItem style)
+    public static String GetNumberWithPrefix(Borehole borehole)
+    public static String GetPrefix(Borehole borehole)
+    public static String GetPrefix(ImpellerTest impellerTest)
+    public static String GetNumberWithPrefix(ImpellerTest impellerTest)
+    public static String GetPrefix(ConePenetrationTest conePenetrationTest)
+    public static String GetNumberWithPrefix(ConePenetrationTest conePenetrationTest)
+    public static GeologyPrecisionStyle GetPrecisionStyle(GeologyStyleItem geologyStyleItem)
+
+public abstract class GlgAlignmentEditableItemsController : AlgEditableItemsController
+    public GlgAlignmentEditableItemsController()
+    public GeologyLayerStyleItem GeologyStyle { get; }
+    public IGeologyReferences References { get; }
+    protected abstract void PrepareValues(AlignmentGeology geology)
+    protected abstract void ClearValues()
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    public virtual ILayer GetLayer()
+    protected virtual CadColor OnGetColor()
+
+public class GlgCrsDynamicGeologyBoreholeLayer : GlgCrsDynamicGeologyItemsLayer<GlgCrsDynamicGeologyBoreholeLayer.Wrapper>
+    public static Guid Id
+    public GlgCrsDynamicGeologyBoreholeLayer()
+    public Guid LayerGuid { get; }
+    protected virtual void FillItems(AlignmentGeology geology, IList<GlgCrsDynamicGeologyBoreholeLayer.Wrapper> values, Section section)
+    protected virtual Boolean GetLimits(GlgCrsDynamicGeologyBoreholeLayer.Wrapper obj, BoundingBox2D limits)
+    protected virtual void DrawItem(CadPen pen, GlgCrsDynamicGeologyBoreholeLayer.Wrapper item, Boolean enabled)
+    nested: Wrapper
+
+public class GlgCrsDynamicGeologyCptLayer : GlgCrsDynamicGeologyItemsLayer<GlgCrsDynamicGeologyCptLayer.Wrapper>
+    public static Guid Id
+    public GlgCrsDynamicGeologyCptLayer()
+    public Guid LayerGuid { get; }
+    protected virtual void FillItems(AlignmentGeology geology, IList<GlgCrsDynamicGeologyCptLayer.Wrapper> values, Section section)
+    protected virtual Boolean GetLimits(GlgCrsDynamicGeologyCptLayer.Wrapper obj, BoundingBox2D limits)
+    protected virtual void DrawItem(CadPen pen, GlgCrsDynamicGeologyCptLayer.Wrapper item, Boolean enabled)
+    nested: Wrapper
+
+public class GlgCrsDynamicGeologyImpellerTestLayer : GlgCrsDynamicGeologyItemsLayer<GlgCrsDynamicGeologyImpellerTestLayer.Wrapper>
+    public static Guid Id
+    public GlgCrsDynamicGeologyImpellerTestLayer()
+    public Guid LayerGuid { get; }
+    protected virtual void FillItems(AlignmentGeology geology, IList<GlgCrsDynamicGeologyImpellerTestLayer.Wrapper> values, Section section)
+    protected virtual Boolean GetLimits(GlgCrsDynamicGeologyImpellerTestLayer.Wrapper obj, BoundingBox2D limits)
+    protected virtual void DrawItem(CadPen pen, GlgCrsDynamicGeologyImpellerTestLayer.Wrapper item, Boolean enabled)
+    protected virtual void AfterAlignmentChange()
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    nested: Wrapper
+
+public abstract class GlgCrsDynamicGeologyItemsLayer<T> : AlgBaseCrossSectionLayer
+    public GlgCrsDynamicGeologyItemsLayer(String name)
+    protected AlignmentGeology OtherGeology { get; }
+    public SelectionSet SelectionSet { get; }
+    protected abstract void FillItems(AlignmentGeology geology, IList<T> values, Section section)
+    protected abstract void DrawItem(CadPen pen, T item, Boolean enabled)
+    protected abstract Boolean GetLimits(T obj, BoundingBox2D limits)
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    public void Invalidate()
+
+public class GlgCrsDynamicGeologyLayer : AlgBaseCrossSectionLayer
+    public static Guid Id
+    public GlgCrsDynamicGeologyLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    public void InvalidateDrawCache()
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    public void Invalidate()
+    nested: LayerSelectionSet
+
+public class GlgCrsDynamicGeologyLinesLayer : GlgCrsDynamicGeologyItemsLayer<GlgCrsDynamicGeologyLinesLayer.Wrapper>
+    public static Guid Id
+    public GlgCrsDynamicGeologyLinesLayer()
+    public Guid LayerGuid { get; }
+    protected virtual void FillItems(AlignmentGeology geology, IList<GlgCrsDynamicGeologyLinesLayer.Wrapper> values, Section section)
+    protected virtual Boolean GetLimits(GlgCrsDynamicGeologyLinesLayer.Wrapper obj, BoundingBox2D limits)
+    protected virtual void DrawItem(CadPen pen, GlgCrsDynamicGeologyLinesLayer.Wrapper item, Boolean enabled)
+    nested: Wrapper
+
+public abstract class GlgGlobalEditableItemsController : EditableItemsController
+    public GlgGlobalEditableItemsController()
+    public GeologyLayerStyleItem GeologyStyle { get; }
+    public virtual ILayer GetLayer()
+    protected virtual CadColor OnGetColor()
+    public abstract void BeforeModelChange()
+    public abstract void AfterModelChange(GeologyModel model)
+
+public class GlgProfileDynamicGeologyBoreholeLayer : GlgProfileDynamicGeologyItemsLayer<GlgProfileDynamicGeologyBoreholeLayer.Wrapper>
+    public static Guid Id
+    public GlgProfileDynamicGeologyBoreholeLayer()
+    public Guid LayerGuid { get; }
+    protected virtual void FillItems(AlignmentGeology geology, IList<GlgProfileDynamicGeologyBoreholeLayer.Wrapper> values)
+    protected virtual Boolean GetLimits(GlgProfileDynamicGeologyBoreholeLayer.Wrapper obj, BoundingBox2D limits)
+    protected virtual void DrawItem(CadPen pen, GlgProfileDynamicGeologyBoreholeLayer.Wrapper item, Boolean enabled)
+    nested: Wrapper
+
+public class GlgProfileDynamicGeologyCptLayer : GlgProfileDynamicGeologyItemsLayer<GlgProfileDynamicGeologyCptLayer.Wrapper>
+    public static Guid Id
+    public GlgProfileDynamicGeologyCptLayer()
+    public Guid LayerGuid { get; }
+    protected virtual void FillItems(AlignmentGeology geology, IList<GlgProfileDynamicGeologyCptLayer.Wrapper> values)
+    protected virtual Boolean GetLimits(GlgProfileDynamicGeologyCptLayer.Wrapper obj, BoundingBox2D limits)
+    protected virtual void DrawItem(CadPen pen, GlgProfileDynamicGeologyCptLayer.Wrapper item, Boolean enabled)
+    nested: Wrapper
+    nested: ProfileConePenetrationTestDrawer
+
+public class GlgProfileDynamicGeologyImpellerTestLayer : GlgProfileDynamicGeologyItemsLayer<GlgProfileDynamicGeologyImpellerTestLayer.Wrapper>
+    public static Guid Id
+    public GlgProfileDynamicGeologyImpellerTestLayer()
+    public Guid LayerGuid { get; }
+    protected virtual void FillItems(AlignmentGeology geology, IList<GlgProfileDynamicGeologyImpellerTestLayer.Wrapper> values)
+    protected virtual Boolean GetLimits(GlgProfileDynamicGeologyImpellerTestLayer.Wrapper obj, BoundingBox2D limits)
+    protected virtual void DrawItem(CadPen pen, GlgProfileDynamicGeologyImpellerTestLayer.Wrapper item, Boolean enabled)
+    protected virtual void AfterAlignmentChange()
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    nested: Wrapper
+
+public abstract class GlgProfileDynamicGeologyItemsLayer<T> : AlgLayer
+    public GlgProfileDynamicGeologyItemsLayer(String name)
+    protected AlignmentGeology OtherGeology { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected abstract void FillItems(AlignmentGeology geology, IList<T> values)
+    protected abstract void DrawItem(CadPen pen, T item, Boolean enabled)
+    protected abstract Boolean GetLimits(T obj, BoundingBox2D limits)
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    public void Invalidate()
+
+public class GlgProfileDynamicGeologyLayer : AlgLayer
+    public static Guid Id
+    public GlgProfileDynamicGeologyLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    public void InvalidateDrawCache()
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    public void Invalidate()
+    nested: LayerSelectionSet
+
+public class GlgProfileDynamicGeologyLinesLayer : GlgProfileDynamicGeologyItemsLayer<GlgProfileDynamicGeologyLinesLayer.Wrapper>
+    public static Guid Id
+    public GlgProfileDynamicGeologyLinesLayer()
+    public Guid LayerGuid { get; }
+    protected virtual void FillItems(AlignmentGeology geology, IList<GlgProfileDynamicGeologyLinesLayer.Wrapper> values)
+    protected virtual Boolean GetLimits(GlgProfileDynamicGeologyLinesLayer.Wrapper obj, BoundingBox2D limits)
+    protected virtual void DrawItem(CadPen pen, GlgProfileDynamicGeologyLinesLayer.Wrapper item, Boolean enabled)
+    nested: Wrapper
+
+public class GlgCrsDynamicGeologyLayer.LayerSelectionSet.GroundWrapper
+    public GlgCrsDynamicGeologyLayer.LayerSelectionSet.GroundWrapper(GlgCrsDynamicGeologyLayer layer, GeologyContour contour)
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public CadColor GroundColor { get; }
+    public String AreaSign { get; }
+    public Double AreaSignScale { get; }
+    public String AreaSignEx { get; }
+    public Double AreaSignExScale { get; }
+    public GeologyContour WrappedObject { get; }
+    public GlgCrsDynamicGeologyLayer Layer { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public virtual String ToString()
+
+public class GlgProfileDynamicGeologyLayer.LayerSelectionSet.GroundWrapper
+    public GlgProfileDynamicGeologyLayer.LayerSelectionSet.GroundWrapper(GlgProfileDynamicGeologyLayer layer, GeologyContour contour)
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public CadColor GroundColor { get; }
+    public String AreaSign { get; }
+    public Double AreaSignScale { get; }
+    public String AreaSignEx { get; }
+    public Double AreaSignExScale { get; }
+    public GeologyContour WrappedObject { get; }
+    public GlgProfileDynamicGeologyLayer Layer { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+    public virtual String ToString()
+
+public class GlgCrsDynamicGeologyLayer.LayerSelectionSet : SelectionSet
+    public GlgCrsDynamicGeologyLayer.LayerSelectionSet(GlgCrsDynamicGeologyLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual void Select(IEnumerable pSelSet, Boolean bFlag)
+    nested: GroundWrapper
+
+public class GlgProfileDynamicGeologyLayer.LayerSelectionSet : SelectionSet
+    public GlgProfileDynamicGeologyLayer.LayerSelectionSet(GlgProfileDynamicGeologyLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual void Select(IEnumerable pSelSet, Boolean bFlag)
+    nested: GroundWrapper
+
+public class GlgProfileDynamicGeologyCptLayer.ProfileConePenetrationTestDrawer : SectionConePenetrationTestDrawer
+    public GlgProfileDynamicGeologyCptLayer.ProfileConePenetrationTestDrawer(GlgProfileDynamicGeologyCptLayer layer)
+    public virtual void Draw(CadPen pen, Boolean enable, ConePenetrationTest conePenetrationTest, Vector2D position)
+    public virtual Boolean GetLimits(ConePenetrationTest algCptTest, BoundingBox2D limits)
+
+public class GlgCrsDynamicGeologyBoreholeLayer.Wrapper : BoreholeWrapper
+    public GlgCrsDynamicGeologyBoreholeLayer.Wrapper(GlgCrsDynamicGeologyBoreholeLayer owner, BoreholeReference reference)
+    protected Boolean ReadOnly { get; }
+    public Object Owner { get; set; }
+    public Boolean HasObliqueOffset { get; }
+    public Vector2D Position { get; set; }
+    public Section Section { get; set; }
+    public String Station { get; }
+    public Double Offset { get; }
+    public Double ObliqueOffset { get; }
+    public Double Elevation { get; }
+    public DummyType DummyType { get; }
+    public Borehole WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+
+public class GlgCrsDynamicGeologyCptLayer.Wrapper : ConePenetrationTestWrapper
+    public GlgCrsDynamicGeologyCptLayer.Wrapper(GlgCrsDynamicGeologyCptLayer owner, StationedReference reference, ConePenetrationTest cpt, Vector2D pos)
+    protected Boolean ReadOnly { get; }
+    public Object Owner { get; set; }
+    public Boolean HasObliqueOffset { get; }
+    public Section Section { get; set; }
+    public String StationStr { get; }
+    public Double Offset { get; }
+    public Double ObliqueOffset { get; }
+    public Double Elevation { get; }
+    public ConePenetrationTest WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+
+public class GlgCrsDynamicGeologyImpellerTestLayer.Wrapper : ImpellerTestWrapper
+    public GlgCrsDynamicGeologyImpellerTestLayer.Wrapper(GlgCrsDynamicGeologyImpellerTestLayer owner, ImpellerTestReference reference)
+    protected Boolean ReadOnly { get; }
+    public Object Owner { get; set; }
+    public Boolean HasObliqueOffset { get; }
+    public Vector2D Position { get; set; }
+    public Section Section { get; set; }
+    public String StationStr { get; }
+    public Double Offset { get; }
+    public Double ObliqueOffset { get; }
+    public Double Elevation { get; }
+    public ImpellerTest WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+
+public class GlgProfileDynamicGeologyBoreholeLayer.Wrapper : BoreholeWrapper
+    public GlgProfileDynamicGeologyBoreholeLayer.Wrapper(GlgProfileDynamicGeologyBoreholeLayer owner, BoreholeReference reference)
+    protected Boolean ReadOnly { get; }
+    public Object Owner { get; set; }
+    public Double Station { get; }
+    public Boolean IsDummy { get; }
+    public String StationStr { get; }
+    public Double Offset { get; }
+    public Double Elevation { get; }
+    public DummyType DummyType { get; }
+    public Boolean IsFictive { get; }
+    public Borehole WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+
+public class GlgProfileDynamicGeologyCptLayer.Wrapper : ConePenetrationTestWrapper
+    public GlgProfileDynamicGeologyCptLayer.Wrapper(GlgProfileDynamicGeologyCptLayer owner, ConePenetrationTest test, Vector2D pos, Double station, Double offset, Double elevation)
+    protected Boolean ReadOnly { get; }
+    public Object Owner { get; set; }
+    public Double Station { get; }
+    public String StationStr { get; }
+    public Double Offset { get; }
+    public Double Elevation { get; }
+    public ConePenetrationTest WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+
+public class GlgProfileDynamicGeologyImpellerTestLayer.Wrapper : ImpellerTestWrapper
+    public GlgProfileDynamicGeologyImpellerTestLayer.Wrapper(GlgProfileDynamicGeologyImpellerTestLayer owner, ImpellerTest test, Double station, Double offset, Double elevation)
+    protected Boolean ReadOnly { get; }
+    public Object Owner { get; set; }
+    public Double Station { get; }
+    public String StationStr { get; }
+    public Double Offset { get; }
+    public Double Elevation { get; }
+    public ImpellerTest WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+
+public class GlgProfileDynamicGeologyLinesLayer.Wrapper
+    public GlgProfileDynamicGeologyLinesLayer.Wrapper(GlgProfileDynamicGeologyLinesLayer owner, GeologyLine line)
+    public Object Owner { get; set; }
+    public UpdatableTypedObjectWrapper TypedObjectWrapper { get; }
+    public CadColor Color { get; }
+    public GeologyLine WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+
+public class GlgCrsDynamicGeologyLinesLayer.Wrapper
+    public GlgCrsDynamicGeologyLinesLayer.Wrapper(GlgCrsDynamicGeologyLinesLayer owner, GeologyLine line)
+    public Object Owner { get; set; }
+    public UpdatableTypedObjectWrapper TypedObjectWrapper { get; }
+    public CadColor Color { get; }
+    public GeologyLine WrappedObject { get; }
+    Object Topomatic.FoundationClasses.IWrapped.WrappedObject { }
+
+=== namespace Topomatic.Glg.Layers.Design ===
+
+public class BulkWaterLevelTypeEnumConverter : BaseEnumConverter
+    public BulkWaterLevelTypeEnumConverter()
+
+public sealed class ElevationGlobalEditor : PropertyEditor
+    public ElevationGlobalEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Image[] GetCustomButtons(IPropertyTypeDescriptorContext context, Int32 size)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public sealed class ElevationGlobalEditorAttribute : PropertyEditorAttribute
+    public ElevationGlobalEditorAttribute()
+
+public interface IElevationCalcer
+    public Double Station { get; }
+    public Double Offset { get; }
+
+public sealed class SondeTypeConverter : BaseEnumConverter
+    public SondeTypeConverter()
+
+=== namespace Topomatic.Glg.Layers.Drawers ===
+
+public static class AlgImpellerTestDrawer
+    public static DwgMText GetCaptionText(ImpellerTest impellerTest, Double elevation, GeologySectionStyleItem style)
+    public static void DrawImpellerTest(CadPen pen, GeologySectionStyleItem sectionStyle, Boolean enable, ImpellerTest impellerTest, Double elevation, Double screenRatio)
+    public static Boolean GetLimits(ImpellerTest impellerTest, GeologySectionStyle sectionStyle, Double screenRatio, BoundingBox2D limits)
+
+public class AlignmentImpellerTestDrawer
+    public AlignmentImpellerTestDrawer()
+    public GeologySectionStyle SectionStyle { get; set; }
+    public CadView CadView { get; set; }
+    public void DrawImpellerTest(CadPen pen, Boolean enable, ImpellerTest impellerTest, Double elevation, Double screenRatio)
+    protected Boolean GetLimits(ImpellerTest impellerTest, Double screenRatio, BoundingBox2D limits)
+    public void Draw(CadPen pen, Boolean enable, ImpellerTest impellerTest, Vector2D position)
+    public Boolean GetLimits(ImpellerTest impellerTest, Vector2D position, BoundingBox2D limits)
+
+public abstract class BaseBoreholeDrawer
+    protected BaseBoreholeDrawer()
+    protected void DrawBorehole(CadPen pen, Boolean enable, Borehole borehole, BoreholeSectionStyle sectionStyle, Double elevation, Double screenRatio, Boolean isDummy)
+    protected void DrawBorehole(CadPen pen, Boolean enable, Borehole borehole, BoreholeSectionStyle sectionStyle, Double elevation, Double screenRatio, Boolean isDummy, CadColor numberColor)
+    protected Boolean GetLimits(Borehole borehole, BoreholeSectionStyle sectionStyle, Double elevation, Double screenRatio, BoundingBox2D limits)
+    public abstract void Draw(CadPen pen, Boolean enable, Borehole borehole, Vector2D position, Double boreholeElevation, Boolean isDummy)
+    public abstract Boolean GetLimits(Borehole borehole, Vector2D position, BoundingBox2D limits)
+
+public static class BoreholeDrawerUtils
+    public static void DrawAssays(CadPen pen, BoreholeSectionStyle sectionStyle, Boolean enable, IEnumerable<Assay> assays, Double screenRatio, List<KeyValuePair<Double, Double>> list)
+    public static void DrawWaterLevels(CadPen pen, BoreholeSectionStyle sectionStyle, Borehole borehole, Boolean enable, Double elevation, Double width, Double screenRatio)
+    public static void AddFrostLevelTextBounds(BoreholeSectionStyle sectionStyle, Double bhElevation, Double depth, Double width, Double screenRatio, BoundingBox2D limits)
+    public static DwgText GetFrostLevelText(BoreholeSectionStyle sectionStyle, Double bhElevation, Double depth, Double width, Double screenRatio)
+    public static void DrawSeasonPlane(CadPen pen, BoreholeSectionStyle sectionStyle, Boolean enable, Double elevation, Double depth, Double width, Double screenRatio, Boolean isFrost)
+    public static void DrawPermanentFrostLine(CadPen pen, BoreholeSectionStyle sectionStyle, Boolean enable, Double elevation, Double depth, Double width, Double screenRatio, Boolean topBorder)
+    public static void DrawCaption(CadPen pen, Boolean enable, Borehole borehole, Double elevation, BoreholeSectionStyle style, CadColor numberColor)
+    public static Boolean GetLimits(Borehole borehole, BoreholeSectionStyle sectionStyle, Double elevation, Double screenRatio, Boolean extended, BoundingBox2D limits)
+
+public class GeologyLineDrawer
+    public GeologyLineDrawer(Object parent, Double scale)
+    public void DrawLine(GeologyLine line, CadPen pen, Boolean enable)
+
+public static class PlanBoreholeDrawer
+    public static void Draw(CadPen pen, Vector2D position, GeologyPlanStyleItem style, Double annotationScale, Borehole borehole)
+    public static BoundingBox2D GetGeneralBounds(Vector2D position, GeologyPlanStyleItem style, Double annotationScale, Borehole borehole)
+    public static BoundingBox2D GetBounds(Vector2D position, GeologyPlanStyleItem style, Double angle, Double annotationScale, Borehole borehole)
+    public static BoundingBox2D GetWaterPlaneTextBounds(Vector2D position, GeologyPlanStyleItem style, Double annotationScale, BoreholeWaterPlaneLevel boreholeWaterPlaneLevel)
+    public static void Layout(DwgBlock block, Double angle, Vector2D position, Single bigRadius, Double annotationScale, Borehole borehole)
+    public static void DrawLine(DeviceContext dc, BoreholeTable table, GeologyStructureLine line)
+
+public static class PlanConePenetrationTestDrawer
+    public static void Draw(CadPen pen, Boolean enable, Vector2D position, Single signSize, Double annotationScale)
+    public static ConePenetrationTest FindTest(IGeologyReferences references, ConePenetrationReferenceEditableItemKey key)
+    public static Boolean TryGetPos(IGeologyReferences references, ConePenetrationReferenceEditableItemKey key, Double annotationScale, Vector3D pos)
+    public static Boolean TryGetPos(BoreholeTable boreholeTable, ConePenetrationTestTable cptTable, GlobalGeologyStyle style, ConePenetrationEditableItemKey key, Double annotationScale, Vector3D pos)
+    public static Boolean TryGetBoreholeCptPos(Alignment alignment, AlignmentGeologyStyle style, BoreholeReference reference, Double annotationScale, Int32 indexInBorehole, Vector3D pos)
+    public static Vector3D GetBoreholeCptPos(GlobalGeologyStyle style, Borehole borehole, Double annotationScale, Int32 indexInBorehole)
+    public static Boolean TryGetCptPos(Alignment alignment, ConePenetrationTestReference reference, Vector3D pos)
+    public static BoundingBox2D GetBounds(Vector2D position, Double angle, Single signSize, Double annotationScale, String number, Double elevation)
+    public static BoundingBox2D GetLimits(Vector2D position, Single signSize, Double annotationScale)
+    public static void Layout(DwgBlock block, Double angle, Vector2D position, Single signSize, Double annotationScale, String number, Double elevation)
+
+public static class PlanImpellerTestDrawer
+    public static void Draw(CadPen pen, Vector2D position, Single bigRadius, Double annotationScale)
+    public static BoundingBox2D GetBounds(Vector2D position, Double angle, Single bigRadius, Double annotationScale, String number, Double elevation)
+    public static void Layout(DwgBlock block, Double angle, Vector2D position, Single bigRadius, Double annotationScale, String number, Double elevation)
+
+public abstract class SectionConePenetrationTestDrawer
+    public SectionConePenetrationTestDrawer()
+    public static void DrawConePenetrationTest(CadPen pen, Boolean enable, ConePenetrationTest cpt, Nullable<Double> elevation, ConePenetrationTestSectionStyle style, Double screenRatio)
+    public static Boolean GetLimits(ConePenetrationTest cpt, ConePenetrationTestSectionStyle style, Double screenRatio, BoundingBox2D limits)
+    public abstract void Draw(CadPen pen, Boolean enable, ConePenetrationTest cpt, Vector2D position)
+    public abstract Boolean GetLimits(ConePenetrationTest cpt, BoundingBox2D limits)
+
+=== namespace Topomatic.Glg.Layers.Drawers.CommonGeologyDrawer ===
+
+public class AlignmentBoreholeCommonWrapper : GeologyCommonWrapper
+    public AlignmentBoreholeCommonWrapper(Object parent, BoreholeReference borehole)
+    public BoreholeReference Borehole { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public Boolean Marked { get; }
+    public Nullable<Double> SeasonFrostDepth { get; }
+    public Nullable<Double> SeasonThawingDepth { get; }
+    public BoreholeWaterPlaneLevelsTable WaterPlaneLevelsTable { get; }
+    public Double Depth { get; }
+    public DummyType DummyType { get; }
+    public Boolean IsFictive { get; }
+    public String Station { get; }
+    public Double Offset { get; }
+    public Double Elevation { get; }
+    public Boolean ReadOnly { get; }
+    public virtual String ToString()
+
+public class AlignmentImpellerTestCommonWrapper : GeologyCommonWrapper
+    public AlignmentImpellerTestCommonWrapper(Object parent, ImpellerTestReference impellerTest)
+    public ImpellerTestReference ImpellerTest { get; }
+    public String Number { get; }
+    public String TestingDate { get; }
+    public String Station { get; }
+    public Double Offset { get; }
+    public Double Elevation { get; }
+    public Double Depth { get; }
+    public ImpellerConstKeyRec Key { get; }
+    public String Description { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public virtual String ToString()
+
+public class CommonGeologyDrawer
+    public CommonGeologyDrawer(AlignmentGeology geology, GeologyCompoundStyle style)
+    public Double CadViewScreenRatio { get; }
+    public AlignmentGeology Geology { get; }
+    public GeologySection Section { get; }
+    public GeologyCompoundStyle Style { get; }
+    public void Invalidate()
+    protected virtual IEnumerable<CommonGeologyDrawerItem> GetBoreholeItems()
+    protected virtual IEnumerable<CommonGeologyDrawerItem> GetImpellerTestItems()
+    public List<CommonGeologyDrawerItem> GetDrawItems(CadView cadView)
+
+public abstract class CommonGeologyDrawerItem
+    public CommonGeologyDrawerItem(CommonGeologyDrawer drawer)
+    public CommonGeologyDrawer Drawer { get; }
+    public Object Wrapper { get; }
+    public BoundingBox2D Bounds { get; }
+    public Boolean BoundsInitialized { get; }
+    public Object Owner { get; set; }
+    public abstract void Draw(CadPen pen, Boolean enable)
+    protected abstract Object CreateWrapper()
+    protected abstract Boolean GetLimits(BoundingBox2D box)
+
+public abstract class GeologyCommonWrapper
+    public GeologyCommonWrapper(Object parent)
+    public Object Owner { get; set; }
+
+public class GeologyCompoundStyle : GeologyStyle
+    public GeologyCompoundStyle(Object owner)
+    public GeologyProfileStyle ProfileStyle { get; set; }
+    public IEnumerable<GeologyLayerStyleItem> LayerStyles { get; }
+    public virtual void SaveToStg(StgNode node)
+    public virtual void LoadFromStg(StgNode node)
+
+public class GeologyContourCommonWrapper : GeologyCommonWrapper
+    public GeologyContourCommonWrapper(Object parent, GeologyContour contour, Boolean isRoot)
+    public GeologyContour Contour { get; }
+    public Int32 VertexCount { get; }
+    public Double Scale { get; }
+    public UpdatableTypedObjectWrapper GroundAggregates { get; }
+    public CadColor GroundColor { get; }
+    public String AreaSign { get; }
+    public Double AreaSignScale { get; }
+    public String AreaSignEx { get; }
+    public Double AreaSignExScale { get; }
+    public virtual String ToString()
+
+public class GeologyGeneralDisplayStyle
+    public GeologyGeneralDisplayStyle()
+    public Boolean DrawContours { get; set; }
+    public Boolean DrawGeologyLines { get; set; }
+    public Boolean DrawBoreholes { get; set; }
+    public Boolean DrawImpellerTests { get; set; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class GeologyLineCommonWrapper : GeologyCommonWrapper
+    public GeologyLineCommonWrapper(Object parent, GeologyLine line)
+    public GeologyLine Line { get; }
+    public UpdatableTypedObjectWrapper Wrapper { get; }
+    public CadColor Color { get; }
+    public Int32 VertexCount { get; }
+    public virtual String ToString()
+
+=== namespace Topomatic.Glg.Layers.EditableLayers ===
+
+public static class BoreholeEiDrawer
+    public static Boolean TryGetTextBounds(Vector2D boreholePosition, Vector2D textOffset, GeologyPlanStyleItem style, CadView cadView, Borehole borehole, Double elevation, BoundingBox2D bounds)
+    public static Vector2D GetPosition(Vector2D boreholePosition, Double annotationScale, Single signSize, BoreholeType boreholeType)
+    public static Vector2D GetTextPosition(Vector2D boreholePosition, Double annotationScale, GeologyPlanStyleItem style, Borehole borehole, Boolean checkWaterPlane)
+    public static void DrawItem(CadPen pen, Vector2D boreholePosition, Vector2D textOffset, Boolean drawJoinLine, GeologyPlanStyleItem style, CadView cadView, Borehole borehole, Double elevation)
+    public static void LayoutItem(DwgBlock block, Double angle, Vector2D boreholePosition, Vector2D textOffset, Boolean drawJoinLine, GeologyPlanStyleItem style, Double annotationScale, Borehole borehole, Double elevation)
+
+public class ConePenetrationTestEiDrawer
+    public ConePenetrationTestEiDrawer()
+    public static Boolean TryGetTextBounds(GeologyPlanStyleItem style, Vector2D conePenetrationTestPosition, Vector2D textOffset, CadView cadView, ConePenetrationTest cpt, Nullable<Double> elevation, BoundingBox2D bounds)
+    public static Vector2D GetTextPosition(Vector2D cptPosition, Double annotationScale, Double signSize)
+    public static void DrawItem(GeologyPlanStyleItem style, CadPen pen, Vector2D conePenetrationTestPosition, Vector2D textOffset, Boolean drawJoinLine, CadView cadView, ConePenetrationTest cpt, Nullable<Double> elevation)
+    public static void LayoutItem(GeologyPlanStyleItem style, DwgBlock block, Double angle, Vector2D conePenetrationTestPosition, Vector2D textOffset, Boolean drawJoinLine, Double annotationScale, ConePenetrationTest cpt, Nullable<Double> elevation)
+
+public static class GeologyEiDrawer
+    public static DwgMText GenerateText(GeologyPlanStyleItem style, CadView cadView, Vector2D textPosition, CaptionPropertiesWrapper wrapper)
+    public static void DrawText(CadPen pen, GeologyPlanStyleItem style, CadView cadView, Vector2D position, Vector2D textPosition, Boolean drawJoinLine, CaptionPropertiesWrapper wrapper)
+    public static void LayoutText(DwgBlock block, GeologyPlanStyleItem planStyle, Double angle, Double annotationScale, Vector2D position, Vector2D basePosForRotate, Vector2D textPosition, Boolean drawJoinLine, CaptionPropertiesWrapper wrapper)
+
+public class GlgEditableItemsLayer : EditableItemsLayer
+    public GlgEditableItemsLayer(EditableItemsController controller, Guid guid)
+    public Boolean Visible { get; set; }
+
+public class ImpellerTestEiDrawer
+    public ImpellerTestEiDrawer()
+    public static Boolean TryGetTextBounds(GeologyPlanStyleItem style, Vector2D impellerTestPosition, Vector2D textOffset, CadView cadView, ImpellerTest impellerTest, Double elevation, BoundingBox2D bounds)
+    public static Vector2D GetTextPosition(Vector2D impellerTestPosition, Double annotationScale, Double bigRadius)
+    public static void DrawItem(GeologyPlanStyleItem style, CadPen pen, Vector2D impellerTestPosition, Vector2D textOffset, Boolean drawJoinLine, CadView cadView, ImpellerTest impellerTest, Double elevation)
+    public static void LayoutItem(DwgBlock block, Double angle, Vector2D impellerTestPosition, Vector2D textOffset, Boolean drawJoinLine, GeologyPlanStyleItem style, Double annotationScale, ImpellerTest impellerTest, Double elevation)
+
+public class PlanAlignmentBoreholeEiController : GlgAlignmentEditableItemsController
+    public static Guid c_Guid
+    public PlanAlignmentBoreholeEiController()
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public GeologyLayerStyleItem GeologyStyle { get; }
+    public static BoreholeReference FindBorehole(ReferenceEditableItemKey key, IGeologyReferences references)
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey key)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey key)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void ClearValues()
+    protected virtual void PrepareValues(AlignmentGeology geology)
+    nested: PlanAlignmentBoreholeEiDrawer
+
+public class PlanGlobalImpellerTestEiController.PlanAlignmentBoreholeEiDrawer : EditableItemsDrawer
+    public PlanGlobalImpellerTestEiController.PlanAlignmentBoreholeEiDrawer(ImpellerTestTable table, GeologyPlanStyleItem style, CadView cadView)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+
+public class PlanAlignmentBoreholeEiController.PlanAlignmentBoreholeEiDrawer : EditableItemsDrawer
+    public PlanAlignmentBoreholeEiController.PlanAlignmentBoreholeEiDrawer(Alignment alignment, IGeologyReferences references, GeologyPlanStyleItem style, CadView cadView)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+
+public class PlanAlignmentConePenetrationTestEiController : GlgAlignmentEditableItemsController
+    public static Guid c_Guid
+    public PlanAlignmentConePenetrationTestEiController()
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public GeologyLayerStyleItem GeologyStyle { get; }
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey key)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey key)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void ClearValues()
+    protected virtual void PrepareValues(AlignmentGeology geology)
+    nested: PlanAlignmentConePenetrationTestEiDrawer
+
+public class PlanAlignmentConePenetrationTestEiController.PlanAlignmentConePenetrationTestEiDrawer : EditableItemsDrawer
+    public PlanAlignmentConePenetrationTestEiController.PlanAlignmentConePenetrationTestEiDrawer(Alignment alignment, IGeologyReferences refernces, GeologyPlanStyleItem style, CadView cadView)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+
+public class PlanAlignmentImpellerTestEiController : GlgAlignmentEditableItemsController
+    public static Guid c_Guid
+    public PlanAlignmentImpellerTestEiController()
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public GeologyLayerStyleItem GeologyStyle { get; }
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey key)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey key)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected virtual void ClearValues()
+    protected virtual void PrepareValues(AlignmentGeology geology)
+    nested: PlanAlignmentImpellerTestEiDrawer
+
+public class PlanAlignmentImpellerTestEiController.PlanAlignmentImpellerTestEiDrawer : EditableItemsDrawer
+    public PlanAlignmentImpellerTestEiController.PlanAlignmentImpellerTestEiDrawer(Alignment alignment, IGeologyReferences references, GeologyPlanStyleItem style, CadView cadView)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+
+public abstract class PlanGlobalBoreholeEiController : GlgGlobalEditableItemsController
+    public PlanGlobalBoreholeEiController()
+    public BoreholeTable BoreholeTable { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public GeologyLayerStyleItem GeologyStyle { get; }
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey key)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey key)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    protected abstract GeologyPlanStyleItem GetStyle(GeologyModel model)
+    protected abstract Boolean IsUsed(Borehole borehole)
+    public virtual void BeforeModelChange()
+    public virtual void AfterModelChange(GeologyModel model)
+    nested: PlanGlobalBoreholeEiDrawer
+
+public class PlanGlobalBoreholeEiController.PlanGlobalBoreholeEiDrawer : EditableItemsDrawer
+    public PlanGlobalBoreholeEiController.PlanGlobalBoreholeEiDrawer(BoreholeTable boreholeTable, GeologyPlanStyleItem style, CadView cadView)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+
+public class PlanGlobalConePenetrationTestEiController : GlgGlobalEditableItemsController
+    public static Guid c_Guid
+    public PlanGlobalConePenetrationTestEiController()
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public GeologyLayerStyleItem GeologyStyle { get; }
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey key)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey key)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    public virtual void AfterModelChange(GeologyModel model)
+    public virtual void BeforeModelChange()
+    nested: PlanGlobalConePenetrationTestEiDrawer
+
+public class PlanGlobalConePenetrationTestEiController.PlanGlobalConePenetrationTestEiDrawer : EditableItemsDrawer
+    public PlanGlobalConePenetrationTestEiController.PlanGlobalConePenetrationTestEiDrawer(ConePenetrationTestTable table, BoreholeTable boreholeTable, GlobalGeologyStyle style, CadView cadView)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+
+public class PlanGlobalFictiveBoreholeEiController : PlanGlobalBoreholeEiController
+    public static Guid c_Guid
+    public PlanGlobalFictiveBoreholeEiController()
+    protected virtual GeologyPlanStyleItem GetStyle(GeologyModel model)
+    protected virtual Boolean IsUsed(Borehole borehole)
+
+public class PlanGlobalGeneralBoreholeEiController : PlanGlobalBoreholeEiController
+    public static Guid c_Guid
+    public PlanGlobalGeneralBoreholeEiController()
+    protected virtual GeologyPlanStyleItem GetStyle(GeologyModel model)
+    protected virtual Boolean IsUsed(Borehole borehole)
+
+public class PlanGlobalImpellerTestEiController : GlgGlobalEditableItemsController
+    public static Guid c_Guid
+    public PlanGlobalImpellerTestEiController()
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+    public GeologyLayerStyleItem GeologyStyle { get; }
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey key)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey key)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadView)
+    public virtual void AfterModelChange(GeologyModel model)
+    public virtual void BeforeModelChange()
+    nested: PlanAlignmentBoreholeEiDrawer
+
+=== namespace Topomatic.Glg.Layers.Layers ===
+
+public class GlgSectionBoreholeLayer.BoreholeWrapper : GlobalBoreholeWrapper
+    public GlgSectionBoreholeLayer.BoreholeWrapper(GlgSectionBoreholeLayer layer, Borehole borehole, Int32 index, Double station)
+    public GlgSectionBoreholeLayer Layer { get; }
+    public Double Station { get; }
+    public Int32 Index { get; }
+
+public class GeologyCompoundLayer : CompoundLayer
+    public static Guid Id
+    public GeologyCompoundLayer(String name)
+    public GeologyModel Model { get; set; }
+    public GroundTable GroundTable { get; }
+    public BoreholeTable BoreholeTable { get; }
+    public LabTable LabTable { get; }
+    public GlobalGeologyStyle Style { get; }
+    public SimpleEditedItemsTable BoreholeEditableItems { get; }
+    public ImpellerTestTable ImpellerTestTable { get; }
+    public ConePenetrationTestTable ConePenetrationTestTable { get; }
+    public ImpellerConstTable ImpellerConstTable { get; }
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    public virtual void Dispose()
+
+public class GeologyPlanCompoundLayer : GeologyCompoundLayer
+    public GeologyPlanCompoundLayer(String name)
+    public ILayer ActiveLayer { get; set; }
+    public Boolean RemoveLayer(ILayer layer)
+
+public class GlgCrossSectionBoreholeLayer : AlgBaseCrossSectionLayer
+    public static Guid Guid
+    public GlgCrossSectionBoreholeLayer(String name)
+    public AlignmentGeology Geology { get; set; }
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+
+public class GlgCrossSectionConePenetrationTestLayer : AlgBaseCrossSectionLayer
+    public static Guid Guid
+    public GlgCrossSectionConePenetrationTestLayer(String name)
+    public AlignmentGeology Geology { get; set; }
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+
+public class GlgCrossSectionContours : AlgBaseCrossSectionLayer
+    public static Guid Guid
+    public GlgCrossSectionContours(String name)
+    public Guid LayerGuid { get; }
+    public Boolean DenyInvalidateDrawCache { get; set; }
+    public IEnumerable Selectable { get; }
+    public Int32 SelectionCount { get; }
+    public List<GeologyContour> Selected { get; }
+    public SelectionSet SelectionSet { get; }
+    public AlignmentGeology Geology { get; set; }
+    public GeologyContour BoundContour { get; }
+    public GeologySection GeologySection { get; }
+    protected virtual void OnAfterCadViewOwnerChange()
+    protected virtual void OnEnableChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public GeologyContour GetSelected(Int32 index)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    public void InvalidateDrawCache()
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    public virtual void Dispose()
+    nested: GlgCrossSectionSelectionSet
+
+public class GlgCrossSectionImpellerTestLayer : AlgBaseCrossSectionLayer
+    public static Guid Guid
+    public GlgCrossSectionImpellerTestLayer(String name)
+    public AlignmentGeology Geology { get; set; }
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+
+public class GlgCrossSectionLinesLayer : AlgBaseCrossSectionLayer
+    public static Guid Guid
+    public GlgCrossSectionLinesLayer(String name)
+    public GeologyLineDrawer Drawer { get; }
+    public AlignmentGeology Geology { get; set; }
+    public GeologySection GeologySection { get; }
+    public Guid LayerGuid { get; }
+    public IEnumerable Selectable { get; }
+    public Int32 SelectionCount { get; }
+    public List<GeologyLine> Selected { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    public virtual void Dispose()
+    public GeologyLine GetSelected(Int32 index)
+    nested: GlgLinesCrossSectionSelectionSet
+
+public class GlgCrossSectionContours.GlgCrossSectionSelectionSet : SelectionSet
+    public GlgCrossSectionContours.GlgCrossSectionSelectionSet(GlgCrossSectionContours layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual void Select(IEnumerable pSelSet, Boolean bFlag)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public class GlgCrossSectionLinesLayer.GlgLinesCrossSectionSelectionSet : SelectionSet
+    public GlgCrossSectionLinesLayer.GlgLinesCrossSectionSelectionSet(GlgCrossSectionLinesLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual void Select(IEnumerable pSelSet, Boolean bFlag)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public class GlgProfileLinesLayer.GlgLinesProfileSelectionSet : SelectionSet
+    public GlgProfileLinesLayer.GlgLinesProfileSelectionSet(GlgProfileLinesLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual void Select(IEnumerable pSelSet, Boolean bFlag)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public class GlgProfileBoreholeLayer : AlgLayer
+    public static Guid Guid
+    public GlgProfileBoreholeLayer(String name)
+    public AlignmentGeology Geology { get; set; }
+    public Guid LayerGuid { get; }
+    public BaseBoreholeDrawer Drawer { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    nested: ProfileBoreholeDrawer
+
+public class GlgProfileConePenetrationTestLayer : AlgLayer
+    public static Guid Guid
+    public GlgProfileConePenetrationTestLayer(String name)
+    public AlignmentGeology Geology { get; set; }
+    public Guid LayerGuid { get; }
+    public GlgProfileConePenetrationTestLayer.ProfileConePenetrationTestDrawer Drawer { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+    nested: ProfileConePenetrationTestDrawer
+
+public class GlgProfileImpellerTestLayer : AlgLayer
+    public static Guid Guid
+    public GlgProfileImpellerTestLayer(String name)
+    public AlignmentGeology Geology { get; set; }
+    public Guid LayerGuid { get; }
+    public AlignmentImpellerTestDrawer Drawer { get; }
+    public SelectionSet SelectionSet { get; }
+    public String Name { get; }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnBeforeCadViewOwnerChange()
+    protected virtual void OnAfterCadViewOwnerChange()
+
+public class GlgProfileLayer : AlgLayer
+    public static Guid Guid
+    public GlgProfileLayer(String name)
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public Boolean DenyInvalidateDrawCache { get; set; }
+    public IEnumerable Selectable { get; }
+    public Int32 SelectionCount { get; }
+    public SelectionSet SelectionSet { get; }
+    public AlignmentGeology Geology { get; set; }
+    public GeologyContour CommonBoundContour { get; }
+    public GeologyContour BoundContour { get; }
+    public GeologySection GeologySection { get; }
+    public GeologySection CommonGeologySection { get; }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public GeologyContour GetSelected(Int32 index)
+    public void InvalidateDrawCache()
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    protected virtual void OnAfterCadViewOwnerChange()
+    public virtual void Dispose()
+    nested: GlgProfileSelectionSet
+
+public class GlgProfileLinesLayer : AlgLayer
+    public static Guid Guid
+    public GlgProfileLinesLayer(String name)
+    public GeologyLineDrawer Drawer { get; }
+    public AlignmentGeology Geology { get; set; }
+    public GeologySection CommonGeologySection { get; }
+    public GeologySection GeologySection { get; }
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public IEnumerable Selectable { get; }
+    public Int32 SelectionCount { get; }
+    public List<GeologyLine> Selected { get; }
+    public SelectionSet SelectionSet { get; }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnHilightObject(CadPen pen, Object obj)
+    protected virtual void OnDynamicDraw(CadPen pen, Vector3D location)
+    public virtual void Dispose()
+    public GeologyLine GetSelected(Int32 index)
+    nested: GlgLinesProfileSelectionSet
+
+public class GlgProfileLayer.GlgProfileSelectionSet : SelectionSet
+    public GlgProfileLayer.GlgProfileSelectionSet(GlgProfileLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual void Select(IEnumerable pSelSet, Boolean bFlag)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+

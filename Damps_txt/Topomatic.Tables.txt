@@ -1,0 +1,630 @@
+﻿// Topomatic.Tables.txt (часть 1)
+// Topomatic.Tables, версия 16.0.67.40
+
+=== namespace Topomatic.Tables ===
+
+public class Area
+    public Int32 X1
+    public Int32 X2
+    public Int32 Y1
+    public Int32 Y2
+    public Area()
+    public Area(Int32 x1, Int32 x2, Int32 y1, Int32 y2)
+    public Boolean ContainsRow(Int32 rowIndex)
+    public Boolean ContainsColumn(Int32 columnIndex)
+    public Boolean ContainsCell(Int32 rowIndex, Int32 columnIndex)
+
+public enum Bracket
+    Open = 40
+    Close = 41
+
+public enum TableUtils.CrossingType
+    None = 0
+    Contains = 1
+    Contained = 2
+    Intersects = 3
+    Same = 4
+
+public enum ElementType
+    None = 0
+    Operator = 1
+    Operand = 2
+    BracketOpen = 3
+    BracketClose = 4
+
+public interface ISheetEditorCell
+    public Int32 MergedX1 { get; }
+    public Int32 MergedY1 { get; }
+    public Int32 MergedX2 { get; }
+    public Int32 MergedY2 { get; }
+    public String SourceText { get; set; }
+    public String Text { get; }
+    public ISheetEditorCellStyle Style { get; }
+    public Boolean IsHighlighted { get; }
+    public CadColor HighlightColor { get; set; }
+    public abstract void ResetHighlightColor(CadColor color)
+
+public interface ISheetEditorCellBorderStyle
+    public CadColor Color { get; set; }
+    public SheetEditorLineweight Lineweight { get; set; }
+
+public interface ISheetEditorCellStyle
+    public CadColor TextColor { get; set; }
+    public Double TextHeight { get; set; }
+    public TextJustify TextJustify { get; set; }
+    public Boolean Bold { get; set; }
+    public Boolean Italic { get; set; }
+    public CadColor FillColor { get; set; }
+    public Double HorizontalField { get; set; }
+    public Double VerticalField { get; set; }
+    public TableCellPreferableDisplayStyle PreferableDisplayStyle { get; set; }
+    public Int32 FloatDisplayStyleDigits { get; set; }
+    public Boolean HideZeroValues { get; set; }
+    public Double TextAngle { get; set; }
+    public String TextStyleName { get; set; }
+    public ISheetEditorCellBorderStyle BorderStyleTop { get; }
+    public ISheetEditorCellBorderStyle BorderStyleBottom { get; }
+    public ISheetEditorCellBorderStyle BorderStyleLeft { get; }
+    public ISheetEditorCellBorderStyle BorderStyleRight { get; }
+
+public interface ISheetEditorLayout
+    public Double DefaultRowHeight { get; }
+    public Double DefaultColumnWidth { get; }
+    public Double Width { get; }
+    public Double Height { get; }
+    public abstract Double GetRowHeight(Int32 rowIndex)
+    public abstract Double GetColumnWidth(Int32 columnIndex)
+    public abstract Boolean GetRowAutoHeight(Int32 rowIndex)
+    public abstract Boolean GetColumnAutoWidth(Int32 columnIndex)
+    public abstract Double GetColumnOffset(Int32 columnIndex)
+    public abstract Double GetRowOffset(Int32 rowIndex)
+    public abstract void SetRowHeight(Int32 rowIndex, Double value)
+    public abstract void SetColumnWidth(Int32 columnIndex, Double value)
+    public abstract void SetColumnAutoWidth(Int32 columnIndex, Boolean value)
+    public abstract void SetRowAutoHeight(Int32 rowIndex, Boolean value)
+    public abstract void SetColumnHidden(Int32 columnIndex, Boolean hidden)
+    public abstract Boolean IsColumnHidden(Int32 columnIndex)
+    public abstract void SetRowHidden(Int32 rowIndex, Boolean hidden)
+    public abstract Boolean IsRowHidden(Int32 rowIndex)
+
+public interface ISheetEditorModel
+    public ISheetEditorCell Item { get; }
+    public Int32 RowsCount { get; }
+    public Int32 ColumnsCount { get; }
+    public abstract Boolean MergeCells(Int32 x1, Int32 y1, Int32 x2, Int32 y2)
+    public abstract Boolean UnmergeCells(Int32 x1, Int32 y1, Int32 x2, Int32 y2)
+    public abstract void InsertRow(Int32 rowIndex)
+    public abstract void InsertColumn(Int32 columnIndex)
+    public abstract void RemoveRowAt(Int32 rowIndex)
+    public abstract void RemoveColumnAt(Int32 columnIndex)
+    public abstract void BeginUpdate()
+    public abstract void EndUpdate()
+
+public enum MathOperator
+    Plus = 43
+    Minus = 45
+    Mult = 42
+    Div = 47
+
+public enum TableColumn.Option
+    AutoSize = 1
+    FixedSize = 2
+    Default = 1
+
+public enum TableRow.Option
+    AutoSize = 1
+    FixedSize = 2
+    Default = 1
+
+public class PolandNotation
+    protected String m_Data
+    protected Stack<PolandNotationElement> m_Stack
+    protected List<PolandNotationElement> m_Out
+    protected ElementType m_LastElementType
+    protected PolandNotation(String data)
+    public List<PolandNotationElement> Result { get; }
+    public static Boolean Convert(String data, List<PolandNotationElement> result)
+    public static Boolean CalculateExpression(List<PolandNotationElement> expression, Double result)
+    protected Boolean Process()
+    protected Boolean IsOperator(Char c)
+    protected Boolean IsOperandSynbol(Char c)
+    protected Boolean IsDieselSymbol(Char c, Int32 openBracketsCount)
+    protected Boolean IsCorrectElement(ElementType elementType)
+    protected void CutData(Int32 n)
+    protected Boolean GetSymbol()
+
+public class PolandNotationBracket : PolandNotationElement
+    public PolandNotationBracket(Bracket bracket)
+    public Bracket m_Bracket { get; set; }
+
+public abstract class PolandNotationElement
+    protected PolandNotationElement()
+
+public class PolandNotationOperand : PolandNotationElement
+    public PolandNotationOperand(Double value)
+    public PolandNotationOperand(String operand)
+    public String m_Operand { get; set; }
+    public Double ParsedValue { get; set; }
+
+public class PolandNotationOperator : PolandNotationElement
+    public PolandNotationOperator(MathOperator mathOperator)
+    public MathOperator m_MathOperator { get; set; }
+
+public static class ScriptCharsTable
+    public static Char ConvertToSuperScript(Char c)
+    public static Char ConvertToTypical(Char c)
+    public static Char ConvertToSubScript(Char c)
+    public static Boolean ConvertableToSuperScript(String text)
+    public static Boolean ConvertableToTypical(String text)
+    public static Boolean ConvertableToSubScript(String text)
+
+public enum SheetEditorLineweight
+    xlNone = 0
+    xlHairline = 1
+    xlThin = 2
+    xlMedium = 4
+    xlThick = 8
+
+public class StyleEqualityComparer
+    public static StyleEqualityComparer CurrentComparer
+    public StyleEqualityComparer()
+    public Boolean Equals(TableCellStyle x, TableCellStyle y)
+    public Int32 GetHashCode(TableCellStyle obj)
+
+public class Table
+    public Table()
+    public Boolean Active { get; }
+    public Int32 ColumnsCount { get; }
+    public Int32 RowsCount { get; }
+    public String Name { get; }
+    public String Id { get; }
+    ISheetEditorCell Topomatic.Tables.ISheetEditorModel.Item { }
+    public TableCell Item { get; }
+    public TableCell Cell(Int32 row, Int32 column)
+    public Boolean TryGetCell(Int32 row, Int32 column, TableCell cell)
+    public TableCell Merge(Int32 row, Int32 column, Int32 rows, Int32 columns)
+    public TableColumn Column(Int32 index)
+    public TableRow Row(Int32 index)
+    public void Copy(Table table)
+    public void SetExtendedStyle(Int32 row, Int32 column, TableCellStyle tableCellStyle)
+    public TableCellStyle GetExtendedStyle(Int32 row, Int32 column)
+    public void SetBorderWidths(Int32 row, Int32 column, Int32 rows, Int32 columns, Int32 BorderWidthSize)
+    public void SetStyle(Int32 row, Int32 column, Int32 rows, Int32 columns, Action<TableCellStyle> action)
+    public Boolean MergeCells(Int32 x1, Int32 y1, Int32 x2, Int32 y2)
+    public Boolean UnmergeCells(Int32 x1, Int32 y1, Int32 x2, Int32 y2)
+    public void InsertRow(Int32 rowIndex)
+    public void InsertColumn(Int32 columnIndex, TableColumn.Option options, Double width)
+    public void InsertColumns(Int32 columnIndex, TableColumn.Option[] options, Double[] width)
+    public void InsertColumn(Int32 columnIndex)
+    public void InsertSubtableByColumns(Table subtable, Int32 rowIndex, Int32 columnIndex)
+    public void ApplySubtablesByColumns(Table[] subtables, Int32 rowIndex, Int32 columnIndex)
+    public void RemoveRowAt(Int32 rowIndex)
+    public void RemoveColumnAt(Int32 columnIndex)
+    public void BeginUpdate()
+    public void EndUpdate()
+
+public class TableCell
+    public String Value { get; set; }
+    public TableCellStyle Style { get; set; }
+    public Int32 Row { get; }
+    public Int32 Column { get; set; }
+    public Int32 Rows { get; }
+    public Int32 Columns { get; set; }
+    public Int32 MergedX1 { get; }
+    public Int32 MergedY1 { get; }
+    public Int32 MergedX2 { get; }
+    public Int32 MergedY2 { get; }
+    public String SourceText { get; set; }
+    public String Text { get; }
+    ISheetEditorCellStyle Topomatic.Tables.ISheetEditorCell.Style { }
+    public Boolean IsHighlighted { get; }
+    public CadColor HighlightColor { get; set; }
+    String Topomatic.Tables.ISheetEditorCell.Text { }
+    public Table Table { get; }
+    public void ResetHighlightColor(CadColor color)
+
+public enum TableCellAlignment
+    LeftTop = 0
+    LeftMiddle = 1
+    LeftBottom = 2
+    CenterTop = 3
+    CenterMiddle = 4
+    CenterBottom = 5
+    RightTop = 6
+    RightMiddle = 7
+    RightBottom = 8
+
+public class TableCellBorderStyle
+    protected Int32 m_Lineweight
+    protected CadColor m_Color
+    public TableCellBorderStyle()
+    public Int32 Lineweight { get; set; }
+    public CadColor Color { get; set; }
+    SheetEditorLineweight Topomatic.Tables.ISheetEditorCellBorderStyle.Lineweight { }
+    public void Copy(TableCellBorderStyle tableCellBorderStyle)
+
+public enum TableCellPreferableDisplayStyle
+    Text = 0
+    Integer = 1
+    Float = 2
+
+public class TableCellStyle
+    public TableCellStyle()
+    public TableCellStyle Default { get; }
+    public Int32 LeftBorderWidth { get; set; }
+    public Int32 RightBorderWidth { get; set; }
+    public Int32 TopBorderWidth { get; set; }
+    public Int32 BottomBorderWidth { get; set; }
+    public CadColor LeftBorderColor { get; set; }
+    public CadColor RightBorderColor { get; set; }
+    public CadColor TopBorderColor { get; set; }
+    public CadColor BottomBorderColor { get; set; }
+    public CadColor FillColor { get; set; }
+    public CadColor TextColor { get; set; }
+    public TableCellAlignment Alignment { get; set; }
+    public TableCellPreferableDisplayStyle PreferableDisplayStyle { get; set; }
+    public Int32 FloatDisplayStyleDigits { get; set; }
+    public Boolean HideZeroValues { get; set; }
+    public String Transform { get; set; }
+    public Int32 RotationAngle { get; set; }
+    public String TextStyleName { get; set; }
+    public Double HorizontalField { get; set; }
+    public Double VerticalField { get; set; }
+    public Double TextHeight { get; set; }
+    TextJustify Topomatic.Tables.ISheetEditorCellStyle.TextJustify { }
+    public Boolean Bold { get; set; }
+    public Boolean Italic { get; set; }
+    public ISheetEditorCellBorderStyle BorderStyleTop { get; }
+    public ISheetEditorCellBorderStyle BorderStyleBottom { get; }
+    public ISheetEditorCellBorderStyle BorderStyleLeft { get; }
+    public ISheetEditorCellBorderStyle BorderStyleRight { get; }
+    public Double TextAngle { get; set; }
+    public void SetBorderWidth(Int32 left, Int32 right, Int32 top, Int32 bottom)
+
+public class TableCellStyles
+    public TableCellStyles()
+
+public class TableColumn
+    public TableColumn()
+    public Double Width { get; set; }
+    public TableColumn.Option Options { get; set; }
+    public void Copy(TableColumn column)
+    nested: Option
+
+public static class TableConsts
+    public const String TABLES_SHEET_FUNCTION = tables_single_sheet
+    public const String TABLES_DWL_MODEL_TYPE = application/sht-dwl
+
+public class TableRow
+    public TableRow()
+    public Double Height { get; set; }
+    public TableRow.Option Options { get; set; }
+    public void Copy(TableRow row)
+    nested: Option
+
+public class TablesDocument
+    public TablesDocument()
+    public Int32 TablesCount { get; }
+    public Table Item { get; }
+    public Table Item { get; }
+    public Table AddTable(String name, String id)
+    public Table AddTable(String name, String id, Boolean active)
+    public void RemoveTableAt(Int32 index)
+    public IEnumerator<Table> GetEnumerator()
+
+public static class TablesExtensions
+    public static void AddInt32(XmlNode node, String name, Int32 value, Int32 defaultValue)
+    public static void AddInt32(XmlNode node, String name, Int32 value)
+    public static void AddDouble(XmlNode node, String name, Double value)
+    public static void AddBool(XmlNode node, String name, Boolean value)
+    public static void AddValue(XmlNode node, String name, String value, String defaultValue)
+    public static void AddAttribute(XmlNode node, String name, String value, String defaultValue)
+    public static void AddValue(XmlNode node, String name, String value)
+    public static void AddAttributeInt32(XmlNode node, String name, Int32 value)
+    public static void AddAttributeFloat(XmlNode node, String name, Single value)
+    public static void AddAttributeBool(XmlNode node, String name, Boolean value)
+    public static void AddAttributeInt32(XmlNode node, String name, Int32 value, Int32 defaultValue)
+    public static void AddAttribute(XmlNode node, String name, String value)
+    public static Int32 GetInt32(XmlNode node, String name, Int32 defaultValue)
+    public static Double GetDouble(XmlNode node, String name, Double defaultValue)
+    public static Boolean GetBool(XmlNode node, String name, Boolean defaultValue)
+    public static String GetValue(XmlNode node, String name, String defaultValue)
+    public static Int32 GetAttributeInt32(XmlNode node, String name, Int32 defaultValue)
+    public static Boolean GetAttributeBool(XmlNode node, String name, Boolean defaultValue)
+    public static Single GetAttributeFloat(XmlNode node, String name, Single defaultValue)
+    public static String GetAttribute(XmlNode node, String name, String defaultValue)
+    public static String FloatToStr(Double value)
+    public static String FloatToStr(Nullable<Double> value)
+    public static Double StrToFloat(String value)
+    public static Boolean TryStrToFloat(String value, Double result)
+
+public abstract class TableUtils
+    protected TableUtils()
+    public static Boolean ColumnIndexByCode(String code, ISheetEditorModel table, Int32 columnIndex)
+    public static Boolean ColumnIndexByCode(String code, Int32 columnIndex)
+    public static String ColumnNumberToString(Int32 columnNumber)
+    public static Boolean ExtractCellCode(ISheetEditorModel table, String text, Int32 rowIndex, Int32 columnIndex)
+    public static void ReplaceColumnCodesInExpression(ISheetEditorModel table, String expression, Int32 dX, Int32 dY)
+    public static TableUtils.CrossingType AnalyzeCrossings(Area selection1, Area selection2)
+    public static String ExtractColumnId(String value)
+    public static String GenerateColumnContextExpression(String columnId)
+    nested: CrossingType
+
+=== namespace Topomatic.Tables.MathProcessor ===
+
+public struct CellIndex
+    public Int32 RowIndex
+    public Int32 ColumnIndex
+    public virtual Int32 GetHashCode()
+
+public enum CheckExpessionsMode
+    None = 0
+    AllowDieselExpressions = 1
+    NotCalculate = 2
+    AllowOutOfRangeRows = 4
+
+public class MathProcessor.ExpresionErrorsConverter : BaseEnumConverter
+    public MathProcessor.ExpresionErrorsConverter()
+
+public enum ExpressionErrors
+    None = 0
+    IncorrectExpression = 1
+    IncorrectArgument = 2
+    Cycle = 4
+    UnknownExpression = 8
+    ColumnOutOfRange = 16
+    RowOutOfRange = 32
+
+public class ExpressionProcessor
+    public MathProcessor MathProcessor
+    public String StartSymbols
+    public static ExpressionProcessor GetInstance()
+    public ExpressionErrors Check(CellIndex cellIndex, String expression)
+    public ExpressionErrors CheckOperand(Int32 r, Int32 c, PolandNotationOperand polandNotationOperand)
+
+public struct LinkedCellIndexes
+    public CellIndex LinkedCellIndex
+    public CellIndex OperandCellIndex
+    public virtual Int32 GetHashCode()
+
+public class MathProcessor
+    public CheckExpessionsMode CheckExpressionMode
+    public MathProcessor(ISheetEditorModel table)
+    public ISheetEditorModel Table { get; }
+    public void AddExpressionChecker(ExpressionProcessor expressionChecker)
+    public Boolean ParseCellIndex(String cellIndexText, CellIndex cellIndex, ExpressionErrors errorCode)
+    public void CreateCellsLink(CellIndex operandCellIndex)
+    public ExpressionErrors ProcessOperand(PolandNotationOperand polandNotationOperand)
+    public ExpressionErrors ProcessCell(CellIndex cellIndex)
+    protected ExpressionErrors CheckExpression(CellIndex cellIndex)
+    public void ProcessExpressions(CheckExpessionsMode checkMode)
+    public void AreaRemoved(Int32 y1, Int32 x1, Int32 y2, Int32 x2)
+    nested: ExpresionErrorsConverter
+
+=== namespace Topomatic.Tables.Sheets ===
+
+public class ColumnContextTag : ContextTag
+    public String m_ParentId
+    public ColumnContextTag(String id, String tag, String description, String parentId)
+    public virtual Boolean Equals(ContextTag other)
+
+public class ColumnContextTemplate : UpdatableObject
+    public ColumnContextTemplate(String columnContextId, Area area)
+    public ColumnContextTemplate(XmlNode node)
+    public String ColumnContextId { get; }
+    public Int32 Y1 { get; }
+    public Int32 Y2 { get; set; }
+    public Int32 X1 { get; }
+    public Int32 X2 { get; set; }
+    public Int32 Width { get; }
+    public Int32 Height { get; }
+    public Int32 YOffset { get; }
+    public Int32 XOffset { get; }
+    public Int32 Y2Offset { get; }
+    public Int32 X2Offset { get; }
+    public ColumnContextTemplate Parent { get; }
+    public Int32 Level { get; }
+    public Int32 RightBorderLevel { get; }
+    public Int32 LeftBorderLevel { get; }
+    public Int32 BottomBorderLevel { get; }
+    public Area Area { get; }
+    public Area OffsetArea { get; }
+    public Area MinPossibleOffsetArea { get; }
+    public ColumnContextTemplate[] ChildTemplates { get; }
+    public Object Owner { get; set; }
+    public ColumnContextTemplate LastLevelTemplateForArea(Area area)
+    public void MoveByY(Int32 offset)
+    public void MoveByX(Int32 offset)
+    public void InsertRow(Int32 y)
+    public void InsertColumn(Int32 x)
+    public void RemoveRow(Int32 y)
+    public void RemoveColumn(Int32 x)
+    public void ExpandByX(Int32 deltaX)
+    public void ExpandByY(Int32 deltaY)
+    public void RemoveChildTemplate(ColumnContextTemplate template)
+    public void AddChildColumnTemplate(ColumnContextTemplate columnTemplate)
+    public Boolean IsAncestorOf(ColumnContextTemplate columnContextTemplate)
+    public void LoadFromXml(XmlNode node)
+    public void SaveToXml(XmlNode node)
+
+public class ColumnContextValue
+    public TableColumnContext m_Value
+    public String m_Description
+    public ColumnContextValue()
+
+public class ContextFunction
+    public ContextFunction(String id, String name, String description, Byte paramsCount)
+    public String Id { get; }
+    public String Name { get; }
+    public String Description { get; set; }
+    public Byte ParamsCount { get; }
+
+public class ContextFunctionsList
+    public ContextFunctionsList()
+    public IEnumerable<ContextFunction> GetFunctionsForId(String id)
+    public void Add(ContextFunction contextFunction)
+    public void SaveToStream(Stream stream)
+    public void LoadFromStream(Stream stream)
+
+public abstract class ContextProcessor
+    protected ContextProcessor()
+    public abstract String Calculate(String[] prms)
+
+public class ContextTag
+    public Boolean m_isSemantic
+    public String m_Id
+    public String m_Tag
+    public String m_Description
+    public ContextTag(String id, String tag, String description)
+    public ContextTag(Boolean isSemantic, String id, String tag, String description)
+    public virtual Boolean Equals(ContextTag other)
+
+public class ContextTagList
+    public ContextTagList()
+    public IEnumerable<ContextTag> ContextTags { get; }
+    public IEnumerable<ContextTag> ColumnContextTags { get; }
+    public void Add(ContextTag contextTag)
+    public void AddColumnContextTag(ColumnContextTag columnContextTag)
+    public Boolean IsValidColumnRelation(String columnIdParent, String columnIdChild)
+    public void SaveToStream(Stream stream)
+    public void LoadFromStream(Stream stream)
+
+public class ContextValue
+    public String m_Value
+    public String m_Description
+    public ContextValue()
+
+public abstract class DieselContextFunction : DieselSimpleFunction
+    protected Byte m_ParamsCount
+    protected DieselContextFunction(String name, String description, Byte paramsCounnt)
+    public Byte ParamsCount { get; }
+    public String Name { get; }
+    public String Description { get; }
+
+public interface IContextFunctionsContainer
+    public abstract IEnumerable<DieselContextFunction> GetFunctions()
+
+public interface ITableColumnContextContainer
+    public TableColumnContext[] TableColumnContexts { get; }
+
+public abstract class RowData
+    public RowData(String id)
+    public String Id { get; }
+    public abstract IEnumerable<ContextTag> GetContextsTags()
+    public abstract IEnumerable<ColumnContextTag> GetColumnContextsTags()
+    public abstract Boolean TryGetValue(String name, String value)
+    public abstract TableColumnValue[] GetColumns(String columnContextTag)
+    public abstract IEnumerable<DieselContextFunction> GetFunctions()
+
+public class SmdxSymbolContext : SymbolContext
+    public SmdxSymbolContext(String id, Object contextObj, TypedObject tobject, String[] exluded)
+    public virtual Boolean TryGetValue(String name, String value)
+    public virtual IEnumerable<ContextTag> GetContextsTags()
+
+public class SmtSymbolContext : SymbolContext
+    public SmtSymbolContext(String id, Object contextObj, SemanticDataSet smt)
+    public virtual Boolean TryGetValue(String name, String value)
+    public Boolean TryGetValueSmt(String name, String value)
+    public virtual IEnumerable<ContextTag> GetContextsTags()
+
+public class SymbolContext : RowData
+    public SymbolContext(String id, Object contextObj)
+    public Object ContextObj { get; }
+    public virtual Boolean TryGetValue(String name, String value)
+    public virtual IEnumerable<ContextTag> GetContextsTags()
+    public virtual IEnumerable<ColumnContextTag> GetColumnContextsTags()
+    public virtual TableColumnValue[] GetColumns(String name)
+    public virtual IEnumerable<DieselContextFunction> GetFunctions()
+
+public class TableColumnContext
+    public TableColumnContext(String id, String description)
+    public String Id { get; }
+    public String Description { get; }
+    public TableColumnValue[] Values { get; }
+    public void AddValue(TableColumnValue value)
+
+public class TableColumnValue
+    public TableColumnValue(String value)
+    public TableColumnValue(String value, TableColumnValue parent)
+    public TableColumnContext Owner { get; }
+    public String Value { get; }
+    public TableColumnValue Parent { get; }
+
+public class TableContext : RowData
+    public TableContext(String id)
+    public void AddValue(String name, String value)
+    public void AddValue(String name, String value, String description)
+    public virtual Boolean TryGetValue(String name, String value)
+    public virtual IEnumerable<ContextTag> GetContextsTags()
+    public void AddColumnContext(TableColumnContext tableColumnContext)
+    public virtual TableColumnValue[] GetColumns(String columnContextTag)
+    public virtual IEnumerable<ColumnContextTag> GetColumnContextsTags()
+    public virtual IEnumerable<DieselContextFunction> GetFunctions()
+
+public class TemplateProcessor
+    public const String RowNubmerParamText = rowNumber
+    public TemplateProcessor()
+    public TemplateSheets.TemplateSheet Template { get; set; }
+    public Table Sheet { get; set; }
+    public void Execute(IEnumerable<RowData> dataSet)
+
+public class TemplateSheets.TemplateSheet
+    public Table Item { get; }
+    public String[] ExcludedIds { get; }
+    public String Name { get; set; }
+    public String Id { get; set; }
+    public IEnumerable<KeyValuePair<String, Table>> Subtables { get; }
+    public Int32 HeaderRowsCount { get; }
+    public Dictionary<String, List<String>> Breakings { get; set; }
+    public ColumnContextTemplate[] ColumnTemplates { get; set; }
+    public Table Add(String id)
+    public Table Add(String id, String name)
+    public Table Add(String id, String name, Boolean excluded)
+    public Table GetExcludedTable(String id)
+    public Boolean GetColunmContextTemplateBordersInSubtable(ColumnContextTemplate columnContextTemplate, String subTableId, Int32 start, Int32 end)
+    public Int32 GetSubTableOffset(String subTableId)
+    public Table GetSubTableByRowIndex(Int32 rowIndex)
+
+public class TemplateSheets
+    public TemplateSheets()
+    public String Title { get; set; }
+    public TemplateSheets.TemplateSheet Item { get; }
+    public TemplateSheets.TemplateSheet Item { get; }
+    public TemplateSheets.TemplateSheet Add(String name, String id)
+    public TableCellStyle GetStyle(String name)
+    public void AddTextStyle(TemplateSheetTextStyle textStyle)
+    public TemplateSheetTextStyle[] GetTextStyles()
+    public void LoadFromStream(Stream stream)
+    public void SaveToStream(Stream stream)
+    public void SaveSheetToStream(Stream stream, String id)
+    public void LoadFromXml(String fileName)
+    public void SaveToXml(String fileName)
+    public void SaveSheetToXml(String fileName, String id)
+    public IEnumerator<TemplateSheets.TemplateSheet> GetEnumerator()
+    nested: TemplateSheet
+
+public class TemplateSheetTextStyle
+    public TemplateSheetTextStyle()
+    public Boolean Annotative { get; set; }
+    public Boolean Backward { get; set; }
+    public String Name { get; set; }
+    public String FileName { get; set; }
+    public TemplateSheetTextStyle.TextFlags Flags { get; set; }
+    public String FontName { get; set; }
+    public Double Height { get; set; }
+    public Double LastUsedHeight { get; set; }
+    public Double Oblique { get; set; }
+    public Double Ratio { get; set; }
+    public Boolean UpsideDown { get; set; }
+    public void SaveToXml(XmlElement element)
+    public void LoadFromXml(XmlElement element)
+    nested: TextFlags
+
+public enum TemplateSheetTextStyle.TextFlags
+    Shape = 1
+    VerticalText = 4
+    xRef = 16
+    xRefSuccessfully = 32
+    RefOneEntity = 64
+    Backward = 128
+    UpsideDown = 256

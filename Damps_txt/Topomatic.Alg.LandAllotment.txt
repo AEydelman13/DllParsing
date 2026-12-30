@@ -1,0 +1,214 @@
+﻿// Topomatic.Alg.LandAllotment.txt (часть 1)
+// Topomatic.Alg.LandAllotment, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.LandAllotment ===
+
+public class CrsBoundsLandAllotmentLine : LandAllotmentLine
+    public CrsBoundsLandAllotmentLine(Object parent, LandAllotmentLineSide side, LandAllotmentLinesStyle style)
+    public ITransactionManager TransactionManager { get; }
+
+public class DesignLandAllotmentLine : LandAllotmentLine
+    public DesignLandAllotmentLine(Object parent, LandAllotmentLineSide side, LandAllotmentLinesStyle style)
+    public LandAllotmentLineType Type { get; }
+
+public enum LandAllotmentEditableItemsKey.eItemTransition
+    DesignLeft = 0
+    DesignRight = 1
+    ExistentLeft = 2
+    ExistentRight = 3
+    TempLeft = 4
+    TempRight = 5
+
+public enum LandAllotmentEditableItemsKey.eItemType
+    Marker = 0
+    Coordinates = 1
+
+public class ExistentLandAllotmentLine : LandAllotmentLine
+    public ExistentLandAllotmentLine(Object parent, LandAllotmentLineSide side, LandAllotmentLinesStyle style)
+    public LandAllotmentLineType Type { get; }
+
+public interface ILandAllotmentContainer
+    public LandAllotment LandAllotment { get; }
+
+public class LandAllotment : UndoObject
+    public LandAllotment(Object owner)
+    public LandAllotmentStyle Style { get; }
+    public DesignLandAllotmentLine LeftDesignLine { get; }
+    public TempLandAllotmentLine LeftTempLine { get; }
+    public ExistentLandAllotmentLine LeftExistentLine { get; }
+    public DesignLandAllotmentLine RightDesignLine { get; }
+    public TempLandAllotmentLine RightTempLine { get; }
+    public ExistentLandAllotmentLine RightExistentLine { get; }
+    public LandAllotmentLine LeftDesignCrsLine { get; }
+    public LandAllotmentLine RightDesignCrsLine { get; }
+    public BasicEditedItemsTable EditedItems { get; }
+    public Object Owner { get; set; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    LandAllotment Topomatic.Alg.LandAllotment.ILandAllotmentContainer.LandAllotment { }
+    protected LandAllotmentStyle CreateStyle()
+    public void Clear()
+    public void Invalidate()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public void Dispose()
+    public IEnumerator<LandAllotmentLine> GetEnumerator()
+
+public static class LandAllotmentConsts
+    public const String LandAllotmentWindow = id_landallotment
+    public const String PluginID = Landallotment
+
+public class LandAllotmentEditableItem : EditableItem
+    public LandAllotmentEditableItem(Object parent)
+    public Vector2D TextOffset { get; set; }
+    public Double AdditionalRotation { get; set; }
+    public Boolean Flipped { get; set; }
+    protected virtual Boolean ResolveEquals(EditableItem otherItem)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class LandAllotmentEditableItemsKey : EditableItemsKey
+    public LandAllotmentEditableItemsKey(LandAllotmentEditableItemsKey.eItemType itemType, LandAllotmentEditableItemsKey.eItemTransition itemTransition, Double station, Double offset, LandAllotmentNode node, Int32 number)
+    public LandAllotmentEditableItemsKey.eItemType ItemType { get; set; }
+    public LandAllotmentEditableItemsKey.eItemTransition ItemTransition { get; set; }
+    public Double Station { get; set; }
+    public Double Offset { get; set; }
+    public LandAllotmentNode Node { get; set; }
+    public Int32 Number { get; set; }
+    protected virtual Int32 ResolveHashCode()
+    protected virtual Boolean ResolveEquals(EditableItemsKey other)
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    nested: eItemType
+    nested: eItemTransition
+
+public class LandAllotmentLine : UndoObject
+    public LandAllotmentLine(Object parent, LandAllotmentLineSide side, LandAllotmentLinesStyle style)
+    public LandAllotmentLinesStyle Style { get; }
+    public LandAllotmentLineType Type { get; }
+    public LandAllotmentLineSide Side { get; }
+    Object Topomatic.FoundationClasses.IOwned.Owner { }
+    public Int32 Count { get; }
+    public LandAllotmentNode Item { get; set; }
+    public Boolean IsReadOnly { get; }
+    public LandAllotment LandAllotment { get; }
+    public Alignment Alignment { get; }
+    public event EventHandler Changed
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+    public IEnumerator<LandAllotmentNode> GetEnumerator()
+    public void Clear()
+    public void Add(LandAllotmentNode node)
+    public LandAllotmentNode CreateNode(Double station, Double offset)
+    public void Insert(Int32 index, LandAllotmentNode node)
+    public void RemoveAt(Int32 index)
+    public List<Double> GetOffsets(Double station)
+    public List<Int32> FindNodes(Double station)
+    public Boolean GetOffsValue(Int32 index, Double station, Double value)
+
+public enum LandAllotmentLineSide
+    Left = 0
+    Right = 1
+
+public enum LandAllotmentLineType
+    Design = 0
+    Existent = 1
+    Temporary = 2
+    Auxilary = 3
+
+public class LandAllotmentNode : UpdatableObject
+    public LandAllotmentNode(LandAllotmentLine line)
+    public Boolean Valid { get; set; }
+    public LandAllotmentLine Line { get; }
+    public Double Station { get; set; }
+    public Double Offset { get; set; }
+    public Boolean OsnExtra { get; set; }
+    public Boolean OsnCurveExtra { get; set; }
+    public Boolean CurveExtra { get; set; }
+    public Double OsnCurveSegmentFactor { get; set; }
+    public Double Angle { get; }
+    public Vector2D Pos { get; }
+    public Object Owner { get; set; }
+    public Boolean Equals(LandAllotmentNode other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class LandAllotmentOsnExtensions
+    public LandAllotmentOsnExtensions()
+    public static void AddExtraNodesForSpan(List<LandAllotmentNode> nodes, LandAllotmentLine line, LandAllotmentNode n1, LandAllotmentNode n2, Double osnCurveSegmentFactor)
+
+public class TempLandAllotmentLine : LandAllotmentLine
+    public TempLandAllotmentLine(Object parent, LandAllotmentLineSide side, LandAllotmentLinesStyle style)
+    public LandAllotmentLineType Type { get; }
+
+=== namespace Topomatic.Alg.LandAllotment.Style ===
+
+public abstract class LandAllotmentLayerStyleItem : LandAllotmentStyleItem
+    public LandAllotmentLayerStyleItem(Object owner)
+    public String StandardName { get; }
+
+public class LandAllotmentLineCrossSectionStyle : LandAllotmentLayerStyleItem
+    public LandAllotmentLineCrossSectionStyle(LandAllotmentLinesStyle owner)
+    public String StandardName { get; }
+    public Double MarkersTextSize { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class LandAllotmentLineEditorStyle : LandAllotmentLayerStyleItem
+    public LandAllotmentLineEditorStyle(LandAllotmentLinesStyle owner, Boolean showLines)
+    public String StandardName { get; }
+    public String TextStandard { get; }
+    public Boolean ShowLines { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+
+public class LandAllotmentLinesStyle : LandAllotmentLayerStyleItem
+    public LandAllotmentLinesStyle(LandAllotmentStyle owner, String standardId, Boolean showLines)
+    public String StandardName { get; }
+    public CadColor DefaultColor { get; set; }
+    public CadColor DefaultMarkersColor { get; set; }
+    public Boolean DefaultShowMarkers { get; set; }
+    public Boolean DefaultShowVertexCoords { get; set; }
+    public String DefaultMarkersBlockName { get; set; }
+    public String DefaultVertexCoordsBlockName { get; set; }
+    public Boolean DefaultVertexCoordsExtLine { get; set; }
+    public String DefaultMarkersPrefix { get; set; }
+    public String DefaultLeftLineTitle { get; set; }
+    public String DefaultRightLineTitle { get; set; }
+    public LandAllotmentLineEditorStyle EditorStyle { get; }
+    public LandAllotmentLineCrossSectionStyle CrossSectionStyle { get; }
+    public CadColor Color { get; set; }
+    public CadColor MarkersColor { get; set; }
+    public String MarkersPrefix { get; set; }
+    public Boolean ShowMarkers { get; set; }
+    public Boolean ShowVertexCoords { get; set; }
+    public String MarkersBlockName { get; set; }
+    public String VertexCoordsBlockName { get; set; }
+    public Boolean VertexCoordsExtLine { get; set; }
+    public String LeftLineTitle { get; set; }
+    public String RightLineTitle { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    protected virtual IEnumerable<LandAllotmentStyleItem> GetStyles()
+    public IEnumerator<LandAllotmentStyleItem> GetEnumerator()
+
+public class LandAllotmentStyle : LandAllotmentStyleItem
+    public LandAllotmentStyle(LandAllotment owner)
+    public LandAllotmentLinesStyle DesignLinesStyle { get; set; }
+    public LandAllotmentLinesStyle TempLinesStyle { get; }
+    public LandAllotmentLinesStyle ExistentLinesStyle { get; }
+    public Double TempOffset { get; set; }
+    public Double DesignOffset { get; set; }
+    public Double ExistentOffset { get; set; }
+    public String ExistentCodes { get; set; }
+    public Double CurveSplitSegment { get; set; }
+    public LandAllotment LandAllotment { get; set; }
+    public IEnumerable<LandAllotmentLayerStyleItem> LayerStyles { get; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)
+    public IEnumerator<LandAllotmentStyleItem> GetEnumerator()
+
+public abstract class LandAllotmentStyleItem : UndoObject
+    public LandAllotmentStyleItem(Object owner)
+    public Object Owner { get; set; }
+    public virtual void LoadFromStg(StgNode node)
+    public virtual void SaveToStg(StgNode node)

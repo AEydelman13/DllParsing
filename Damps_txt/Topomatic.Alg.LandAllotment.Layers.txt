@@ -1,0 +1,237 @@
+﻿// Topomatic.Alg.LandAllotment.Layers.txt (часть 1)
+// Topomatic.Alg.LandAllotment.Layers, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.LandAllotment.Layers ===
+
+public static class AlignmentExtensions
+    public static LandAllotment GetLandAllotment(Alignment alignment)
+
+public class LandAllotmentCrsLayer.CrsSet : SelectionSet
+    public LandAllotmentCrsLayer.CrsSet(LandAllotmentCrsLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public class LandAllotmentEditorLayer.EditorSelectionSet : SelectionSet
+    public LandAllotmentEditorLayer.EditorSelectionSet(LandAllotmentEditorLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+public class LandAllotmentCrsLayer : AlgBaseCrossSectionLayer
+    public static Guid m_Guid
+    public LandAllotmentCrsLayer()
+    public Guid LayerGuid { get; }
+    public SelectionSet SelectionSet { get; }
+    public LandAllotment LandAllotment { get; }
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    nested: NodeGrip
+    nested: CrsSet
+
+public class LandAllotmentEditorAuxilaryLayer : AlgLayer
+    public static Guid Guid
+    public LandAllotmentEditorAuxilaryLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public LandAllotment LandAllotment { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    public virtual void Dispose()
+
+public sealed class LandAllotmentEditorCompoundLayer : AlgCompoundLayer
+    public static Guid Guid
+    public LandAllotmentEditorCompoundLayer()
+    public SelectionSet SelectionSet { get; }
+    public static LandAllotmentEditorCompoundLayer GetAlgLandAllotmentCompoundLayer(CadView cadView)
+    public static LandAllotmentEditorCompoundLayer GetAlgLandAllotmentCompoundLayer(CadView cadView, Boolean readOnly)
+
+public class LandAllotmentEditorDesignLinesLayer : LandAllotmentEditorLayer
+    public static Guid Guid
+    public LandAllotmentEditorDesignLinesLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    IEnumerable<LandAllotmentEditorLayer.
+> Lines { }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+public class LandAllotmentEditorExistentLinesLayer : LandAllotmentEditorLayer
+    public static Guid Guid
+    public LandAllotmentEditorExistentLinesLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    IEnumerable<LandAllotmentEditorLayer.
+> Lines { }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+public abstract class LandAllotmentEditorLayer : AlgLayer
+    public LandAllotmentEditorLayer()
+    IEnumerable<LandAllotmentEditorLayer.
+> Lines { }
+    public SelectionSet SelectionSet { get; }
+    public LandAllotment LandAllotment { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual Boolean OnMouseDoubleClick(MouseEventArgs e)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public virtual void Dispose()
+    nested: NodeGrip
+    nested: EditorSelectionSet
+
+public class LandAllotmentEditorSectLinesLayer : AlgLayer
+    public static Guid Guid
+    public LandAllotmentEditorSectLinesLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public LandAllotment LandAllotment { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual void OnPaint(CadPen pen)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    public virtual void Dispose()
+
+public class LandAllotmentEditorTempLinesLayer : LandAllotmentEditorLayer
+    public static Guid Guid
+    public LandAllotmentEditorTempLinesLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    IEnumerable<LandAllotmentEditorLayer.
+> Lines { }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+
+public class LandAllotmentPlanLayer : AlgLayer
+    public static Guid m_Guid
+    public LandAllotmentPlanLayer()
+    public Guid LayerGuid { get; }
+    public String Name { get; }
+    public SelectionSet SelectionSet { get; }
+    public LandAllotment LandAllotment { get; }
+    protected virtual void BeforeAlignmentChange()
+    protected virtual void AfterAlignmentChange()
+    protected virtual Boolean OnGetLimits(BoundingBox2D limits)
+    protected virtual Boolean OnMouseDoubleClick(MouseEventArgs e)
+    protected virtual void OnGetSnapObjects(ObjectSnapEventArgs e)
+    protected virtual void OnPaint(CadPen pen)
+    public virtual IEnumerable<ILayer> GetSubLayers()
+    nested: NodeGrip
+    nested: PlanSelectionSet
+
+public class LandAllotmentSignDrawer
+    public LandAllotmentSignDrawer(Drawing drawing, Double scale)
+    public static void CreateVertexCoordsBlock(DwgBlock block)
+    public static void CreateVertexMarkersBlock_NOffs(DwgBlock block)
+    public static void CreateVertexMarkersBlock_N(DwgBlock block)
+    public static void CreateVertexMarkersBlock_Offs(DwgBlock block)
+
+public static class LandAllotmentStyleExtensions
+    public static DwgLayer GetLayer(LandAllotmentLayerStyleItem style)
+    public static Boolean GetVisible(LandAllotmentLayerStyleItem style)
+    public static void SetVisible(LandAllotmentLayerStyleItem style, Boolean value)
+    public static Boolean GetEnable(LandAllotmentLayerStyleItem style)
+    public static void SetEnable(LandAllotmentLayerStyleItem style, Boolean value)
+    public static CadColor GetColor(LandAllotmentLayerStyleItem style)
+
+public class LandAllotmentCrsLayer.NodeGrip : Grip
+    public Double SectionStation { get; set; }
+    public virtual void OnMove(Vector3D vertex)
+
+public class LandAllotmentEditorLayer.NodeGrip : Grip
+    public virtual void OnMove(Vector3D vertex)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+    public virtual void OnCreateMenu(CreateMenuEventArgs e)
+
+public class LandAllotmentPlanLayer.NodeGrip : Grip
+    public virtual void OnMove(Vector3D vertex)
+    public virtual void OnDynamicRender(DeviceContext dc, Vector3D position)
+    public virtual void OnCreateMenu(CreateMenuEventArgs e)
+
+public class LandAllotmentPlanLayer.PlanSelectionSet : SelectionSet
+    public LandAllotmentPlanLayer.PlanSelectionSet(LandAllotmentPlanLayer layer)
+    public Int32 Count { get; }
+    public virtual void Clear()
+    public virtual void Erase()
+    public virtual IEnumerator GetEnumerator()
+    public virtual IEnumerable<KeyValuePair<Double, Object>> GetObjectsAtPoint(Vector3D point, Predicate<Object> match, Int32 waitTimeOut)
+    public virtual void GetObjectsByFrame(FrameSelectType mode, RectangleD rect, Predicate<Object> match, Action<Object> action)
+    public virtual void GetObjectsByPolygon(FrameSelectType mode, List<Vector2D> pointsList, Predicate<Object> match, Action<Object> action)
+    public virtual IEnumerable GetSelectable()
+    public virtual Boolean IsEnable(Object obj)
+    public virtual Boolean IsOwned(Object obj)
+    public virtual Boolean IsSelected(Object obj)
+    public virtual void Select(Object item, Boolean bFlag)
+    public virtual IEnumerable<IGrip> GetObjectGrips(Object obj)
+
+=== namespace Topomatic.Alg.LandAllotment.Layers.EditableItems ===
+
+public abstract class LandAllotmentEiController : AlgEditableItemsController
+    public LandAllotmentEiController()
+    public Drawing Drawing { get; }
+    public LandAllotment LandAllotment { get; }
+    public LandAllotmentLinesStyle Style { get; }
+    protected virtual void AfterAlignmentChange()
+    protected virtual void BeforeAlignmentChange()
+    protected IEnumerable<EditableItemsKey> GenerateKeysByLines(LandAllotmentLine left, LandAllotmentLine right, LandAllotmentEiController.eTransition transition)
+    public virtual ILayer GetLayer()
+    public virtual IEnumerable<IGrip> GetObjectGrips(CadView cadView, Object obj)
+    protected virtual CadColor OnGetColor()
+    protected virtual EditableItemsWrapper CreateWrapper(EditableItemsKey editableItemsKey)
+    protected virtual Boolean KeyIsUsed(EditableItemsKey editableItemsKey)
+    public virtual EditableItemsDrawer CreateDrawer(CadView cadview)
+
+public class LandAllotmentEiControllerDesign : LandAllotmentEiController
+    public static Guid c_Guid
+    public LandAllotmentEiControllerDesign()
+    public LandAllotmentLinesStyle Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+
+public class LandAllotmentEiControllerExist : LandAllotmentEiController
+    public static Guid c_Guid
+    public LandAllotmentEiControllerExist()
+    public LandAllotmentLinesStyle Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+
+public class LandAllotmentEiControllerTemp : LandAllotmentEiController
+    public static Guid c_Guid
+    public LandAllotmentEiControllerTemp()
+    public LandAllotmentLinesStyle Style { get; }
+    protected IEnumerable<EditableItemsKey> GetKeys { get; }
+
+public class LandAllotmentEiDrawer : EditableItemsDrawer
+    public LandAllotmentEiDrawer(CadView cadview, Drawing drawing)
+    public static Vector2D TextPosition(LandAllotmentEditableItemsKey key)
+    public static void DrawItem(CadView cadView, Drawing drawing, Boolean enabled, CadPen pen, LandAllotmentEditableItemsKey key, Vector2D textOffset, Double additionalRotation)
+    public static List<DwgEntity> GetItemEntities(Drawing drawing, Double scale, LandAllotmentEditableItemsKey key, Vector2D textOffset, Double additionalRotation)
+    public virtual Boolean GetLimits(EditableItemsKey editableItemsKey, Object editableItem, BoundingBox2D bounds)
+    public virtual void DrawItem(Boolean enabled, CadPen pen, EditableItemsKey editableItemsKey, Object editableItem)

@@ -1,0 +1,35 @@
+﻿// Topomatic.Alg.Survey.Core.txt (часть 1)
+// Topomatic.Alg.Survey.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Alg.Survey.Core ===
+
+public sealed class SurveyCorePluginHost : PluginHostInitializator
+    public SurveyCorePluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public sealed class SurveyModel : AlignmentModel
+    public SurveyModel()
+    protected virtual Alignment CreateAlignment()
+    public virtual void BuildSurface(Surface surface, Boolean forced)
+    public virtual void RefreshRelativePaths(URI folderUri)
+
+=== namespace Topomatic.Alg.Survey.Core.Settings ===
+
+public class SurveyCrossSectionManagerSettings
+    public SurveyCrossSectionManagerSettings()
+    public SurveyCrossSectionManagerSettings Current { get; }
+    public static void Init()
+    public UserSettingsPanel CreatePanel(Object moniker)
+    public IEnumerable GetMonikers()
+    public String GetPath(Object moniker)
+    public Int32 GetSortOrder(Object moniker)
+
+public class SurveyProfileManagerSettings
+    public SurveyProfileManagerSettings()
+    public SurveyProfileManagerSettings Current { get; }
+    public static void Init()
+    public UserSettingsPanel CreatePanel(Object moniker)
+    public IEnumerable GetMonikers()
+    public String GetPath(Object moniker)
+    public Int32 GetSortOrder(Object moniker)

@@ -1,0 +1,425 @@
+﻿// Topomatic.Extentions.Controller.txt (часть 1)
+// Topomatic.Extentions.Controller, версия 16.0.67.40
+
+=== namespace Topomatic.Extentions.Controller ===
+
+public enum AltitudeMode
+    clampToGround = 0
+    relativeToGround = 1
+    absolute = 2
+
+public sealed class ExtentionsPluginHost : PluginHostInitializator
+    public ExtentionsPluginHost()
+    protected virtual Type[] GetTypes()
+    public virtual void Initialize(PluginFactory factory)
+
+public abstract class KmlContainer : KmlFeature
+    public abstract IEnumerator<KmlFeature> GetEnumerator()
+
+public class KmlDocument : KmlFolder
+    public KmlDocument(String id)
+    public KmlStyle AddStyle()
+    public void SaveToStream(Stream stream, Func<Vector3D, Vector3D> toLongLangAlt)
+    public void SaveToKmz(Stream stream, Func<Vector3D, Vector3D> toLongLangAlt)
+    public void LoadFromStream(Stream stream, Func<Vector3D, Vector3D> fromLongLangAlt)
+    public void LoadFromKmz(Stream stream, Func<Vector3D, Vector3D> fromLongLangAlt)
+
+public class KmlFeature : KmlObject
+    public KmlStyle Style { get; set; }
+    public Boolean Visible { get; set; }
+    public Boolean Open { get; set; }
+    public String Name { get; set; }
+    public String Description { get; set; }
+
+public class KmlFolder : KmlContainer
+    public KmlFolder AddFolder()
+    public KmlPointmark AddPointmark()
+    public KmlPathmark AddPathmark()
+    public virtual IEnumerator<KmlFeature> GetEnumerator()
+
+public class KmlGeometry : KmlObject
+
+public class KmlLine : KmlGeometry
+    public AltitudeMode AltitudeMode { get; set; }
+    public Boolean IsPolygon { get; set; }
+    public List<Vector3D> Coordinates { get; }
+
+public abstract class KmlObject
+    public String Id { get; }
+
+public class KmlPathmark : KmlPlacemark
+    public KmlGeometry Geometry { get; }
+    public KmlLine Line { get; }
+
+public abstract class KmlPlacemark : KmlFeature
+    public KmlGeometry Geometry { get; }
+
+public class KmlPoint : KmlGeometry
+    public AltitudeMode AltitudeMode { get; set; }
+    public Vector3D Coordinates { get; set; }
+
+public class KmlPointmark : KmlPlacemark
+    public KmlGeometry Geometry { get; }
+    public KmlPoint Point { get; }
+
+public class KmlStyle : KmlObject
+    public Nullable<CadColor> LineColor { get; set; }
+    public Nullable<CadColor> PointColor { get; set; }
+    public Nullable<CadColor> PolyColor { get; set; }
+
+public class KmlStyleMap : KmlObject
+    public String Normal { get; set; }
+    public String Hightlight { get; set; }
+
+public abstract class LineSurfaceBuilder : SurfaceBuilder
+    public LineSurfaceBuilder(Alignment alignment, Int32 stationsCount, Int32 index)
+    protected Int32 TriangleCode { get; }
+    protected List<LineSurfaceBuilder.Node> Current { get; }
+    protected IntervalSearcher CurrentInterval { get; }
+    protected abstract Boolean ApplyElevation(Double newElevation, Double oldElevation)
+    protected Boolean AppendNode(List<LineSurfaceBuilder.Node> nodes, Double offset, Double elevation, Int32 code)
+    protected void AppendSection(Double station)
+
+public enum ModelType.ModelTypes
+    Rail = 0
+    Survey = 1
+
+public class ProjectOpen.OpenEnabledEventArgs : EventArgs
+    public ProjectOpen.OpenEnabledEventArgs()
+    public Boolean OpenEnabled { get; set; }
+
+public enum PointSide
+    Right = 0
+    Left = 1
+    Middle = 2
+    NotDefined = 3
+
+public enum PointType
+    NotDefined = 0
+    Start = 1
+    End = 2
+
+public class ProjectOpen.ProjectInfo
+    public URI Uri
+    public String Description
+    public String Name
+    public DateTime Modifed
+    public ListViewItem Item
+    public ProjectOpen.ProjectInfo()
+
+public class ProjectOpen : UserControl
+    public ProjectOpen()
+    public Boolean Folders { get; set; }
+    public ProjectOpen.ProjectInfo SelectedProject { get; }
+    public URI SelectedUri { get; }
+    ProjectOpen.ProjectSortOrder SortOrder { }
+    public event EventHandler OpenEnabledChanged
+    public event EventHandler ListViewProjectsDoubleClicked
+    public void RefreshList()
+    protected virtual void OnVisibleChanged(EventArgs e)
+    protected virtual void OnPaint(PaintEventArgs e)
+    protected virtual void OnMouseWheel(MouseEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+    nested: ProjectInfo
+    nested: OpenEnabledEventArgs
+
+public class SectByCountour
+    public SectByCountour(List<Vector2D> polygon, SectTypes sectType)
+    public List<LineSegment> SegmentIntersection(Vector2D startPoint, Vector2D endPoint)
+    public List<LineSegment> SegmentIntersection(Vector2D startPoint, Vector2D endPoint, SectTypes sectType)
+    public List<LineSegment> SegmentIntersection(Vector2D startPoint, Vector2D endPoint, SectTypes sectType, List<LineSegment> sectedSegments)
+    public Boolean CircleIntersection(Vector2D center, Double radius, List<ArcSegment> resultArcSegments)
+    public Boolean CircleIntersection(Vector2D center, Double radius, List<ArcSegment> resultArcSegments, List<ArcSegment> sectedArcSegments)
+    public List<Polyline3D> PolylineIntersection(Polyline3D polyline)
+    public List<Polyline3D> PolylineIntersection(Polyline3D polyline, SectTypes sectType)
+    public List<Polyline3D> PolylineIntersection(Polyline3D polyline, List<Polyline3D> sectedPolylines, SectTypes sectType)
+    public List<ArcSegment> ArcIntersection(ArcSegment arcSegment)
+    public List<ArcSegment> ArcIntersection(ArcSegment arcSegment, SectTypes sectType)
+    public List<ArcSegment> ArcIntersection(ArcSegment arcSegment, SectTypes sectType, List<ArcSegment> sectedArcSegments)
+    public Boolean BoundingBoxIntersection(BoundingBox2D boundingBox, SectTypes sectType)
+    public Boolean BoundingBoxIntersection(BoundingBox2D boundingBox)
+
+public enum SectTypes
+    NotDefined = 0
+    Inner = 1
+    Outer = 2
+
+public enum StructureLineSectType
+    Default = 0
+    DelIntersectedSegmens = 1
+
+public class SurfaceSectByContour
+    public SurfaceSectByContour()
+    public Boolean CloseStructureLines { set; }
+    public StructureLine StructureLine { set; }
+    public StructureLineSectType StructureLineSectType { set; }
+    public void SurfaceFill(Surface resultSurface)
+    public static StructureLine FindEqualStructureLine(Surface surface, StructureLine structureLineSource)
+    public void SurfaceCut(Surface surface, StructureLine structureLineContour, List<Vector2D> p)
+    public void SurfaceInsert(Surface resultSurface)
+    public void SurfaceSect(Surface surface, List<Vector2D> polygon, SectTypes sectType)
+
+=== namespace Topomatic.Extentions.Controller.Dialogs ===
+
+public class GetSurfaceForVadSurfaceBuilder : SimpleDlg
+    public GetSurfaceForVadSurfaceBuilder()
+    protected virtual Boolean DoCommit()
+    public static Boolean Execute(URI folderUri, String path, Boolean modelCreated)
+    protected virtual void Dispose(Boolean disposing)
+
+public class ProjectOpenDialog : StoredDlg
+    public ProjectOpenDialog(Boolean folders)
+    public ProjectOpen.ProjectInfo ProjectInfo { get; set; }
+    public URI SelectedUri { get; set; }
+    protected virtual Boolean DoCommit()
+    protected virtual void Dispose(Boolean disposing)
+
+public class SelectSimilarSettingsDlg : SimpleDlg
+    public SelectSimilarSettingsDlg()
+    public Boolean SearchInSameModelOnly { get; }
+    public String[] SelectedProperties { get; }
+    public void Init(Object selectedObject, String[] selectedProperties, Boolean searchInSameModelOnly)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Extentions.Controller.GeoTIFF ===
+
+public enum GeoNativeImageFile.ModelType
+    Undefined = 0
+    Projected = 1
+    Geographic = 2
+    Cartesian = 3
+    UserDefined = 32767
+
+public enum GeoNativeImageFile.RasterType
+    Undefined = 0
+    PixelIsArea = 1
+    PixelIsPoint = 2
+    UserDefined = 32767
+
+=== namespace Topomatic.Extentions.Controller.GML ===
+
+public class GML
+    public GML()
+    public String ObjectName { get; set; }
+    public Int32 Code { get; set; }
+    public String Tag { get; set; }
+    public String Caption { get; set; }
+    public List<GMLProperty> Properties { get; set; }
+    public XElement GetXElement(Int32 handle)
+
+public class GmlObject
+    public GmlObject()
+    public String Name { get; set; }
+    public Int32 Code { get; set; }
+    public Boolean DotOnly { get; set; }
+    public Dictionary<String, String> Properties { get; set; }
+
+public struct GMLProperty
+    public String PropertyName
+    public String Tag
+    public String Caption
+    public String Type
+    public GMLProperty(String caption, String propertyName, String type)
+    public XElement GetXElement(Int32 handle)
+
+public static class GMLUtils
+    public static String[] stgTypes
+    public Dictionary<String, Dictionary<String, String>> Dictionaries { get; }
+    public static Vector3D[] GetVector3Ds(String coordinaes)
+    public static Vector3D[] GetVector3Ds(String coordinaes, Char split, Char splitXYZ)
+    public static Vector3D[] GetTriangleVector3Ds(String coordinaes)
+    public static Vector3D[] GetTriangleVector3Ds(String coordinaes, Int32 dim)
+    public static Vector3D GetAvaragePoint(Vector3D[] vectors)
+    public static void ConvertToSemantic(List<GML> list)
+    public static void SaveSemanticLibrary(List<GML> list)
+    public static List<GmlObject> LoadGmlKeyPairs()
+    public static void SetSemantic(SemanticDataSet set, XmlNodeList nodes, Dictionary<String, String> keypair)
+
+public class ImportGml
+    public ImportGml(Surface surface)
+    public List<GmlObject> GmlKeyPairs { get; }
+    public Boolean HasKeyPairs { get; }
+    public void ImportGmlFile()
+
+=== namespace Topomatic.Extentions.Controller.LeicaInfinity ===
+
+public struct LeicaInfinityExportDlg.LeicaInfinityValue
+    public String Name
+    public IProjectModel Model
+    public Dictionary<Int32, String> Layers
+
+=== namespace Topomatic.Extentions.Controller.LibraryExplorer ===
+
+public class LibraryExplorer : UserControl
+    public LibraryExplorer Current { get; }
+    public xLibraryCollection SelectedLibraryCollection { get; }
+    public xLibrary SelectedLibrary { get; }
+    public xLibraryNode SelectedFolder { get; }
+    public xLibraryNode SelectedItem { get; }
+    public void RefreshData()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Extentions.Controller.Maf ===
+
+public class MafSheet : TemplateSheet
+    public MafSheet(String name, Drawing drawing)
+    protected virtual IDictionary<String, TemplateSheetSymbols> GetSheetSymbols()
+
+public static class MafTools
+    public const String PARENT_SMDX = SmdxMafElement
+    public static Boolean MatchParams(Object[] args, Object entity)
+    public static void AutonumByPosition(IEnumerable<DwgEntity> entities, List<UInt32> uids, Drawing drawing, Int32 start, String firstcoord)
+    public static void JoinLeaderInGroup(IEnumerable<DwgEntity> entities, Drawing drawing)
+    public static List<List<DwgEntity>> GroupByElements(IEnumerable<Object> entities, Action<List<DwgEntity>, DwgEntity> add)
+
+=== namespace Topomatic.Extentions.Controller.MIF ===
+
+public class MifDataSet
+    public MifDataSet(FileStream fileStream)
+    public String Name { get; }
+    public Encoding Encoding { set; }
+    public MifEntity[] Entities { get; }
+    public MifHeader Header { get; set; }
+    public Type EntityType { get; }
+    public void AddEntity(MifEntity entity)
+    public void Save()
+    public MifHeader LoadHeader()
+    public MifEntity[] LoadEntities()
+    public void LoadDataTable()
+    public void SaveDataTable()
+    public void Dispose()
+
+public class MifHeader
+    public Int32 Version { get; set; }
+    public String CharSet { get; set; }
+    public Char Delimiter { get; set; }
+    public HorizontalCoordinateSystem CRS { get; set; }
+    public MifColumn[] Columns { get; }
+    public Transform Transform { get; }
+    public MifHeader Default { get; }
+    public void AddColumn(MifColumn column)
+    public void Save(StreamWriter streamWriter)
+
+public class Transform
+    public Transform()
+    public Int32 MultX { get; }
+    public Int32 MultY { get; }
+    public Int32 OffsetX { get; }
+    public Int32 OffsetY { get; }
+    public void TransformPoint(Vector2D point)
+
+=== namespace Topomatic.Extentions.Controller.MIF.Entities ===
+
+public abstract class MifEntity
+    protected MifRow m_MifRow
+    protected MifEntity()
+    public MifRow DataRow { get; set; }
+    public abstract DwgEntity[] ToDwgEntities(MifHeader mifHeader)
+    public static MifEntity CreateFromDwgEntity(DwgEntity dwgEntity)
+
+=== namespace Topomatic.Extentions.Controller.MIF.Import.Controls ===
+
+public class Importer : UserControl
+    public Importer(MifDataSet mifDataSet)
+    public String FileName { get; }
+    public HorizontalCoordinateSystem SelectedCRS { get; }
+    public void DoInit(Surface surface)
+    public void DoCommit()
+    protected Double GetElevation(MifEntity entity)
+    public void DoImport(Surface surface, ProgressChangedEventHandler onProgress)
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Extentions.Controller.MIF.Table ===
+
+public class MifColumn
+    protected MifColumn(MifColumnType type, String name)
+    public String Name { get; }
+    public MifColumnType Type { get; }
+    public static MifColumn CreateColumn(MifColumnType type, String name)
+    public virtual String ToString()
+
+public enum MifColumnType
+    Char = 0
+    Integer = 1
+    Smallint = 2
+    Decimal = 3
+    Float = 4
+    Date = 5
+    Logical = 6
+
+public class MifRow
+    public MifRow(MifHeader mifHeader, String[] fields)
+    public String[] Values { get; }
+    public String Item { get; }
+    public void AddValue(String value)
+    public Boolean TryGetValue(Int32 i, Int32 value)
+    public Boolean TryGetValue(Int32 i, Double value)
+
+=== namespace Topomatic.Extentions.Controller.Models3DLoaders ===
+
+public class OBJSaver
+    public OBJSaver()
+    public void Save(Stream stream, GeometryModel3D model)
+
+public abstract class STLLoader
+    protected MeshGeometry3D m_CurrentMesh
+    protected Vector3F m_CurrentNormal
+    protected Boolean m_FacetParsingInProgress
+    protected Boolean m_LoopParsingInProgress
+    protected List<Int32> m_CurrentFaceIndexes
+    protected PhongMaterial m_DefaultMaterial
+    protected String m_CurrentMeshName
+    protected MaterialGroup m_MaterialGroup
+    protected GeometryModel3D m_Model
+    protected Dictionary<STLLoader.ModelVertex, Int32> m_ModelVertexes
+    protected const String m_DefaultMaterialName = default
+    public STLLoader()
+    public static Boolean LoadModel(Stream stream, GeometryModel3D model)
+    protected abstract Boolean Load(Stream stream, GeometryModel3D model)
+    protected void Load(GeometryModel3D model)
+    protected void SolidParse(String data)
+    protected void NormalParse()
+    protected void VertexParse(Vector3F vector3F)
+    protected Boolean FaceParse()
+
+public class STLLoaderBinary : STLLoader
+    public STLLoaderBinary()
+    protected virtual Boolean Load(Stream stream, GeometryModel3D model)
+
+public class STLLoaderText : STLLoader
+    public STLLoaderText()
+    protected virtual Boolean Load(Stream stream, GeometryModel3D model)
+
+public class STLSaver
+    public STLSaver()
+    public void Save(Stream stream, GeometryModel3D model)
+
+public class STLSaverBinary
+    public STLSaverBinary()
+    public void Save(Stream fileStream, GeometryModel3D model)
+
+public class Wrapper
+    public Wrapper(GeometryModel3D model, String name, Vector3D translation, Vector3D oX, Vector3D oY, Vector3D scale)
+    public GeometryModel3D Model { get; }
+    public String Name { get; }
+    public Vector3D Translation { get; }
+    public Vector3D OX { get; }
+    public Vector3D OY { get; }
+    public Vector3D Scale { get; }
+
+=== namespace Topomatic.Extentions.Controller.Models3DLoaders.VRML ===
+
+public class VRMLProcessor
+    public static ImElement Load(Stream stream)
+    public static void Save(ImElement model3DElement, Stream stream)
+
+=== namespace Topomatic.Extentions.Controller.TopographicSignsLibrary ===
+
+public sealed class TopographicSignsNode : xLibraryNode
+    public const String TopographicSignDefaultTag = TopographicSign
+    public const String MissingSignGuidBlockName = MissingSign
+    public TopographicSignsNode()
+    protected virtual Boolean GetIsFolder()
+    protected virtual IEnumerable<String> GetResources()

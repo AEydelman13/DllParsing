@@ -1,0 +1,123 @@
+﻿// Topomatic.Soilworks.Core.txt (часть 1)
+// Topomatic.Soilworks.Core, версия 16.0.67.40
+
+=== namespace Topomatic.Soilworks.Controller.Design ===
+
+public class MaterialsListConverter : PropertyTypeConverter
+    public MaterialsListConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+=== namespace Topomatic.Soilworks.Core ===
+
+public class SoilworksCoreModule : PluginInitializator
+    public SoilworksCoreModule()
+    public virtual void Initialize(PluginFactory factory)
+
+public sealed class SoilworksCorePluginHost : PluginHostInitializator
+    public SoilworksCorePluginHost()
+    protected virtual Type[] GetTypes()
+
+public class SoilworksModel : StateControllerObject
+    public SoilworksModel()
+    public Soilworks Soilworks { get; }
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+=== namespace Topomatic.Soilworks.Core.Design ===
+
+public class LossCoeffDistConverter : PropertyTypeConverter
+    public LossCoeffDistConverter()
+    public virtual Boolean CanConvertFromString(Type sourceType)
+    public virtual Boolean CanConvertToString(Type sourceType)
+    public virtual Object ConvertFromString(String value)
+    public virtual String ConvertToString(Object value)
+
+public class MaterialsListEditor : PropertyEditor
+    public MaterialsListEditor()
+    public virtual PropertyTypeEditorEditStyle GetEditStyle(IPropertyTypeDescriptorContext context)
+    public virtual Object EditValue(IPropertyTypeDescriptorContext context, IPropertyWindowsFormsEditorService editorService, Int32 button)
+
+public class SectorTypeEnumConverter : BaseEnumConverter
+    public SectorTypeEnumConverter()
+
+=== namespace Topomatic.Soilworks.Core.Dialogs ===
+
+public class SelectMaterialsDlg : SimpleDlg
+    public SelectMaterialsDlg(Material[] materials, Material[] selectedMaterial)
+    public Material[] SelectedMaterials { get; }
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Soilworks.Core.Settings ===
+
+public class ApplicabilitiesSettingsControl : SettingsBaseControl
+    public ApplicabilitiesSettingsControl()
+    public virtual void Init(Soilworks soilworks)
+    protected virtual void Dispose(Boolean disposing)
+
+public class GeneralSettingsFrame : UserSettingsPanel
+    public GeneralSettingsFrame(Soilworks soilworks)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class HaulageTypesSettingsFrame : UserSettingsPanel
+    public HaulageTypesSettingsFrame(Soilworks soilworks)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class ParticipantsSettingsControlRail : SettingsBaseControl
+    public ParticipantsSettingsControlRail()
+    public virtual void Init(Soilworks soilworks)
+    protected virtual void Dispose(Boolean disposing)
+
+public class ParticipantsSettingsControlRoad : SettingsBaseControl
+    public ParticipantsSettingsControlRoad()
+    public virtual void Init(Soilworks soilworks)
+    protected virtual void Dispose(Boolean disposing)
+
+public class ParticipantsSettingsFrame : UserSettingsPanel
+    public ParticipantsSettingsFrame(Soilworks soilworks)
+    protected virtual void OnInit(EventArgs e)
+    protected virtual Boolean OnCommit(CommitEventArgs e)
+    protected virtual void Dispose(Boolean disposing)
+
+public class SettingsBaseControl : UserControl
+    protected Soilworks m_Soilworks
+    protected EditTableFrame editTableFrame
+    public SettingsBaseControl()
+    public virtual void Init(Soilworks soilworks)
+    public void Commit()
+    protected virtual void Dispose(Boolean disposing)
+
+=== namespace Topomatic.Soilworks.Core.Wrappers ===
+
+public class ApplicabilitiesWrapper : SimpleChangeTrackingWrapper
+    public ApplicabilitiesWrapper(Soilworks soilworks)
+    public Boolean IsReadOnly { get; }
+    public Boolean CanCreateInstance { get; }
+    public virtual void AcceptChanges()
+    public Object CreateInstance()
+
+public class TemplateItemsWrapper.ItemWrapper
+    public TemplateItemsWrapper.ItemWrapper(TemplateItem soilworksTempalteItem)
+    public Int32 Code { get; set; }
+    public String Name { get; set; }
+    public ApplicabilityStateWrapper[] ApplicabilityStateWrappers { get; set; }
+    public SectorType Type { get; set; }
+    public CadColor Color { get; set; }
+    public Boolean SummSides { get; set; }
+    Boolean IsSupplier { }
+    public TemplateItem SoilworksTemplateItem { get; }
+
+public class TemplateItemsWrapper : SimpleChangeTrackingWrapper
+    public TemplateItemsWrapper(ITemplateItemsContainer templateItemsContainer, TemplateItemModelType modelType)
+    public Boolean IsReadOnly { get; }
+    public Boolean CanCreateInstance { get; }
+    public Soilworks Soilworks { get; }
+    public virtual void AcceptChanges()
+    public Object CreateInstance()
+    nested: ItemWrapper

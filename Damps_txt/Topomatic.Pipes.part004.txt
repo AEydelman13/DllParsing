@@ -1,0 +1,1000 @@
+﻿// Topomatic.Pipes.part004.txt (часть 4)
+    public String GetModelComponentsString()
+    public IEnumerator<ConstructionComponent> GetEnumerator()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public struct ConstructionConnection
+    public String Name
+    public Vector3D Vertex
+    public CadColor Color
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public Object Clone()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class ConstructionConnections : PipeNetworkItem
+    public ConstructionConnections(NodeConstruction construction)
+    public ConstructionConnection Item { get; }
+    public IEnumerable<ConstructionConnection> AllConnections { get; }
+    public IEnumerable<ConstructionConnection> NodeConnections { get; }
+    public IEnumerable<ConstructionConnection> SegmentConnections { get; }
+    public IEnumerable<ConstructionConnection> GetCustomConnections()
+    public void SetCustomConnections(IEnumerable<ConstructionConnection> connections)
+    public void ClearCustomConnections()
+    public static IEnumerable<ConstructionConnection> GetConnectionsFromModels(IEnumerable<NodeConstructionChunkParams> items)
+    public static IEnumerable<ConstructionConnection> GetConnectionsFromSegment(PnSegment segment, Boolean atStart)
+    public void Invalidate()
+    public void UpdateAllConnectedPipes(Double botElevation)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public struct ConstructionGroup
+    public String GroupName
+    public String BaseGroupName
+    public Vector3D Position
+    public Double MinHeight
+    public Double MaxHeight
+    public String Description
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class ConstructionGroups : PipeNetworkItem
+    public ConstructionGroups(NodeConstruction construction)
+    public Int32 Count { get; }
+    public void SetGroups(IList<ConstructionGroup> attachments)
+    public void Clear()
+    public IEnumerator<ConstructionGroup> GetEnumerator()
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class NodeConstruction : PipeNetworkItem
+    public NodeConstruction(INodeConstruction constructionContainer)
+    public CommonConstructionParams ConstructionParams { get; }
+    public String TemplateMark { get; }
+    public String TemplateDescription { get; }
+    public ConstructionGroups Groups { get; }
+    public NodeConstructionChunks Chunks { get; }
+    public ConstructionConnections Connections { get; }
+    public ConstructionComponents Components { get; }
+    public Boolean ModelNotEmpty { get; }
+    public Boolean HasTLCElements { get; }
+    public IEnumerable<KeyValuePair<IDeterminationContainer, ModelComponent>> ChunkComponents { get; }
+    public String NodeIdentifierGroup { get; }
+    public void Clear()
+    public Double GetHeight()
+    public ImElement GetCompoundElement(CadColor color)
+    public IEnumerable<NodeConstructionChunkParams> GetAllChunksPositioned()
+    public static ImElement GetCompoundElement(CadColor color, IEnumerable<NodeConstructionChunkParams> chunks, Compound3DElement compound)
+    public static IEnumerable<NodeConstructionChunkParams> GetPositionedChunks(IEnumerable<ConstructionGroup> groups, IEnumerable<NodeConstructionChunk> chunks)
+    public static IEnumerable<NodeConstructionChunkParams> GetPositionedChunks(IEnumerable<ConstructionGroup> groups, IEnumerable<NodeConstructionChunkParams> chunks)
+    public void SetChunkDeterminations(DeterminationType detType)
+    public void SetIdentifierGroupOverride(String groupOverride)
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public class NodeConstructionChunk : IdItem
+    public const String InnerDiameterTag = InnerDiameter
+    public const String OuterDiameterTag = OuterDiameter
+    public const String HeightTag = Height
+    public const String WidthTag = Width
+    public const String LengthTag = Length
+    public const String ShaftSectionVolumeTag = ShaftSectionVolume
+    public const String ShaftSectionMarkTag = ShaftSectionMark
+    public NodeConstructionChunk(Object owner, UInt32 id)
+    public String Name { get; set; }
+    public ImElement Element { get; set; }
+    public ImAggregates SmdxType { get; set; }
+    public PipeNetworkElementWrapper ElementWrapper { get; }
+    public String FilterPropertyTag { get; set; }
+    public String FilterPropertyValue { get; set; }
+    public Vector3D Position { get; set; }
+    public Vector3D Rotation { get; set; }
+    public DeterminationType DeterminationType { get; set; }
+    public String ConnectionPrefix { get; set; }
+    public String Description { get; set; }
+    public String GroupName { get; set; }
+    public Int32 GenerationPriority { get; set; }
+    public UInt32 Order { get; set; }
+    public Double ElementHeight { get; }
+    public Vector3D TopPosition { get; }
+    public String SheetGroup { get; }
+    public String NodeIdentifierGroup { get; }
+    public Double InnerDiameter { get; }
+    public Double OuterDiameter { get; }
+    public Double Width { get; }
+    public Double Length { get; }
+    public Double Height { get; }
+    public String Document { get; }
+    public String Mark { get; }
+    public INestedItemsContainer Parent { get; }
+    public String ItemName { get; }
+    public Boolean HasWrapper { get; }
+    public String WrapperName { get; }
+    public String WrapperTag { get; }
+    public Boolean ResortAfterAdd { get; }
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public void CloneTo(NodeConstructionChunk other)
+    public void SetSheetGroupOverride(String groupOverride)
+    public void SetIdentifierGroupOverride(String groupOverride)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public Int32 CompareTo(Object obj)
+
+public struct NodeConstructionChunkParams
+    public ImElement Element
+    public Vector3D Position
+    public Vector3D Rotation
+    public DeterminationType ChunkDeterminationType
+    public Int32 GenerationPriority
+    public String SheetGroup
+    public NodeConstructionChunkParams(NodeConstructionChunk chunk)
+    public String Name { get; }
+    public Boolean IsManhole { get; }
+    public String FilterPropertyTag { get; set; }
+    public String FilterPropertyValue { get; set; }
+    public String ConnectionPrefix { get; set; }
+    public String Description { get; set; }
+    public String GroupName { get; set; }
+    public DeterminationType DeterminationType { get; set; }
+    public Double ElementHeight { get; }
+    public Vector3D TopPosition { get; }
+    public Double InnerDiameter { get; }
+    public Double OuterDiameter { get; }
+    public Double Width { get; }
+    public Double Length { get; }
+    public Double Height { get; }
+    public String Document { get; }
+    public String Mark { get; }
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public virtual String ToString()
+    public void CopyTo(NodeConstructionChunk chunk)
+    public NodeConstructionChunkParams Clone()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+public class NodeConstructionChunks : PipeNetworkItem
+    public NodeConstructionChunks(NodeConstruction construction)
+    public IdItemsDictionary<NodeConstructionChunk> Dictionary { get; }
+    public void SetChunks(IList<NodeConstructionChunkParams> chunkParams)
+    public void SetDefaultChunk()
+    public IEnumerator<NodeConstructionChunk> GetEnumerator()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+=== namespace Topomatic.Pipes.NodeFolder.DataTypes ===
+
+public class AlignmentCrossNodeData : NodeData
+    public AlignmentCrossNodeData(PnNode parentNode)
+    public String ReferenceName { get; }
+    public String CrossedAlingmentId { get; set; }
+    public Boolean PositionIsLinked { get; }
+    public Vector2D LinkedPosition { get; }
+    public void UpdateReference(Alignment alg, String referenceName)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public interface IBasisSizeOffset
+    public Double BasisSizeOffset { get; }
+
+public interface IGeometryDataContainer
+    public Double Width { get; }
+    public Double Diameter { get; }
+    public Double Length { get; }
+
+public interface ILinkedElevationData
+    public Boolean ElevationIsLinked { get; }
+    public Double LinkedElevation { get; }
+
+public interface ILinkedPositionData
+    public Boolean PositionIsLinked { get; }
+    public Vector2D LinkedPosition { get; }
+
+public class IncutNodeData : NodeData
+    public const String DrawTypeTag = IncutDataDrawType
+    public IncutNodeData(PnNode parentNode)
+    public IncutProfileDrawType ProfileDrawType { get; }
+    public Double Diameter { get; set; }
+    public Vector2D LeaderOffset { get; set; }
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public class ManholePosition
+    public Vector3D Position
+    public Double Rotation
+    public String Description
+    public ManholePosition()
+    public void SaveToStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+
+public class MassiveConnectionData : NodeData
+    public MassiveConnectionData(PnNode parentNode, Vector2D storedPosition)
+    public UInt32 MassiveId { get; set; }
+    public String MassiveConnection { get; set; }
+    public MassiveObject MassiveObject { get; }
+    public String ConnectionName { get; }
+    public Boolean LinkElevation { get; set; }
+    public PipeCharacterPoint LinkCharacterPoint { get; set; }
+    public Boolean PositionIsLinked { get; }
+    public Vector2D LinkedPosition { get; }
+    public Boolean TryGetElevation(Double elevation)
+    public Boolean TryGetPosition(Vector2D position)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public abstract class NodeData : PipeNetworkItem
+    public NodeData(PnNode parentNode)
+    public PnNode Node { get; }
+    IEnumerable<NodeConstructionChunkParams> All3dItems { }
+    public virtual void CopyPropertiesFrom(NodeData otherData)
+    public abstract void LoadFromStg(StgNode node, ISerializationContext context)
+    public abstract void SaveToStg(StgNode node, ISerializationContext context)
+
+public class ReferenceNodeData : NodeData
+    public ReferenceNodeData(PnNode parentNode)
+    public String ReferenceName { get; set; }
+    public ReferenceNodeType ReferenceNodeType { get; set; }
+    IEnumerable<NodeConstructionChunkParams> All3dItems { }
+    public String ReferenceModelUid { get; set; }
+    public Boolean UseReferenceElevation { get; set; }
+    public UInt32 NodeId { get; set; }
+    public String Handle { get; set; }
+    public Boolean PositionIsLinked { get; }
+    public Vector2D LinkedPosition { get; }
+    public Boolean ElevationIsLinked { get; }
+    public Double LinkedElevation { get; }
+    public void UpdateReference(Object reference, String referenceName, ReferenceNodeDataContext context)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public struct ReferenceNodeDataContext
+    public ReferenceNodeType ReferenceType
+    public Vector3D Position
+    public Double PlanRotation
+    public ConstructionConnection[] Connections
+    public UInt32 NodeId
+    public String Handle
+
+public class SimpleNodeData : NodeData
+    public SimpleNodeData(PnNode parentNode)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+=== namespace Topomatic.Pipes.NodeFolder.DataTypes.RailContactWireSupport ===
+
+public class RailContactWireSupportNodeData : NodeData
+    public const String DiameterTag = Diameter
+    public const String WidthTag = Width
+    public const String LengthTag = Length
+    public const String HeightTag = Height
+    public const String MaterialTag = Material
+    public const String SupportTypeTag = Type
+    public RailContactWireSupportNodeData(PnNode parentNode)
+    public String StationingAlignmentId { get; set; }
+    public String PlanAlignmentId { get; set; }
+    public String ProfileAlignmentId { get; set; }
+    public Boolean IsFixed { get; set; }
+    public Double SizeOffset { get; set; }
+    public Int32 Zigzag { get; set; }
+    public Double ZigzagOffset { get; set; }
+    public Double BasisSizeOffset { get; }
+    public Double FoundationSizeMM { get; }
+    public Double FoundationHalfInMeters { get; }
+    public SectionProfileType Profile { get; }
+    public Double DiameterMM { get; }
+    public Double LengthMM { get; }
+    public Double WidthMM { get; }
+    public Double HeightMM { get; }
+    public String Material { get; }
+    public String SupportType { get; }
+    public Double WidthInProfileMeters { get; }
+    public virtual void CopyPropertiesFrom(NodeData otherData)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+=== namespace Topomatic.Pipes.NodeFolder.DataTypes.Shaft ===
+
+public enum ShaftNodeData.EShaftType
+    CircleShaft = 0
+    CommLinkShaft = 1
+
+public class ShaftNodeData : NodeData
+    public const String DiameterTag = Diameter
+    public const String WidthTag = Width
+    public const String LengthTag = Length
+    public const String SurfaceSurplusTag = SurfaceSurplus
+    public const String DefaultBotFixTag = BotFixPoint
+    public const String DefaultBotFixSectionsTag = BotFixPointSections
+    public const String DefaultBotFixElevationTag = BotFixPointElevation
+    public const String DefaultBotFixPipeSurplusTag = BotFixPointPipeSurplus
+    public const String DefaultBotFixDepthTag = BotFixPointDepth
+    public const String PipeSurplusTag = PipeSurplus
+    public const String ShaftDepthTag = ShaftDepth
+    public const String WorkChamberGroupName = Рабочая камера
+    public const String ManholeGroupName = Горловина
+    public ShaftNodeData(PnNode parentNode)
+    public ShaftNodeData.EShaftType ShaftType { get; }
+    public SectionProfileType Profile { get; }
+    public Double Diameter { get; }
+    public Double Length { get; }
+    public Double Width { get; }
+    public Double LibrarySurfaceSurplus { get; }
+    public Double LibraryPipeSurplus { get; }
+    public Double LibraryDepth { get; }
+    public Boolean KeepSurfaceSurplus { get; set; }
+    public Double StoredTopElevation { get; }
+    public Double AdditionalTopSurfaceSurplus { get; }
+    public ShaftTopElevationType ShaftTopElevationType { get; set; }
+    public ShaftBotElevationType BotElevationFixType { get; set; }
+    public Double AdditionalPipeSurplus { get; }
+    public Double StoredBotElevation { get; }
+    public Double BotElevation { get; }
+    public Double AdditionalDepth { get; }
+    public Double WidthInProfile { get; }
+    public Double LengthInProfile { get; }
+    public void SetTopElevationFixType(ShaftTopElevationType newFixType, Double topElevation, Double botElevation, Double surfaceElevation)
+    public void SetTopElevation(Double topElevation, Double botElevation, Double surfaceElevation)
+    public void SetBotElevationFixType(ShaftBotElevationType newFixType, Double topElevation, Double botElevation, Double minSegmentElevation)
+    public void SetBotElevation(Double topElevation, Double botElevation, Double segmentElevation)
+    public Double GetMaxDimensionInProfile()
+    public virtual void CopyPropertiesFrom(NodeData otherData)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    nested: EShaftType
+
+public class ShaftSection : PipeNetworkItem
+    public const String ShaftSectionCategory = PipeNetworkShaftSection
+    public const String HeightTag = Height
+    public ShaftSection(Object parent, ImElement element)
+    public ImElement Element { get; }
+    public ImElementPlacement Placement { get; }
+    public Double RotationAngle { get; set; }
+    public Double Height { get; }
+    public Vector3D PositionOffset { get; set; }
+    public String Description { get; set; }
+    public String Name { get; }
+    public Int32 InnerDiameter { get; }
+    public Int32 OuterDiameter { get; }
+    public Int32 Width { get; }
+    public Int32 Length { get; }
+    public String Document { get; }
+    public String ProductCode { get; }
+    public Double Weight { get; }
+    public Double Volume { get; }
+    public String Mark { get; }
+    public String Comment { get; }
+    public ShaftSection Clone()
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+    public static Int32 GetSectionType(ImElement item)
+    public static Boolean ItemIsHatch(ImElement item)
+    public static Boolean ItemIsRoadPlate(ImElement item)
+    public static Boolean ItemIsSupportRing(ImElement item)
+    public static Boolean ItemIsChangingPlate(ImElement item)
+    public static Boolean ItemIsWallOrWork(ImElement item)
+    public static Boolean ItemHasBottom(ImElement item)
+    public static Boolean ItemIsBottomPlate(ImElement item)
+    public static Boolean ItemIsWorkChamber(ImElement item)
+    public static Boolean ItemIsBottomOrWall(ImElement item)
+    public static ImElement LoadSectionFromOldStg(StgNode node)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class ShaftSectionContainer : PipeNetworkItem
+    public ShaftSectionContainer(NodeData parent)
+    public Boolean SectionsAutoCreated { get; set; }
+    public IList<ShaftSection> BaseSections { get; }
+    public IList<ShaftSection> ManholeSections { get; }
+    public IList<ManholePosition> ManholePositions { get; }
+    public Double Height { get; }
+    public ImElement Element { get; }
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+=== namespace Topomatic.Pipes.NodeFolder.DataTypes.Streetlight ===
+
+public class StreetlightNodeData : NodeData
+    public const String DiameterTag = Diameter
+    public const String WidthTag = Width
+    public const String LengthTag = Length
+    public const String HeightTag = Height
+    public StreetlightNodeData(PnNode parentNode)
+    public SectionProfileType Profile { get; }
+    public Double Diameter { get; }
+    public Double Length { get; }
+    public Double Width { get; }
+    public Double Height { get; }
+    public Double WidthInProfile { get; }
+    public virtual void CopyPropertiesFrom(NodeData otherData)
+    public void LoadFromOldStg(StgNode node, ISerializationContext context)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+=== namespace Topomatic.Pipes.NodeFolder.RenameTool ===
+
+public enum ConnectionType
+    ByDirection = 0
+    FromNetwork = 1
+    ToNetwork = 2
+
+public class NodeRenameRule
+    public String Name
+    public Boolean Checked
+    public String Prefix
+    public String Number
+    public String Suffix
+    public RequestIndices MainRequestIndices
+    public String AdditionalPrefix
+    public String AdditionalStartNumber
+    public String AdditionalNumber
+    public String AdditionalSuffix
+    public Boolean MainLineName
+    public Boolean ContiniousNumber
+    public RequestIndices AdditionalRequestIndices
+    public ConnectionType ConnectionType
+    public readonly SheetItemsFilterDictionary FilterDictionary
+    public const String PATTERN = %cycle\|([^%]+)%
+    public NodeRenameRule(StgNode node)
+    public ItemFilterSet ItemSet { get; set; }
+    public String GetNewMainName()
+    public String GetNewAdditionalName()
+    public void ResetAdditionalRules()
+    public void SaveToStg(StgNode node)
+
+public class NodeRenameRuleCollection
+    public readonly List<NodeRenameRule> Rules
+    public NodeRenameRuleCollection(String folderPath)
+    public void SaveToFolder(String folderPath)
+
+public struct RequestIndices
+    public Int32 PrefixIndex
+    public Int32 SuffixIndex
+    public Int32 ReqestCount
+
+=== namespace Topomatic.Pipes.NodeFolder.ShaftFolder ===
+
+public class ShaftBotElevationEnumConverter : BaseEnumConverter
+    public ShaftBotElevationEnumConverter()
+
+public static class ShaftExtensions
+    public static Double GetShaftProfileDimensionByProfileSignType(ShaftNodeData shaftData)
+
+public class ShaftTopElevationEnumConverter : BaseEnumConverter
+    public ShaftTopElevationEnumConverter()
+
+public enum ShaftTopElevationType
+    BySurplus = 0
+    ByTopElevation = 1
+    BySection = 2
+
+public class SimpleBotElevationEnumConverter : BaseEnumConverter
+    public SimpleBotElevationEnumConverter()
+
+=== namespace Topomatic.Pipes.PipeNetworkEvents ===
+
+public class DitchChangedEventArgs : PipeNetworkChangedEventArgs
+    public readonly ICreatableDitch Ditch
+    public DitchChangedEventArgs(ICreatableDitch ditch, FieldChangedType changedType)
+    public PipeNetwork PipeNetwork { get; }
+
+public class DitchLayerChangedEventArgs : PipeNetworkChangedEventArgs
+    public readonly ICreatableDitchLayer DitchLayer
+    public DitchLayerChangedEventArgs(ICreatableDitchLayer ditchLayer, FieldChangedType changedType)
+    public PipeNetwork PipeNetwork { get; }
+
+public class LineChangedEventArgs : PipeNetworkChangedEventArgs
+    public PnLine Line
+    public LineChangedEventArgs(PnLine line, FieldChangedType changedType)
+    public PipeNetwork PipeNetwork { get; }
+
+public class MassiveChangedEventArgs : PipeNetworkChangedEventArgs
+    public MassiveObject Massive
+    public MassiveChangedEventArgs(MassiveObject massive, FieldChangedType changedType)
+    public PipeNetwork PipeNetwork { get; }
+
+public class ModelTreeViewItemEventArgs : EventArgs
+    public readonly INestedItem Item
+    public readonly ModelTreeViewItemEventType EventType
+    public ModelTreeViewItemEventArgs(INestedItem item, ModelTreeViewItemEventType eventType)
+
+public class NodeChangedEventArgs : PipeNetworkChangedEventArgs
+    public PnNode Node
+    public NodeChangedEventArgs(PnNode node, FieldChangedType changedType)
+    public PipeNetwork PipeNetwork { get; }
+
+public class PipeChangedEventArgs : PipeNetworkChangedEventArgs
+    public PnSegment Segment
+    public PipeChangedEventArgs(PnSegment pipe, FieldChangedType changedType)
+    public PipeNetwork PipeNetwork { get; }
+
+public abstract class PipeNetworkChangedEventArgs : EventArgs
+    public FieldChangedType ChangedType
+    public PipeNetworkChangedEventArgs(FieldChangedType changedType)
+    public PipeNetwork PipeNetwork { get; }
+
+public class ShellChangedEventArgs : PipeNetworkChangedEventArgs
+    public Shell Shell
+    public ShellChangedEventArgs(Shell shell, FieldChangedType changedType)
+    public PipeNetwork PipeNetwork { get; }
+
+public class SurfaceProfileLineChangedEventArgs : PipeNetworkChangedEventArgs
+    public PnLine PnLine
+    public SurfaceProfileLineChangedEventArgs(PnLine line, FieldChangedType changedType)
+    public PipeNetwork PipeNetwork { get; }
+
+public class WholeNetworkChangedEventArgs : PipeNetworkChangedEventArgs
+    public PipeNetwork m_PipeNetwork
+    public WholeNetworkChangedEventArgs(PipeNetwork network, FieldChangedType changedType)
+    public PipeNetwork PipeNetwork { get; }
+
+=== namespace Topomatic.Pipes.PnInterfaces ===
+
+public interface ICachedGeometry
+    public abstract void GeometryChanged(Object sender)
+
+public interface ICachedLabels
+    public abstract void LabelChanged()
+
+public interface IColoredProfile
+    public CadColor ProfileColor { get; set; }
+
+public interface IDeterminated
+    public HashSet<DeterminationType> DeterminationTypes { get; }
+
+public interface IDeterminationContainer
+    public DeterminationType DeterminationType { get; set; }
+
+public interface IElevationContainer
+    public abstract Boolean TryGetElevations(Double station, Double startElevation, Double endElevation)
+
+public interface IFilteredElementContainer
+    public String FilterPropertyTag { get; set; }
+    public String FilterPropertyValue { get; set; }
+
+public interface IImElementContainer
+    public ImElement Element { get; set; }
+
+public interface INestedItem
+    public INestedItemsContainer Parent { get; }
+    public String ItemName { get; }
+    public Boolean HasWrapper { get; }
+    public String WrapperName { get; }
+    public String WrapperTag { get; }
+    public Boolean ResortAfterAdd { get; }
+
+public interface INestedItemsContainer
+    public IEnumerable<INestedItem> NestedItems { get; }
+
+public interface INodeConstruction
+    public NodeConstruction Construction { get; }
+
+public interface INodeIdentifierGroupedItem
+    public String NodeIdentifierGroup { get; }
+    public abstract void SetIdentifierGroupOverride(String groupOverride)
+
+public interface IOrdered
+    public UInt32 Order { get; }
+
+public interface IPipeNetworkComponentContainer
+    public IEnumerable<KeyValuePair<IDeterminationContainer, ModelComponent>> Components { get; }
+    public String UserComponents { get; }
+    public PnLine Line { get; }
+
+public interface IPlanAlignmentContainer
+    public String PlanAlignmentId { get; }
+
+public interface IPlanLabelObject
+    public String LabelOnPlan { get; set; }
+
+public interface IPlanLeaderContainer
+    public LeaderDrawParams PlanLeaderDrawParams { get; }
+
+public interface IPlanObject
+    public Boolean ShowOnPlan { get; set; }
+
+public interface IPlanRealSizeObject
+    public Boolean ShowOnPlanReadlSize { get; set; }
+    public PlanRealSizeDrawingType PlanRealSizeDrawingType { get; set; }
+
+public interface IPlanRotatedObject
+    public Double PlanRotation { get; set; }
+
+public interface IProfileAlignmentContainer
+    public String ProfileAlignmentId { get; }
+
+public interface IProfileCrossingLabelObject
+    public String LabelOnProfileCrossing { get; set; }
+
+public interface IProfileCrossingObject
+    public Boolean ShowOnProfileCrossing { get; set; }
+
+public interface IProfileLabelObject
+    public String LabelOnProfile { get; set; }
+
+public interface IProfileObject
+    public Boolean ShowOnProfile { get; set; }
+
+public interface ISheetGroupedItem
+    public String SheetGroup { get; }
+    public abstract void SetSheetGroupOverride(String groupOverride)
+
+public interface ISmdxTypeContainer
+    public PipeNetworkElementWrapper ElementWrapper { get; }
+    public ImAggregates SmdxType { get; set; }
+
+public interface IStationingAlignmentContainer
+    public String StationingAlignmentId { get; }
+
+public interface IStringId
+    public String Id { get; }
+
+public interface IUintId
+    public UInt32 Id { get; }
+
+=== namespace Topomatic.Pipes.SegmentFolder ===
+
+public sealed class FakeSegmentElementContainer : SegmentElementContainer
+    public FakeSegmentElementContainer(ImElement element)
+    public ImElement Element { get; set; }
+    public virtual Boolean TryGetElevation(PipeCharacterPoint characterPoint, Double station, Double startElevation, Double endElevation)
+    protected virtual void OnProfileChanged()
+    protected virtual void RefreshCache()
+
+public interface IProfileUserDefinedValuesContainer
+    public Double UserOuterDiameter { get; }
+    public Double UserInnerDiameter { get; }
+    public Double UserWireDiameter { get; }
+    public Double UserWidth { get; }
+    public Double UserHeight { get; }
+    public Double UserThickness { get; }
+
+public class PnSegment : SegmentElementContainer
+    public static String UserDefinedPipeCircle
+    public static String UserDefinedPipeRectangle
+    public static String NoIsolation
+    public PnSegment(PnLine parentLine, UInt32 id, UInt32 startShaftId, UInt32 endShaftId)
+    public SegmentCacheHolder Caches { get; }
+    public UInt32 Id { get; }
+    public Int32 Index { get; }
+    public SegmentData Data { get; }
+    public CadColor Color { get; set; }
+    public CadColor ProfileColor { get; set; }
+    public CadColor WaterLevelColor { get; set; }
+    public LightweightPlan PlanLine { get; }
+    public LightweightProfile ProfileLine { get; }
+    public Boolean PlanLineIsSimple { get; }
+    public Boolean ProfileLineIsSimple { get; }
+    public PnLine Line { get; }
+    public ImAggregates SmdxType { get; set; }
+    public PipeNetworkElementWrapper ElementWrapper { get; }
+    public PnNode StartNode { get; }
+    public PnNode EndNode { get; }
+    public UInt32 StartNodeId { get; }
+    public UInt32 EndNodeId { get; }
+    public SegmentNodeConnection StartNodeConnection { get; }
+    public SegmentNodeConnection EndNodeConnection { get; }
+    public SegmentConstructionContainer Construction { get; }
+    public Shells Shells { get; }
+    public String Name { get; }
+    public ImElement Element { get; set; }
+    public Double InnerRadius { get; }
+    public Double OuterRadius { get; }
+    public Double UserDefinedInnerDiameter { get; }
+    public Double UserDefinedOuterDiameter { get; }
+    public Double UserDefinedHeight { get; }
+    public Double UserDefinedWidth { get; }
+    public Double UserDefinedThickness { get; }
+    public String SteelMark { get; set; }
+    public String PlanLabelString { get; set; }
+    public String PlanName { get; set; }
+    public String TypeName { get; }
+    public Boolean PlanFlipLineText { get; set; }
+    public StoredLeaderParams StoredLeaderParams { get; }
+    public Boolean ShowNetworkText { get; set; }
+    public Double NetworkTextPos { get; set; }
+    public DeterminationType DeterminationType { get; set; }
+    public StoredLeaderParams DeterminationLeaderParams { get; }
+    public SegmentLayoutType LayoutType { get; set; }
+    public Double PlanLength { get; }
+    public Double ThroughPlanLength { get; }
+    public Double ProfileLength { get; }
+    public Double ThroughProfileLength { get; }
+    public SegmentSchemeData SchemeData { get; }
+    public String Components { get; set; }
+    public String Documents { get; set; }
+    public LinetypeContainer LinetypeContainer { get; }
+    public Boolean InsideMassive { get; }
+    public GnbInfoContainer GnbInfo { get; }
+    public Boolean PlanAndProfileIsDifferent { get; }
+    public PipeCharacterPoint SelectedCharacterPoint { get; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; }
+    public Double Grade { get; set; }
+    public Double BackwardGrade { get; set; }
+    public Double ProfileStation { get; }
+    public CompoundLine ParamsThroughCompoundLine { get; }
+    public HashSet<DeterminationType> DeterminationTypes { get; }
+    public INestedItemsContainer Parent { get; }
+    public String ItemName { get; }
+    public Boolean HasWrapper { get; }
+    public String WrapperName { get; }
+    public String WrapperTag { get; }
+    public Boolean ResortAfterAdd { get; }
+    public IEnumerable<INestedItem> NestedItems { get; }
+    public void GeometryChanged(Object sender)
+    public void LabelChanged()
+    protected virtual void OnProfileChanged()
+    public virtual Boolean Equals(Object obj)
+    public virtual Int32 GetHashCode()
+    public void SetIndex(Int32 index)
+    protected virtual void RefreshCache()
+    public void Invalidate()
+    public LightweightProfile GetCharacterProfile()
+    public LightweightProfile GetCharacterProfile(PipeCharacterPoint cp)
+    public Double GetElevation(PipeCharacterPoint characterPoint, Boolean atStart)
+    public Double GetElevation(PipeCharacterPoint characterPoint, Double station)
+    public virtual Boolean TryGetElevation(PipeCharacterPoint characterPoint, Double station, Double startElevation, Double endElevation)
+    public void SetProfileLineToPlanLength()
+    public void SetProfileLineToPlanLength(Boolean atStart)
+    public PnSegment CloneTo(PnLine line)
+    public PnSegment CloneTo(PnLine line, UInt32 startNodeId, UInt32 endNodeId)
+    public void Reverse()
+    public void AssignPropertiesFrom(PnSegment source)
+    public virtual String ToString()
+    public void SetSimplePlan()
+    public void SetSimpleProfile(PipeCharacterPoint cp, Double startElevation, Double endElevation)
+    public Double GetMiddleElevationForSlope(PipeCharacterPoint cp, Double elevation, Boolean atStart)
+    public Boolean TryGetMiddleElevationForSlope(PipeCharacterPoint cp, Vector2D point, Boolean atStart, Double elevation)
+    public void SetSimpleProfile(PipeCharacterPoint cp, Double elevation, Boolean atStart)
+    public void SetSimpleProfile(Double startElevation, Double endElevation)
+    public void GetPolyline(IPolyline3D polyline)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+    public Int32 CompareTo(Object obj)
+
+public class ProfileUserDefinedValuesContainer : PipeNetworkItem
+    public ProfileUserDefinedValuesContainer(Object owner, Action onChanged)
+    public Double UserOuterDiameter { get; set; }
+    public Double UserInnerDiameter { get; set; }
+    public Double UserWireDiameter { get; set; }
+    public Double UserWidth { get; set; }
+    public Double UserHeight { get; set; }
+    public Double UserThickness { get; set; }
+    public void FillFromSegment(PnSegment segment)
+    public void FillFromShell(Shell shell)
+    public void FillFromOtherContainer(IProfileUserDefinedValuesContainer container)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class ReserveParamsContainer : PipeNetworkItem
+    public ReserveParamsContainer(PipeNetworkItem owner)
+    public Double Reserve { get; set; }
+    public SegmentReserveType ReserveType { get; set; }
+    public Double ReserveAtStart { get; set; }
+    public Double ReserveAtEnd { get; set; }
+    public SegmentReserveRoundingType ReserveRoundingType { get; set; }
+    public Double ReserveRounding { get; set; }
+    public void CloneFrom(ReserveParamsContainer other)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public static class SegmentConsts
+    public const String SegmentElementFilterPipe = PipeNetworkPipe
+    public const String SegmentElementFilterWire = PipeNetworkCable
+    public const String SegmentElementFilterTechDuct = PipeNetworkTechDuct
+    public const String SegmentElementReferenceTag = PipeNetworkSegmentReferenceTag
+    public const String SegmentElementFilterSegmentReference = PipeNetworkSegmentReference
+
+public abstract class SegmentElementContainer : PipeNetworkItem
+    protected TransactableField<ImElement> m_Element
+    protected Boolean m_RefreshCache
+    public const String SteelMarkTag = %SM%
+    public SegmentElementContainer(PipeNetworkItem parent)
+    public LightweightPlan LeftOuterLine { get; }
+    public LightweightPlan RightOuterLine { get; }
+    public LightweightProfile TopOuterLine { get; }
+    public LightweightProfile TopInnerLine { get; }
+    public LightweightProfile MiddleLine { get; }
+    public LightweightProfile BotInnerLine { get; }
+    public LightweightProfile BotOuterLine { get; }
+    public ImElement Element { get; set; }
+    public SegmentElementParams ElementCache { get; }
+    public Double InnerRadius { get; }
+    public Double OuterRadius { get; }
+    public Double UserDefinedInnerDiameter { get; }
+    public Double UserDefinedOuterDiameter { get; }
+    public Double UserDefinedWireDiameter { get; }
+    public Double UserDefinedHeight { get; }
+    public Double UserDefinedWidth { get; }
+    public Double UserDefinedThickness { get; }
+    public String SteelMark { get; set; }
+    protected void CreatePipeProfiles(LightweightPlan plan)
+    protected abstract void OnProfileChanged()
+    protected void AssignProperties(SegmentElementContainer source)
+    protected abstract void RefreshCache()
+    protected void OffsetPlanAndProfile(SegmentElementContainer.OffsetParams prms)
+    public String FillSteelMark(String text)
+    public abstract Boolean TryGetElevation(PipeCharacterPoint characterPoint, Double station, Double startElevation, Double endElevation)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public class SegmentElementParams
+    public const String InnerDiameterTag = PipeInnerDiameter
+    public const String OuterDiameterTag = PipeOuterDiameter
+    public const String WidthTag = PipeWidth
+    public const String HeightTag = PipeHeight
+    public const String HydraulicN_Tag = PipeHydraulicN
+    public const String HydraulicKeh_Tag = PipeHydraulicKeh
+    public SegmentElementParams(IImElementContainer container)
+    public String TypeName { get; }
+    public String FullName { get; }
+    public String PlanName { get; }
+    public SegmentProfileType ProfileType { get; }
+    public Double InnerDiameter { get; }
+    public String InnerDiameterString { get; }
+    public Double OuterDiameter { get; }
+    public String OuterDiameterString { get; }
+    public Double Thickness { get; }
+    public Double Height { get; }
+    public String HeightString { get; }
+    public Double Width { get; }
+    public String WidthString { get; }
+    public Double LengthWithBell { get; }
+    public Double LengthWithoutBell { get; }
+    public Double SDR { get; }
+    public String Document { get; }
+    public String ProductCode { get; }
+    public Double SN { get; }
+    public Double PN { get; }
+    public Double NS { get; }
+    public Double Weight { get; }
+    public String Identifier { get; }
+    public Double GetDouble(String tag)
+    public String GetString(String tag)
+    public static Double GetInnerDiameter(ImElement item)
+    public static Double GetOuterDiameter(ImElement item)
+    public static ImElement LoadFromOldStg(StgNode node)
+
+public static class SegmentExtensions
+    public static LightweightProfile GetSegmentNumProfileAsProfileLine(PnSegment segment, Int32 profileNum)
+    public static Double GetSegmentNumProfileOffset(PnSegment segment, Int32 profileNum)
+    public static String GetEarthWorkType(PnSegment segment)
+    public static Shell CreateSolidAggregatedConstruction(PnSegment segment)
+    public static Dictionary<SegmentConstructionChunk, List<ConstructionChunkSweepData>> CreateSegmentConstructionSweepData(PnSegment segment, Boolean addExtrudeOffset)
+    public static LightweightProfile GetConstructionsTopProfileLine(PnSegment segment)
+    public static LightweightProfile GetConstructionsBotProfileLine(PnSegment segment)
+    public static LightweightProfile GetConstructionsBotProfileLineIcludeFoundation(PnSegment segment)
+    public static BoundingBox2D GetSegmentProfileBounds(PnSegment segment)
+    public static Boolean TryGetPreviousSegment(PnSegment segment, PnSegment previousSegment)
+    public static Boolean TryGetNextSegment(PnSegment segment, PnSegment nextSegment)
+    public static Double GetRadius(PnSegment segment, PipeCharacterPoint cp)
+    public static Double GetProfileRadius(PnSegment segment, PipeCharacterPoint cp)
+
+public static class SegmentHatchPattern
+    public static HatchPattern GetHatchPattern(SegmentHatchStyle hatchStyle)
+
+public class SegmentNodeConnection : PipeNetworkItem
+    public static Char[] ConnectionsSeparators
+    public static Char[] LineSeparators
+    public static String NodeAxisConnectionLocalisation
+    public const String NodeAxisConnectionName = NodeAxisDefaultConnection
+    public SegmentNodeConnection(PnSegment segment, Boolean atSegmentStart)
+    public IEnumerable<ConstructionConnection> All { get; }
+    public String AllConnectionsNames { get; }
+    public Boolean IsSimple { get; }
+    public PnNode Node { get; }
+    public void SetConnections(SegmentNodeConnection other)
+    public void SetConnections(String[] connections)
+    public void SetConnections(String[] connections, Boolean update)
+    public void UpdateProfile(Double nodeElevation)
+    public static String[] ParseConnectionsString(String connectionsString)
+    public static void SplitConnections(IList<ImElement> segType, String input, String output, List<ImElement> segTypes, List<String> inputs, List<String> outputs)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public enum SegmentProfileType
+    UserDefinedCircle = 0
+    UserDefinedRectangle = 1
+    UserDefinedWire = 2
+    UserDefinedTechDuct = 3
+    Circle = 4
+    Rectangle = 5
+
+public class SegmentSchemeData : PipeNetworkItem
+    public readonly TransactableDictionary<Int32, EditedLabel> EditedLabelsInSchemePlanSignStart
+    public readonly TransactableDictionary<Int32, EditedLabel> EditedLabelsInSchemePlanSignEnd
+    public static String PlanPipeElevationStartTemplate
+    public static String PlanPipeElevationEndTemplate
+    public SegmentSchemeData(PnSegment parentSegment)
+    public Boolean HideVertexInfo { get; }
+    public CadColor SchemeColor { get; set; }
+    public StoredLeaderParams StoredLeaderParams { get; }
+    public Boolean SchemeStartHideOnPlan { get; set; }
+    public Boolean SchemeEndHideOnPlan { get; set; }
+    public String SchemePlanSignNameStart { get; set; }
+    public String SchemePlanSignNameEnd { get; set; }
+    public Double SchemePlanAngleStart { get; set; }
+    public Double SchemePlanAngleEnd { get; set; }
+    public NetworkSchemePipeDirectionEnum NetworkSchemePipeDirection { get; set; }
+    public Vector2D SchemePlanArrowOffset { get; set; }
+    public String SchemePlanLeaderTemplate { get; set; }
+    public void Invalidate()
+    public void AssignProperties(SegmentSchemeData source)
+    public void LoadFromStg(StgNode node)
+    public void SaveToStg(StgNode node)
+
+public class Shell : SegmentElementContainer
+    public Shell(Shells owner)
+    public PnSegment Segment { get; }
+    public UInt32 Id { get; set; }
+    public CadColor Color { get; set; }
+    public Double StartStation { get; set; }
+    public Double EndStation { get; set; }
+    public Double ProfileOffset { get; set; }
+    public Double FoundationDepth { get; set; }
+    public DeterminationType DeterminationType { get; set; }
+    public Double PipeToShellBottomDiff { get; set; }
+    public ImElement Element { get; set; }
+    public LightweightPlan PlanLine { get; }
+    public LightweightProfile ProfileLine { get; }
+    public Double Length2D { get; }
+    public Double Length3D { get; }
+    public String PlanName { get; set; }
+    public String TypeName { get; }
+    public StoredLeaderParams StoredLeaderParams { get; }
+    public StoredLeaderParams StartStationingLeaderPrms { get; }
+    public StoredLeaderParams EndStationingLeaderPrms { get; }
+    public Vector2D ProfileLeaderOffset { get; set; }
+    public ShellControlPipeCount ControlPipeCount { get; set; }
+    public Double StartControlPipeOffset { get; set; }
+    public Double EndControlPipeOffset { get; set; }
+    public Double TopControlPipeOffset { get; set; }
+    public String ControlPipePlanSignName { get; set; }
+    public String ControlPipeSimplifiedPlanSignName { get; set; }
+    public String ControlPipeProfileBotSignName { get; set; }
+    public String Documents { get; set; }
+    public String Components { get; set; }
+    public LinetypeContainer LinetypeContainer { get; }
+    public Vector2D PlanStartPosition { get; }
+    public Vector2D PlanEndPosition { get; }
+    public virtual Int32 GetHashCode()
+    protected virtual void OnProfileChanged()
+    public void Reverse()
+    public void AssignProperties(Shell source)
+    protected virtual void RefreshCache()
+    public void Invalidate()
+    public Double GetElevation(PipeCharacterPoint characterPoint, Boolean atStart)
+    public virtual Boolean TryGetElevation(PipeCharacterPoint characterPoint, Double station, Double startElevation, Double endElevation)
+    public virtual void LoadFromStg(StgNode node, ISerializationContext context)
+    public virtual void SaveToStg(StgNode node, ISerializationContext context)
+
+public class Shells : PipeNetworkItem
+    public Shells(PnSegment parent)
+    public PnSegment Segment { get; }
+    public Int32 Count { get; }
+    public Shell Item { get; }
+    public Shell Add(ImElement element, Double startStation, Double endStation)
+    public Boolean Contains(UInt32 id)
+    public void Clear()
+    public void Remove(UInt32 id)
+    public void Invalidate()
+    public IEnumerator<Shell> GetEnumerator()
+    public void LoadFromStg(StgNode node, ISerializationContext context)
+    public void SaveToStg(StgNode node, ISerializationContext context)
+
+=== namespace Topomatic.Pipes.SegmentFolder.Caches ===
+
+public class ChunkPositionCacheKey
+    public readonly Vector2D Offset
+    public readonly Line3dStartEnd Stations
+    public readonly String LineObjIdentifier
+    public readonly String Description
+    public ChunkPositionCacheKey(Vector2D offset, Line3dStartEnd stations)
+    public ChunkPositionCacheKey(SegmentConstructionChunk chunk)
+    public virtual Int32 GetHashCode()
+    public virtual Boolean Equals(Object obj)
+
+public class PlanProfileCacheValue
