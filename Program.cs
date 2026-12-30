@@ -77,6 +77,7 @@ namespace DllDump
             return null;
         }
 
+
         // ---------- сборка ----------
 
         static int DumpAssembly(Assembly asm)
